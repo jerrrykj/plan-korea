@@ -33,7 +33,7 @@ Mẹo: bạn có thể chỉ gõ **"tiếp tục"** — Claude Code sẽ tự đ
 - Tạo repo GitHub và đẩy lên: `gh repo create plan-korea --public --source=. --push`
 
 ## Bước 2 — Khung giao diện: Trang chủ + 4 tab, 2 chế độ, song ngữ
-- [ ] Prompt:
+- [x] Prompt:
   > Làm khung giao diện theo proposal mục 6.1: thanh điều hướng dưới cùng 5 mục (Home, Plan, Explore, Wallet, Memories), mỗi tab tạm là trang trống có tiêu đề. Lần đầu mở app hiện màn hình chọn chế độ: Visitor (English) hoặc Local (한국어). Lưu chế độ vào store Zustand có persist localStorage. Tạo src/config/modeFeatures.ts quy định module nào hiện ở chế độ nào (theo bảng mục 3). Mọi chữ hiển thị qua i18n en.json/ko.json. Giao diện mobile-first, gọn, sáng, dạng thẻ. Thêm test cho modeFeatures.
 - **Kiểm tra:** mở web, chọn chế độ → thấy 5 tab bấm được; vào Settings (nút bánh răng) đổi chế độ → chữ đổi Anh/Hàn. Tải lại trang vẫn nhớ chế độ. Thu nhỏ cửa sổ trình duyệt như điện thoại vẫn đẹp.
 - **Commit:** `git add . && git commit -m "Step 2: app shell, modes, i18n" && git push`

@@ -1,21 +1,34 @@
-// Temporary placeholder screen. The real app shell (Home + 4 tabs) comes in Step 2.
-import { Route, Routes } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
-
-function Placeholder() {
-  const { t } = useTranslation()
-  return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-2 bg-white p-6 text-center">
-      <h1 className="text-3xl font-bold text-slate-900">{t('app.name')}</h1>
-      <p className="text-slate-500">{t('app.tagline')}</p>
-    </main>
-  )
-}
+// Top-level routes. Before a mode is chosen, only the mode choice screen is shown.
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { SETTINGS_PATH } from './config/navigation'
+import AppLayout from './features/layout/AppLayout'
+import { useModeLanguage } from './features/layout/useModeLanguage'
+import ExplorePage from './features/explore/ExplorePage'
+import HomePage from './features/home/HomePage'
+import MemoriesPage from './features/memories/MemoriesPage'
+import ModeChoiceScreen from './features/onboarding/ModeChoiceScreen'
+import PlanPage from './features/plan/PlanPage'
+import SettingsPage from './features/settings/SettingsPage'
+import WalletPage from './features/wallet/WalletPage'
+import { useSettingsStore } from './store/settingsStore'
 
 export default function App() {
+  const mode = useSettingsStore((s) => s.mode)
+  useModeLanguage(mode)
+
+  if (!mode) return <ModeChoiceScreen />
+
   return (
     <Routes>
-      <Route path="*" element={<Placeholder />} />
+      <Route element={<AppLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="plan" element={<PlanPage />} />
+        <Route path="explore" element={<ExplorePage />} />
+        <Route path="wallet" element={<WalletPage />} />
+        <Route path="memories" element={<MemoriesPage />} />
+      </Route>
+      <Route path={SETTINGS_PATH} element={<SettingsPage />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }

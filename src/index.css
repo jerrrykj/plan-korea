@@ -1,1 +1,17 @@
 @import "tailwindcss";
+
+/* One accent color for primary actions and Plan B (proposal 6.4). */
+@theme {
+  --color-accent: #2f54eb;
+  --font-sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic",
+    "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  @apply bg-slate-50 text-base text-slate-900 antialiased;
+}
+
+/* Korean wraps at spaces, not in the middle of a word. */
+:lang(ko) {
+  word-break: keep-all;
+}

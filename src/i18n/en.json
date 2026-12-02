@@ -2,5 +2,57 @@
   "app": {
     "name": "Plan Korea",
     "tagline": "Keep your Korea trip on track when plans break."
+  },
+  "common": {
+    "back": "Back",
+    "comingSoon": "Coming soon"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "plan": "Plan",
+    "explore": "Explore",
+    "wallet": "Wallet",
+    "memories": "Memories"
+  },
+  "mode": {
+    "chooseTitle": "How will you use Plan Korea?",
+    "changeLater": "You can change this later in Settings.",
+    "visitor": {
+      "name": "Visitor · English",
+      "description": "For travelers visiting Korea. Includes arrival guide, phrases and deals."
+    },
+    "local": {
+      "name": "Local · Korean",
+      "description": "For people living in Korea. Korean screens, no tourist-only tools."
+    }
+  },
+  "settings": {
+    "open": "Open settings",
+    "title": "Settings",
+    "modeTitle": "Mode and language",
+    "modeHelp": "Switching mode changes the language and which tools you see. Your data is kept."
+  },
+  "home": {
+    "noTripTitle": "No trip yet",
+    "noTripText": "Create a trip or load sample data to get started.",
+    "quickActions": "Quick actions"
+  },
+  "quickActions": {
+    "taxiCard": "Taxi card",
+    "phrases": "Phrases",
+    "emergency": "Emergency",
+    "arrivalGuide": "Arrival guide",
+    "deals": "Deals",
+    "checklist": "Checklist",
+    "nearbyFood": "Nearby food",
+    "addExpense": "Add expense",
+    "addPhotos": "Add photos"
+  },
+  "tabs": {
+    "plan": { "description": "Trip setup, daily itinerary, Plan B and your checklist." },
+    "explore": { "description": "Map and restaurant finder with filters." },
+    "wallet": { "description": "Shared expenses, settle up and budget charts." },
+    "memories": { "description": "Trend references and photos for each place." }
   }
 }

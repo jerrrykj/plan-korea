@@ -53,7 +53,7 @@ Same family as the professor's sample "Focus Sprint Coach" (Vite, React, TS, Tai
 ## Current status
 - [x] Proposal submitted (`docs/proposal.txt`)
 - Full history of requirements, professor guidance and decisions: `docs/project-context.md` (Vietnamese)
-- [ ] Week 1 steps in `docs/week1-steps.md` — Step 1 (scaffold) done; next: Step 2
+- [ ] Week 1 steps in `docs/week1-steps.md` — Steps 1–2 done (scaffold, app shell + modes + i18n); next: Step 3
 - [ ] Seed data: student fills `data/places-template.csv`
 
 When the student says "tiếp tục" (continue), read `docs/week1-steps.md`, find the first unchecked step, and do only that step.
