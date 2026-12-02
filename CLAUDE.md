@@ -1,0 +1,60 @@
+# CLAUDE.md — Plan Korea
+
+This file is read automatically by Claude Code at the start of every session.
+It carries over the decisions made while planning this project in a claude.ai chat.
+
+## Who I am working with
+- Student: PHAN CONG DUNG (20252256), Sogang University, course "Data & AI", individual final project.
+- The student does NOT know how to code. Explain what you do in simple Vietnamese, keep code comments in English.
+- Always reply to the student in **Vietnamese**.
+- Machine: MacBook Pro (Apple Silicon, M5).
+
+## Project in one sentence
+**Plan Korea** is a bilingual (English / 한국어) web app that keeps a Korea trip on track when plans break:
+context-aware "Plan B" alternatives, an itinerary optimizer from the hotel, a restaurant finder with filters,
+group cost splitting, and per-place memories (trend references + photos).
+
+The full specification is in `docs/proposal.txt` (submitted 2026-11-26). Treat it as the source of truth.
+If a request conflicts with it, point that out before coding.
+
+## Deadlines (all 23:59 KST, Cyber Campus)
+- 2026-12-03: Progress Check — one `.zip` (or `.txt` with a public Google Drive link) with code, screenshots, notes.
+- 2026-12-17: Final — (1) `.zip` of full source + README, (2) 5-minute demo video, (3) final report.
+
+## Key decisions (already agreed — do not reopen without asking)
+- UI = **Home + 4 main features** (bottom nav): Home · Plan · Explore · Wallet · Memories. Settings via gear icon on Home.
+- **Two modes**: Visitor (English UI) and Local (Korean UI), chosen at first launch, switchable in Settings.
+  Visitor-only: Arrival Guide, Deals, Phrasebook with audio (Web Speech API, ko-KR), Emergency, Taxi card.
+  Controlled by one config file `src/config/modeFeatures.ts`.
+- **Data tiers**: A = 80–100 curated Seoul places (full attributes, entered by the student),
+  B = nationwide public data from Korea Tourism Organization open API (downloaded once by a dev script, split per province),
+  C = places added/imported by the user ("place packs").
+- **No** Naver review scraping, **no** downloading/embedding other creators' videos (trend references are links only).
+- **No** video export (removed from scope). Memories = trend board + photos per place + album view.
+- No backend, no paid API keys, no GPU, no model training. Everything runs in the browser.
+
+## Tech stack
+Vite + React + TypeScript (strict) · Tailwind CSS · Zustand (+ persist to localStorage) · React Router (HashRouter) ·
+Leaflet + react-leaflet + OpenStreetMap tiles · Recharts · i18next/react-i18next · zod · Vitest + Testing Library ·
+IndexedDB (idb-keyval or Dexie) for photos · exifr for EXIF.
+Same family as the professor's sample "Focus Sprint Coach" (Vite, React, TS, Tailwind, Zustand, Recharts, Vitest).
+
+## Engineering rules (from the professor + proposal section 7.3)
+1. Build order: layout → styling → logic → tests and edge cases. Web first; Electron only after the web app is stable.
+2. Object-oriented / "Lego blocks": all algorithms are pure functions in `src/core/` (no React imports).
+   UI components contain no business logic. No copy-paste duplication.
+3. One responsibility per file, target ≤ 300 lines per file.
+4. No hard-coded UI strings: every visible string goes through i18n keys in BOTH `en.json` and `ko.json`.
+5. Every `src/core` function gets unit tests. `npm test` and `npm run build` must pass before each commit.
+6. Work on **one feature per request**. After it works, tell the student exactly how to check it in the browser,
+   then suggest the git commit command. Never make large unrequested changes.
+7. Never put API keys in the repo (`.env` is git-ignored).
+
+## Current status
+- [x] Proposal submitted (`docs/proposal.txt`)
+- Full history of requirements, professor guidance and decisions: `docs/project-context.md` (Vietnamese)
+- [ ] Week 1 steps in `docs/week1-steps.md` — Step 1 (scaffold) done; next: Step 2
+- [ ] Seed data: student fills `data/places-template.csv`
+
+When the student says "tiếp tục" (continue), read `docs/week1-steps.md`, find the first unchecked step, and do only that step.
+After finishing a step, update the checkbox in `docs/week1-steps.md` and the status list above.

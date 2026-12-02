@@ -1,0 +1,1165 @@
+================================================================================
+Plan Korea - Context-Aware Travel Companion for Korea
+Project Proposal | Data & AI Individual Final Project | Sogang University
+Date: 2026-11-26
+Author: 20252256_PHAN CONG DUNG
+================================================================================
+
+Plan Korea is a bilingual (English / 한국어) web app that keeps a Korea trip on
+track when plans break. It recommends context-aware alternatives on the spot,
+optimizes daily routes from the traveler's hotel, splits group costs, and
+visualizes the trip as data.
+
+
+--------------------------------------------------------------------------------
+0. PROJECT OVERVIEW
+--------------------------------------------------------------------------------
+
+Course          : Data & AI - Individual Final Project, Sogang University
+Period          : 2026-11-26 to 2026-12-17 (3 weeks, 1 developer)
+AI coding tool  : Claude Code
+Platform        : Static web app first (mobile-first, responsive); Electron
+                  packaging optional after the web build is stable
+Deployment      : GitHub Pages (public URL) + self-contained .zip
+Modes           : Visitor mode (English UI, default) and Local mode (Korean UI);
+                  see Section 3
+Data loop       : Input (trip, places, ratings, expenses)
+                  -> Processing (recommender, route optimizer, taste learning, settlement)
+                  -> Storage (localStorage)
+                  -> Visualization (map, charts, insights)
+                  -> Feedback (ratings and Plan B history update the taste
+                     profile used in the next recommendation)
+
+Milestones
+  1. Week 1 (due 2026-12-03, Progress Check): trip setup, seed dataset, map,
+     filters, place detail, Naver Map hand-off, i18n skeleton, Load Sample Data.
+  2. Week 2: Plan B recommender, itinerary optimizer, ratings and taste
+     learning, unit tests for all algorithms.
+  3. Week 3 (due 2026-12-17): group wallet and QR sharing, Memories & Trend
+     Board, Arrival Guide, Deals, phrasebook, insights
+     dashboard, polish, GitHub Pages, demo video, final report.
+
+
+--------------------------------------------------------------------------------
+1. PURPOSE AND PROBLEM STATEMENT
+--------------------------------------------------------------------------------
+
+Purpose: Help travelers in Korea recover from broken plans in under 30 seconds,
+and plan days that waste less time in transit, using algorithms that run
+entirely in the browser.
+
+1.1 Problems
+
+  1. Plans break on the ground. A restaurant is full, has a long queue, or is
+     closed. The traveler must search again under time pressure, without
+     knowing which nearby option fits the budget, the group's taste, and the
+     next scheduled stop.
+  2. Korea-specific navigation gap. In Korea, Google Maps does not offer full
+     walking and driving directions. Naver Map is accurate but harder for
+     non-Korean speakers to search. Global trip planners that export to
+     Google Maps break at the final step.
+  3. Inefficient manual routing. Travelers order stops by intuition, ignore
+     opening hours, and backtrack across the city.
+  4. Fragmented tools. Planning, maps, cost splitting, phrases, and arrival
+     checklists live in five or more separate apps.
+  5. Arrival friction. First-time visitors are unsure how to get a SIM or
+     eSIM, a transit card, or transport from the airport.
+
+1.2 Product Positioning
+
+Plan Korea does not compete with booking platforms or navigation apps. It is
+the decision layer between them: it knows the user's itinerary, budget, and
+taste, decides what to do next, and hands navigation off to Naver Map.
+
+  - Global trip planners (e.g., Wanderlog, Trip.com)
+      Does well : pre-trip itineraries, bookings, expense splitting
+      Gap       : no on-the-spot recovery when a plan breaks; built around
+                  Google Maps, which is limited in Korea
+  - Korean map apps (Naver Map, Kakao Map)
+      Does well : accurate local search and directions
+      Gap       : unaware of the user's itinerary, group, and budget;
+                  language barrier for foreigners
+  - Expense apps
+      Does well : splitting costs
+      Gap       : disconnected from the trip timeline and places
+
+1.3 Non-Goals
+
+  - No booking, payment, or ticket purchase inside the app (external links only).
+  - No real-time crowd data (unavailable without paid APIs). Crowding is
+    user-reported or estimated from typical busy hours.
+  - No turn-by-turn navigation (delegated to Naver Map).
+  - No user accounts, backend server, or paid API keys.
+  - No import or scraping of Naver reviews or other platforms' content. Naver
+    does not offer reviews through an open API, and scraping violates its
+    terms. The app links out to the place page on Naver Map instead, and
+    shows notes written by the developer.
+  - No downloading or embedding of other creators' TikTok, Instagram, or
+    YouTube videos; trend references are stored as links only.
+
+
+--------------------------------------------------------------------------------
+2. TARGET USERS AND PRIMARY SCENARIOS
+--------------------------------------------------------------------------------
+
+2.1 Target Users
+
+  U1  Foreign leisure traveler in Korea (primary)
+      Language: English
+      Need    : fast alternatives, efficient days, arrival help, phrases
+  U2  Group trip organizer (2-6 people)
+      Language: English or Korean
+      Need    : shared itinerary and fair cost settlement
+  U3  Korean host or friend planning for foreign guests
+      Language: Korean
+      Need    : plan in Korean, share a plan the guests can read in English
+  U4  Course evaluator
+      Language: English
+      Need    : see every feature working within minutes via Load Sample Data
+
+2.2 Primary Scenarios
+
+  S1 - Pre-trip planning.
+       The user creates a trip (city, dates, travelers, hotel location, daily
+       budget). The user adds places from the seed dataset or pins custom
+       places on the map. The user taps "Auto-plan": the system assigns places
+       to days, orders each day from the hotel, inserts meals, and shows the
+       travel time saved.
+
+  S2 - Plan B on the spot (core scenario).
+       At a restaurant with a long queue, the user taps "Plan B -> Long queue".
+       Within 1 second the app shows the top 3 alternatives that are open,
+       within walking distance, within budget, and similar in style, each with
+       a one-line reason. The user picks one, the itinerary updates, and
+       "Open in Naver Map" starts navigation.
+
+  S3 - Group expenses.
+       Each traveler logs payments (amount in KRW, payer, participants,
+       category). At the end of a day, "Settle up" shows the minimum set of
+       transfers. The organizer shares the trip via a URL or QR code; others
+       import it on their phones.
+
+  S4 - Arrival.
+       Three days before departure, the Today screen surfaces pre-flight tasks
+       (e.g., eSIM, apps to install). On arrival day it shows airport tasks
+       (transit card, airport-to-city transfer) with map links.
+
+  S5 - Communication.
+       The user opens a phrase card (e.g., "Is there a table for 3?"), plays
+       Korean audio, or shows it full screen to staff. A taxi card shows the
+       hotel address in Korean.
+
+  S6 - Review.
+       After or during the trip, the Insights screen shows spending by day and
+       category, places visited on a map, Plan B usage, travel time saved, and
+       the learned taste profile.
+
+  S7 - Memories and trends.
+       Before the trip, the user saves trend references (TikTok, Reels, or
+       Shorts links plus notes on pose and angle) to each place. On arrival
+       the place card shows the shot list. The user imports photos; the app
+       matches them to places by GPS and time, links each photo to the trend
+       it follows, and marks the trend as shot. After the trip, the user
+       browses the album by day and by place.
+
+  S8 - Trip outside the demo areas.
+       A user plans 2 days in Busan. The app loads the Busan public-data file
+       (Tier B), so attractions and restaurants appear on the map and the
+       itinerary optimizer works. The user adds a few favorite spots by pin
+       (Tier C) and imports a "Busan pack" from a friend. Price and
+       party-size filters show "no price info" where data is missing instead
+       of guessing.
+
+
+--------------------------------------------------------------------------------
+3. CORE FUNCTIONAL REQUIREMENTS
+--------------------------------------------------------------------------------
+
+The system consists of 13 modules in two modes, chosen at first launch and
+switchable in Settings:
+
+  - Visitor mode (English UI): for foreign travelers; includes arrival help,
+    deals, and the phrasebook.
+  - Local mode (Korean UI): for Korean users; hides the modules that only
+    foreigners need.
+
+Module availability is controlled by one feature-flag config
+(modeFeatures.ts), not by scattered "if" checks.
+Priority: MUST = required for final submission; SHOULD = planned for Week 3;
+COULD = only if time remains.
+
+  ID   Module                                   Priority  Visitor  Local
+  M1   Trip Setup                               MUST      Yes      Yes
+  M2   Places, Map, and Restaurant Finder       MUST      Yes      Yes
+  M3   Plan B Recommender                       MUST      Yes      Yes
+  M4   Itinerary Optimizer                      MUST      Yes      Yes
+  M5   Ratings and Taste Learning               SHOULD    Yes      Yes
+  M6   Group Wallet                             MUST      Yes      Yes
+  M7   Prep and Arrival Guide                   SHOULD    Yes      Checklist only
+  M8   Communication Kit (phrasebook + audio)   SHOULD    Yes      No
+  M9   Insights Dashboard                       MUST      Yes      Yes
+  M10  Data Management and Visited Checklist    MUST      Yes      Yes
+  M11  Internationalization (EN/KO)             MUST      Yes      Yes
+  M12  Memories and Trend Board                 SHOULD    Yes      Yes
+  M13  Deals for Visitors                       COULD     Yes      No
+
+M1 - Trip Setup
+  F1.1 Create, edit, and delete a trip: name, city, start and end dates,
+       travelers (names), hotel (name, Korean address, coordinates), daily
+       budget per person (KRW), home currency and manual exchange rate.
+  F1.2 Set the hotel by tapping the map or entering coordinates.
+  F1.3 Today screen shows a countdown to departure, preparation progress (%),
+       and today's next stop.
+
+M2 - Places, Map, and Restaurant Finder
+  F2.1 Interactive map (Leaflet + OpenStreetMap tiles) with markers for seed
+       places, user places, the hotel, and today's route.
+  F2.2 Places come in three data tiers, so the app works anywhere in Korea
+       while the demo areas show its full capability:
+       - Tier A (Curated): 80-100 places in 3-4 Seoul areas (e.g., Hongdae,
+         Sinchon, Yeonnam, Seongsu) with the full attribute set.
+       - Tier B (Public): nationwide public tourism data (Korea Tourism
+         Organization open API on data.go.kr), downloaded once at build time
+         and split into one JSON file per province.
+       - Tier C (User): places added or imported by the user.
+  F2.3 Add a custom place anywhere in Korea: tap the map or enter coordinates,
+       then set name (EN/KO), category, price level, tags, opening hours.
+  F2.4 General filters: category, open now or at a chosen time, max walking
+       distance, tags (e.g., quiet, photo spot). Restaurant-specific filters
+       are listed in F2.7.
+  F2.5 Place detail card: bilingual name (Hangul + English), category, price,
+       hours, typical busy hours, tags, user rating.
+  F2.6 "Open in Naver Map": opens a Naver Map search for the Korean place name
+       (web URL; app scheme on mobile when available). "Copy Korean name"
+       button.
+  F2.7 Restaurant Finder filters, combinable, with result count updated live:
+       - Price per person: range in KRW (e.g., 10,000-15,000). Overlaps the
+         place's pricePerPerson range; total = price x party size, compared
+         with the remaining daily budget.
+       - Party size: 1-8 people. maxGroupSize >= party size; party size 1
+         shows soloFriendly places first (혼밥).
+       - Cuisine: Korean, BBQ, chicken, noodles, seafood, cafe, dessert, bar.
+       - Open now or late: isOpenAt; "late" = open after 22:00.
+       - Distance: max walking minutes from current location or hotel.
+       - Dietary: vegetarian, halal, mild (not spicy).
+       - Visitor-friendly: English menu, reservation possible.
+       - Typical wait: short, medium, long at the chosen time (from busyHours).
+  F2.8 Sort options: best match (M3 score without an original place),
+       distance, price, user rating.
+  F2.9 "Read reviews on Naver" button opens the place page on Naver Map. Each
+       seed place also shows a short note written by the developer in their
+       own words (signature dish, tip, typical queue), in English and Korean.
+  F2.10 Coverage tiers in the UI:
+       Tier A - Curated | 3-4 Seoul demo areas | developer, verified on Naver
+                Map | all features: price and party-size filters, precise
+                Plan B, developer notes
+       Tier B - Public  | all provinces | Korea Tourism Organization open data
+                (license: no usage restrictions), attributed in README and
+                About | map, category and distance search, itinerary
+                optimizer, Plan B by category and distance
+       Tier C - User    | anywhere | map pin, coordinates, or imported place
+                pack | all trip features; Plan B suggests from saved places
+                and nearby Tier B places
+  F2.11 Region files load on demand: only the province of the active trip is
+       fetched (e.g., public/data/regions/busan.json), then cached.
+  F2.12 Missing attributes are shown as unknown ("no price info"), never
+       estimated. Filters that need a missing attribute exclude those places
+       only while the filter is active, with a note such as "12 places
+       hidden: no price info".
+  F2.13 Place packs: export a city's saved places (Tier C plus personal notes)
+       as a JSON file and import packs from friends. No server needed; reuses
+       the import validation in M10.
+
+M3 - Plan B Recommender (core AI feature)
+  F3.1 Trigger from any itinerary stop or place card with a reason:
+       FULL, LONG_QUEUE, CLOSED, NOT_MY_TASTE, TOO_EXPENSIVE.
+  F3.2 Hard constraints for each candidate:
+       - different from the original;
+       - open at estimated arrival and for at least 45 minutes after;
+       - within walking radius (default 800 m, widened to 1,500 m when fewer
+         than 3 results);
+       - not marked unavailable today;
+       - compatible category group (food <-> food, cafe <-> cafe or dessert,
+         sight <-> sight).
+  F3.3 Each place is encoded as a feature vector: one-hot category, normalized
+       price level, multi-hot tags. Candidates are ranked by:
+
+         score(c) = w_s * cos(v_c, v_o)
+                  + w_t * taste(c)
+                  - w_d * d(c) / d_max
+                  - w_p * overBudget(c)
+                  + w_r * reasonBonus(c)
+
+         where v_c, v_o = feature vectors of candidate and original,
+               d(c)     = walking distance to candidate.
+
+  F3.4 Default weights: w_s = 0.45, w_t = 0.20, w_d = 0.20, w_p = 0.10,
+       w_r = 0.05. Reason bonus examples: TOO_EXPENSIVE favors lower price;
+       LONG_QUEUE favors places not in their typical busy hour.
+  F3.5 Output: top 3 candidates, each with an explanation string, e.g.,
+       "91% similar · 5 min walk · cheaper · open until 22:00".
+  F3.6 Selecting a candidate replaces the stop, marks the original REPLACED,
+       logs a PlanBEvent, and re-runs the optimizer from the current stop
+       onward.
+
+M4 - Itinerary Optimizer (core AI feature)
+  F4.1 Travel time estimate without external APIs: straight-line (Haversine)
+       distance x 1.3 detour factor. Distance <= 1.5 km -> walking at 4.5 km/h.
+       Otherwise -> transit estimate = 10 min overhead + distance at 25 km/h.
+       Displayed as an estimate; real directions come from Naver Map.
+  F4.2 Day assignment: k-means clustering of selected places by coordinates
+       (k = number of trip days), with a cap on stops per day (default 6) and
+       rebalancing.
+  F4.3 Day ordering: for n <= 8 stops, exhaustive search over all permutations
+       (8! = 40,320) starting and ending at the hotel. For n > 8,
+       nearest-neighbor construction + 2-opt improvement.
+  F4.4 Objective = total travel minutes + penalties: waiting for opening
+       (1 x minutes), arriving after closing (infeasible), lunch outside
+       11:30-13:30 or dinner outside 18:00-20:00 (30 points).
+  F4.5 Meal insertion: if a day lacks a meal stop in a meal window, insert the
+       best-scoring open restaurant near the route position, reusing the M3
+       scoring.
+  F4.6 Output per day: ordered stops with ETA, travel mode, and minutes; total
+       travel time; minutes saved vs. the user's manual order.
+  F4.7 Manual override: drag-and-drop reorder, lock a stop to a fixed time,
+       re-optimize the rest.
+
+M5 - Ratings and Taste Learning
+  F5.1 After a stop is marked VISITED, prompt a 1-5 rating (skippable).
+  F5.2 Taste profile = per-tag and per-category weights in [-1, 1], updated
+       per rating:
+         weight <- weight + 0.1 * (rating - 3) / 2
+       for each tag of the place, clamped to [-1, 1].
+  F5.3 taste(c) = mean of profile weights over the tags and category of c.
+       Used by M3 and meal insertion.
+
+M6 - Group Wallet
+  F6.1 Log an expense: amount (KRW), payer, participants, split (equal or
+       custom amounts), category (food, transport, shopping, tickets,
+       lodging, other), optional linked place, date.
+  F6.2 Balances per traveler and "Settle up" with a greedy
+       minimum-transactions algorithm (largest creditor <-> largest debtor).
+  F6.3 Show totals in KRW and in the home currency using the manually
+       entered rate.
+  F6.4 Budget tracking: spent vs. daily budget, with a warning at 80% and 100%.
+
+M7 - Prep and Arrival Guide (Arrival Guide: Visitor mode only)
+  F7.1 Stage-based checklist: Before flight, At the airport, Day 1, During the
+       trip, Before departure home. Items unlock or are highlighted relative
+       to the trip dates.
+  F7.2 Topics: entry requirements (visa / K-ETA, varies by nationality),
+       SIM/eSIM, transit card, airport-to-city transfer, essential apps,
+       money and cards, tax refund, etiquette, waste sorting.
+  F7.3 Every item shows a source link and a "last checked" date. No prices are
+       stated without a source.
+  F7.4 Packing and to-do checklist with groups; users can add, edit, and
+       tick items. Available in both modes.
+
+M8 - Communication Kit (Visitor mode only)
+  F8.1 Phrasebook by topic (restaurant, cafe, transport, shopping, hotel,
+       emergency): Korean text, romanization, meaning in the UI language.
+  F8.2 Audio playback with the Web Speech API (ko-KR voice); a show-to-staff
+       full-screen mode with large Korean text.
+  F8.3 Taxi card: hotel name and address in Korean, full screen.
+  F8.4 Emergency screen: 112 (police), 119 (fire and ambulance), 1330 (Korea
+       travel hotline), with tap-to-call links.
+
+M9 - Insights Dashboard
+  F9.1 Spending by day (bar) and by category (stacked bar or donut), per
+       traveler.
+  F9.2 Travel time: optimized vs. manual order per day.
+  F9.3 Plan B usage: triggers by reason, acceptance rate.
+  F9.4 Visited-places map (heatmap or markers) and taste profile (top liked
+       and disliked tags).
+  F9.5 Auto-generated insight sentences, e.g., "Day 2 exceeded the budget by
+       18%, mostly on food."
+  F9.6 Memories metrics: photos per place and per day, trend shot-list
+       completion (%).
+
+M10 - Data Management and Visited Checklist
+  F10.1 "Load Sample Data": a 4-day Seoul trip for 4 travelers with itinerary,
+        ratings, expenses, and Plan B events, so every chart renders
+        immediately.
+  F10.2 Export and import the full app state as JSON (schema-validated).
+  F10.3 Share a trip via URL hash (compressed) or QR code.
+  F10.4 Reset all data with confirmation.
+  F10.5 Visited checklist: every place in the trip with status (planned,
+        visited, skipped, replaced), visit date, photo count, and rating;
+        filterable by day.
+
+M11 - Internationalization
+  F11.1 All UI strings in en.json and ko.json; language toggle persisted in
+        settings.
+  F11.2 Place names always show Hangul and English together, regardless of UI
+        language.
+  F11.3 Dates, times, and currency formatted per locale.
+
+M12 - Memories and Trend Board (both modes)
+  Each place has its own board with two separate collections: trend
+  references and the user's photos.
+  F12.1 Trend references per place: URL (TikTok, Instagram Reels, YouTube
+        Shorts, or other), type (pose, camera angle, outfit, transition, food
+        shot), note (best time, light, props), hashtags, optional reference
+        screenshot uploaded by the user. Status: TO_SHOOT or SHOT.
+  F12.2 Trends are stored as links only. The app never downloads or embeds
+        other creators' videos. Reference screenshots stay on the device and
+        are excluded from share links and exports.
+  F12.3 Shot list on arrival: when a place is the current stop, its card
+        shows the trends still to shoot.
+  F12.4 Photo import: select photos from the device. The app reads EXIF GPS
+        and timestamp and assigns each photo to the nearest trip place within
+        150 m and the matching trip day. Photos without GPS go to an
+        "Unassigned" tray for manual assignment.
+  F12.5 Link a photo to the trend it follows; the trend switches to SHOT. A
+        place with at least one photo can be marked visited automatically
+        (user confirms).
+  F12.6 Photos are resized to a 1,080 px long edge (JPEG, about 0.8 quality)
+        before storage.
+  F12.7 Album view: photos grouped by day and by place, with a full-screen
+        viewer; download the photos of one place or one day as files.
+        Video export is out of scope.
+
+M13 - Deals for Visitors (Visitor mode only)
+  F13.1 Curated list of tourist discounts and passes stored in deals.json:
+        title, category (transport, attractions, shopping, food), short
+        description, official source URL, valid-until date, last-checked date.
+  F13.2 Expired deals are hidden automatically; deals expiring within 7 days
+        are labeled.
+  F13.3 Only deals verified on an official source are included; none are
+        written from memory or generated by AI.
+
+
+--------------------------------------------------------------------------------
+4. DATA MODEL AND APPLICATION STATE
+--------------------------------------------------------------------------------
+
+All entities are plain serializable objects with string IDs
+(crypto.randomUUID()), ISO 8601 dates, and amounts as integer KRW. Seed places
+are read-only; user data is stored separately and references places by ID.
+
+4.1 Entities (TypeScript)
+
+type ID = string;
+type Lang = 'en' | 'ko';
+type Category = 'restaurant' | 'cafe' | 'dessert' | 'bar' | 'sight' | 'shopping' | 'activity';
+type PriceLevel = 1 | 2 | 3 | 4;            // ₩ .. ₩₩₩₩
+
+interface OpeningHours {                     // per weekday, 0 = Sunday
+  [weekday: number]: { open: string; close: string }[]; // "HH:mm"; close may be "24:00"+
+}
+
+interface Place {
+  id: ID;
+  source: 'curated' | 'public' | 'user';     // data tier A / B / C
+  nameKo: string;
+  nameEn: string;
+  category: Category;
+  priceLevel: PriceLevel;
+  lat: number;
+  lng: number;
+  area?: string;                             // e.g. "Hongdae"
+  addressKo?: string;
+  hours: OpeningHours;
+  busyHours?: number[];                      // typical busy hours, 0-23
+  visitMinutes: number;                      // default by category
+  tags: string[];                            // controlled vocabulary
+  verifiedAt?: string;                       // ISO date, seed data quality
+  sourceUrl?: string;
+}
+
+interface Traveler { id: ID; name: string; }
+
+interface Trip {
+  id: ID;
+  name: string;
+  city: string;
+  startDate: string;                         // YYYY-MM-DD
+  endDate: string;
+  travelers: Traveler[];
+  hotel: { name: string; addressKo: string; lat: number; lng: number };
+  dailyBudgetPerPerson: number;              // KRW
+  homeCurrency: string;                      // e.g. "VND", "USD"
+  exchangeRate: number;                      // 1 KRW = x home currency
+  status: TripStatus;
+  createdAt: string;
+}
+
+type TripStatus = 'DRAFT' | 'PLANNED' | 'ACTIVE' | 'COMPLETED';
+
+interface ItineraryStop {
+  id: ID;
+  tripId: ID;
+  placeId: ID;
+  day: number;                               // 1..N
+  order: number;
+  eta?: string;                              // "HH:mm"
+  travelMinutes?: number;                    // from previous stop
+  travelMode?: 'walk' | 'transit';
+  locked: boolean;                           // fixed time, excluded from reordering
+  fixedTime?: string;
+  isMeal: boolean;
+  status: StopStatus;
+  replacedById?: ID;
+}
+
+type StopStatus = 'PLANNED' | 'VISITED' | 'SKIPPED' | 'REPLACED';
+
+type PlanBReason = 'FULL' | 'LONG_QUEUE' | 'CLOSED' | 'NOT_MY_TASTE' | 'TOO_EXPENSIVE';
+
+interface PlanBEvent {
+  id: ID;
+  tripId: ID;
+  stopId: ID;
+  originalPlaceId: ID;
+  reason: PlanBReason;
+  candidates: { placeId: ID; score: number; explanation: string }[];
+  chosenPlaceId?: ID;                        // undefined = dismissed
+  createdAt: string;
+}
+
+interface Rating { id: ID; tripId: ID; placeId: ID; stars: 1 | 2 | 3 | 4 | 5; createdAt: string; }
+
+interface TasteProfile { tripId: ID; weights: Record<string, number>; } // tag or category -> [-1, 1]
+
+type ExpenseCategory = 'food' | 'transport' | 'shopping' | 'tickets' | 'lodging' | 'other';
+
+interface Expense {
+  id: ID;
+  tripId: ID;
+  amount: number;                            // KRW, integer > 0
+  payerId: ID;
+  split: { travelerId: ID; share: number }[]; // shares sum to amount
+  category: ExpenseCategory;
+  placeId?: ID;
+  date: string;
+  note?: string;
+}
+
+interface Transfer { from: ID; to: ID; amount: number; } // derived, never stored
+
+interface ChecklistItem {
+  id: ID;
+  tripId: ID;
+  stage: 'BEFORE_FLIGHT' | 'AIRPORT' | 'DAY_1' | 'DURING' | 'BEFORE_RETURN' | 'PACKING';
+  textKey?: string;                          // i18n key for built-in items
+  customText?: string;                       // user-added items
+  done: boolean;
+  sourceUrl?: string;
+  lastChecked?: string;
+}
+
+interface Phrase { id: ID; topic: string; ko: string; romanization: string; en: string; }
+
+interface AppSettings { mode: AppMode; lang: Lang; activeTripId?: ID; walkRadiusM: number; schemaVersion: number; }
+
+// ---- Additions for the Restaurant Finder, Memories, Trend Board, and Deals ----
+
+type AppMode = 'visitor' | 'local';
+
+// Extra fields on Place (restaurant finder and curated notes)
+interface PlaceRestaurantFields {
+  cuisine?: string;                          // controlled vocabulary
+  pricePerPerson?: { min: number; max: number }; // KRW
+  maxGroupSize?: number;
+  soloFriendly?: boolean;                    // 혼밥
+  dietary?: ('vegetarian' | 'halal' | 'mild')[];
+  englishMenu?: boolean;
+  reservable?: boolean;
+  naverUrl?: string;                         // place page on Naver Map
+  noteEn?: string;                           // developer's own words
+  noteKo?: string;
+}
+
+type TrendType = 'POSE' | 'ANGLE' | 'OUTFIT' | 'TRANSITION' | 'FOOD_SHOT' | 'OTHER';
+
+interface TrendRef {
+  id: ID;
+  tripId: ID;
+  placeId: ID;
+  url: string;                               // link only, never downloaded
+  platform: 'tiktok' | 'instagram' | 'youtube' | 'other';
+  type: TrendType;
+  note?: string;                             // best time, light, props
+  hashtags: string[];
+  referenceImageId?: ID;                     // IndexedDB key, private
+  status: 'TO_SHOOT' | 'SHOT';
+  createdAt: string;
+}
+
+interface PhotoMeta {
+  id: ID;                                    // same key as the blob in IndexedDB
+  tripId: ID;
+  placeId?: ID;                              // undefined = Unassigned tray
+  day?: number;
+  takenAt?: string;                          // from EXIF
+  lat?: number;                              // from EXIF
+  lng?: number;
+  trendId?: ID;                              // trend this photo follows
+  width: number;
+  height: number;
+  bytes: number;
+  favorite: boolean;                         // shown first in the album
+}
+
+interface Deal {
+  id: ID;
+  titleKey: string;                          // i18n key
+  category: 'transport' | 'attractions' | 'shopping' | 'food';
+  sourceUrl: string;
+  validUntil: string;                        // YYYY-MM-DD
+  lastChecked: string;
+}
+
+4.2 Global Application State
+
+interface AppState {
+  settings: AppSettings;
+  trips: Record<ID, Trip>;
+  userPlaces: Record<ID, Place>;
+  stops: Record<ID, ItineraryStop>;
+  planBEvents: PlanBEvent[];
+  ratings: Rating[];
+  tasteProfiles: Record<ID, TasteProfile>;
+  expenses: Record<ID, Expense>;
+  checklist: Record<ID, ChecklistItem>;
+  trendRefs: Record<ID, TrendRef>;
+  photoMeta: Record<ID, PhotoMeta>;          // image blobs live in IndexedDB
+  ui: { filters: PlaceFilters; selectedPlaceId?: ID; planBSession?: PlanBSession }; // not persisted
+}
+
+Seed places and phrases are loaded from static JSON into a read-only "catalog"
+store and are never written to localStorage.
+
+4.3 State Machines
+
+  Trip lifecycle
+    States     : DRAFT -> PLANNED -> ACTIVE -> COMPLETED
+    Transitions: hotel and at least 1 place set -> PLANNED;
+                 current date within trip dates -> ACTIVE;
+                 after end date or manual -> COMPLETED
+
+  Itinerary stop
+    States     : PLANNED -> VISITED / SKIPPED / REPLACED
+    Transitions: check-in -> VISITED (opens rating); skip -> SKIPPED;
+                 Plan B choice -> REPLACED + new PLANNED stop
+
+  Plan B session
+    States     : IDLE -> REASON_SELECTED -> CANDIDATES_SHOWN
+                 -> APPLIED or DISMISSED -> IDLE
+    Transitions: zero candidates after widening -> NO_RESULT with suggestion
+                 to change filters
+
+4.4 Data Loop
+
+  [1. Input]            Trip, hotel, dates; places and filters; Plan B reason;
+                        ratings 1-5; expenses
+        |
+        v
+  [2. Processing]       Plan B recommender; route optimizer; taste learning;
+                        cost settlement (all in the browser)
+        |
+        v
+  [3. Storage]          localStorage state; seed JSON (read-only);
+                        Plan B event log; export, QR share
+        |
+        v
+  [4. Visualization]    Map and day route; spending charts; minutes saved;
+                        taste profile; insight sentences
+        |
+        +--> feedback: ratings and Plan B history update the taste profile
+             used in the next recommendation (back to step 2)
+
+
+--------------------------------------------------------------------------------
+5. STORAGE AND DATA HANDLING
+--------------------------------------------------------------------------------
+
+All user data stays on the device in localStorage; nothing is sent to any
+server.
+
+5.1 Persistence
+  - Persist AppState (excluding ui) under one namespaced key,
+    "plankorea.v1.state", through the state library's persist middleware.
+  - Writes are debounced (300 ms). Every read is wrapped in try/catch; on parse
+    failure, the corrupted value is backed up to "plankorea.v1.backup" and the app
+    starts with empty state plus a warning banner.
+  - settings.schemaVersion drives migrations (migrate(fromVersion, state)), so
+    data from earlier builds keeps working.
+  - Size budget: target < 1 MB of user data (well under the typical ~5 MB
+    browser limit). Check estimated size on each save and warn at 80%.
+
+5.2 Static Data
+  public/data/places.seoul.json   80-100 seed places with full
+                                  restaurant attributes               < 300 KB
+  public/data/deals.json          Visitor-mode deals with source,
+                                  valid-until, last-checked dates     < 30 KB
+  public/data/phrases.json        80-120 phrases by topic             < 50 KB
+  public/data/guide.json          Arrival Guide items with source URL
+                                  and last-checked date               < 50 KB
+  public/data/sample-trip.json    Load Sample Data payload            < 100 KB
+  src/i18n/en.json, ko.json       UI strings                          < 30 KB each
+
+5.3 Seed Data Quality Process
+  1. Draft the candidate list (AI-assisted allowed).
+  2. Verify every place on Naver Map: exists, coordinates, opening hours,
+     category.
+  3. Record verifiedAt and sourceUrl. Drop any place that cannot be verified.
+  4. Validate the file with a schema (zod) in a unit test: required fields,
+     coordinates inside Korea's bounding box, valid hours, tags from the
+     controlled vocabulary.
+
+5.4 Import, Export, and Sharing
+  - Export: download plankorea-export-YYYYMMDD.json containing the state and
+    schemaVersion.
+  - Import: validate with zod before merging; on conflict, ask "Replace all"
+    or "Merge (keep newer by createdAt)". Invalid files are rejected with a
+    readable error.
+  - Share a trip: serialize one trip (trip, stops, user places, expenses)
+    -> compress with lz-string -> put in the URL hash (#share=...) -> render
+    as a QR code. Opening the link shows a preview and an "Import trip"
+    button. If the encoded URL exceeds about 2,000 characters, fall back to
+    JSON file sharing.
+
+5.5 Privacy and External Services
+  - No accounts, analytics, or tracking. Location (Geolocation API) is
+    optional, requested only on tap, and never stored.
+  - External requests: OpenStreetMap map tiles only; outbound links to Naver
+    Map and official guide sources.
+  - Offline: once loaded, every feature except map tiles works offline; the
+    map degrades to a list view with distances.
+
+5.6 Media Storage (IndexedDB)
+  - Photos and reference screenshots are binary blobs, too large for
+    localStorage. They are stored in IndexedDB (via a small wrapper such as
+    idb-keyval or Dexie), keyed by PhotoMeta.id. Only metadata lives in
+    AppState.
+  - Storage budget: warn when estimated media size passes 300 MB
+    (navigator.storage.estimate()); request persistent storage
+    (navigator.storage.persist()) on first photo import.
+  - JSON export excludes images by default; "Export with photos" produces a
+    .zip (JSZip) of JSON + images. Share links and QR codes never include
+    images or reference screenshots.
+  - deals.json (Visitor mode only) is static and reviewed before each
+    release; expired items are filtered at runtime.
+
+5.7 Public Data Pipeline (Tier B)
+  1. Register a free service key on data.go.kr for the Korea Tourism
+     Organization English tourism API.
+  2. A one-time Node script (scripts/fetch-public-data.ts, run by the
+     developer, not by users) downloads attractions and restaurants per
+     province, keeps only the fields the app uses (names EN/KO, category,
+     coordinates, address, hours text if present), and writes
+     public/data/regions/<province>.json.
+  3. The script validates every record with the same zod schema, drops
+     records without coordinates, and removes duplicates of Tier A places
+     (same name within 50 m).
+  4. The service key stays in a local .env file excluded by .gitignore; the
+     shipped app never calls the API.
+  5. Source and license are credited in README and the About screen; the
+     snapshot date is shown on each Tier B place card.
+
+
+--------------------------------------------------------------------------------
+6. UX LAYOUT AND INFORMATION ARCHITECTURE
+--------------------------------------------------------------------------------
+
+Mobile-first layout (360-430 px). The UI groups all 13 modules into HOME PLUS
+4 MAIN FEATURES, shown as a 5-item bottom navigation bar. On screens >= 1024 px
+the same screens render as a left sidebar plus a persistent map panel.
+
+6.1 Navigation (Home + 4 main features)
+
+  Home
+    Contains  : trip status, next stop with Plan B, today summary, quick
+                actions; Visitor-only cards for Arrival Guide, Phrases,
+                Deals, Emergency, Taxi card (M7, M8, M13); settings gear
+    Components: TripHeader, CountdownCard, NextStopCard, TodaySummary,
+                QuickActionGrid, SettingsButton
+  1. Plan
+    Contains  : trip setup, auto itinerary, Plan B, to-do and packing
+                checklist, travel-time and Plan B stats (M1, M3, M4, M5,
+                M7 checklist)
+    Components: TripForm, DayTabs, StopCard, OptimizeButton, SavingsBadge,
+                PlanBSheet, ChecklistView
+  2. Explore
+    Contains  : map, Restaurant Finder with filters, place detail with
+                developer note, Naver Map and review links (M2)
+    Components: MapView, FinderBar, FilterChips, PlaceSheet, PlaceDetail,
+                NaverMapButton
+  3. Wallet
+    Contains  : add expense, group split and settle up, budget tracking,
+                spending charts and insight sentences (M6, M9)
+    Components: ExpenseForm, BalanceList, SettleUpView, BudgetBar,
+                SpendingCharts
+  4. Memories
+    Contains  : trend board and photos per place, visited checklist,
+                shot-list progress, album view (M10 visited checklist, M12)
+    Components: PlaceBoard, TrendCard, PhotoGrid, UnassignedTray,
+                VisitedList, AlbumView
+
+  Settings (gear on Home): mode and language (Visitor · English / Local ·
+  한국어), Load Sample Data, export and import, QR share, reset (M10, M11).
+
+6.2 Key Screen Layouts
+
+  Home (main screen). Principle: on opening the app, the user sees the next
+  thing to do. Top to bottom:
+    1. Header: trip name, dates, EN/한국어 toggle, settings gear.
+    2. Hero card: before the trip, "6 days to go" with a preparation progress
+       bar (from the checklist); during the trip, "Day 2 of 4".
+    3. Next stop card (most prominent): place name, ETA, travel time,
+       "Open in Naver Map", and a large "Plan B" button.
+    4. Today summary: budget bar (spent vs. planned), places visited today,
+       and trends to shoot at the current place.
+    5. Quick action grid.
+         Visitor mode: Taxi card, Phrases, Emergency, Arrival Guide, Deals,
+                       Checklist.
+         Local mode  : Nearby food, Add expense, Add photos, Checklist.
+    6. First launch with no trip: only two large buttons, "Create a trip"
+       and "Load Sample Data".
+
+  Other screens:
+  - Plan: day tabs (Day 1...N). Mini map with the day's route on top;
+    vertical timeline of stops below (time, name, travel mode and minutes).
+    Header shows total travel time and "Saved X min vs. your order". Each
+    stop has a menu: Check in, Skip, Plan B, Lock time. A Checklist sub-tab
+    holds to-do and packing items.
+  - Plan B sheet: step 1: reason chips (Full, Long queue, Closed, Not my
+    taste, Too expensive). Step 2: 3 candidate cards with explanation,
+    distance, price, and closing time, and a mini map showing original vs.
+    candidates. Primary action "Go here" (applies and opens Naver Map);
+    secondary "Show more".
+  - Explore and Restaurant Finder: full-height map; party size stepper and
+    price-per-person slider pinned at the top; filter chips below; bottom
+    sheet (peek, half, full) of results sorted by best match. Result cards
+    show price per person and total for the party, wait level, developer
+    note, "Read reviews on Naver", "Add to plan".
+  - Wallet: budget bar (today, trip), expense list grouped by day, floating
+    "+" button, Settle up view with transfer cards ("Minh -> Ji-woo
+    ₩32,500"), charts by day and category, insight sentences.
+  - Memories: list of trip places with photo count and shot-list progress.
+    A place board has two tabs: "Trends" (platform icon, type, note, status
+    toggle, Open link) and "My photos" (grid; tap to link a photo to a
+    trend). Import photos button and Unassigned tray badge. A Visited
+    sub-tab lists all places with status.
+  - Phrase card / Taxi card (Visitor mode): large Korean text, romanization,
+    meaning, play button, full-screen toggle for showing to staff or
+    drivers.
+
+6.3 First-Run and Demo Flow
+  1. First launch: mode choice (Visitor · English or Local · 한국어)
+     -> "Create a trip" or "Load Sample Data".
+  2. Load Sample Data opens Today on Day 2 of a sample 4-day Seoul trip with
+     populated charts.
+  3. An empty state on every screen explains the next action (e.g., "Add
+     places from Explore, then tap Auto-plan").
+
+6.4 Visual and Accessibility Guidelines
+  - Clean, light, card-based UI; one accent color for primary actions and
+    Plan B; category colors used consistently on map markers and charts.
+  - Touch targets >= 44 px; body text >= 16 px; WCAG AA contrast; all icons
+    have text labels or aria-label.
+  - Korean text uses a Hangul-capable font (e.g., Pretendard or Noto Sans KR);
+    English and Korean layouts tested for text overflow.
+
+
+--------------------------------------------------------------------------------
+7. TECH STACK AND QUALITY GUIDELINES
+--------------------------------------------------------------------------------
+
+A fully client-side TypeScript stack: no backend, no API keys, no GPU, no
+model training.
+
+7.1 Stack
+  Build      : Vite + TypeScript (strict) - fast dev server, static output for
+               GitHub Pages
+  UI         : React 18 + Tailwind CSS - component reuse, responsive utilities
+  State      : Zustand + persist middleware - small, typed store with
+               localStorage persistence
+  Routing    : React Router (HashRouter) - works on GitHub Pages without
+               server rewrites
+  Map        : Leaflet + react-leaflet + OpenStreetMap tiles - free, no API key
+  Charts     : Recharts - declarative charts in React
+  i18n       : i18next + react-i18next - EN/KO string files, locale formatting
+  Validation : zod - schema checks for seed data, import files, share links
+  Sharing    : lz-string, qrcode - compressed URL hash and QR rendering
+  Speech     : Web Speech API (speechSynthesis, ko-KR) - built into browsers
+  Testing    : Vitest + React Testing Library; Playwright (optional E2E)
+  Quality    : ESLint + Prettier, GitHub Actions (lint, test, deploy on push)
+  Desktop    : Electron (optional) - only after the web version is stable
+  Media      : exifr (EXIF GPS and timestamp), idb-keyval or Dexie
+               (IndexedDB), JSZip (photo export)
+
+New core files: core/photoMatch.ts (assign photos to places by distance and
+time), core/filters.ts (restaurant finder),
+config/modeFeatures.ts (Visitor and Local feature flags).
+
+7.2 Project Structure
+
+plan-korea/
+├─ public/data/            # places.seoul.json, phrases.json, guide.json, sample-trip.json
+├─ src/
+│  ├─ core/                # pure TypeScript, no React imports
+│  │  ├─ geo.ts            # haversine, travel-time estimate
+│  │  ├─ hours.ts          # isOpenAt, minutesUntilClose (handles past-midnight)
+│  │  ├─ features.ts       # place -> feature vector, cosine similarity
+│  │  ├─ recommender.ts    # Plan B scoring, constraints, explanations
+│  │  ├─ optimizer.ts      # k-means days, permutation search, NN + 2-opt, meal insertion
+│  │  ├─ taste.ts          # rating -> profile weight update
+│  │  ├─ settlement.ts     # balances, minimum transfers
+│  │  └─ insights.ts       # aggregates and insight sentences
+│  ├─ data/                # schemas (zod), loaders, migrations, share codec
+│  ├─ store/               # Zustand slices: trips, places, itinerary, wallet, checklist, settings
+│  ├─ components/          # reusable UI: Card, Sheet, Chip, MapView, StopCard, ...
+│  ├─ features/            # screens: today, explore, plan, wallet, guide, insights, settings
+│  ├─ i18n/                # en.json, ko.json, setup
+│  └─ main.tsx
+├─ tests/                  # mirrors src/core and src/data
+└─ README.md
+
+7.3 Coding Rules for the AI Coding Agent
+  1. Build in this order: layout -> styling -> logic -> tests and edge cases.
+     Web version first; Electron only after the web version passes all tests.
+  2. All algorithms live in src/core as pure, deterministic functions with
+     typed inputs and outputs. UI components never contain business logic.
+  3. One responsibility per file; target <= 300 lines per file. No duplicated
+     logic: shared helpers go to core/ or components/.
+  4. No hard-coded UI strings: every visible string goes through i18n keys in
+     both en.json and ko.json.
+  5. Every change is committed to Git with a descriptive message; one branch
+     per module; tag working milestones (v0.1-progress, v1.0-final).
+  6. No new dependency without a stated reason; no paid APIs or keys.
+
+7.4 Testing Standards
+  - Unit tests for every core function, including edge cases in Section 8.
+    Coverage >= 80% for src/core.
+  - Optimizer tests: result is never worse than the input order; respects
+    locked stops and opening hours; n = 8 completes in < 1 s.
+  - Recommender tests: never returns the original, a closed place, or a place
+    outside the radius; returns results sorted by score.
+  - Settlement tests: balances sum to zero; number of transfers <=
+    travelers - 1.
+  - Data tests: seed and sample JSON pass schema validation; every i18n key
+    exists in both languages.
+  - Manual test checklist per release on Chrome desktop, iOS Safari, and
+    Android Chrome.
+
+7.5 Zero-Setup Delivery
+  - Primary: GitHub Pages URL (open in any browser).
+  - From the .zip: a prebuilt single-file build (via vite-plugin-singlefile)
+    that opens by double-clicking index.html, plus source with
+    "npm install && npm run dev".
+  - README: one-paragraph overview, live URL, run steps, feature list, test
+    command, folder map, data sources.
+
+
+--------------------------------------------------------------------------------
+8. EDGE CASES AND OPERATIONAL NOTES
+--------------------------------------------------------------------------------
+
+Every case below must have defined behavior and, where marked (T), a unit test.
+
+8.1 Edge Cases
+
+  Hours (T)     Place closes after midnight (e.g., 11:00-02:00)
+                -> Treat as open until 02:00 next day; isOpenAt handles day
+                   rollover.
+  Hours (T)     Hours unknown
+                -> Allowed in plans with an "hours unverified" badge; excluded
+                   from Plan B by default.
+  Hours (T)     Place closed on the planned weekday
+                -> Optimizer flags the stop as infeasible and suggests moving
+                   it to another day or Plan B.
+  Plan B (T)    Fewer than 3 candidates within 800 m
+                -> Widen to 1,500 m; still none -> NO_RESULT with "Relax
+                   filters" action.
+  Plan B (T)    All candidates over budget
+                -> Return the best ones labeled "over budget by ₩X".
+  Plan B        Same place suggested again after being dismissed
+                -> Exclude dismissed and replaced places for the rest of the
+                   day.
+  Optimizer (T) 0 or 1 stop in a day
+                -> Return as is; no error.
+  Optimizer (T) More than 8 stops in a day
+                -> Switch to nearest neighbor + 2-opt; show "approximate"
+                   label.
+  Optimizer (T) Locked stop conflicts with opening hours or another lock
+                -> Keep the lock, show a conflict warning, do not reorder that
+                   pair.
+  Optimizer     User's manual order already optimal
+                -> Show "Your order is already optimal" instead of "Saved 0
+                   min".
+  Optimizer     No feasible order meets all hours
+                -> Return the order with fewest violations and list the
+                   violated stops.
+  Trip (T)      End date before start date; trip longer than 30 days
+                -> Block save with inline error.
+  Trip          Hotel not set
+                -> Auto-plan disabled; prompt to set the hotel.
+  Map           Pin or coordinates outside Korea
+                -> Warn "This location is outside Korea"; allow save only
+                   after confirm.
+  Map           Map tiles fail (offline)
+                -> Show list view with distances; keep all other features
+                   working.
+  Wallet (T)    Custom shares do not sum to the amount
+                -> Block save; show the difference.
+  Wallet (T)    Amount 0, negative, non-integer, or > ₩10,000,000
+                -> Block save with message.
+  Wallet (T)    Rounding in equal split (₩10,000 / 3)
+                -> Integer KRW shares; the remainder goes to the payer; totals
+                   still match exactly.
+  Wallet        Traveler removed who has expenses
+                -> Block removal until their expenses are reassigned.
+  Data (T)      Corrupted localStorage
+                -> Back up raw value, start clean, show banner with Export
+                   backup option.
+  Data (T)      Import file of wrong schema or newer version
+                -> Reject with readable message; never partially import.
+  Data          Share URL too long for QR
+                -> Fall back to JSON file export.
+  Data          Load Sample Data when user data exists
+                -> Confirm "Replace current data?"; offer export first.
+  Data          Storage quota exceeded
+                -> Catch the error, keep in-memory state, show "Export your
+                   data" warning.
+  i18n (T)      Missing key in one language
+                -> Test fails in CI; runtime fallback to English.
+  Speech        No Korean voice on the device
+                -> Disable play button, show romanization and tooltip.
+  Input         Double tap on "Go here" or "Save"
+                -> Buttons disabled while the action runs; operations are
+                   idempotent.
+  Time          Device timezone not KST
+                -> All trip times computed in Asia/Seoul.
+  Photos (T)    Photo without GPS or timestamp
+                -> Goes to the Unassigned tray; user assigns place and day.
+  Photos (T)    GPS more than 150 m from every trip place
+                -> Unassigned tray with "nearest place: X, 420 m" suggestion.
+  Photos        HEIC or unsupported format
+                -> Convert when the browser can decode it; otherwise show
+                   "Convert to JPEG first".
+  Photos        Storage quota near limit
+                -> Warn at 300 MB; block import when persist is denied and
+                   space is low.
+  Tiers (T)     Tier B place without opening hours
+                -> Treated as "hours unknown": allowed in plans with a badge;
+                   excluded from Plan B by default.
+  Tiers         Region file fails to load (offline)
+                -> Show cached copy if any; otherwise "Region data
+                   unavailable"; Tier C places keep working.
+  Tiers (T)     Same place exists in Tier A and Tier B
+                -> Show the Tier A record only.
+  Plan B        Sparse region with few candidates
+                -> Widen radius once, then show "Few options here" with
+                   category alternatives.
+  Packs (T)     Imported pack duplicates saved places
+                -> Merge by name and distance (<= 50 m); keep the user's own
+                   notes.
+  Packs (T)     Pack file invalid or from a newer schema
+                -> Reject with readable message; nothing imported.
+  Trends (T)    Invalid or unsupported URL
+                -> Block save with message; accept any https URL as "other".
+  Trends        Link later deleted by its creator
+                -> Keep the note and screenshot; show "link unavailable".
+  Mode (T)      Switch from Visitor to Local
+                -> Hide Visitor-only modules; keep their data so switching
+                   back restores it.
+  Deals (T)     Deal past validUntil
+                -> Hidden automatically.
+  Finder (T)    Party size larger than any maxGroupSize
+                -> Show "No place fits N people; split into two tables?" and
+                   relax to the largest available.
+  Finder        Place lacks price data
+                -> Excluded from price filter results; shown when the filter
+                   is off.
+
+8.2 Constraints and Operational Notes
+  - Travel times are estimates for ordering stops, not navigation; this is
+    stated in the UI.
+  - Crowding is never claimed as real time; "busy hours" come from the seed
+    data and user reports.
+  - Arrival Guide content changes (prices, visa rules, card products). Each
+    item carries a source and last-checked date; the UI tells users to
+    confirm with the official source.
+  - The Korean UI text must be reviewed by a native speaker before the final
+    submission.
+  - Third-party trademarks (Naver Map) are used only as link labels; no logos
+    or scraped content.
+  - Future work (outside the 3-week scope): live place search through the
+    Kakao or Naver local search APIs via a small serverless proxy, which
+    would remove the dependency on curated data but requires API keys and a
+    backend.
+
+
+--------------------------------------------------------------------------------
+9. SUCCESS INDICATORS
+--------------------------------------------------------------------------------
+
+The project succeeds when every MUST feature works end to end from the public
+URL, and the measurable targets below are met and reported in the final
+report.
+
+  Completeness       Must modules (M1-M4, M6, M9-M11) working
+                     Target: 100%          | Measured: feature checklist in README
+  Data loop          Input -> processing -> storage -> visualization shown
+                     Target: all 4 stages visible in the 5-minute video
+                     Measured: demo script
+  Plan B quality     Triggers on seed data returning >= 3 valid candidates
+                     Target: >= 90%
+                     Measured: automated test over all seed restaurants and
+                     cafes at 12:00 and 19:00
+  Plan B speed       Time from reason tap to results
+                     Target: < 300 ms      | Measured: performance test
+  Optimizer value    Travel time saved vs. random or manual order (sample trip)
+                     Target: >= 15% avg    | Measured: test report + Insights chart
+  Optimizer speed    8-stop day
+                     Target: < 1 s         | Measured: unit test timing
+  Correctness        Unit tests passing; src/core coverage
+                     Target: 100% passing; >= 80% coverage | Measured: Vitest
+  Data quality       Seed places verified on Naver Map
+                     Target: 100% of shipped places, >= 80 places
+                     Measured: verifiedAt present; schema test
+  Usability          Testers completing S2 (Plan B to Naver Map) without help
+                     Target: >= 4 of 5 testers, median < 30 s
+                     Measured: hallway test with 5 people
+  Bilingual          UI keys present in both EN and KO
+                     Target: 100%          | Measured: i18n test
+  Performance/a11y   Lighthouse mobile scores
+                     Target: >= 90 Performance, >= 90 Accessibility
+                     Measured: Lighthouse report
+  Zero-setup         Runs without install
+                     Target: GitHub Pages URL + double-click index.html from
+                     the .zip              | Measured: fresh-machine check
+  Maintainability    No file over 300 lines; no duplicated algorithm code
+                     Target: pass          | Measured: ESLint + review
+  Photo matching     Sample photos with GPS assigned to the correct place
+                     Target: >= 90%        | Measured: test set of 20
+                     geotagged photos
+  Coverage           Provinces with a Tier B file
+                     Target: all 17 provinces and metropolitan cities
+                     Measured: file count + schema test
+  Region load        Time to load one region file
+                     Target: < 1 s on broadband | Measured: perf test
+  Finder speed       Filter change to updated results
+                     Target: < 100 ms with 100 places | Measured: perf test
+  Mode separation    Visitor-only modules hidden in Local mode
+                     Target: 100%          | Measured: component test over
+                     modeFeatures
+
+
+--------------------------------------------------------------------------------
+REFERENCES
+--------------------------------------------------------------------------------
+
+- Why Doesn't Google Maps Work In South Korea? (BGR)
+  https://www.bgr.com/2207179/why-google-maps-doesnt-work-south-korea/
+- K-culture brings tourists in, but K-maps leave them wandering (Korea Herald)
+  https://www.koreaherald.com/kh/view.php?ud=20230814000525
+- Why Google Maps Lacks Walking Directions in Korea, and How to Use Naver Map
+  (Seoul Start)
+  https://seoulstart.com/guides/naver-map-guide
+- Local maps gain popularity, but leave foreigners unsatisfied (Korea Times)
+  https://www.koreatimes.co.kr/business/tech-science/20250418/local-maps-gain-popularity-but-leave-foreigners-unsatisfied
+- Wanderlog - trip planner features
+  https://wanderlog.com/trip-planner-mobile-app

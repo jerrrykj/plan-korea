@@ -1,0 +1,2 @@
+id,nameKo,nameEn,category,cuisine,area,lat,lng,addressKo,priceMin,priceMax,maxGroupSize,soloFriendly,dietary,englishMenu,reservable,hours,busyHours,visitMinutes,tags,naverUrl,noteEn,noteKo,verifiedAt
+EXAMPLE-001,예시식당,Example Restaurant,restaurant,korean,Sinchon,37.5559,126.9368,서울 서대문구 예시로 1,9000,13000,6,true,mild,false,true,Mon-Sun 11:00-22:00; Tue closed,12;13;19,60,group-friendly;quiet,https://map.naver.com/...,Order the set menu; expect a 20-min queue on Friday nights,세트 메뉴 추천; 금요일 저녁 20분 대기,2026-11-27
