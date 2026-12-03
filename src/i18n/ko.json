@@ -62,20 +62,6 @@
     "addExpense": "지출 추가",
     "addPhotos": "사진 추가"
   },
-  "tabs": {
-    "plan": {
-      "description": "여행 설정, 일별 일정, 플랜 B, 체크리스트."
-    },
-    "explore": {
-      "description": "지도와 필터로 맛집 찾기."
-    },
-    "wallet": {
-      "description": "공동 경비, 정산, 예산 차트."
-    },
-    "memories": {
-      "description": "장소별 트렌드 레퍼런스와 사진."
-    }
-  },
   "explore": {
     "mapLabel": "장소 지도",
     "loading": "장소를 불러오는 중…",
@@ -595,5 +581,87 @@
       "help": "관광 안내와 통역"
     },
     "whereStaying": "묵고 있는 숙소"
+  },
+  "memories": {
+    "unassigned": "미분류",
+    "notOnDevice": "이 기기에 없는 사진",
+    "trendBadge": "트렌드",
+    "openPhoto": "사진 {{n}} 열기",
+    "viewerTitle": "사진",
+    "photoAlt": "{{place}}에서 찍은 사진",
+    "day": "{{day}}일차",
+    "dayLabel": "날짜",
+    "noDay": "날짜 없음",
+    "favorite": "즐겨찾기",
+    "download": "내려받기",
+    "downloadAll_one": "사진 {{count}}장 내려받기",
+    "downloadAll_other": "사진 {{count}}장 내려받기",
+    "followsTrend": "따라 찍은 트렌드",
+    "noTrend": "없음",
+    "place": "장소",
+    "delete": "삭제",
+    "done": "완료",
+    "deleteConfirm": "이 사진을 앱에서 삭제할까요? 되돌릴 수 없어요.",
+    "addTrend": "트렌드 저장",
+    "trendUrl": "링크 (틱톡, 릴스, 쇼츠 등)",
+    "invalidUrl": "https://로 시작하는 웹 링크를 입력하세요.",
+    "trendTypeLabel": "따라 할 것",
+    "trendNote": "메모",
+    "trendNotePlaceholder": "좋은 시간대, 조명, 소품…",
+    "hashtags": "해시태그",
+    "linkOnly": "링크만 저장해요. 다른 크리에이터의 영상은 내려받거나 앱에 넣지 않아요.",
+    "saveTrend": "트렌드 저장",
+    "trendType": {
+      "POSE": "포즈",
+      "ANGLE": "카메라 각도",
+      "OUTFIT": "옷차림",
+      "TRANSITION": "화면 전환",
+      "FOOD_SHOT": "음식 사진",
+      "OTHER": "기타"
+    },
+    "platform": {
+      "tiktok": "틱톡",
+      "instagram": "인스타그램",
+      "youtube": "유튜브",
+      "other": "링크"
+    },
+    "status": {
+      "TO_SHOOT": "찍을 예정",
+      "SHOT": "촬영 완료"
+    },
+    "linkedPhotos_one": "이 트렌드를 따라 찍은 사진 {{count}}장",
+    "linkedPhotos_other": "이 트렌드를 따라 찍은 사진 {{count}}장",
+    "openLink": "열기",
+    "markShot": "촬영 완료로 표시",
+    "markToShoot": "찍을 예정으로 표시",
+    "importPhotos": "사진 가져오기",
+    "importing": "가져오는 중…",
+    "importResult_one": "사진 {{count}}장 추가, {{assigned}}장은 장소와 연결했어요.",
+    "importResult_other": "사진 {{count}}장 추가, {{assigned}}장은 장소와 연결했어요.",
+    "importFailed_one": "파일 {{count}}개를 읽지 못했어요.",
+    "importFailed_other": "파일 {{count}}개를 읽지 못했어요.",
+    "privacy": "사진은 작게(1080px) 줄여 이 기기에만 저장해요. 공유 링크나 백업 파일에는 들어가지 않아요.",
+    "trayTitle_one": "미분류 사진 {{count}}장",
+    "trayTitle_other": "미분류 사진 {{count}}장",
+    "trayHelp": "위치 정보가 없거나 여행 장소 근처에서 찍지 않은 사진이에요. 눌러서 장소를 고르세요.",
+    "placesTab": "장소",
+    "albumTab": "앨범",
+    "noPlaces": "아직 여행에 장소가 없어요. 둘러보기에서 추가하세요.",
+    "noPhotos": "아직 사진이 없어요. ‘사진 가져오기’를 누르세요.",
+    "noPhotosHere": "이 장소의 사진이 아직 없어요.",
+    "photoCount_one": "사진 {{count}}장",
+    "photoCount_other": "사진 {{count}}장",
+    "shotProgress": "트렌드 {{total}}개 중 {{shot}}개 촬영",
+    "trendsTab_one": "트렌드 ({{count}})",
+    "trendsTab_other": "트렌드 ({{count}})",
+    "photosTab_one": "내 사진 ({{count}})",
+    "photosTab_other": "내 사진 ({{count}})",
+    "noTrends": "이 장소에 저장한 트렌드가 없어요. 아래에 틱톡, 릴스, 쇼츠 링크를 저장하세요.",
+    "tapToLink": "사진을 눌러 따라 찍은 트렌드와 연결하세요.",
+    "markVisitedAsk": "이 장소에서 찍은 사진이 있어요. 방문한 곳으로 표시할까요?",
+    "markVisited": "방문함으로 표시",
+    "notNow": "나중에",
+    "toShootHere_one": "여기서 찍을 트렌드 {{count}}개",
+    "toShootHere_other": "여기서 찍을 트렌드 {{count}}개"
   }
 }

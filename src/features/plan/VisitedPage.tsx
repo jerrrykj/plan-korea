@@ -1,4 +1,4 @@
-// Visited checklist (F10.5): every place of the trip with status, day, date and rating, filterable by day.
+// Visited checklist (F10.5): every place of the trip with status, day, date, rating and photo count, filterable by day.
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate } from 'react-router-dom'
@@ -29,7 +29,7 @@ export default function VisitedPage() {
 
   if (!trip) return <Navigate to="/plan" replace />
 
-  const rows = visitRows(trip.stops ?? [], trip.ratings ?? [], trip.startDate, day)
+  const rows = visitRows(trip.stops ?? [], trip.ratings ?? [], trip.startDate, day, trip.photos)
   const counts = statusCounts(rows)
   const days = Array.from({ length: tripLength(trip.startDate, trip.endDate) }, (_, i) => i + 1)
   const nameOf = (id: string) => {
@@ -74,6 +74,7 @@ export default function VisitedPage() {
                         <span className="text-slate-300">{'★'.repeat(5 - r.stars)}</span>
                       </span>
                     )}
+                    {r.photoCount > 0 && <span className="ml-2">📷 {r.photoCount}</span>}
                   </p>
                 </div>
                 <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS_CHIP[r.status]}`}>

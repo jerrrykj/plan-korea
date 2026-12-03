@@ -6,7 +6,6 @@ import { FeatureGate } from './features/communication/FeatureGate'
 import AppLayout from './features/layout/AppLayout'
 import { useModeLanguage } from './features/layout/useModeLanguage'
 import HomePage from './features/home/HomePage'
-import MemoriesPage from './features/memories/MemoriesPage'
 import ModeChoiceScreen from './features/onboarding/ModeChoiceScreen'
 import SettingsPage from './features/settings/SettingsPage'
 import WalletPage from './features/wallet/WalletPage'
@@ -19,6 +18,8 @@ const TripFormPage = lazy(() => import('./features/plan/TripFormPage'))
 const PhrasebookPage = lazy(() => import('./features/communication/PhrasebookPage'))
 const TaxiCardPage = lazy(() => import('./features/communication/TaxiCardPage'))
 const EmergencyPage = lazy(() => import('./features/communication/EmergencyPage'))
+const MemoriesPage = lazy(() => import('./features/memories/MemoriesPage'))
+const PlaceBoardPage = lazy(() => import('./features/memories/PlaceBoardPage'))
 const ChecklistPage = lazy(() => import('./features/checklist/ChecklistPage'))
 const VisitedPage = lazy(() => import('./features/plan/VisitedPage'))
 const ShareTripPage = lazy(() => import('./features/share/ShareTripPage'))
@@ -49,7 +50,8 @@ export default function App() {
         <Route path="phrases" element={<FeatureGate feature="phrasebook">{lazyPage(<PhrasebookPage />)}</FeatureGate>} />
         <Route path="taxi" element={<FeatureGate feature="taxiCard">{lazyPage(<TaxiCardPage />)}</FeatureGate>} />
         <Route path="emergency" element={<FeatureGate feature="emergency">{lazyPage(<EmergencyPage />)}</FeatureGate>} />
-        <Route path="memories" element={<MemoriesPage />} />
+        <Route path="memories" element={lazyPage(<MemoriesPage />)} />
+        <Route path="memories/place/:placeId" element={lazyPage(<PlaceBoardPage />)} />
       </Route>
       <Route path={SETTINGS_PATH} element={<SettingsPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />

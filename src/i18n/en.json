@@ -64,20 +64,6 @@
     "addExpense": "Add expense",
     "addPhotos": "Add photos"
   },
-  "tabs": {
-    "plan": {
-      "description": "Trip setup, daily itinerary, Plan B and your checklist."
-    },
-    "explore": {
-      "description": "Map and restaurant finder with filters."
-    },
-    "wallet": {
-      "description": "Shared expenses, settle up and budget charts."
-    },
-    "memories": {
-      "description": "Trend references and photos for each place."
-    }
-  },
   "explore": {
     "mapLabel": "Map of places",
     "loading": "Loading places…",
@@ -602,5 +588,87 @@
       "help": "Tourist help and interpretation"
     },
     "whereStaying": "Where you are staying"
+  },
+  "memories": {
+    "unassigned": "Unassigned",
+    "notOnDevice": "Photo not on this device",
+    "trendBadge": "Trend",
+    "openPhoto": "Open photo {{n}}",
+    "viewerTitle": "Photo",
+    "photoAlt": "Photo at {{place}}",
+    "day": "Day {{day}}",
+    "dayLabel": "Day",
+    "noDay": "No day",
+    "favorite": "Favorite",
+    "download": "Download",
+    "downloadAll_one": "Download {{count}} photo",
+    "downloadAll_other": "Download {{count}} photos",
+    "followsTrend": "Follows trend",
+    "noTrend": "No trend",
+    "place": "Place",
+    "delete": "Delete",
+    "done": "Done",
+    "deleteConfirm": "Delete this photo from the app? This cannot be undone.",
+    "addTrend": "Save a trend",
+    "trendUrl": "Link (TikTok, Reels, Shorts, …)",
+    "invalidUrl": "Enter a web link that starts with https://",
+    "trendTypeLabel": "What to copy",
+    "trendNote": "Note",
+    "trendNotePlaceholder": "Best time, light, props…",
+    "hashtags": "Hashtags",
+    "linkOnly": "Only the link is saved. The app never downloads or embeds other creators' videos.",
+    "saveTrend": "Save trend",
+    "trendType": {
+      "POSE": "Pose",
+      "ANGLE": "Camera angle",
+      "OUTFIT": "Outfit",
+      "TRANSITION": "Transition",
+      "FOOD_SHOT": "Food shot",
+      "OTHER": "Other"
+    },
+    "platform": {
+      "tiktok": "TikTok",
+      "instagram": "Instagram",
+      "youtube": "YouTube",
+      "other": "Link"
+    },
+    "status": {
+      "TO_SHOOT": "To shoot",
+      "SHOT": "Shot"
+    },
+    "linkedPhotos_one": "{{count}} photo follows this trend",
+    "linkedPhotos_other": "{{count}} photos follow this trend",
+    "openLink": "Open",
+    "markShot": "Mark shot",
+    "markToShoot": "Mark to shoot",
+    "importPhotos": "Import photos",
+    "importing": "Importing…",
+    "importResult_one": "{{count}} photo added, {{assigned}} matched to a place.",
+    "importResult_other": "{{count}} photos added, {{assigned}} matched to a place.",
+    "importFailed_one": "{{count}} file could not be read.",
+    "importFailed_other": "{{count}} files could not be read.",
+    "privacy": "Photos are made smaller (1080 px) and stay on this device. They are never in share links or backup files.",
+    "trayTitle_one": "Unassigned: {{count}} photo",
+    "trayTitle_other": "Unassigned: {{count}} photos",
+    "trayHelp": "These photos have no location or were not taken near a trip place. Tap one to choose its place.",
+    "placesTab": "Places",
+    "albumTab": "Album",
+    "noPlaces": "No places in this trip yet. Add places from Explore.",
+    "noPhotos": "No photos yet. Tap “Import photos”.",
+    "noPhotosHere": "No photos at this place yet.",
+    "photoCount_one": "{{count}} photo",
+    "photoCount_other": "{{count}} photos",
+    "shotProgress": "{{shot}} of {{total}} trends shot",
+    "trendsTab_one": "Trends ({{count}})",
+    "trendsTab_other": "Trends ({{count}})",
+    "photosTab_one": "My photos ({{count}})",
+    "photosTab_other": "My photos ({{count}})",
+    "noTrends": "No trends saved for this place yet. Save a TikTok, Reels or Shorts link below.",
+    "tapToLink": "Tap a photo to link it to the trend it follows.",
+    "markVisitedAsk": "You have photos here. Mark this place as visited?",
+    "markVisited": "Mark visited",
+    "notNow": "Not now",
+    "toShootHere_one": "{{count}} trend to shoot here",
+    "toShootHere_other": "{{count}} trends to shoot here"
   }
 }

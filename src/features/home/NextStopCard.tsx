@@ -1,10 +1,12 @@
 // "Next stop" on Home (proposal 6.2): the first planned stop of today with its planned time.
 // Before or after the trip, or with nothing planned today, it points to Explore and Plan.
+// F12.3: when trends are saved for the place, it shows how many are still to shoot.
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Card } from '../../components/Card'
 import { minutesToTime } from '../../core/hours'
+import { shotList } from '../../core/trends'
 import { tripPhase } from '../../core/tripProgress'
 import type { Trip } from '../../data/tripSchema'
 import { usePlacesStore } from '../../store/placesStore'
@@ -25,6 +27,7 @@ export function NextStopCard({ trip, today }: { trip: Trip; today: string }) {
   const next = index >= 0 ? plan.active[index] : undefined
   const visit = plan.schedule?.visits[index]
   const name = next ? placeNames(next.place, i18n.language).primary : ''
+  const toShoot = next ? shotList(trip.trends ?? [], next.place.id).length : 0
 
   return (
     <Card>
@@ -33,7 +36,13 @@ export function NextStopCard({ trip, today }: { trip: Trip; today: string }) {
         <Link to="/plan" className="mt-1 block text-lg font-semibold text-slate-900">
           {visit ? t('itinerary.nextStopAt', { time: minutesToTime(visit.start), name }) : name}
         </Link>
-      ) : (
+      ) : null}
+      {next && toShoot > 0 && (
+        <Link to={`/memories/place/${encodeURIComponent(next.place.id)}`} className="mt-1 block text-sm font-semibold text-accent">
+          📸 {t('memories.toShootHere', { count: toShoot })}
+        </Link>
+      )}
+      {!next && (
         <p className="mt-1 text-slate-700">{t('home.noStops')}</p>
       )}
     </Card>

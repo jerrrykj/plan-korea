@@ -1,6 +1,6 @@
 // Visited checklist (proposal F10.5). Pure, no React: every place of the trip with its status,
-// day, date and rating, plus counts per status for the summary line.
-import type { ItineraryStop, Rating, StopStatus } from '../data/tripSchema'
+// day, date, rating and photo count, plus counts per status for the summary line.
+import type { ItineraryStop, PhotoMeta, Rating, StopStatus } from '../data/tripSchema'
 import { STOP_STATUSES } from '../data/tripSchema'
 import { addDays } from './dates'
 
@@ -12,6 +12,8 @@ export interface VisitRow {
   status: StopStatus
   /** 1-5, only when the place was rated. */
   stars?: number
+  /** Photos of this place (Memories). */
+  photoCount: number
 }
 
 /** One row per stop, by day and visiting order. `day` (1-based) keeps only that day. */
@@ -20,8 +22,10 @@ export function visitRows(
   ratings: readonly Rating[],
   startDate: string,
   day?: number,
+  photos: readonly PhotoMeta[] = [],
 ): VisitRow[] {
   const stars = new Map(ratings.map((r) => [r.placeId, r.stars]))
+  const photoCount = (placeId: string) => photos.filter((p) => p.placeId === placeId).length
   return stops
     .filter((s) => day === undefined || s.day === day)
     .sort((a, b) => a.day - b.day || a.order - b.order)
@@ -33,6 +37,7 @@ export function visitRows(
         day: s.day,
         date: addDays(startDate, s.day - 1),
         status: s.status,
+        photoCount: photoCount(s.placeId),
         ...(rated !== undefined ? { stars: rated } : {}),
       }
     })

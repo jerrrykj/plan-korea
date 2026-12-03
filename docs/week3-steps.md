@@ -20,7 +20,8 @@ Thứ tự theo độ ưu tiên trong proposal (mục 3): MUST trước, SHOULD 
       ⚠ Sinh viên nên đọc lại 92 câu trong `public/data/phrases.json` (tiếng Hàn + phiên âm) trước khi nộp.
 
 ## Bước 17 — Memories & Trend Board (M12, SHOULD)
-- [ ] Trend (chỉ lưu link), ảnh lưu IndexedDB (thu nhỏ 1080 px), đọc EXIF để gán ảnh vào địa điểm/ngày, album.
+- [x] Trend (chỉ lưu link), ảnh lưu IndexedDB (thu nhỏ 1080 px), đọc EXIF để gán ảnh vào địa điểm/ngày, album.
+      (Chưa làm: ảnh chụp màn hình tham khảo cho trend — tuỳ chọn trong F12.1.)
 
 ## Bước 18 — Arrival Guide (M7, SHOULD) — cần sinh viên kiểm tra nguồn
 - [ ] Các mục theo giai đoạn, mỗi mục có link nguồn chính thức và ngày kiểm tra.

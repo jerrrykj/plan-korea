@@ -80,6 +80,41 @@ export const ChecklistItemSchema = z
   })
   .refine((i) => (i.textKey === undefined) !== (i.customText === undefined), 'needs either textKey or customText')
 
+export const TREND_PLATFORMS = ['tiktok', 'instagram', 'youtube', 'other'] as const
+export const TREND_TYPES = ['POSE', 'ANGLE', 'OUTFIT', 'TRANSITION', 'FOOD_SHOT', 'OTHER'] as const
+export const TREND_STATUSES = ['TO_SHOOT', 'SHOT'] as const
+
+/** Proposal 4.1 TrendRef (F12.1, F12.2): a link only; the app never downloads or embeds the video. */
+export const TrendRefSchema = z.object({
+  id: z.string().min(1),
+  placeId: z.string().min(1),
+  url: z.url({ protocol: /^https?$/ }),
+  platform: z.enum(TREND_PLATFORMS),
+  type: z.enum(TREND_TYPES),
+  note: z.string().max(300).optional(),
+  hashtags: z.array(z.string().min(2).max(60)).max(20),
+  status: z.enum(TREND_STATUSES),
+  createdAt: z.iso.datetime(),
+})
+
+/** Proposal 4.1 PhotoMeta (F12.4-F12.7). The image itself is in IndexedDB under the same id. */
+export const PhotoMetaSchema = z.object({
+  id: z.string().min(1),
+  /** Undefined = in the "Unassigned" tray. */
+  placeId: z.string().min(1).optional(),
+  day: z.number().int().min(1).optional(),
+  /** Camera clock time from EXIF, "YYYY-MM-DDTHH:mm:ss" without time zone. */
+  takenAt: z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/).optional(),
+  lat: z.number().min(-90).max(90).optional(),
+  lng: z.number().min(-180).max(180).optional(),
+  trendId: z.string().min(1).optional(),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  bytes: z.number().int().nonnegative(),
+  favorite: z.boolean(),
+  addedAt: z.iso.datetime(),
+})
+
 export const TripSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
@@ -103,6 +138,9 @@ export const TripSchema = z.object({
   expenses: z.array(ExpenseSchema).optional(),
   /** Packing and to-do list (F7.4). Undefined until the user starts it. */
   checklist: z.array(ChecklistItemSchema).optional(),
+  /** Memories (M12): trend links and photo metadata per place. */
+  trends: z.array(TrendRefSchema).optional(),
+  photos: z.array(PhotoMetaSchema).optional(),
 })
 
 export type Trip = z.infer<typeof TripSchema>
@@ -116,3 +154,7 @@ export type Expense = z.infer<typeof ExpenseSchema>
 export type ExpenseCategory = Expense['category']
 export type ChecklistItem = z.infer<typeof ChecklistItemSchema>
 export type ChecklistGroup = ChecklistItem['group']
+export type TrendRef = z.infer<typeof TrendRefSchema>
+export type TrendType = TrendRef['type']
+export type TrendPlatform = TrendRef['platform']
+export type PhotoMeta = z.infer<typeof PhotoMetaSchema>
