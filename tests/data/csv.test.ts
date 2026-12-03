@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { csvToRecords, parseCsv } from '../../src/data/csv'
+import { csvToRecords, parseCsv, toCsvLine } from '../../src/data/csv'
 
 describe('parseCsv', () => {
   it('splits simple rows', () => {
@@ -19,5 +19,13 @@ describe('csvToRecords', () => {
   it('keys cells by header and fills missing cells with ""', () => {
     const { records } = csvToRecords('id,name,area\nSC-001, Cafe \n')
     expect(records).toEqual([{ id: 'SC-001', name: 'Cafe', area: '' }])
+  })
+})
+
+describe('toCsvLine', () => {
+  it('quotes cells with commas or quotes and reads back the same', () => {
+    const cells = ['a', '4F, 265 Donggyo-ro', 'say "hi"', '']
+    expect(toCsvLine(cells)).toBe('a,"4F, 265 Donggyo-ro","say ""hi""",')
+    expect(parseCsv(toCsvLine(cells))[0]).toEqual(cells)
   })
 })

@@ -79,3 +79,20 @@ describe('rowToPlace', () => {
     expect(errorsFor({ nameEn: '' }).join()).toMatch(/nameEn/)
   })
 })
+
+describe('rowToPlace draft rows (data:build --include-unverified)', () => {
+  const draftRow = { id: 'YN-001', nameKo: '', nameEn: 'Tuktuk Noodle Thai', category: 'restaurant', lat: '37.56', lng: '126.92', hours: '', sourceUrl: 'https://example.com/src' }
+
+  it('rejects an empty Korean name or empty hours in a normal row', () => {
+    expect(rowToPlace(draftRow).ok).toBe(false)
+  })
+
+  it('shows nameEn and "hours unknown" for an unverified draft row', () => {
+    const result = rowToPlace(draftRow, { draft: true })
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.place.nameKo).toBe('Tuktuk Noodle Thai')
+    expect(result.place.hours).toEqual({})
+    expect(result.place.sourceUrl).toBe('https://example.com/src')
+  })
+})

@@ -5,7 +5,7 @@ export const CATEGORIES = ['restaurant', 'cafe', 'dessert', 'bar', 'sight', 'sho
 export type Category = (typeof CATEGORIES)[number]
 
 export const CUISINES = [
-  'korean', 'bbq', 'chicken', 'noodles', 'seafood', 'japanese', 'chinese', 'western', 'cafe', 'dessert', 'bar',
+  'korean', 'bbq', 'chicken', 'noodles', 'seafood', 'japanese', 'chinese', 'asian', 'western', 'cafe', 'dessert', 'bar',
 ] as const
 
 export const DIETARY = ['vegetarian', 'halal', 'mild'] as const

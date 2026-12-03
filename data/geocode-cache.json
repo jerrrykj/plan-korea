@@ -1,0 +1,566 @@
+{
+  "265 Donggyo-ro, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5633665,
+    "lng": 126.9252747,
+    "category": "shop",
+    "type": "hairdresser"
+  },
+  "15 Yeonnam-ro, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5610704,
+    "lng": 126.9226817,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "161-8 Seongmisan-ro, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5585664,
+    "lng": 126.9107367,
+    "category": "highway",
+    "type": "tertiary"
+  },
+  "44-10 Yanghwa-ro 7-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5526529,
+    "lng": 126.9144882,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "60 World Cup buk-ro 1-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5537256,
+    "lng": 126.91858,
+    "category": "highway",
+    "type": "residential"
+  },
+  "16 Donggyo-ro 12-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5535864,
+    "lng": 126.9123216,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "22 Seongji 3-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5466179,
+    "lng": 126.9142109,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "9 Mapo-daero 16-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5509454,
+    "lng": 126.9566946,
+    "category": "building",
+    "type": "house"
+  },
+  "20 Dohwa 2-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5396224,
+    "lng": 126.9491064,
+    "category": "shop",
+    "type": "hairdresser"
+  },
+  "8 Seongdeokjeong 3-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5395384,
+    "lng": 127.047584,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "63 Seongdeokjeong-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5400333,
+    "lng": 127.047057,
+    "category": "highway",
+    "type": "residential"
+  },
+  "136 Wangsimni-ro, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5496934,
+    "lng": 127.0445638,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "12 Seoul Forest 6-gil, Seongdong-gu, Seoul, South Korea": null,
+  "Seoul Forest 6-gil, Seongdong-gu, Seoul, South Korea": null,
+  "127 Seongsui-ro, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.54628,
+    "lng": 127.057367,
+    "category": "shop",
+    "type": "convenience"
+  },
+  "17 Wangsimni-ro 10-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5466693,
+    "lng": 127.0465423,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "28 Achasan-ro 7-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.547524,
+    "lng": 127.055366,
+    "category": "amenity",
+    "type": "post_office"
+  },
+  "70 Seongsui-ro, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5382011,
+    "lng": 127.0545988,
+    "category": "highway",
+    "type": "tertiary"
+  },
+  "90 Seongsui-ro, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5429608,
+    "lng": 127.0568478,
+    "category": "building",
+    "type": "yes"
+  },
+  "32 Yeonmujang 5ga-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5430652,
+    "lng": 127.0558105,
+    "category": "building",
+    "type": "yes"
+  },
+  "15 Seongsu-iro 12-gil, Seongdong-gu, Seoul, South Korea": null,
+  "Seongsu-iro 12-gil, Seongdong-gu, Seoul, South Korea": null,
+  "50-15 Sangwon-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.548803,
+    "lng": 127.0486334,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "53 Seongsu 1-ro 6-gil, Seongdong-gu, Seoul, South Korea": null,
+  "Seongsu 1-ro 6-gil, Seongdong-gu, Seoul, South Korea": null,
+  "10 Wangsimni-ro 10-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5467293,
+    "lng": 127.0455963,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "22-7 Seoul Forest 4-gil, Seongdong-gu, Seoul, South Korea": null,
+  "Seoul Forest 4-gil, Seongdong-gu, Seoul, South Korea": null,
+  "28-12 Yeonmujang-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5430229,
+    "lng": 127.0523126,
+    "category": "building",
+    "type": "yes"
+  },
+  "5-1 Sangwon 6-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5488081,
+    "lng": 127.0492651,
+    "category": "highway",
+    "type": "residential"
+  },
+  "9-16 Yeonmujang 5-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5444181,
+    "lng": 127.0526775,
+    "category": "building",
+    "type": "industrial"
+  },
+  "21 Ttukseom-ro 4-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5388476,
+    "lng": 127.0507627,
+    "category": "amenity",
+    "type": "cafe"
+  },
+  "35 Sangwon 1-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5466555,
+    "lng": 127.0472572,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "6 Seoulsup 2-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5476862,
+    "lng": 127.0396663,
+    "category": "amenity",
+    "type": "fast_food"
+  },
+  "10-30 Wangsimni-ro 16-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5505826,
+    "lng": 127.0457688,
+    "category": "highway",
+    "type": "residential"
+  },
+  "10 Yeonmujang 19-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5412623,
+    "lng": 127.0626666,
+    "category": "highway",
+    "type": "residential"
+  },
+  "5-1 Yeonmujang 3-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5446705,
+    "lng": 127.0516954,
+    "category": "highway",
+    "type": "residential"
+  },
+  "147 Seongsui-ro, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5480238,
+    "lng": 127.0575772,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "366-46 Ttukseom-ro, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5396664,
+    "lng": 127.0508366,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "6 Wangsimni-ro 10-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.546609,
+    "lng": 127.0451969,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "19-2 Wangsimni-ro 10-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.546572,
+    "lng": 127.0468345,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "11 Seongdeokjeong 17-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5382257,
+    "lng": 127.0551668,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "104 Achasan-ro, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5444425,
+    "lng": 127.0554581,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "13 Seoulsup 6-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5477165,
+    "lng": 127.0430658,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "8-1 Yeonmujang 9-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5429099,
+    "lng": 127.0561114,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "20-8 Seoulsup 2-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5469072,
+    "lng": 127.0407508,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "31 Ttukseom-ro 15-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5383307,
+    "lng": 127.0605433,
+    "category": "highway",
+    "type": "residential"
+  },
+  "41-22 Yeonmujang-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5433352,
+    "lng": 127.0542333,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "10 Wangsimni-ro 14na-gil, Seongdong-gu, Seoul, South Korea": null,
+  "Wangsimni-ro 14na-gil, Seongdong-gu, Seoul, South Korea": null,
+  "48 Achasan-ro 17-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5461373,
+    "lng": 127.0657873,
+    "category": "building",
+    "type": "office"
+  },
+  "41-17 Yeonmu-gil, Seongdong-gu, Seoul, South Korea": null,
+  "Yeonmu-gil, Seongdong-gu, Seoul, South Korea": null,
+  "37 Seongsui-ro 18-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5419098,
+    "lng": 127.0598974,
+    "category": "highway",
+    "type": "residential"
+  },
+  "78 Seongsui-ro, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5418247,
+    "lng": 127.0564591,
+    "category": "amenity",
+    "type": "cafe"
+  },
+  "19 Seoulsup 6-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5476396,
+    "lng": 127.0429426,
+    "category": "highway",
+    "type": "residential"
+  },
+  "20 Yeonmujang 5-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5441819,
+    "lng": 127.0528802,
+    "category": "highway",
+    "type": "residential"
+  },
+  "44-13 Seoulsup 2-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5461078,
+    "lng": 127.0432794,
+    "category": "building",
+    "type": "yes"
+  },
+  "47 Dokmak-ro 7-gil, Mapo-gu, Seoul, South Korea": null,
+  "Dokmak-ro 7-gil, Mapo-gu, Seoul, South Korea": null,
+  "24 Hongik-ro 5an-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.553699,
+    "lng": 126.9214257,
+    "category": "building",
+    "type": "commercial"
+  },
+  "81 Yanghwa-ro, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5520255,
+    "lng": 126.9166837,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "31 Wausan-ro 3-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5457957,
+    "lng": 126.9212608,
+    "category": "shop",
+    "type": "hairdresser"
+  },
+  "10 Yanghwa-ro 3-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5493484,
+    "lng": 126.9118188,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "25 Huiujeong-ro 16-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5546002,
+    "lng": 126.9035768,
+    "category": "highway",
+    "type": "residential"
+  },
+  "72 Yanghwa-ro, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5507999,
+    "lng": 126.9167184,
+    "category": "amenity",
+    "type": "theatre"
+  },
+  "61 Poeun-ro, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.552812,
+    "lng": 126.9063297,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "15 Yeonhui-ro 1-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5596603,
+    "lng": 126.9256496,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "31-26 World Cup-ro 3-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5498884,
+    "lng": 126.9108486,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "63 Mangwon-ro, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5572712,
+    "lng": 126.9038896,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "36-20 Seongji-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5472758,
+    "lng": 126.9126728,
+    "category": "shop",
+    "type": "hairdresser"
+  },
+  "38 Dongmak-ro 3-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.549818,
+    "lng": 126.9175655,
+    "category": "building",
+    "type": "commercial"
+  },
+  "82 Poeun-ro, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5543704,
+    "lng": 126.9055631,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "19 Seongji 3-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5468124,
+    "lng": 126.9141973,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "149-8 Seongmisan-ro, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5646597,
+    "lng": 126.922944,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "76 Yanghwa-ro 6-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5484104,
+    "lng": 126.9182081,
+    "category": "building",
+    "type": "commercial"
+  },
+  "23 Dokmak-ro 5-gil, Mapo-gu, Seoul, South Korea": null,
+  "Dokmak-ro 5-gil, Mapo-gu, Seoul, South Korea": null,
+  "18 World Cup-ro 23-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5570882,
+    "lng": 126.9078106,
+    "category": "shop",
+    "type": "hairdresser"
+  },
+  "31-2 Seogang-ro 13-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5542856,
+    "lng": 126.9320429,
+    "category": "highway",
+    "type": "residential"
+  },
+  "41 World Cup buk-ro 5-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.556231,
+    "lng": 126.9168351,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "90 Poeun-ro, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5551097,
+    "lng": 126.9053043,
+    "category": "shop",
+    "type": "hairdresser"
+  },
+  "10 Tojeong-ro 3an-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5459632,
+    "lng": 126.9146181,
+    "category": "amenity",
+    "type": "pub"
+  },
+  "186-1 Donggyo-ro, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5546012,
+    "lng": 126.913746,
+    "category": "highway",
+    "type": "tertiary"
+  },
+  "31 Yanghwa-ro 21-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5594992,
+    "lng": 126.9244365,
+    "category": "amenity",
+    "type": "bar"
+  },
+  "67 Mangwon-ro, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5573333,
+    "lng": 126.9041744,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "67 Yanghwa-ro 6-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5486944,
+    "lng": 126.9179978,
+    "category": "building",
+    "type": "commercial"
+  },
+  "19 Seongji 5-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5462503,
+    "lng": 126.9139909,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "31 Yeonhui-ro, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5620375,
+    "lng": 126.9282491,
+    "category": "highway",
+    "type": "residential"
+  },
+  "150 Seongmisan-ro, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5641625,
+    "lng": 126.9232076,
+    "category": "amenity",
+    "type": "cafe"
+  },
+  "17 Seongmisan-ro 29an-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5651538,
+    "lng": 126.9229985,
+    "category": "highway",
+    "type": "residential"
+  },
+  "24 Seongmisan-ro 29-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5645133,
+    "lng": 126.9227275,
+    "category": "highway",
+    "type": "residential"
+  },
+  "70 Seongmisan-ro 27-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5651917,
+    "lng": 126.9211949,
+    "category": "highway",
+    "type": "residential"
+  },
+  "375-113 Yeonnam-dong, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5626596,
+    "lng": 126.9226107,
+    "category": "boundary",
+    "type": "administrative"
+  },
+  "446-58 Seogyo-dong, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5550711,
+    "lng": 126.9238244,
+    "category": "boundary",
+    "type": "administrative"
+  },
+  "130 Wausan-ro, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5534196,
+    "lng": 126.9279676,
+    "category": "building",
+    "type": "commercial"
+  },
+  "63 Hongik-ro 5an-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5523432,
+    "lng": 126.9200915,
+    "category": "building",
+    "type": "commercial"
+  },
+  "18 Wausan-ro 19-gil, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5515015,
+    "lng": 126.9219797,
+    "category": "building",
+    "type": "commercial"
+  },
+  "270 Donggyo-ro, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.5645051,
+    "lng": 126.9267893,
+    "category": "highway",
+    "type": "tertiary"
+  },
+  "382-29 Yeonnam-dong, Mapo-gu, Seoul, South Korea": {
+    "lat": 37.56258,
+    "lng": 126.92196,
+    "category": "place",
+    "type": "quarter"
+  },
+  "14 Seongsui-ro 14-gil, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5414046,
+    "lng": 127.0569119,
+    "category": "amenity",
+    "type": "restaurant"
+  },
+  "Gyeongui Line Forest Park (Yeonnam section), Yeonnam, Seoul, South Korea": null,
+  "Mangwon Market, Mangwon, Seoul, South Korea": {
+    "lat": 37.5566206,
+    "lng": 126.9060503,
+    "category": "amenity",
+    "type": "marketplace"
+  },
+  "Mangwon Hangang Park, Mangwon, Seoul, South Korea": {
+    "lat": 37.5501926,
+    "lng": 126.9021613,
+    "category": "leisure",
+    "type": "park"
+  },
+  "Hongdae Walking Street, Hongdae, Seoul, South Korea": {
+    "lat": 37.5544901,
+    "lng": 126.9223687,
+    "category": "tourism",
+    "type": "attraction"
+  },
+  "Yonsei University, Sinchon, Seoul, South Korea": {
+    "lat": 37.5598229,
+    "lng": 126.9353957,
+    "category": "highway",
+    "type": "bus_stop"
+  },
+  "Ewha Womans University, Sinchon, Seoul, South Korea": {
+    "lat": 37.5643371,
+    "lng": 126.9468925,
+    "category": "amenity",
+    "type": "university"
+  },
+  "Sogang University, Sinchon, Seoul, South Korea": null,
+  "273 Ttukseom-ro, Seongdong-gu, Seoul, South Korea": {
+    "lat": 37.5394265,
+    "lng": 127.0543124,
+    "category": "highway",
+    "type": "tertiary"
+  }
+}

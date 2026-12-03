@@ -49,3 +49,8 @@ export function csvToRecords(text: string): { header: string[]; records: Record<
   const records = body.map((cells) => Object.fromEntries(keys.map((k, i) => [k, (cells[i] ?? '').trim()])))
   return { header: keys, records }
 }
+
+/** One CSV line; a cell with a comma, quote or line break is quoted, quotes are doubled (RFC 4180). */
+export function toCsvLine(cells: readonly string[]): string {
+  return cells.map((c) => (/[",\r\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c)).join(',')
+}

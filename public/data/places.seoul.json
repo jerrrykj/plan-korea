@@ -658,5 +658,5423 @@
       "min": 62000,
       "max": 62000
     }
+  },
+  {
+    "id": "YN-001",
+    "source": "curated",
+    "nameKo": "니시무라멘 연남본점",
+    "nameEn": "Nishimuramen Yeonnam",
+    "category": "restaurant",
+    "lat": 37.563367,
+    "lng": 126.925275,
+    "area": "Yeonnam",
+    "hours": {
+      "0": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/explore-seouls-michelin-bib-gourmand-gems.html",
+    "cuisine": "noodles",
+    "noteEn": "Michelin Bib Gourmand; clear chicken broth ramen"
+  },
+  {
+    "id": "YN-002",
+    "source": "curated",
+    "nameKo": "사루카메",
+    "nameEn": "Sarukame Ramen",
+    "category": "restaurant",
+    "lat": 37.56107,
+    "lng": 126.922682,
+    "area": "Yeonnam",
+    "hours": {
+      "0": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:30",
+          "close": "20:30"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:30",
+          "close": "20:30"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:30",
+          "close": "20:30"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:30",
+          "close": "20:30"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:30",
+          "close": "20:30"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:30",
+          "close": "20:30"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:30",
+          "close": "20:30"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/explore-seouls-michelin-bib-gourmand-gems.html",
+    "cuisine": "noodles",
+    "noteEn": "Michelin Bib Gourmand; clam and crab shoyu ramen"
+  },
+  {
+    "id": "YN-003",
+    "source": "curated",
+    "nameKo": "Tuktuk Noodle Thai",
+    "nameEn": "Tuktuk Noodle Thai",
+    "category": "restaurant",
+    "lat": 37.558566,
+    "lng": 126.910737,
+    "area": "Yeonnam",
+    "hours": {
+      "0": [
+        {
+          "open": "11:30",
+          "close": "15:30"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:30",
+          "close": "15:30"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:30",
+          "close": "15:30"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:30",
+          "close": "15:30"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:30",
+          "close": "15:30"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:30",
+          "close": "15:30"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:30",
+          "close": "15:30"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/michelin-dining-hotspots-loved-in-seoul.html",
+    "cuisine": "asian",
+    "noteEn": "Michelin Bib Gourmand; Thai"
+  },
+  {
+    "id": "HJ-001",
+    "source": "curated",
+    "nameKo": "Okdongsik",
+    "nameEn": "Okdongsik",
+    "category": "restaurant",
+    "lat": 37.552653,
+    "lng": 126.914488,
+    "area": "Hapjeong",
+    "hours": {
+      "0": [
+        {
+          "open": "11:00",
+          "close": "21:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:00",
+          "close": "21:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/michelin-dining-hotspots-loved-in-seoul.html",
+    "cuisine": "korean",
+    "noteEn": "Michelin Bib Gourmand; clear pork gomtang"
+  },
+  {
+    "id": "HD-003",
+    "source": "curated",
+    "nameKo": "Jin Jin",
+    "nameEn": "Jin Jin",
+    "category": "restaurant",
+    "lat": 37.553726,
+    "lng": 126.91858,
+    "area": "Hongdae",
+    "hours": {
+      "0": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:30"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:30"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:30"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:30"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:30"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:30"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:30"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/the-best-michelin-bib-gourmand-dining-experiences-in-seoul.html",
+    "cuisine": "chinese",
+    "noteEn": "Michelin Bib Gourmand; Chinese"
+  },
+  {
+    "id": "HD-004",
+    "source": "curated",
+    "nameKo": "Seokyo Nanmyunbang",
+    "nameEn": "Seokyo Nanmyunbang",
+    "category": "restaurant",
+    "lat": 37.553586,
+    "lng": 126.912322,
+    "area": "Hongdae",
+    "hours": {},
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://guide.michelin.com/at/de/seoul-capital-area/kr-seoul/restaurant/seokyonanmyunbang",
+    "cuisine": "noodles",
+    "noteEn": "Michelin Bib Gourmand; noodles"
+  },
+  {
+    "id": "HJ-002",
+    "source": "curated",
+    "nameKo": "Mipildam",
+    "nameEn": "Mipildam",
+    "category": "restaurant",
+    "lat": 37.546618,
+    "lng": 126.914211,
+    "area": "Hapjeong",
+    "hours": {},
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://guide.michelin.com/en/seoul-capital-area/kr-seoul/restaurant/mipildam",
+    "cuisine": "korean",
+    "noteEn": "Michelin Bib Gourmand; mandu (dumplings)"
+  },
+  {
+    "id": "MP-001",
+    "source": "curated",
+    "nameKo": "황금콩밭",
+    "nameEn": "Hwanggeum Kongbat",
+    "category": "restaurant",
+    "lat": 37.550945,
+    "lng": 126.956695,
+    "area": "Mapo",
+    "hours": {
+      "0": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:30"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:30"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:30"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:30"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:30"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:30"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:30"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/the-best-michelin-bib-gourmand-dining-experiences-in-seoul.html",
+    "cuisine": "korean",
+    "noteEn": "Michelin Bib Gourmand; daily-made tofu"
+  },
+  {
+    "id": "MP-002",
+    "source": "curated",
+    "nameKo": "Base is Nice",
+    "nameEn": "Base is Nice",
+    "category": "restaurant",
+    "lat": 37.539622,
+    "lng": 126.949106,
+    "area": "Mapo",
+    "hours": {
+      "0": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/the-best-michelin-bib-gourmand-dining-experiences-in-seoul.html",
+    "cuisine": "korean",
+    "noteEn": "Michelin Bib Gourmand; vegetable-first; lunch only"
+  },
+  {
+    "id": "SS-001",
+    "source": "curated",
+    "nameKo": "계월곰탕",
+    "nameEn": "Kyewol Gomtang",
+    "category": "restaurant",
+    "lat": 37.539538,
+    "lng": 127.047584,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:00",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/the-best-michelin-bib-gourmand-dining-experiences-in-seoul.html",
+    "cuisine": "korean",
+    "noteEn": "Michelin Bib Gourmand; chicken gomtang"
+  },
+  {
+    "id": "SS-002",
+    "source": "curated",
+    "nameKo": "맷돌",
+    "nameEn": "Mattdol",
+    "category": "restaurant",
+    "lat": 37.540033,
+    "lng": 127.047057,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/explore-seouls-michelin-bib-gourmand-gems.html",
+    "cuisine": "western",
+    "noteEn": "Michelin Bib Gourmand; tortillas and salsa (Mexican)"
+  },
+  {
+    "id": "SS-003",
+    "source": "curated",
+    "nameKo": "FAGP (Freaking Awesome Good Pasta)",
+    "nameEn": "FAGP (Freaking Awesome Good Pasta)",
+    "category": "restaurant",
+    "lat": 37.549693,
+    "lng": 127.044564,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/the-best-michelin-bib-gourmand-dining-experiences-in-seoul.html",
+    "cuisine": "western",
+    "noteEn": "Michelin Bib Gourmand; 12-seat pasta bar"
+  },
+  {
+    "id": "SS-005",
+    "source": "curated",
+    "nameKo": "Now Night Seongsu",
+    "nameEn": "Now Night Seongsu",
+    "category": "bar",
+    "lat": 37.54628,
+    "lng": 127.057367,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "16:00",
+          "close": "25:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "16:00",
+          "close": "25:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "16:00",
+          "close": "25:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "16:00",
+          "close": "25:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "16:00",
+          "close": "25:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "16:00",
+          "close": "25:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "16:00",
+          "close": "25:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-chart-topping-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "japanese",
+    "noteEn": "Izakaya; aged sashimi"
+  },
+  {
+    "id": "SS-006",
+    "source": "curated",
+    "nameKo": "오와리 뚝섬점",
+    "nameEn": "Owari Ttukseom",
+    "category": "bar",
+    "lat": 37.546669,
+    "lng": 127.046542,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-hyped-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "japanese",
+    "noteEn": "Izakaya near Ttukseom Station"
+  },
+  {
+    "id": "SS-007",
+    "source": "curated",
+    "nameKo": "라무진 성수점",
+    "nameEn": "Ramujin Seongsu",
+    "category": "restaurant",
+    "lat": 37.547524,
+    "lng": 127.055366,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-talked-about-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "bbq",
+    "noteEn": "Lamb ribs; dinner only"
+  },
+  {
+    "id": "SS-008",
+    "source": "curated",
+    "nameKo": "로열 포버티 성수",
+    "nameEn": "Royal Poverty Seongsu",
+    "category": "bar",
+    "lat": 37.538201,
+    "lng": 127.054599,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "14:00",
+          "close": "23:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "14:00",
+          "close": "23:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "14:00",
+          "close": "23:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "14:00",
+          "close": "23:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "14:00",
+          "close": "23:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "14:00",
+          "close": "23:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "14:00",
+          "close": "23:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-talked-about-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "western",
+    "noteEn": "Music-forward dining pub"
+  },
+  {
+    "id": "SS-009",
+    "source": "curated",
+    "nameKo": "사람사는 고깃집 김일도 성수점",
+    "nameEn": "Kimildo Seongsu",
+    "category": "restaurant",
+    "lat": 37.542961,
+    "lng": 127.056848,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-well-known-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "bbq",
+    "noteEn": "Aged pork BBQ near Seongsu Station"
+  },
+  {
+    "id": "SS-010",
+    "source": "curated",
+    "nameKo": "Namjimreut Seongsu",
+    "nameEn": "Namjimreut Seongsu",
+    "category": "restaurant",
+    "lat": 37.543065,
+    "lng": 127.055811,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "11:00",
+          "close": "14:30"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:00",
+          "close": "14:30"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:00",
+          "close": "14:30"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:00",
+          "close": "14:30"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:00",
+          "close": "14:30"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:00",
+          "close": "14:30"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:00",
+          "close": "14:30"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-top-rated-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "asian",
+    "noteEn": "Thai"
+  },
+  {
+    "id": "SS-012",
+    "source": "curated",
+    "nameKo": "Dokbo Seongsu",
+    "nameEn": "Dokbo Seongsu",
+    "category": "bar",
+    "lat": 37.548803,
+    "lng": 127.048633,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-top-rated-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "korean",
+    "noteEn": "Korean tavern; traditional liquors"
+  },
+  {
+    "id": "SS-014",
+    "source": "curated",
+    "nameKo": "Haneum 1st Branch",
+    "nameEn": "Haneum 1st Branch",
+    "category": "bar",
+    "lat": 37.546729,
+    "lng": 127.045596,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-buzzworthy-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "korean",
+    "noteEn": "Korean pub; good for groups"
+  },
+  {
+    "id": "SS-016",
+    "source": "curated",
+    "nameKo": "Seoul Brewery Seongsu",
+    "nameEn": "Seoul Brewery Seongsu",
+    "category": "bar",
+    "lat": 37.543023,
+    "lng": 127.052313,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "12:00",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "12:00",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "12:00",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "12:00",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "12:00",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "12:00",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "12:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-iconic-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "western",
+    "noteEn": "Craft beer taproom"
+  },
+  {
+    "id": "SS-017",
+    "source": "curated",
+    "nameKo": "Bribeet Seongsu",
+    "nameEn": "Bribeet Seongsu",
+    "category": "restaurant",
+    "lat": 37.548808,
+    "lng": 127.049265,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "11:30",
+          "close": "21:15"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:30",
+          "close": "21:15"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:30",
+          "close": "21:15"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:30",
+          "close": "21:15"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:30",
+          "close": "21:15"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:30",
+          "close": "21:15"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:30",
+          "close": "21:15"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-iconic-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "western",
+    "noteEn": "European comfort food"
+  },
+  {
+    "id": "SS-018",
+    "source": "curated",
+    "nameKo": "Kuna Seongsu",
+    "nameEn": "Kuna Seongsu",
+    "category": "restaurant",
+    "lat": 37.544418,
+    "lng": 127.052678,
+    "area": "Seongsu",
+    "hours": {},
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-iconic-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "western",
+    "noteEn": "Pasta bar"
+  },
+  {
+    "id": "SS-019",
+    "source": "curated",
+    "nameKo": "안홍마오",
+    "nameEn": "MAO Seongsu",
+    "category": "restaurant",
+    "lat": 37.538848,
+    "lng": 127.050763,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-influential-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "asian",
+    "noteEn": "Asian plates"
+  },
+  {
+    "id": "SS-020",
+    "source": "curated",
+    "nameKo": "맥시크",
+    "nameEn": "Mcchic",
+    "category": "restaurant",
+    "lat": 37.546655,
+    "lng": 127.047257,
+    "area": "Seongsu",
+    "hours": {},
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-influential-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "western",
+    "noteEn": "Fusion plates; patio"
+  },
+  {
+    "id": "SS-021",
+    "source": "curated",
+    "nameKo": "SANDOS Seongsu",
+    "nameEn": "SANDOS Seongsu",
+    "category": "restaurant",
+    "lat": 37.547686,
+    "lng": 127.039666,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "12:00",
+          "close": "23:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "12:00",
+          "close": "23:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "12:00",
+          "close": "23:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "12:00",
+          "close": "23:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "12:00",
+          "close": "23:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "12:00",
+          "close": "23:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "12:00",
+          "close": "23:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-highly-regarded-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "western",
+    "noteEn": "Katsu sando; vegan option"
+  },
+  {
+    "id": "SS-022",
+    "source": "curated",
+    "nameKo": "Petta Seongsu",
+    "nameEn": "Petta Seongsu",
+    "category": "restaurant",
+    "lat": 37.550583,
+    "lng": 127.045769,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "12:00",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "12:00",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "12:00",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "12:00",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "12:00",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "12:00",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "12:00",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-highly-regarded-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "western",
+    "noteEn": "Sicilian arancini"
+  },
+  {
+    "id": "SS-023",
+    "source": "curated",
+    "nameKo": "Seongsu Myeongdang",
+    "nameEn": "Seongsu Myeongdang",
+    "category": "restaurant",
+    "lat": 37.541262,
+    "lng": 127.062667,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-highly-regarded-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "japanese",
+    "noteEn": "Japanese; lunch-friendly"
+  },
+  {
+    "id": "SS-024",
+    "source": "curated",
+    "nameKo": "찌마찌마",
+    "nameEn": "Zzima Zzima",
+    "category": "restaurant",
+    "lat": 37.544671,
+    "lng": 127.051695,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "11:30",
+          "close": "14:00"
+        },
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:30",
+          "close": "14:00"
+        },
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:30",
+          "close": "14:00"
+        },
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:30",
+          "close": "14:00"
+        },
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:30",
+          "close": "14:00"
+        },
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:30",
+          "close": "14:00"
+        },
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:30",
+          "close": "14:00"
+        },
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-trendy-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "japanese",
+    "noteEn": "Kaiseki omakase"
+  },
+  {
+    "id": "SS-025",
+    "source": "curated",
+    "nameKo": "Horangdo Seongsu",
+    "nameEn": "Horangdo Seongsu",
+    "category": "restaurant",
+    "lat": 37.548024,
+    "lng": 127.057577,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-viral-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "bbq",
+    "noteEn": "Hanwoo charcoal grill"
+  },
+  {
+    "id": "SS-026",
+    "source": "curated",
+    "nameKo": "RIVNA Seongsu",
+    "nameEn": "RIVNA Seongsu",
+    "category": "restaurant",
+    "lat": 37.539666,
+    "lng": 127.050837,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "19:00",
+          "close": "22:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "19:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "19:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "19:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "19:00",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "19:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "19:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-viral-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "western",
+    "noteEn": "Italian-inspired course; dinner"
+  },
+  {
+    "id": "SS-027",
+    "source": "curated",
+    "nameKo": "Your Naked Cheese",
+    "nameEn": "Your Naked Cheese",
+    "category": "bar",
+    "lat": 37.546609,
+    "lng": 127.045197,
+    "area": "Seongsu",
+    "hours": {},
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-viral-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "western",
+    "noteEn": "Wine and cheese"
+  },
+  {
+    "id": "SS-028",
+    "source": "curated",
+    "nameKo": "레타주",
+    "nameEn": "Letage Seongsu",
+    "category": "restaurant",
+    "lat": 37.546572,
+    "lng": 127.046835,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-trending-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "western",
+    "noteEn": "Inventive a la carte"
+  },
+  {
+    "id": "SS-029",
+    "source": "curated",
+    "nameKo": "Kochi Seongsu",
+    "nameEn": "Kochi Seongsu",
+    "category": "bar",
+    "lat": 37.538226,
+    "lng": 127.055167,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "18:00",
+          "close": "23:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "18:00",
+          "close": "23:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "18:00",
+          "close": "23:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "18:00",
+          "close": "23:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "18:00",
+          "close": "23:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "18:00",
+          "close": "23:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "18:00",
+          "close": "23:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-local-loved-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "japanese",
+    "noteEn": "Charcoal yakitori"
+  },
+  {
+    "id": "SS-030",
+    "source": "curated",
+    "nameKo": "Schedule Seongsu",
+    "nameEn": "Schedule Seongsu",
+    "category": "cafe",
+    "lat": 37.544443,
+    "lng": 127.055458,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-10-must-visit-cafe-dessert-restaurants-in-seongsu.html",
+    "cuisine": "cafe",
+    "noteEn": "All-day cafe; wood-fired pizza; terrace"
+  },
+  {
+    "id": "SS-031",
+    "source": "curated",
+    "nameKo": "Sushidoku The Seongsu",
+    "nameEn": "Sushidoku The Seongsu",
+    "category": "restaurant",
+    "lat": 37.547716,
+    "lng": 127.043066,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "11:30",
+          "close": "14:30"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:30",
+          "close": "14:30"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:30",
+          "close": "14:30"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:30",
+          "close": "14:30"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:30",
+          "close": "14:30"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:30",
+          "close": "14:30"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:30",
+          "close": "14:30"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-admired-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "japanese",
+    "noteEn": "Sushi"
+  },
+  {
+    "id": "SS-032",
+    "source": "curated",
+    "nameKo": "호감도",
+    "nameEn": "Favor (Hogamdo) Seongsu",
+    "category": "restaurant",
+    "lat": 37.54291,
+    "lng": 127.056111,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-beloved-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "japanese",
+    "noteEn": "Straw-fire grill; sake"
+  },
+  {
+    "id": "SS-033",
+    "source": "curated",
+    "nameKo": "oiljang Seongsu",
+    "nameEn": "oiljang Seongsu",
+    "category": "bar",
+    "lat": 37.546907,
+    "lng": 127.040751,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-beloved-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "seafood",
+    "noteEn": "Wine bar; Korean sauces with seafood"
+  },
+  {
+    "id": "SS-034",
+    "source": "curated",
+    "nameKo": "Matthew Seongsu",
+    "nameEn": "Matthew Seongsu",
+    "category": "restaurant",
+    "lat": 37.538331,
+    "lng": 127.060543,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "12:00",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "12:00",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "12:00",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "12:00",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "12:00",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "12:00",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "12:00",
+          "close": "15:00"
+        },
+        {
+          "open": "18:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-beloved-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "western",
+    "noteEn": "Korean-French course"
+  },
+  {
+    "id": "SS-035",
+    "source": "curated",
+    "nameKo": "Tenba Seongsu",
+    "nameEn": "Tenba Seongsu",
+    "category": "bar",
+    "lat": 37.543335,
+    "lng": 127.054233,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "17:30",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "17:30",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "17:30",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "17:30",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "17:30",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "17:30",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "17:30",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-beloved-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "japanese",
+    "noteEn": "Izakaya near Seongsu Station"
+  },
+  {
+    "id": "SS-037",
+    "source": "curated",
+    "nameKo": "Murojung Seongsu Naknak",
+    "nameEn": "Murojung Seongsu Naknak",
+    "category": "restaurant",
+    "lat": 37.546137,
+    "lng": 127.065787,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "11:00",
+          "close": "15:30"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:00",
+          "close": "15:30"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:00",
+          "close": "15:30"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:00",
+          "close": "15:30"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:00",
+          "close": "15:30"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:00",
+          "close": "15:30"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:00",
+          "close": "15:30"
+        },
+        {
+          "open": "17:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-most-loved-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
+    "cuisine": "korean",
+    "noteEn": "Fusion hansik"
+  },
+  {
+    "id": "SS-039",
+    "source": "curated",
+    "nameKo": "스탠다드 브레드",
+    "nameEn": "Standard Bread Seongsu",
+    "category": "cafe",
+    "lat": 37.54191,
+    "lng": 127.059897,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "09:00",
+          "close": "21:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "09:00",
+          "close": "21:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "09:00",
+          "close": "21:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "09:00",
+          "close": "21:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "09:00",
+          "close": "21:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "09:00",
+          "close": "21:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "09:00",
+          "close": "21:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-10-must-visit-cafe-dessert-restaurants-in-seongsu.html",
+    "cuisine": "cafe",
+    "noteEn": "Bakery cafe"
+  },
+  {
+    "id": "SS-040",
+    "source": "curated",
+    "nameKo": "대림창고",
+    "nameEn": "Daelim Changgo",
+    "category": "cafe",
+    "lat": 37.541825,
+    "lng": 127.056459,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [],
+    "sourceUrl": "https://creatrip.com/en/news/4396",
+    "cuisine": "cafe",
+    "noteEn": "Warehouse cafe; started the Seongsu cafe scene"
+  },
+  {
+    "id": "SS-041",
+    "source": "curated",
+    "nameKo": "Super Matcha Seoul Forest",
+    "nameEn": "Super Matcha Seoul Forest",
+    "category": "cafe",
+    "lat": 37.54764,
+    "lng": 127.042943,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "11:00",
+          "close": "21:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:00",
+          "close": "21:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:00",
+          "close": "21:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:00",
+          "close": "21:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:00",
+          "close": "21:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:00",
+          "close": "21:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:00",
+          "close": "21:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [],
+    "sourceUrl": "https://creatrip.com/en/blog/4396",
+    "cuisine": "cafe",
+    "noteEn": "Matcha"
+  },
+  {
+    "id": "SS-042",
+    "source": "curated",
+    "nameKo": "레인 리포트",
+    "nameEn": "Rain Report Croissant",
+    "category": "cafe",
+    "lat": 37.544182,
+    "lng": 127.05288,
+    "area": "Seongsu",
+    "hours": {
+      "1": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [],
+    "sourceUrl": "https://creatrip.com/en/blog/4396",
+    "cuisine": "dessert",
+    "noteEn": "Croissants"
+  },
+  {
+    "id": "SS-043",
+    "source": "curated",
+    "nameKo": "5to7",
+    "nameEn": "5to7",
+    "category": "cafe",
+    "lat": 37.546108,
+    "lng": 127.043279,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "12:00",
+          "close": "21:30"
+        }
+      ],
+      "1": [
+        {
+          "open": "12:00",
+          "close": "21:30"
+        }
+      ],
+      "2": [
+        {
+          "open": "12:00",
+          "close": "21:30"
+        }
+      ],
+      "3": [
+        {
+          "open": "12:00",
+          "close": "21:30"
+        }
+      ],
+      "4": [
+        {
+          "open": "12:00",
+          "close": "21:30"
+        }
+      ],
+      "5": [
+        {
+          "open": "12:00",
+          "close": "21:30"
+        }
+      ],
+      "6": [
+        {
+          "open": "12:00",
+          "close": "21:30"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [],
+    "sourceUrl": "https://www.timeout.com/seoul/restaurants/5to7",
+    "cuisine": "cafe",
+    "noteEn": "Cafe near Seoul Forest"
+  },
+  {
+    "id": "SS-044",
+    "source": "curated",
+    "nameKo": "Backerin Seongsu",
+    "nameEn": "Backerin Seongsu",
+    "category": "cafe",
+    "lat": 37.543065,
+    "lng": 127.055811,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "09:00",
+          "close": "20:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "09:00",
+          "close": "20:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "09:00",
+          "close": "20:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "09:00",
+          "close": "20:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "09:00",
+          "close": "20:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "09:00",
+          "close": "20:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "09:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-10-must-visit-cafe-dessert-restaurants-in-seongsu.html",
+    "cuisine": "dessert",
+    "noteEn": "German bakery; pretzels"
+  },
+  {
+    "id": "HD-005",
+    "source": "curated",
+    "nameKo": "Yukhyeonjeon Hongdae",
+    "nameEn": "Yukhyeonjeon Hongdae",
+    "category": "restaurant",
+    "lat": 37.553699,
+    "lng": 126.921426,
+    "area": "Hongdae",
+    "hours": {
+      "0": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-most-visited-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "bbq",
+    "noteEn": "Jirisan black pork BBQ"
+  },
+  {
+    "id": "HJ-004",
+    "source": "curated",
+    "nameKo": "TOP SHOP BAR Hapjeong",
+    "nameEn": "TOP SHOP BAR Hapjeong",
+    "category": "bar",
+    "lat": 37.552025,
+    "lng": 126.916684,
+    "area": "Hapjeong",
+    "hours": {
+      "0": [
+        {
+          "open": "11:00",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:00",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:00",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:00",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:00",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:00",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-most-visited-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "bar",
+    "noteEn": "Self-serve wine taps"
+  },
+  {
+    "id": "HJ-005",
+    "source": "curated",
+    "nameKo": "Jangsalon reserve",
+    "nameEn": "Jangsalon reserve",
+    "category": "bar",
+    "lat": 37.545796,
+    "lng": 126.921261,
+    "area": "Hapjeong",
+    "hours": {
+      "0": [
+        {
+          "open": "19:00",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "19:00",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "19:00",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "19:00",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "19:00",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "19:00",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "19:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-most-visited-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "bar",
+    "noteEn": "Natural wine bar"
+  },
+  {
+    "id": "HJ-006",
+    "source": "curated",
+    "nameKo": "섭식당",
+    "nameEn": "Seopsikdang",
+    "category": "restaurant",
+    "lat": 37.549348,
+    "lng": 126.911819,
+    "area": "Hapjeong",
+    "hours": {
+      "0": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-famous-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "japanese",
+    "noteEn": "Korean-Japanese sets; group seating"
+  },
+  {
+    "id": "MW-001",
+    "source": "curated",
+    "nameKo": "르디바인 망원",
+    "nameEn": "Ledevine Mangwon",
+    "category": "bar",
+    "lat": 37.5546,
+    "lng": 126.903577,
+    "area": "Mangwon",
+    "hours": {
+      "0": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-famous-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "bar",
+    "noteEn": "Casual wine bar"
+  },
+  {
+    "id": "HJ-007",
+    "source": "curated",
+    "nameKo": "Nebbiolo Hapjeong",
+    "nameEn": "Nebbiolo Hapjeong",
+    "category": "bar",
+    "lat": 37.5508,
+    "lng": 126.916718,
+    "area": "Hapjeong",
+    "hours": {
+      "0": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-distinguished-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "bar",
+    "noteEn": "Wine bar; 300+ labels"
+  },
+  {
+    "id": "MW-002",
+    "source": "curated",
+    "nameKo": "Frog Highball Bar",
+    "nameEn": "Frog Highball Bar",
+    "category": "bar",
+    "lat": 37.552812,
+    "lng": 126.90633,
+    "area": "Mangwon",
+    "hours": {
+      "0": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "18:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-beloved-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "bar",
+    "noteEn": "Highballs and small plates"
+  },
+  {
+    "id": "YN-004",
+    "source": "curated",
+    "nameKo": "Wine&Pasta BLANCNOIR",
+    "nameEn": "Wine&Pasta BLANCNOIR",
+    "category": "restaurant",
+    "lat": 37.55966,
+    "lng": 126.92565,
+    "area": "Yeonnam",
+    "hours": {
+      "0": [
+        {
+          "open": "15:00",
+          "close": "23:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "15:00",
+          "close": "23:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "15:00",
+          "close": "23:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "15:00",
+          "close": "23:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "15:00",
+          "close": "23:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "15:00",
+          "close": "23:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "15:00",
+          "close": "23:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-highly-regarded-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "western",
+    "noteEn": "Rooftop pasta and wine"
+  },
+  {
+    "id": "HJ-008",
+    "source": "curated",
+    "nameKo": "미트스타킴",
+    "nameEn": "MEATSTARKIM",
+    "category": "restaurant",
+    "lat": 37.549888,
+    "lng": 126.910849,
+    "area": "Hapjeong",
+    "hours": {
+      "0": [
+        {
+          "open": "17:30",
+          "close": "23:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "17:30",
+          "close": "23:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "17:30",
+          "close": "23:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "17:30",
+          "close": "23:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "17:30",
+          "close": "23:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "17:30",
+          "close": "23:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "17:30",
+          "close": "23:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-highly-regarded-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "bbq",
+    "noteEn": "Staff-grilled meats"
+  },
+  {
+    "id": "MW-003",
+    "source": "curated",
+    "nameKo": "해금도",
+    "nameEn": "Unlocked Island",
+    "category": "bar",
+    "lat": 37.557271,
+    "lng": 126.90389,
+    "area": "Mangwon",
+    "hours": {
+      "0": [
+        {
+          "open": "17:00",
+          "close": "22:50"
+        }
+      ],
+      "1": [
+        {
+          "open": "17:00",
+          "close": "22:50"
+        }
+      ],
+      "2": [
+        {
+          "open": "17:00",
+          "close": "22:50"
+        }
+      ],
+      "3": [
+        {
+          "open": "17:00",
+          "close": "22:50"
+        }
+      ],
+      "4": [
+        {
+          "open": "17:00",
+          "close": "22:50"
+        }
+      ],
+      "5": [
+        {
+          "open": "17:00",
+          "close": "22:50"
+        }
+      ],
+      "6": [
+        {
+          "open": "17:00",
+          "close": "22:50"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-highly-regarded-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "korean",
+    "noteEn": "Seasonal gastropub"
+  },
+  {
+    "id": "HJ-009",
+    "source": "curated",
+    "nameKo": "Ikki Seoul Hapjeong",
+    "nameEn": "Ikki Seoul Hapjeong",
+    "category": "bar",
+    "lat": 37.547276,
+    "lng": 126.912673,
+    "area": "Hapjeong",
+    "hours": {
+      "0": [
+        {
+          "open": "18:00",
+          "close": "25:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "18:00",
+          "close": "25:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "18:00",
+          "close": "25:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "18:00",
+          "close": "25:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "18:00",
+          "close": "25:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "18:00",
+          "close": "25:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "18:00",
+          "close": "25:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-acclaimed-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "japanese",
+    "noteEn": "Izakaya"
+  },
+  {
+    "id": "HJ-010",
+    "source": "curated",
+    "nameKo": "합정광안리 본점",
+    "nameEn": "Hapjeong Gwangalli",
+    "category": "restaurant",
+    "lat": 37.549818,
+    "lng": 126.917565,
+    "area": "Hapjeong",
+    "hours": {
+      "0": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "17:00",
+          "close": "25:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-buzzworthy-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "seafood",
+    "noteEn": "Aged sashimi; Busan-style stews"
+  },
+  {
+    "id": "MW-004",
+    "source": "curated",
+    "nameKo": "히츠지야 망원점",
+    "nameEn": "Hitsujiya Mangwon",
+    "category": "restaurant",
+    "lat": 37.55437,
+    "lng": 126.905563,
+    "area": "Mangwon",
+    "hours": {
+      "0": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-buzzworthy-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "bbq",
+    "noteEn": "Hokkaido-style lamb grill"
+  },
+  {
+    "id": "HJ-011",
+    "source": "curated",
+    "nameKo": "식선",
+    "nameEn": "Siksun",
+    "category": "restaurant",
+    "lat": 37.546812,
+    "lng": 126.914197,
+    "area": "Hapjeong",
+    "hours": {
+      "0": [
+        {
+          "open": "11:30",
+          "close": "14:30"
+        },
+        {
+          "open": "17:30",
+          "close": "21:30"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:30",
+          "close": "14:30"
+        },
+        {
+          "open": "17:30",
+          "close": "21:30"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:30",
+          "close": "14:30"
+        },
+        {
+          "open": "17:30",
+          "close": "21:30"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:30",
+          "close": "14:30"
+        },
+        {
+          "open": "17:30",
+          "close": "21:30"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:30",
+          "close": "14:30"
+        },
+        {
+          "open": "17:30",
+          "close": "21:30"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:30",
+          "close": "14:30"
+        },
+        {
+          "open": "17:30",
+          "close": "21:30"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:30",
+          "close": "14:30"
+        },
+        {
+          "open": "17:30",
+          "close": "21:30"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-talked-about-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "japanese",
+    "noteEn": "Japanese home-style course"
+  },
+  {
+    "id": "YN-005",
+    "source": "curated",
+    "nameKo": "연남 화담",
+    "nameEn": "Hwadam Yeonnam",
+    "category": "bar",
+    "lat": 37.56466,
+    "lng": 126.922944,
+    "area": "Yeonnam",
+    "hours": {
+      "0": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-trendy-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "korean",
+    "noteEn": "Hanok bar; traditional drinks"
+  },
+  {
+    "id": "HJ-012",
+    "source": "curated",
+    "nameKo": "짚불돈",
+    "nameEn": "Jipbuldon",
+    "category": "restaurant",
+    "lat": 37.54841,
+    "lng": 126.918208,
+    "area": "Hapjeong",
+    "hours": {
+      "0": [
+        {
+          "open": "15:00",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "15:00",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "15:00",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "15:00",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "15:00",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "15:00",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "15:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-community-favorite-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "bbq",
+    "noteEn": "Straw-fire pork belly"
+  },
+  {
+    "id": "MW-005",
+    "source": "curated",
+    "nameKo": "Commentary Sound",
+    "nameEn": "Commentary Sound",
+    "category": "bar",
+    "lat": 37.557088,
+    "lng": 126.907811,
+    "area": "Mangwon",
+    "hours": {
+      "0": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-top-rated-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "bar",
+    "noteEn": "Music and wine bar"
+  },
+  {
+    "id": "HD-006",
+    "source": "curated",
+    "nameKo": "고기꾼김춘배 홍대숲길점",
+    "nameEn": "Kim Chun-bae's Meat House Hongdae",
+    "category": "restaurant",
+    "lat": 37.554286,
+    "lng": 126.932043,
+    "area": "Hongdae",
+    "hours": {
+      "0": [
+        {
+          "open": "12:30",
+          "close": "22:30"
+        }
+      ],
+      "1": [
+        {
+          "open": "12:30",
+          "close": "22:30"
+        }
+      ],
+      "2": [
+        {
+          "open": "12:30",
+          "close": "22:30"
+        }
+      ],
+      "3": [
+        {
+          "open": "12:30",
+          "close": "22:30"
+        }
+      ],
+      "4": [
+        {
+          "open": "12:30",
+          "close": "22:30"
+        }
+      ],
+      "5": [
+        {
+          "open": "12:30",
+          "close": "22:30"
+        }
+      ],
+      "6": [
+        {
+          "open": "12:30",
+          "close": "22:30"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-best-reviewed-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "bbq",
+    "noteEn": "Table-grilled pork and beef"
+  },
+  {
+    "id": "HD-007",
+    "source": "curated",
+    "nameKo": "멜라 홍대점",
+    "nameEn": "MELA Cafe Hongdae",
+    "category": "cafe",
+    "lat": 37.556231,
+    "lng": 126.916835,
+    "area": "Hongdae",
+    "hours": {
+      "0": [
+        {
+          "open": "10:30",
+          "close": "20:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "10:30",
+          "close": "20:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "10:30",
+          "close": "20:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "10:30",
+          "close": "20:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "10:30",
+          "close": "20:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "10:30",
+          "close": "20:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "10:30",
+          "close": "20:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-chart-topping-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "cafe",
+    "noteEn": "European-style brunch"
+  },
+  {
+    "id": "MW-006",
+    "source": "curated",
+    "nameKo": "책바",
+    "nameEn": "Chaeg Bar",
+    "category": "bar",
+    "lat": 37.55511,
+    "lng": 126.905304,
+    "area": "Mangwon",
+    "hours": {},
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-chart-topping-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "bar",
+    "noteEn": "Book-and-cocktail bar"
+  },
+  {
+    "id": "HJ-014",
+    "source": "curated",
+    "nameKo": "서울브루어리 합정",
+    "nameEn": "Seoul Brewery Hapjeong",
+    "category": "bar",
+    "lat": 37.545963,
+    "lng": 126.914618,
+    "area": "Hapjeong",
+    "hours": {
+      "0": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "17:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-trending-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "western",
+    "noteEn": "Craft beer; French and Italian bites"
+  },
+  {
+    "id": "YN-006",
+    "source": "curated",
+    "nameKo": "흠식당",
+    "nameEn": "Heum Restaurant",
+    "category": "restaurant",
+    "lat": 37.554601,
+    "lng": 126.913746,
+    "area": "Yeonnam",
+    "hours": {
+      "0": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:30",
+          "close": "15:00"
+        },
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-trending-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "western",
+    "noteEn": "Chef-driven; large wine list"
+  },
+  {
+    "id": "YN-007",
+    "source": "curated",
+    "nameKo": "토리키조쿠 연남점",
+    "nameEn": "Torikizoku Yeonnam",
+    "category": "bar",
+    "lat": 37.559499,
+    "lng": 126.924436,
+    "area": "Yeonnam",
+    "hours": {
+      "0": [
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "17:00",
+          "close": "23:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-most-saved-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "japanese",
+    "noteEn": "Izakaya; fixed low prices"
+  },
+  {
+    "id": "MW-007",
+    "source": "curated",
+    "nameKo": "Clovelly Mangwon",
+    "nameEn": "Clovelly Mangwon",
+    "category": "cafe",
+    "lat": 37.557333,
+    "lng": 126.904174,
+    "area": "Mangwon",
+    "hours": {
+      "0": [
+        {
+          "open": "10:00",
+          "close": "20:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "10:00",
+          "close": "20:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "10:00",
+          "close": "20:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "10:00",
+          "close": "20:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "10:00",
+          "close": "20:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "10:00",
+          "close": "20:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "10:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-critically-acclaimed-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "cafe",
+    "noteEn": "Australian-style brunch"
+  },
+  {
+    "id": "HJ-015",
+    "source": "curated",
+    "nameKo": "Kitchen 485 Hapjeong",
+    "nameEn": "Kitchen 485 Hapjeong",
+    "category": "restaurant",
+    "lat": 37.548694,
+    "lng": 126.917998,
+    "area": "Hapjeong",
+    "hours": {
+      "0": [
+        {
+          "open": "11:30",
+          "close": "21:30"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:30",
+          "close": "21:30"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:30",
+          "close": "21:30"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:30",
+          "close": "21:30"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:30",
+          "close": "21:30"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:30",
+          "close": "21:30"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:30",
+          "close": "21:30"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-critically-acclaimed-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "western",
+    "noteEn": "Neapolitan pizza and pasta"
+  },
+  {
+    "id": "HJ-016",
+    "source": "curated",
+    "nameKo": "Hwaryu Hapjeong",
+    "nameEn": "Hwaryu Hapjeong",
+    "category": "bar",
+    "lat": 37.54625,
+    "lng": 126.913991,
+    "area": "Hapjeong",
+    "hours": {
+      "0": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "16:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-critically-acclaimed-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
+    "cuisine": "japanese",
+    "noteEn": "Skewers; terrace"
+  },
+  {
+    "id": "YN-008",
+    "source": "curated",
+    "nameKo": "Zesty Saloon",
+    "nameEn": "Zesty Saloon",
+    "category": "restaurant",
+    "lat": 37.562038,
+    "lng": 126.928249,
+    "area": "Yeonnam",
+    "hours": {},
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://blog.trazy.com/?p=107041",
+    "cuisine": "western",
+    "noteEn": "Burgers; long weekend waits"
+  },
+  {
+    "id": "YN-009",
+    "source": "curated",
+    "nameKo": "카페레이어드 연남점",
+    "nameEn": "Cafe Layered Yeonnam",
+    "category": "cafe",
+    "lat": 37.564163,
+    "lng": 126.923208,
+    "area": "Yeonnam",
+    "hours": {
+      "0": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "2": [],
+      "3": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [],
+    "sourceUrl": "https://creatrip.com/en/blog/4308/14-must-visit-cafes-in-Yeonnam-dong",
+    "cuisine": "dessert",
+    "noteEn": "Scones and cakes"
+  },
+  {
+    "id": "YN-010",
+    "source": "curated",
+    "nameKo": "오버딮",
+    "nameEn": "OVERDEEP",
+    "category": "cafe",
+    "lat": 37.565154,
+    "lng": 126.922999,
+    "area": "Yeonnam",
+    "hours": {
+      "0": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [],
+    "sourceUrl": "https://creatrip.com/en/blog/4308/14-must-visit-cafes-in-Yeonnam-dong",
+    "cuisine": "dessert",
+    "noteEn": "Pastry cafe"
+  },
+  {
+    "id": "YN-011",
+    "source": "curated",
+    "nameKo": "Cafe JAMJAM",
+    "nameEn": "Cafe JAMJAM",
+    "category": "cafe",
+    "lat": 37.564513,
+    "lng": 126.922727,
+    "area": "Yeonnam",
+    "hours": {
+      "0": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [],
+    "sourceUrl": "https://blog.trazy.com/?p=111612",
+    "cuisine": "cafe",
+    "noteEn": "Cafe"
+  },
+  {
+    "id": "YN-012",
+    "source": "curated",
+    "nameKo": "Coffee Nap Roasters Yeonnam",
+    "nameEn": "Coffee Nap Roasters Yeonnam",
+    "category": "cafe",
+    "lat": 37.565192,
+    "lng": 126.921195,
+    "area": "Yeonnam",
+    "hours": {
+      "0": [
+        {
+          "open": "11:00",
+          "close": "18:30"
+        }
+      ],
+      "1": [
+        {
+          "open": "10:00",
+          "close": "17:30"
+        }
+      ],
+      "2": [
+        {
+          "open": "10:00",
+          "close": "17:30"
+        }
+      ],
+      "3": [
+        {
+          "open": "10:00",
+          "close": "17:30"
+        }
+      ],
+      "4": [
+        {
+          "open": "10:00",
+          "close": "17:30"
+        }
+      ],
+      "5": [
+        {
+          "open": "10:00",
+          "close": "17:30"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:00",
+          "close": "18:30"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [],
+    "sourceUrl": "https://blog.trazy.com/best-cafes-in-yeonnam-dong-seoul/",
+    "cuisine": "cafe",
+    "noteEn": "Specialty coffee"
+  },
+  {
+    "id": "YN-013",
+    "source": "curated",
+    "nameKo": "Grain",
+    "nameEn": "Grain",
+    "category": "cafe",
+    "lat": 37.56266,
+    "lng": 126.922611,
+    "area": "Yeonnam",
+    "hours": {
+      "0": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [],
+    "sourceUrl": "https://thesoulofseoul.net/brunch-spots-hongdae-seoul-korea/",
+    "cuisine": "cafe",
+    "noteEn": "Brunch"
+  },
+  {
+    "id": "HD-008",
+    "source": "curated",
+    "nameKo": "아날로그가든",
+    "nameEn": "Analog Garden",
+    "category": "cafe",
+    "lat": 37.555071,
+    "lng": 126.923824,
+    "area": "Hongdae",
+    "hours": {
+      "0": [
+        {
+          "open": "11:00",
+          "close": "20:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:00",
+          "close": "20:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:00",
+          "close": "20:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:00",
+          "close": "20:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:00",
+          "close": "20:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [],
+    "sourceUrl": "https://thesoulofseoul.net/brunch-spots-hongdae-seoul-korea/",
+    "cuisine": "cafe",
+    "noteEn": "Brunch"
+  },
+  {
+    "id": "HD-009",
+    "source": "curated",
+    "nameKo": "버터밀크",
+    "nameEn": "Buttermilk",
+    "category": "cafe",
+    "lat": 37.55342,
+    "lng": 126.927968,
+    "area": "Hongdae",
+    "hours": {
+      "0": [
+        {
+          "open": "10:00",
+          "close": "15:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "10:00",
+          "close": "15:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "10:00",
+          "close": "15:00"
+        }
+      ],
+      "3": [],
+      "4": [
+        {
+          "open": "10:00",
+          "close": "15:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "10:00",
+          "close": "15:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "10:00",
+          "close": "15:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [],
+    "sourceUrl": "https://thesoulofseoul.net/brunch-spots-hongdae-seoul-korea/",
+    "cuisine": "cafe",
+    "noteEn": "Pancake brunch"
+  },
+  {
+    "id": "HD-010",
+    "source": "curated",
+    "nameKo": "Judy Mary Hongdae",
+    "nameEn": "Judy Mary Hongdae",
+    "category": "cafe",
+    "lat": 37.552343,
+    "lng": 126.920091,
+    "area": "Hongdae",
+    "hours": {
+      "0": [
+        {
+          "open": "12:00",
+          "close": "22:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "12:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "12:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "12:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "12:00",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "12:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "12:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-10-popular-cafe-dessert-restaurants-in-hongdae.html",
+    "cuisine": "dessert",
+    "noteEn": "Pudding specialist"
+  },
+  {
+    "id": "HD-011",
+    "source": "curated",
+    "nameKo": "Sanrio Lovers Club Hongdae",
+    "nameEn": "Sanrio Lovers Club Hongdae",
+    "category": "cafe",
+    "lat": 37.551502,
+    "lng": 126.92198,
+    "area": "Hongdae",
+    "hours": {
+      "0": [
+        {
+          "open": "12:00",
+          "close": "20:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "12:00",
+          "close": "20:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "12:00",
+          "close": "20:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "12:00",
+          "close": "20:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "12:00",
+          "close": "20:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "12:00",
+          "close": "20:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "12:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [],
+    "sourceUrl": "https://www.catchtable.net/discovery/koreas-10-popular-cafe-dessert-restaurants-in-hongdae.html",
+    "cuisine": "dessert",
+    "noteEn": "Character cafe; reservation only"
+  },
+  {
+    "id": "YN-014",
+    "source": "curated",
+    "nameKo": "Bärentreff",
+    "nameEn": "Bärentreff",
+    "category": "cafe",
+    "lat": 37.564505,
+    "lng": 126.926789,
+    "area": "Yeonnam",
+    "hours": {
+      "0": [
+        {
+          "open": "13:00",
+          "close": "20:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "13:00",
+          "close": "20:00"
+        }
+      ],
+      "2": [],
+      "3": [
+        {
+          "open": "13:00",
+          "close": "20:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "13:00",
+          "close": "20:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "13:00",
+          "close": "20:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "13:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [],
+    "sourceUrl": "https://ae.trip.com/moments/yeonnam-dong-2135615",
+    "cuisine": "dessert",
+    "noteEn": "German fudge"
+  },
+  {
+    "id": "YN-015",
+    "source": "curated",
+    "nameKo": "Acorn Caricature",
+    "nameEn": "Acorn Caricature",
+    "category": "activity",
+    "lat": 37.56258,
+    "lng": 126.92196,
+    "area": "Yeonnam",
+    "hours": {
+      "0": [
+        {
+          "open": "12:00",
+          "close": "16:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "12:00",
+          "close": "16:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "12:00",
+          "close": "16:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "12:00",
+          "close": "16:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "12:00",
+          "close": "16:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "12:00",
+          "close": "16:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "12:00",
+          "close": "16:00"
+        },
+        {
+          "open": "17:00",
+          "close": "21:00"
+        }
+      ]
+    },
+    "visitMinutes": 120,
+    "tags": [],
+    "sourceUrl": "https://www.ivisitkorea.com/?p=57166",
+    "noteEn": "Caricature drawing"
+  },
+  {
+    "id": "SS-045",
+    "source": "curated",
+    "nameKo": "Arc N Book Seongsu",
+    "nameEn": "Arc N Book Seongsu",
+    "category": "shopping",
+    "lat": 37.541405,
+    "lng": 127.056912,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [],
+    "sourceUrl": "https://thesmartlocal.com/korea/seongsu-dong-guide",
+    "noteEn": "Bookstore"
+  },
+  {
+    "id": "MW-008",
+    "source": "curated",
+    "nameKo": "망원시장",
+    "nameEn": "Mangwon Market",
+    "category": "sight",
+    "lat": 37.556621,
+    "lng": 126.90605,
+    "area": "Mangwon",
+    "hours": {},
+    "visitMinutes": 90,
+    "tags": [],
+    "noteEn": "Traditional market with street food"
+  },
+  {
+    "id": "MW-009",
+    "source": "curated",
+    "nameKo": "망원한강공원",
+    "nameEn": "Mangwon Hangang Park",
+    "category": "sight",
+    "lat": 37.550193,
+    "lng": 126.902161,
+    "area": "Mangwon",
+    "hours": {},
+    "visitMinutes": 90,
+    "tags": [],
+    "noteEn": "Han River park; sunset"
+  },
+  {
+    "id": "HD-012",
+    "source": "curated",
+    "nameKo": "홍대 걷고싶은거리",
+    "nameEn": "Hongdae Walking Street",
+    "category": "sight",
+    "lat": 37.55449,
+    "lng": 126.922369,
+    "area": "Hongdae",
+    "hours": {},
+    "visitMinutes": 90,
+    "tags": [],
+    "noteEn": "Street performances in the evening"
+  },
+  {
+    "id": "SC-003",
+    "source": "curated",
+    "nameKo": "연세대학교",
+    "nameEn": "Yonsei University",
+    "category": "sight",
+    "lat": 37.559823,
+    "lng": 126.935396,
+    "area": "Sinchon",
+    "hours": {},
+    "visitMinutes": 90,
+    "tags": [],
+    "noteEn": "Campus walk"
+  },
+  {
+    "id": "SC-004",
+    "source": "curated",
+    "nameKo": "이화여자대학교",
+    "nameEn": "Ewha Womans University",
+    "category": "sight",
+    "lat": 37.564337,
+    "lng": 126.946893,
+    "area": "Sinchon",
+    "hours": {},
+    "visitMinutes": 90,
+    "tags": [],
+    "noteEn": "ECC building"
+  },
+  {
+    "id": "SS-046",
+    "source": "curated",
+    "nameKo": "서울숲",
+    "nameEn": "Seoul Forest",
+    "category": "sight",
+    "lat": 37.539426,
+    "lng": 127.054312,
+    "area": "Seongsu",
+    "hours": {
+      "0": [
+        {
+          "open": "00:00",
+          "close": "24:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "00:00",
+          "close": "24:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "00:00",
+          "close": "24:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "00:00",
+          "close": "24:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "00:00",
+          "close": "24:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "00:00",
+          "close": "24:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "00:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [],
+    "sourceUrl": "https://www.ivisitkorea.com/things-to-do-in-seongsudong-2025-guide/",
+    "noteEn": "Large park; free"
   }
 ]

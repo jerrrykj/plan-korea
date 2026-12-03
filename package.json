@@ -11,10 +11,12 @@
     "test:watch": "vitest",
     "lint": "eslint .",
     "data:build": "node scripts/csv-to-json.ts",
+    "data:geocode": "node scripts/geocode-candidates.ts",
+    "data:check-final": "node scripts/check-final-data.ts",
     "zip:progress": "git archive --format=zip --output=progress-check.zip HEAD",
     "build:portable": "tsc -b && vite build --mode portable",
-    "zip:final": "npm run build:portable && git archive --format=zip --output=plan-korea-final.zip --prefix=plan-korea/app/ --add-file=dist-portable/index.html --prefix=plan-korea/ HEAD",
-    "metrics": "vitest run tests/metrics",
+    "zip:final": "npm run data:check-final && npm run build:portable && git archive --format=zip --output=plan-korea-final.zip --prefix=plan-korea/app/ --add-file=dist-portable/index.html --prefix=plan-korea/ HEAD",
+    "metrics": "vitest run tests/metrics --reporter=verbose",
     "coverage": "vitest run --coverage --coverage.include=src/core/**"
   },
   "dependencies": {

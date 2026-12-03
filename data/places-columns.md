@@ -10,7 +10,7 @@ Mỗi quán: mở trên Naver Map, xem thông tin + menu + review, rồi điền
 | nameKo | Tên tiếng Hàn (copy từ Naver Map) | 연남토마 |
 | nameEn | Tên tiếng Anh hoặc phiên âm | Yeonnam Toma |
 | category | Một trong: restaurant, cafe, dessert, bar, sight, shopping, activity | restaurant |
-| cuisine | Loại món (quán ăn): korean, bbq, chicken, noodles, seafood, japanese, chinese, western, cafe, dessert, bar | bbq |
+| cuisine | Loại món (quán ăn): korean, bbq, chicken, noodles, seafood, japanese, chinese, asian, western, cafe, dessert, bar | bbq |
 | area | Khu | Hongdae / Sinchon / Yeonnam / Seongsu |
 | lat, lng | Vĩ độ, kinh độ. Cách lấy: Google Maps → chuột phải vào quán → bấm dòng số đầu tiên để copy | 37.5559, 126.9368 |
 | addressKo | Địa chỉ tiếng Hàn (Naver Map) | 서울 마포구 ... |
@@ -25,9 +25,19 @@ Mỗi quán: mở trên Naver Map, xem thông tin + menu + review, rồi điền
 | visitMinutes | Thời gian ở lại dự kiến (phút) | quán ăn 60, cafe 45, tham quan 90 |
 | tags | quiet, group-friendly, photo-spot, late-night, view... ngăn bằng ; | photo-spot;quiet |
 | naverUrl | Link quán trên Naver Map (nút Chia sẻ → copy link) | https://naver.me/... |
+| sourceUrl | Link nguồn bạn lấy thông tin (bài báo, Michelin, Visit Seoul…) | https://... |
 | noteEn, noteKo | **Ghi chú do bạn tự viết bằng lời của mình** (món nên gọi, mẹo, xếp hàng). Không chép review. | Order the set menu... |
 | verifiedAt | Ngày bạn kiểm tra trên Naver Map | 2026-11-27 |
 
 Lưu ý:
 - Không chắc thì để trống — app sẽ hiện "chưa có thông tin", tốt hơn đoán sai.
 - Trong một ô không dùng dấu phẩy (,) vì CSV dùng phẩy để ngăn cột; dùng dấu chấm phẩy (;) thay thế.
+
+## Địa điểm ứng viên (data/places-candidates.csv)
+
+- `npm run data:geocode`: lấy tọa độ từ OpenStreetMap Nominatim (1 yêu cầu/giây, lưu vào `data/geocode-cache.json`
+  để không hỏi lại), đổi giờ mở cửa sang định dạng trên, rồi thêm vào cuối `places-template.csv` với `verifiedAt` trống.
+  Giá, số người, tag, địa chỉ tiếng Hàn để trống — bạn tự điền khi kiểm tra trên Naver Map.
+- `npm run data:build -- --include-unverified`: đưa cả địa điểm chưa kiểm tra vào app để thử (tên Hàn trống thì tạm hiện tên Anh,
+  giờ trống = "chưa rõ giờ"). **Chỉ để thử.**
+- `npm run data:build`: bản nộp — chỉ lấy dòng có `verifiedAt`. `npm run zip:final` sẽ dừng lại nếu JSON còn địa điểm chưa kiểm tra.
