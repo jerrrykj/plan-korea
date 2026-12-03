@@ -1,33 +1,33 @@
-# Tuần 2 (04–10/12) — Thuật toán lõi
+# Week 2 (2026-12-04 to 12-10) — Core algorithms
 
-Mỗi bước = một tính năng. Xong bước nào: `npm test` + `npm run build` phải qua, rồi commit.
-Nguồn: `docs/proposal.txt` (M3, M4, M5, M6) và `c_m_nang_to_n_t_p_n_plan_korea.md` (Bước 4–5).
+One step = one feature. After each step `npm test` and `npm run build` must pass, then commit.
+Source: `docs/proposal.txt` (M3, M4, M5, M6).
 
-## Bước 9 — Plan B Recommender (M3)
-- [x] `src/core/features.ts` (vector đặc trưng + cosine), `src/core/taste.ts` (điểm khẩu vị), `src/core/recommender.ts` (ràng buộc cứng, điểm có trọng số, nới bán kính 800 m → 1.500 m, nhãn vượt ngân sách) + unit test.
-- [x] Nút **Plan B** trong chi tiết địa điểm (Explore): chọn lý do → tối đa 3 gợi ý kèm câu giải thích, "Go here" mở Naver Map, "Details", "Show more"; bản đồ chỉ hiện chỗ gốc + gợi ý.
-- [x] Plan B từ một điểm dừng trong lịch trình, thay điểm dừng (REPLACED), lưu PlanBEvent, không gợi ý lại chỗ đã có trong ngày/chuyến (làm ở Bước 10).
+## Step 9 — Plan B Recommender (M3)
+- [x] `src/core/features.ts` (feature vector + cosine), `src/core/taste.ts` (taste score), `src/core/recommender.ts` (hard constraints, weighted score, radius widened from 800 m to 1,500 m, over-budget label) + unit tests.
+- [x] **Plan B** button in the place detail (Explore): choose a reason → up to 3 suggestions with a one-line explanation; "Go here" opens Naver Map; "Details"; "Show more"; the map shows only the original place and the suggestions.
+- [x] Plan B from an itinerary stop: replaces the stop (REPLACED), saves a PlanBEvent, never suggests a place already in the day or trip (done in Step 10).
 - **Commit:** `git add . && git commit -m "Step 9: Plan B recommender"`
 
-## Bước 10 — Itinerary Optimizer (M4)
-- [x] Prompt: "Làm M4: thời gian di chuyển (đi bộ/giao thông công cộng), chia ngày bằng k-means, sắp thứ tự từ khách sạn (vét cạn ≤ 8 điểm, nearest neighbor + 2-opt nếu nhiều hơn), chèn bữa trưa/tối; màn hình Plan có tab theo ngày và nút Auto-plan. Nối Plan B vào điểm dừng."
-- [x] Core: `geo.ts` (travelEstimate), `schedule.ts`, `route.ts`, `kmeans.ts`, `meals.ts`, `optimizer.ts`, `itinerary.ts` + unit test.
-- [x] Plan: tab theo ngày, bản đồ tuyến trong ngày, dòng thời gian từ khách sạn, Auto-plan + "tiết kiệm X phút", menu điểm dừng (Check in, Skip, Lock day, Remove, Plan B). Explore: nút "Add to plan". Home: "Next stop".
-- [ ] Chưa làm (để sau): kéo-thả đổi thứ tự, khóa giờ cố định (fixedTime), checklist.
+## Step 10 — Itinerary Optimizer (M4)
+- [x] Prompt: "Build M4: travel time (walking / public transport), day split with k-means, order each day from the hotel (exhaustive search up to 8 stops, nearest neighbor + 2-opt beyond), insert lunch and dinner; a Plan screen with day tabs and an Auto-plan button. Connect Plan B to itinerary stops."
+- [x] Core: `geo.ts` (travelEstimate), `schedule.ts`, `route.ts`, `kmeans.ts`, `meals.ts`, `optimizer.ts`, `itinerary.ts` + unit tests.
+- [x] Plan: day tabs, route map of the day, timeline from the hotel, Auto-plan + "saved X min", stop menu (Check in, Skip, Lock day, Remove, Plan B). Explore: "Add to plan" button. Home: "Next stop".
+- [ ] Not done yet (later): drag-and-drop reordering, fixed-time locks (fixedTime), checklist.
 - **Commit:** `git add . && git commit -m "Step 10: itinerary optimizer"`
 
-## Bước 11 — Đánh giá & học khẩu vị (M5)
-- [x] Prompt: "Làm M5: check-in điểm dừng → hỏi 1–5 sao, cập nhật taste profile theo công thức F5.2, dùng trong Plan B."
-- [x] Core `taste.ts`: applyRating (F5.2), buildTasteProfile, tasteSignals (đánh giá + Plan B "Not my taste" = 2 sao), topTastes, upsertRating + test.
-- [x] Check in → hỏi 1–5 sao (bỏ qua được, sửa được); thẻ "Your taste" trên Plan; khẩu vị dùng trong Plan B (Explore + lịch trình) và chèn bữa ăn của Auto-plan. Dữ liệu mẫu có sẵn 3 đánh giá.
+## Step 11 — Ratings and taste learning (M5)
+- [x] Prompt: "Build M5: checking in at a stop asks for 1–5 stars and updates the taste profile with formula F5.2, used by Plan B."
+- [x] Core `taste.ts`: applyRating (F5.2), buildTasteProfile, tasteSignals (ratings + Plan B "Not my taste" counted as 2 stars), topTastes, upsertRating + tests.
+- [x] Check in → 1–5 stars (skippable, editable); "Your taste" card on Plan; taste used by Plan B (Explore and itinerary) and by Auto-plan meal insertion. The sample data includes 3 ratings.
 - **Commit:** `git add . && git commit -m "Step 11: ratings and taste learning"`
 
-## Bước 12 — Ví nhóm (M6)
-- [x] Prompt: "Làm M6: ghi chi tiêu, chia đều/tùy chỉnh, số dư từng người, Settle up tối thiểu số lần chuyển (settlement.ts) + test."
-- [x] Core: `settlement.ts` (equalSplit làm tròn số dư cho người trả, balances, settleUp tham lam, budgetLevel 80 %/100 %), `expenseForm.ts` (kiểm tra số tiền, phần chia không khớp → báo chênh lệch), `money.formatHome` + test.
-- [x] Wallet: thanh ngân sách hôm nay/cả chuyến, số dư từng người, Settle up, danh sách theo ngày, thêm/sửa/xóa chi tiêu, quy đổi sang tiền nhà. Không xóa được người đã có chi tiêu. Dữ liệu mẫu có 6 khoản chi. Ô "Add expense" trên Home (chế độ Local) mở thẳng form.
-- [ ] Để tuần 3 (M9 Insights): biểu đồ chi tiêu theo ngày/loại, câu nhận xét tự động.
+## Step 12 — Group wallet (M6)
+- [x] Prompt: "Build M6: log expenses, equal or custom split, balance per person, Settle up with the fewest transfers (settlement.ts) + tests."
+- [x] Core: `settlement.ts` (equalSplit gives the rounding remainder to the payer, balances, greedy settleUp, budgetLevel 80 % / 100 %), `expenseForm.ts` (amount checks, custom shares that do not add up show the difference), `money.formatHome` + tests.
+- [x] Wallet: budget bars for today and the whole trip, balance per person, Settle up, expenses grouped by day, add/edit/delete expenses, home-currency amounts. A traveler with expenses cannot be removed. The sample data has 6 expenses. The "Add expense" quick action on Home (Local mode) opens the form directly.
+- [ ] Moved to week 3 (M9 Insights): spending charts by day and category, automatic insight sentences.
 - **Commit:** `git add . && git commit -m "Step 12: group wallet"`
 
-## Song song: dữ liệu quán
-- Mục tiêu cuối tuần 2: **80–100 quán**. Plan B cần nhiều quán gần nhau mới gợi ý hay.
+## In parallel: place data
+- Target by the end of week 2: **80–100 places**. Plan B needs many places close to each other to make good suggestions.

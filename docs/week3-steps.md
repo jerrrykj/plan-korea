@@ -1,34 +1,33 @@
-# Tuần 3 (11–17/12) — Hoàn thiện, kiểm thử, nộp bài
+# Week 3 (2026-12-11 to 12-17) — Finishing, testing, submission
 
-Mỗi bước = một tính năng. Xong bước nào: `npm test` + `npm run build` + `npm run lint` phải qua, rồi commit.
-Thứ tự theo độ ưu tiên trong proposal (mục 3): MUST trước, SHOULD sau, COULD cuối.
+One step = one feature. After each step `npm test`, `npm run build` and `npm run lint` must pass, then commit.
+Order follows the proposal priorities (section 3): MUST first, then SHOULD, then COULD.
 
-## Bước 13 — Insights (M9, MUST)
-- [x] Biểu đồ chi tiêu theo ngày và theo loại (Recharts), theo từng người; thời gian di chuyển tối ưu vs thứ tự tự xếp;
-      thống kê Plan B (theo lý do, tỉ lệ chấp nhận); câu nhận xét tự động (F9.5). Core: `src/core/insights.ts` + test.
+## Step 13 — Insights (M9, MUST)
+- [x] Spending charts by day and by category (Recharts) and per person; optimized vs. manual travel time; Plan B statistics (by reason, acceptance rate); automatic insight sentences (F9.5). Core: `src/core/insights.ts` + tests.
 
-## Bước 14 — Danh sách đã ghé + chia sẻ chuyến đi (M10, MUST)
-- [x] F10.5: danh sách mọi địa điểm của chuyến với trạng thái, ngày, điểm đánh giá; lọc theo ngày.
-- [x] F10.3: chia sẻ chuyến qua link (nén) hoặc mã QR; người nhận nhập vào máy mình.
+## Step 14 — Visited list + trip sharing (M10, MUST)
+- [x] F10.5: every place of the trip with status, date and rating; filter by day.
+- [x] F10.3: share a trip by compressed link or QR code; the receiver imports it on their own device.
 
-## Bước 15 — Checklist chuẩn bị & hành lý (M7 F7.4, cả hai chế độ)
-- [x] Danh sách việc cần làm / đồ cần mang theo nhóm; thêm, sửa, đánh dấu xong.
+## Step 15 — Preparation and packing checklist (M7 F7.4, both modes)
+- [x] To-do and packing lists by group; add, edit, tick items.
 
-## Bước 16 — Bộ giao tiếp (M8, chỉ Visitor)
-- [x] Phrasebook theo chủ đề + đọc to (Web Speech API ko-KR) + chế độ "đưa cho nhân viên xem".
-- [x] Taxi card (tên + địa chỉ khách sạn tiếng Hàn, toàn màn hình). Emergency: 112, 119, 1330.
-      ⚠ Sinh viên nên đọc lại 92 câu trong `public/data/phrases.json` (tiếng Hàn + phiên âm) trước khi nộp.
+## Step 16 — Communication kit (M8, Visitor only)
+- [x] Phrasebook by topic + read aloud (Web Speech API, ko-KR) + "Show to staff" mode.
+- [x] Taxi card (hotel name and Korean address, full screen). Emergency: 112, 119, 1330.
+      Note for the student: review the 92 phrases in `public/data/phrases.json` (Korean + romanization) before submitting.
 
-## Bước 17 — Memories & Trend Board (M12, SHOULD)
-- [x] Trend (chỉ lưu link), ảnh lưu IndexedDB (thu nhỏ 1080 px), đọc EXIF để gán ảnh vào địa điểm/ngày, album.
-      (Chưa làm: ảnh chụp màn hình tham khảo cho trend — tuỳ chọn trong F12.1.)
+## Step 17 — Memories & Trend Board (M12, SHOULD)
+- [x] Trends (links only), photos in IndexedDB (resized to 1080 px), EXIF reading to match photos to places and days, album.
+      (Not done: reference screenshots for trends, optional in F12.1.)
 
-## Bước 18 — Arrival Guide (M7, SHOULD) — cần sinh viên kiểm tra nguồn
-- [x] Các mục theo giai đoạn, mỗi mục có link nguồn chính thức và ngày kiểm tra.
-      ⚠ Việc của sinh viên: mở từng link trong `public/data/guide.json`, đọc, sửa nội dung nếu cần,
-      rồi thêm `"lastChecked": "YYYY-MM-DD"` vào mục đó. Mục chưa có ngày sẽ hiện "chưa kiểm tra".
+## Step 18 — Arrival Guide (M7, SHOULD) — sources to be checked by the student
+- [x] Items by stage, each with an official source link and a last-checked date.
+      Student task: open every link in `public/data/guide.json`, read it, correct the text if needed,
+      then add `"lastChecked": "YYYY-MM-DD"` to that item. Items without a date show "not checked yet".
 
-## Bước 19 — Đóng gói
-- [ ] GitHub Pages, README hoàn chỉnh, quay video demo 5 phút, báo cáo cuối kỳ.
-  - [x] Phần code: workflow GitHub Pages (`.github/workflows/deploy.yml`), bản chạy 1 file (`npm run build:portable`), `npm run zip:final`, đo chỉ số (`npm run metrics`, `npm run coverage`), README hoàn chỉnh, kịch bản video (`docs/demo-script.md`), dàn ý báo cáo (`docs/final-report-outline.md`).
-  - [ ] Sinh viên: `git push origin master`, bật Settings → Pages → Source: GitHub Actions, quay video, viết báo cáo, chạy `npm run zip:final` rồi nộp.
+## Step 19 — Packaging
+- [ ] GitHub Pages, final README, 5-minute demo video, final report.
+  - [x] Code part: GitHub Pages workflow (`.github/workflows/deploy.yml`), single-file build (`npm run build:portable`), `npm run zip:final`, metrics (`npm run metrics`, `npm run coverage`), final README, video script (`docs/demo-script.md`), report outline (`docs/final-report-outline.md`).
+  - [ ] Student: `git push origin master`, enable Settings → Pages → Source: GitHub Actions, record the video, write the report, run `npm run zip:final` and submit.

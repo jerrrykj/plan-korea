@@ -1,84 +1,83 @@
-# Plan Korea — Tuần 1 (đến Progress Check 03/12)
+# Plan Korea — Week 1 (until the Progress Check on 2026-12-03)
 
-Cách dùng: làm lần lượt từng bước. Mỗi bước: dán prompt vào Claude Code → làm theo phần "Kiểm tra" → chạy lệnh commit.
-Nếu một bước lỗi mà sửa 3 lần không được: gõ `git checkout .` để bỏ thay đổi, rồi yêu cầu Claude Code làm lại theo cách khác.
-Mẹo: bạn có thể chỉ gõ **"tiếp tục"** — Claude Code sẽ tự đọc file này và làm bước chưa tick đầu tiên.
+How this file is used: steps are done in order. For each step: paste the prompt into Claude Code → follow "Check" → run the commit command.
+If a step still fails after three fixes: run `git checkout .` to discard the changes and ask Claude Code to redo the step another way.
+Tip: typing **"continue"** makes Claude Code read this file and do the first unchecked step.
 
 ---
 
-## Bước 0 — Chuẩn bị (tự làm, không cần Claude Code) — khoảng 30–60 phút
-- [ ] Cài Homebrew, Node.js, Git (mở app Terminal, dán từng dòng):
+## Step 0 — Setup (done by the student, without Claude Code)
+- [x] Install Homebrew, Node.js and Git (in Terminal, one line at a time):
   ```
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
   brew install node git gh
   ```
-- [ ] Cài Claude Code: `curl -fsSL https://claude.ai/install.sh | bash` (cần gói Claude trả phí).
-- [ ] Tạo tài khoản GitHub, rồi đăng nhập trong Terminal: `gh auth login` (chọn GitHub.com → HTTPS → Login with a web browser).
-- [ ] Giải nén thư mục `plan-korea` này vào `~/Projects/plan-korea` (tạo thư mục Projects trong thư mục nhà nếu chưa có).
-- [ ] Mở Terminal, gõ:
+- [x] Install Claude Code: `curl -fsSL https://claude.ai/install.sh | bash` (requires a paid Claude plan).
+- [x] Create a GitHub account and log in from Terminal: `gh auth login` (GitHub.com → HTTPS → Login with a web browser).
+- [x] Unzip this `plan-korea` folder into `~/Projects/plan-korea`.
+- [x] In Terminal:
   ```
   cd ~/Projects/plan-korea
   git init
   claude
   ```
-- **Kiểm tra:** Claude Code mở ra trong Terminal. Gõ: `Đọc CLAUDE.md và tóm tắt dự án cho tôi bằng tiếng Việt.` → nó tóm tắt đúng là xong.
+- **Check:** Claude Code opens in Terminal and summarizes the project correctly from CLAUDE.md.
 
 ---
 
-## Bước 1 — Dựng khung dự án
+## Step 1 — Project scaffold
 - [x] Prompt:
-  > Đọc CLAUDE.md và docs/proposal.txt mục 7. Dựng khung dự án Vite + React + TypeScript (strict) trong thư mục hiện tại, giữ nguyên CLAUDE.md, docs/ và data/. Cài Tailwind CSS, Zustand, React Router (HashRouter), i18next + react-i18next, zod, Vitest + Testing Library, ESLint. Tạo cấu trúc thư mục đúng như mục 7.2 (src/core, src/data, src/store, src/components, src/features, src/i18n, src/config, tests). Thêm 1 test mẫu. Tạo .gitignore (node_modules, dist, .env). Chưa làm giao diện. Xong thì chạy `npm test` và `npm run build`, rồi hướng dẫn tôi mở web.
-- **Kiểm tra:** chạy `npm run dev`, mở http://localhost:5173 thấy trang trắng hoặc trang mẫu; `npm test` báo pass.
-- **Commit:** `git add . && git commit -m "Step 1: project scaffold"`
-- Tạo repo GitHub và đẩy lên: `gh repo create plan-korea --public --source=. --push`
+  > Read CLAUDE.md and docs/proposal.txt section 7. Scaffold a Vite + React + TypeScript (strict) project in this folder, keeping CLAUDE.md, docs/ and data/. Install Tailwind CSS, Zustand, React Router (HashRouter), i18next + react-i18next, zod, Vitest + Testing Library and ESLint. Create the folder structure of section 7.2 (src/core, src/data, src/store, src/components, src/features, src/i18n, src/config, tests). Add one sample test and a .gitignore (node_modules, dist, .env). No UI yet. Then run npm test and npm run build and tell me how to open the site.
+- **Check:** `npm run dev` opens http://localhost:5173; `npm test` passes.
+- **Commit:** `git add . && git commit -m "Step 1: project scaffold"`, then `gh repo create plan-korea --public --source=. --push`
 
-## Bước 2 — Khung giao diện: Trang chủ + 4 tab, 2 chế độ, song ngữ
+## Step 2 — App shell: Home + 4 tabs, two modes, two languages
 - [x] Prompt:
-  > Làm khung giao diện theo proposal mục 6.1: thanh điều hướng dưới cùng 5 mục (Home, Plan, Explore, Wallet, Memories), mỗi tab tạm là trang trống có tiêu đề. Lần đầu mở app hiện màn hình chọn chế độ: Visitor (English) hoặc Local (한국어). Lưu chế độ vào store Zustand có persist localStorage. Tạo src/config/modeFeatures.ts quy định module nào hiện ở chế độ nào (theo bảng mục 3). Mọi chữ hiển thị qua i18n en.json/ko.json. Giao diện mobile-first, gọn, sáng, dạng thẻ. Thêm test cho modeFeatures.
-- **Kiểm tra:** mở web, chọn chế độ → thấy 5 tab bấm được; vào Settings (nút bánh răng) đổi chế độ → chữ đổi Anh/Hàn. Tải lại trang vẫn nhớ chế độ. Thu nhỏ cửa sổ trình duyệt như điện thoại vẫn đẹp.
+  > Build the app shell from proposal section 6.1: a bottom navigation bar with 5 items (Home, Plan, Explore, Wallet, Memories), each tab a placeholder page with a title. On first launch show a mode choice: Visitor (English) or Local (Korean). Save the mode in a Zustand store persisted to localStorage. Create src/config/modeFeatures.ts listing which modules each mode shows (section 3 table). All visible text goes through i18n en.json/ko.json. Mobile-first, light, card-based UI. Add tests for modeFeatures.
+- **Check:** after choosing a mode, all 5 tabs work; switching the mode in Settings switches the language; the choice survives a reload; the layout works at phone width.
 - **Commit:** `git add . && git commit -m "Step 2: app shell, modes, i18n" && git push`
 
-## Bước 3 — Dữ liệu quán (schema + chuyển CSV sang JSON)
-- [x] Trước đó: điền ít nhất **10 quán thật** vào `data/places-template.csv` (mở bằng Numbers hoặc Google Sheets, xuất lại dạng CSV). Xem hướng dẫn cột trong file `data/places-columns.md`.
+## Step 3 — Place data (schema + CSV to JSON)
+- [x] First: enter at least **10 real places** in `data/places-template.csv` (see `data/places-columns.md`).
 - [x] Prompt:
-  > Theo proposal mục 4.1 và 5.3: tạo zod schema cho Place (gồm các trường restaurant ở phần Additions) trong src/data/. Viết script scripts/csv-to-json.ts đọc data/places-template.csv, kiểm tra từng dòng bằng schema (báo rõ dòng nào sai, sai gì), bỏ dòng EXAMPLE, rồi ghi ra public/data/places.seoul.json. Thêm lệnh `npm run data:build`. Thêm test kiểm tra file JSON hợp lệ và tọa độ nằm trong Hàn Quốc.
-- **Kiểm tra:** chạy `npm run data:build` → báo số quán hợp lệ; nếu báo lỗi dòng nào thì sửa CSV rồi chạy lại.
+  > Following proposal sections 4.1 and 5.3: create a zod Place schema (including the restaurant fields) in src/data/. Write scripts/csv-to-json.ts that reads data/places-template.csv, validates every row (report which row is wrong and why), skips EXAMPLE rows and writes public/data/places.seoul.json. Add npm run data:build. Add tests: the JSON is valid and coordinates lie inside South Korea.
+- **Check:** `npm run data:build` reports the number of valid places; fix the CSV if a row is reported.
 - **Commit:** `git add . && git commit -m "Step 3: place schema and CSV pipeline" && git push`
 
-## Bước 4 — Tab Explore: bản đồ và chi tiết quán
+## Step 4 — Explore: map and place detail
 - [x] Prompt:
-  > Làm tab Explore theo proposal M2 (F2.1, F2.5, F2.6, F2.9) và mục 6.2: bản đồ Leaflet + OpenStreetMap toàn màn hình, marker các quán từ public/data/places.seoul.json (màu theo loại). Bottom sheet danh sách quán sắp theo khoảng cách. Bấm marker hoặc thẻ → chi tiết quán: tên Hàn + Anh, loại, giá mỗi người, giờ mở cửa, ghi chú, nút "Open in Naver Map", nút "Copy Korean name", nút "Read reviews on Naver". Hàm tính khoảng cách (haversine) để trong src/core/geo.ts kèm test.
-- **Kiểm tra:** thấy bản đồ Seoul có marker; bấm marker hiện chi tiết; nút Naver Map mở đúng quán; nút copy hoạt động.
+  > Build the Explore tab from proposal M2 (F2.1, F2.5, F2.6, F2.9) and section 6.2: full-screen Leaflet + OpenStreetMap map with markers for the places in public/data/places.seoul.json (colored by category); a bottom sheet listing places by distance; tapping a marker or card opens the detail: Korean + English name, category, price per person, opening hours, note, "Open in Naver Map", "Copy Korean name", "Read reviews on Naver". Put haversine distance in src/core/geo.ts with tests.
+- **Check:** the Seoul map shows markers; tapping one opens its detail; the Naver Map button opens the right place.
 - **Commit:** `git add . && git commit -m "Step 4: explore map and place detail" && git push`
 
-## Bước 5 — Bộ lọc tìm quán
+## Step 5 — Restaurant finder filters
 - [x] Prompt:
-  > Làm Restaurant Finder theo proposal F2.7, F2.8, F2.12: thanh trên cùng có chọn số người (1–8) và thanh trượt giá mỗi người; dưới là các chip lọc (loại món, đang mở, khoảng cách, ăn kiêng, menu tiếng Anh, đặt bàn được). Toàn bộ logic lọc và sắp xếp để trong src/core/filters.ts (hàm thuần, không React) và src/core/hours.ts (isOpenAt, xử lý quán mở qua nửa đêm). Hiện tổng tiền = giá × số người. Quán thiếu thông tin giá thì ẩn khi đang lọc giá và ghi "N quán bị ẩn: chưa có giá". Viết test đầy đủ cho filters và hours, gồm các trường hợp ở mục 8.1.
-- **Kiểm tra:** chọn 6 người → chỉ còn quán chứa được 6 người; kéo giá → danh sách đổi ngay; `npm test` pass.
+  > Build the Restaurant Finder from proposal F2.7, F2.8, F2.12: a party-size stepper (1–8) and a price-per-person slider at the top; filter chips below (cuisine, open now, distance, dietary, English menu, reservable). All filtering and sorting logic in src/core/filters.ts and src/core/hours.ts (isOpenAt, including places open past midnight) as pure functions. Show total price = price x party size. Places without a price are hidden while the price filter is active, with a note "N places hidden: no price info". Write full tests including the edge cases in section 8.1.
+- **Check:** with 6 people only places that seat 6 remain; moving the price slider updates the list at once; `npm test` passes.
 - **Commit:** `git add . && git commit -m "Step 5: restaurant finder filters" && git push`
 
-## Bước 6 — Tạo chuyến đi + Trang chủ
+## Step 6 — Trip setup + Home
 - [x] Prompt:
-  > Làm M1 Trip Setup (F1.1–F1.3) trong tab Plan: form tạo chuyến (tên, thành phố, ngày đi/về, tên các thành viên, khách sạn chọn bằng cách bấm bản đồ, ngân sách/người/ngày bằng KRW). Kiểm tra lỗi nhập theo mục 8.1 (ngày về trước ngày đi, quá 30 ngày...). Lưu vào store có persist. Trang chủ theo mục 6.2: header, thẻ đếm ngược "còn N ngày" hoặc "Ngày X/N", thẻ điểm tiếp theo (tạm để trống nếu chưa có lịch), lưới ô bấm nhanh khác nhau theo chế độ. Khi chưa có chuyến: chỉ hiện 2 nút "Create a trip" và "Load Sample Data".
-- **Kiểm tra:** tạo chuyến xong, Trang chủ hiện đếm ngược đúng; tải lại trang vẫn còn; chế độ Local hiện ô bấm khác Visitor.
+  > Build M1 Trip Setup (F1.1–F1.3) in the Plan tab: a trip form (name, city, start/end dates, traveler names, hotel picked on the map, daily budget per person in KRW) with the input checks of section 8.1, saved in a persisted store. Home from section 6.2: header, countdown or "Day X of N" card, next-stop card (empty until there is an itinerary), quick-action grid that differs by mode. With no trip, show only "Create a trip" and "Load Sample Data".
+- **Check:** after creating a trip, Home shows the correct countdown; it survives a reload; Local mode shows different quick actions.
 - **Commit:** `git add . && git commit -m "Step 6: trip setup and home" && git push`
 
-## Bước 7 — Dữ liệu mẫu + Settings
+## Step 7 — Sample data + Settings
 - [x] Prompt:
-  > Làm M10 bản cơ bản: trong Settings có Load Sample Data (nạp public/data/sample-trip.json: chuyến 4 ngày ở Seoul, 4 người, dùng các quán có trong places.seoul.json), Export JSON, Import JSON (kiểm tra bằng zod, sai thì báo lỗi dễ hiểu), Reset (có xác nhận). Nếu đã có dữ liệu thì hỏi trước khi ghi đè. Tạo sample-trip.json từ các quán hiện có.
-- **Kiểm tra:** Reset → Load Sample Data → Trang chủ hiện chuyến mẫu; Export rồi Import lại được.
+  > Build the basic M10 in Settings: Load Sample Data (public/data/sample-trip.json: a 4-day Seoul trip for 4 people using places from places.seoul.json), Export JSON, Import JSON (validated with zod, readable errors), Reset with confirmation. Ask before overwriting existing data.
+- **Check:** Reset → Load Sample Data → Home shows the sample trip; Export then Import works.
 - **Commit:** `git add . && git commit -m "Step 7: sample data and settings" && git push`
 
-## Bước 8 — Đóng gói nộp Progress Check (trước 23:59 ngày 03/12)
+## Step 8 — Progress Check package (due 2026-12-03 23:59)
 - [x] Prompt:
-  > Viết README.md bản nháp: giới thiệu Plan Korea, cách chạy (npm install, npm run dev, npm test), tính năng đã xong và kế hoạch tuần 2–3, cấu trúc thư mục, nguồn dữ liệu. Tạo thư mục docs/progress/ và hướng dẫn tôi chụp màn hình các trang chính. Sau đó tạo file progress-check.zip bằng `git archive` (không chứa node_modules).
-- [ ] Chụp màn hình (Cmd + Shift + 4) Trang chủ, Explore, bộ lọc, tạo chuyến → lưu vào docs/progress/.
-- [ ] Viết 5–10 dòng ghi chú tiến độ vào docs/progress/notes.md (đã làm gì, còn gì, khó khăn).
-- [ ] Nộp `progress-check.zip` lên Cyber Campus. Nếu quá dung lượng → upload Google Drive (chia sẻ công khai) và nộp file .txt chứa link.
+  > Write a draft README.md: what Plan Korea is, how to run it (npm install, npm run dev, npm test), what works so far and the plan for weeks 2–3, the folder structure and data sources. Create docs/progress/ and tell me which screens to capture. Then create progress-check.zip with git archive (no node_modules).
+- [x] Screenshots of the main screens saved in docs/progress/.
+- [x] Progress notes in docs/progress/notes.md (done, remaining, difficulties).
+- [ ] Submit the zip on Cyber Campus (or a .txt with a public Google Drive link if the zip is too large).
 - **Commit:** `git add . && git commit -m "Progress check" && git tag v0.1-progress && git push --tags`
 
 ---
 
-## Song song cả tuần: điền dữ liệu quán
-- Mục tiêu cuối tuần 1: **30–40 quán**; cuối tuần 2: **80–100 quán**.
-- Mỗi lần điền thêm: chạy `npm run data:build` để kiểm tra, rồi commit.
+## In parallel during the week: place data
+- Target: 30–40 places by the end of week 1 and 80–100 by the end of week 2.
+- After each batch: run `npm run data:build`, then commit.

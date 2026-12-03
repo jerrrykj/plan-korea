@@ -1,43 +1,43 @@
-# Hướng dẫn điền data/places-template.csv
+# How to fill in data/places-template.csv
 
-Mỗi dòng là một địa điểm. Dòng `EXAMPLE-001` chỉ là ví dụ (dữ liệu bịa), script sẽ tự bỏ qua — đừng xoá header.
-Mở file bằng Numbers hoặc Google Sheets, điền xong thì **xuất lại dạng CSV** đè lên file cũ.
-Mỗi quán: mở trên Naver Map, xem thông tin + menu + review, rồi điền. Khoảng 5 phút/quán.
+Each row is one place. The `EXAMPLE-001` row is only an example (made-up data); the script skips it. Do not delete the header.
+Open the file in Numbers or Google Sheets, fill it in, then **export it again as CSV** over the old file.
+For each place: open it on Naver Map, check the information, menu and reviews, then fill in the row (about 5 minutes per place).
 
-| Cột | Ý nghĩa | Ví dụ / cách điền |
+| Column | Meaning | Example / how to fill in |
 |---|---|---|
-| id | Mã riêng, không trùng | SC-001 (SC = Sinchon), HD-001 (Hongdae)... |
-| nameKo | Tên tiếng Hàn (copy từ Naver Map) | 연남토마 |
-| nameEn | Tên tiếng Anh hoặc phiên âm | Yeonnam Toma |
-| category | Một trong: restaurant, cafe, dessert, bar, sight, shopping, activity | restaurant |
-| cuisine | Loại món (quán ăn): korean, bbq, chicken, noodles, seafood, japanese, chinese, asian, western, cafe, dessert, bar | bbq |
-| area | Khu | Hongdae / Sinchon / Yeonnam / Seongsu |
-| lat, lng | Vĩ độ, kinh độ. Cách lấy: Google Maps → chuột phải vào quán → bấm dòng số đầu tiên để copy | 37.5559, 126.9368 |
-| addressKo | Địa chỉ tiếng Hàn (Naver Map) | 서울 마포구 ... |
-| priceMin, priceMax | Giá mỗi người (KRW), ước theo menu: món rẻ nhất / suất thường gọi | 9000, 15000 |
-| maxGroupSize | Bàn lớn nhất ngồi được bao nhiêu người (ước theo ảnh quán/review) | 6 |
-| soloFriendly | Đi một mình ăn được không (혼밥) | true / false |
-| dietary | vegetarian, halal, mild — nhiều cái thì ngăn bằng dấu ; | mild |
-| englishMenu | Có menu tiếng Anh không | true / false |
-| reservable | Đặt bàn trước được không | true / false |
-| hours | Giờ mở cửa, ghi rõ ngày nghỉ | Mon-Sun 11:00-22:00; Tue closed |
-| busyHours | Giờ hay đông (0–23), ngăn bằng ; | 12;13;19 |
-| visitMinutes | Thời gian ở lại dự kiến (phút) | quán ăn 60, cafe 45, tham quan 90 |
-| tags | quiet, group-friendly, photo-spot, late-night, view... ngăn bằng ; | photo-spot;quiet |
-| naverUrl | Link quán trên Naver Map (nút Chia sẻ → copy link) | https://naver.me/... |
-| sourceUrl | Link nguồn bạn lấy thông tin (bài báo, Michelin, Visit Seoul…) | https://... |
-| noteEn, noteKo | **Ghi chú do bạn tự viết bằng lời của mình** (món nên gọi, mẹo, xếp hàng). Không chép review. | Order the set menu... |
-| verifiedAt | Ngày bạn kiểm tra trên Naver Map | 2026-11-27 |
+| id | Unique code | SC-001 (SC = Sinchon), HD-001 (Hongdae)... |
+| nameKo | Korean name (copied from Naver Map) | 연남토마 |
+| nameEn | English name or romanization | Yeonnam Toma |
+| category | One of: restaurant, cafe, dessert, bar, sight, shopping, activity | restaurant |
+| cuisine | Food type (restaurants): korean, bbq, chicken, noodles, seafood, japanese, chinese, asian, western, cafe, dessert, bar | bbq |
+| area | Neighborhood | Hongdae / Sinchon / Yeonnam / Seongsu |
+| lat, lng | Latitude, longitude. How to get them: Google Maps → right-click the place → click the first line (the numbers) to copy | 37.5559, 126.9368 |
+| addressKo | Korean address (from Naver Map) | 서울 마포구 ... |
+| priceMin, priceMax | Price per person (KRW), estimated from the menu: cheapest dish / usual order | 9000, 15000 |
+| maxGroupSize | Largest party one table can seat (estimated from photos or reviews) | 6 |
+| soloFriendly | Comfortable to eat alone (혼밥) | true / false |
+| dietary | vegetarian, halal, mild — separate several with ; | mild |
+| englishMenu | English menu available | true / false |
+| reservable | Reservations possible | true / false |
+| hours | Opening hours, including closed days | Mon-Sun 11:00-22:00; Tue closed |
+| busyHours | Usually busy hours (0–23), separated by ; | 12;13;19 |
+| visitMinutes | Expected time spent (minutes) | restaurant 60, cafe 45, sight 90 |
+| tags | quiet, group-friendly, photo-spot, late-night, view... separated by ; | photo-spot;quiet |
+| naverUrl | Link to the place on Naver Map (Share button → copy link) | https://naver.me/... |
+| sourceUrl | Link to the source of the information (article, Michelin Guide, Visit Seoul...) | https://... |
+| noteEn, noteKo | **A note written in your own words** (what to order, tips, queues). Never copy reviews. | Order the set menu... |
+| verifiedAt | Date you checked the place on Naver Map | 2026-11-27 |
 
-Lưu ý:
-- Không chắc thì để trống — app sẽ hiện "chưa có thông tin", tốt hơn đoán sai.
-- Trong một ô không dùng dấu phẩy (,) vì CSV dùng phẩy để ngăn cột; dùng dấu chấm phẩy (;) thay thế.
+Notes:
+- If unsure, leave the cell empty — the app then shows "no info", which is better than a wrong guess.
+- Do not use commas (,) inside a cell, because CSV uses commas to separate columns; use semicolons (;) instead.
 
-## Địa điểm ứng viên (data/places-candidates.csv)
+## Candidate places (data/places-candidates.csv)
 
-- `npm run data:geocode`: lấy tọa độ từ OpenStreetMap Nominatim (1 yêu cầu/giây, lưu vào `data/geocode-cache.json`
-  để không hỏi lại), đổi giờ mở cửa sang định dạng trên, rồi thêm vào cuối `places-template.csv` với `verifiedAt` trống.
-  Giá, số người, tag, địa chỉ tiếng Hàn để trống — bạn tự điền khi kiểm tra trên Naver Map.
-- `npm run data:build -- --include-unverified`: đưa cả địa điểm chưa kiểm tra vào app để thử (tên Hàn trống thì tạm hiện tên Anh,
-  giờ trống = "chưa rõ giờ"). **Chỉ để thử.**
-- `npm run data:build`: bản nộp — chỉ lấy dòng có `verifiedAt`. `npm run zip:final` sẽ dừng lại nếu JSON còn địa điểm chưa kiểm tra.
+- `npm run data:geocode`: gets coordinates from OpenStreetMap Nominatim (1 request per second, cached in `data/geocode-cache.json`
+  so nothing is requested twice), converts opening hours to the format above, and appends the rows to `places-template.csv` with an empty `verifiedAt`.
+  Price, party size, tags and Korean address stay empty — fill them in while checking each place on Naver Map.
+- `npm run data:build -- --include-unverified`: also loads unverified places into the app for testing (an empty Korean name shows the English name;
+  empty hours show "hours unknown"). **Testing only.**
+- `npm run data:build`: the submission build — only rows with `verifiedAt`. `npm run zip:final` stops if the JSON still contains unverified places.
