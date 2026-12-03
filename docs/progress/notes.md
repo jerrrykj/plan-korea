@@ -1,6 +1,8 @@
 # Progress Check — 2026-12-03
 
-> Draft written with Claude Code. Edit it in your own words before submitting.
+**Live demo (no install): https://jerrrykj.github.io/plan-korea/** — open in any browser on a computer or phone, choose Visitor, then gear icon → Load sample trip.
+
+> Written with the help of Claude Code (AI coding agent), reviewed by the student.
 
 - **Done:** app shell with bottom navigation, Visitor (English) / Local (한국어) modes, every UI string in i18n files.
 - **Done:** place data pipeline: CSV template → validated JSON (zod schema, opening-hours parser); 102 sourced candidate places added (Hongdae-Hapjeong-Yeonnam-Mangwon and Seongsu; each row links to its source; still being verified on Naver Map before the final submission).
@@ -32,5 +34,6 @@ The map background is grey in these shots because the capture machine was offlin
 
 ## How to run this submission
 
-- **No install:** open `app/index.html` in Chrome, choose Visitor, then gear icon → Load sample trip.
+- **Online:** https://jerrrykj.github.io/plan-korea/
+- **Offline, no install:** open `app/index.html` with Google Chrome (right-click → Open With → Google Chrome), choose Visitor, then gear icon → Load sample trip.
 - **From source:** `npm install`, then `npm run dev` and open http://localhost:5173. Tests: `npm test`.

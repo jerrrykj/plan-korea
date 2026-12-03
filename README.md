@@ -8,7 +8,7 @@ It also orders each day of the trip starting from the hotel, finds restaurants w
 splits group costs and keeps a memory board for each place (trend links and photos).
 Everything runs in the browser. There is no backend, no paid API key and no model training.
 
-- **Live demo:** https://jerrrykj.github.io/plan-korea/ (after GitHub Pages is enabled, see *Deploy* below)
+- **Live demo:** https://jerrrykj.github.io/plan-korea/
 - **Specification:** [`docs/proposal.txt`](docs/proposal.txt)
 - **Demo video script:** [`docs/demo-script.md`](docs/demo-script.md)
 - **Final report outline:** [`docs/final-report-outline.md`](docs/final-report-outline.md)
@@ -16,7 +16,7 @@ Everything runs in the browser. There is no backend, no paid API key and no mode
 ## Run it with zero setup
 
 1. Unzip `plan-korea-final.zip`.
-2. Double-click `plan-korea/app/index.html`. The whole app is one file, and it works offline from `file://`.
+2. Open `plan-korea/app/index.html` with Google Chrome (right-click → Open With → Google Chrome). The whole app is one file, and it works offline from `file://`.
    Only the map tiles need the internet.
 3. Choose **Visitor** (English) or **Local** (한국어).
 4. Open the gear icon on Home → **Load sample trip**. The app then opens on "Day 2 of 4" of a Seoul trip.
