@@ -7,8 +7,8 @@
 - **Done:** Explore map (Leaflet + OpenStreetMap) with place list sorted by distance and a detail view (hours, open now, price, Naver Map links).
 - **Done:** restaurant finder filters (open now, price, walking time, cuisine, dietary, party size, open late); places with missing data are hidden and counted, not guessed.
 - **Done:** trip setup (dates, travelers, hotel on map, budget) and a Home countdown in Korea time; sample trip, backup export/import, reset in Settings.
-- **Quality:** 274 automated tests pass; all algorithms are pure functions in `src/core/`.
-- **Started early:** Plan B recommender (top 3 open alternatives with a one-line reason) and Auto-plan (k-means day split, route order from the hotel, meal insertion, travel time saved), and 1–5 star ratings that teach the app the group's taste, a group wallet with Settle up, and insight charts (spending, travel time, Plan B use).
+- **Quality:** 288 automated tests pass; all algorithms are pure functions in `src/core/`.
+- **Started early:** Plan B recommender (top 3 open alternatives with a one-line reason) and Auto-plan (k-means day split, route order from the hotel, meal insertion, travel time saved), and 1–5 star ratings that teach the app the group's taste, a group wallet with Settle up, insight charts (spending, travel time, Plan B use), a visited list, and trip sharing by QR code or link.
 - **Remaining:** memories, Visitor guides, public data script, 80–100 places.
 - **Difficulties:** entering accurate place data (hours, prices) takes time and still needs checking on Naver Map; handling places with unknown data fairly in filters.
 

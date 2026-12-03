@@ -8,7 +8,7 @@ import { naverMapSearchUrl, naverReviewsUrl } from '../../core/naverLinks'
 import type { Place } from '../../data/placeSchema'
 import { HoursList } from './HoursList'
 import { placeNames, priceText } from './placeText'
-import { useCopyText } from './useCopyText'
+import { useCopyText } from '../../hooks/useCopyText'
 
 interface PlaceDetailProps {
   place: Place

@@ -262,7 +262,8 @@
     }
   },
   "plan": {
-    "noTrip": "You have no trip yet."
+    "noTrip": "You have no trip yet.",
+    "switchTrip": "Trip"
   },
   "data": {
     "title": "Your data",
@@ -454,6 +455,56 @@
       "planB_one": "Plan B was used {{count}} time; you took a suggestion in {{accepted}} of them.",
       "planB_other": "Plan B was used {{count}} times; you took a suggestion in {{accepted}} of them.",
       "travelSaving": "Day {{day}}: reordering the stops could save about {{minutes}} min of travel."
+    }
+  },
+  "share": {
+    "open": "Share trip",
+    "title": "Share trip",
+    "qrAlt": "QR code for the trip {{name}}",
+    "scanHelp": "Friends scan the code or open the link, check the preview and tap Import.",
+    "tooLong": "This trip is too big for a QR code. Send the link instead, or download the trip file.",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "copyFailed": "Could not copy. Select the link and copy it by hand.",
+    "sendLink": "Send link…",
+    "downloadFile": "Download trip file",
+    "included": "Shared: trip details, travelers, the plan and expenses.",
+    "private": "Not shared: your ratings, Plan B history and photos.",
+    "fileHelp": "A trip file is opened with Settings → Import, which replaces the receiver's data.",
+    "receiveTitle": "Shared trip",
+    "contents": "{{stops}} places in the plan · {{expenses}} expenses",
+    "import": "Import trip",
+    "alreadyHave": "You already have this trip. Replace your copy, or keep both?",
+    "replace": "Replace my copy",
+    "keepBoth": "Keep both",
+    "goHome": "Go to Home",
+    "errors": {
+      "corrupt": "This link is broken or incomplete. Ask for a new link.",
+      "newerVersion": "This link was made by a newer version of Plan Korea. Update the app and try again.",
+      "invalidData": "This link does not contain a valid Plan Korea trip."
+    }
+  },
+  "visited": {
+    "open": "Places & visits",
+    "title": "Places & visits",
+    "filter": "Filter by day",
+    "allDays": "All days",
+    "day": "Day {{day}}",
+    "dayDate": "Day {{day}} · {{date}}",
+    "empty": "No places on this day yet.",
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars",
+    "status": {
+      "PLANNED": "Planned",
+      "VISITED": "Visited",
+      "SKIPPED": "Skipped",
+      "REPLACED": "Replaced"
+    },
+    "count": {
+      "PLANNED": "{{count}} planned",
+      "VISITED": "{{count}} visited",
+      "SKIPPED": "{{count}} skipped",
+      "REPLACED": "{{count}} replaced"
     }
   }
 }

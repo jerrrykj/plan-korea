@@ -1,5 +1,5 @@
 // Top-level routes. Before a mode is chosen, only the mode choice screen is shown.
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, type ReactNode } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { SETTINGS_PATH } from './config/navigation'
 import AppLayout from './features/layout/AppLayout'
@@ -15,6 +15,12 @@ import { useSettingsStore } from './store/settingsStore'
 const ExplorePage = lazy(() => import('./features/explore/ExplorePage'))
 const PlanPage = lazy(() => import('./features/plan/PlanPage'))
 const TripFormPage = lazy(() => import('./features/plan/TripFormPage'))
+const VisitedPage = lazy(() => import('./features/plan/VisitedPage'))
+const ShareTripPage = lazy(() => import('./features/share/ShareTripPage'))
+const ReceiveSharePage = lazy(() => import('./features/share/ReceiveSharePage'))
+
+/** Wraps a lazily loaded screen; nothing is shown during the short download. */
+const lazyPage = (page: ReactNode) => <Suspense fallback={null}>{page}</Suspense>
 
 export default function App() {
   const mode = useSettingsStore((s) => s.mode)
@@ -26,38 +32,13 @@ export default function App() {
     <Routes>
       <Route element={<AppLayout />}>
         <Route index element={<HomePage />} />
-        <Route
-          path="plan"
-          element={
-            <Suspense fallback={null}>
-              <PlanPage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="plan/new"
-          element={
-            <Suspense fallback={null}>
-              <TripFormPage key="create" mode="create" />
-            </Suspense>
-          }
-        />
-        <Route
-          path="plan/edit"
-          element={
-            <Suspense fallback={null}>
-              <TripFormPage key="edit" mode="edit" />
-            </Suspense>
-          }
-        />
-        <Route
-          path="explore"
-          element={
-            <Suspense fallback={null}>
-              <ExplorePage />
-            </Suspense>
-          }
-        />
+        <Route path="plan" element={lazyPage(<PlanPage />)} />
+        <Route path="plan/new" element={lazyPage(<TripFormPage key="create" mode="create" />)} />
+        <Route path="plan/edit" element={lazyPage(<TripFormPage key="edit" mode="edit" />)} />
+        <Route path="plan/visited" element={lazyPage(<VisitedPage />)} />
+        <Route path="plan/share" element={lazyPage(<ShareTripPage />)} />
+        <Route path="share" element={lazyPage(<ReceiveSharePage />)} />
+        <Route path="explore" element={lazyPage(<ExplorePage />)} />
         <Route path="wallet" element={<WalletPage />} />
         <Route path="memories" element={<MemoriesPage />} />
       </Route>

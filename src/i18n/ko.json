@@ -256,7 +256,8 @@
     }
   },
   "plan": {
-    "noTrip": "아직 여행이 없어요."
+    "noTrip": "아직 여행이 없어요.",
+    "switchTrip": "여행"
   },
   "data": {
     "title": "내 데이터",
@@ -447,6 +448,56 @@
       "planB_one": "플랜 B를 {{count}}번 사용했고, 추천을 {{accepted}}번 선택했어요.",
       "planB_other": "플랜 B를 {{count}}번 사용했고, 추천을 {{accepted}}번 선택했어요.",
       "travelSaving": "{{day}}일차: 순서를 바꾸면 이동 시간을 약 {{minutes}}분 줄일 수 있어요."
+    }
+  },
+  "share": {
+    "open": "여행 공유",
+    "title": "여행 공유",
+    "qrAlt": "{{name}} 여행 QR 코드",
+    "scanHelp": "친구가 코드를 스캔하거나 링크를 열고, 미리보기를 확인한 뒤 가져오기를 누르면 돼요.",
+    "tooLong": "여행 정보가 많아 QR 코드로 만들 수 없어요. 링크를 보내거나 여행 파일을 내려받으세요.",
+    "copyLink": "링크 복사",
+    "copied": "링크를 복사했어요",
+    "copyFailed": "복사하지 못했어요. 링크를 직접 선택해 복사해 주세요.",
+    "sendLink": "링크 보내기…",
+    "downloadFile": "여행 파일 내려받기",
+    "included": "공유 항목: 여행 정보, 일행, 일정, 지출.",
+    "private": "공유하지 않음: 내 평점, 플랜 B 기록, 사진.",
+    "fileHelp": "여행 파일은 설정 → 가져오기로 열며, 받는 사람의 데이터를 대체해요.",
+    "receiveTitle": "공유받은 여행",
+    "contents": "일정 속 장소 {{stops}}곳 · 지출 {{expenses}}건",
+    "import": "여행 가져오기",
+    "alreadyHave": "이미 있는 여행이에요. 내 것을 바꿀까요, 둘 다 둘까요?",
+    "replace": "내 여행 바꾸기",
+    "keepBoth": "둘 다 두기",
+    "goHome": "홈으로",
+    "errors": {
+      "corrupt": "링크가 깨졌거나 일부만 있어요. 새 링크를 요청하세요.",
+      "newerVersion": "더 새로운 버전의 Plan Korea에서 만든 링크예요. 앱을 업데이트한 뒤 다시 시도하세요.",
+      "invalidData": "올바른 Plan Korea 여행 정보가 아니에요."
+    }
+  },
+  "visited": {
+    "open": "장소·방문 기록",
+    "title": "장소·방문 기록",
+    "filter": "날짜별 보기",
+    "allDays": "전체",
+    "day": "{{day}}일차",
+    "dayDate": "{{day}}일차 · {{date}}",
+    "empty": "이 날에는 아직 장소가 없어요.",
+    "stars_one": "별 {{count}}개",
+    "stars_other": "별 {{count}}개",
+    "status": {
+      "PLANNED": "예정",
+      "VISITED": "방문함",
+      "SKIPPED": "건너뜀",
+      "REPLACED": "대체됨"
+    },
+    "count": {
+      "PLANNED": "예정 {{count}}",
+      "VISITED": "방문 {{count}}",
+      "SKIPPED": "건너뜀 {{count}}",
+      "REPLACED": "대체 {{count}}"
     }
   }
 }

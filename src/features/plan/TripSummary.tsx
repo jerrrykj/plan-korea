@@ -1,4 +1,5 @@
-// Card describing the active trip on the Plan tab, with Edit and Delete (F1.1).
+// Card describing the active trip on the Plan tab, with Edit and Delete (F1.1),
+// and links to the visited checklist (F10.5) and sharing (F10.3).
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -62,6 +63,12 @@ export function TripSummary({ trip, onDelete }: TripSummaryProps) {
         />
       ) : (
         <div className="grid grid-cols-2 gap-2">
+          <Link to="/plan/visited" className={SECONDARY_BUTTON}>
+            {t('visited.open')}
+          </Link>
+          <Link to="/plan/share" className={SECONDARY_BUTTON}>
+            {t('share.open')}
+          </Link>
           <Link to="/plan/edit" className={SECONDARY_BUTTON}>
             {t('trip.edit')}
           </Link>

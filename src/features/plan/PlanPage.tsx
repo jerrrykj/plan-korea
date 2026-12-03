@@ -10,6 +10,7 @@ import { useActiveTrip, useTripStore } from '../../store/tripStore'
 import { ItineraryView } from './ItineraryView'
 import { TasteCard } from './TasteCard'
 import { TripSummary } from './TripSummary'
+import { TripSwitcher } from './TripSwitcher'
 
 // Charts (Recharts) are downloaded separately from the itinerary.
 const PlanInsights = lazy(() => import('../insights/PlanInsights'))
@@ -26,6 +27,7 @@ export default function PlanPage() {
       <div className="space-y-4 px-4">
         {trip ? (
           <>
+            <TripSwitcher />
             <TripSummary trip={trip} onDelete={() => deleteTrip(trip.id)} />
             <ItineraryView trip={trip} />
             <TasteCard trip={trip} />

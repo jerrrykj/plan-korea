@@ -44,7 +44,8 @@ To explore quickly, open the gear icon on Home → Settings → *Load sample tri
 | Group wallet (week 2) | Log expenses (equal or custom split, rounding remainder to the payer), balances per traveler, Settle up with the fewest transfers (greedy), budget bars with 80 %/100 % warnings, amounts also in the home currency |
 | Plan B (started early, week 2) | On a place detail or an itinerary stop: pick a reason (full, long queue, closed, not my taste, too expensive) → top 3 open alternatives nearby, ranked by cosine similarity, distance, budget and reason, each with a one-line explanation |
 | Insights (week 3) | Wallet: automatic insight sentences and spending charts by day (stacked by category), by category and per person; Plan: travel time per day (your order vs. best order) and Plan B use by reason with acceptance rate |
-| Quality | 39 test files / 274 tests; strict TypeScript; all algorithms are pure functions in `src/core/` |
+| Visited list + sharing (week 3) | "Places & visits": every place of the trip with status, date and rating, filter by day. Share a trip as a QR code or link (packed + lz-string compressed, checked with zod on import; ratings and Plan B history stay private), or as a file when too long; import as a new trip or replace; trip switcher when there are several trips |
+| Quality | 41 test files / 288 tests; strict TypeScript; all algorithms are pure functions in `src/core/` |
 
 Known gaps (planned): desktop sidebar layout, price range (min–max) slider, "typical wait" filter,
 "best match" sort, import in merge mode. Curated places are not yet verified on Naver Map.

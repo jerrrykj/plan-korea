@@ -25,6 +25,9 @@ interface TripState {
   saveExpense: (tripId: string, expense: Expense) => void
   deleteExpense: (tripId: string, expenseId: string) => void
   /** Replaces every trip at once (import, sample data). */
+  setActiveTrip: (id: string) => void
+  /** Adds (or replaces, same id) one trip, e.g. from a share link, and makes it active. */
+  importTrip: (trip: Trip) => void
   replaceAll: (data: BackupData) => void
   /** Deletes all trips (F10.4). */
   reset: () => void
@@ -93,6 +96,8 @@ export const useTripStore = create<TripState>()(
           if (!trip) return {}
           return { trips: { ...s.trips, [tripId]: { ...trip, expenses: (trip.expenses ?? []).filter((e) => e.id !== expenseId) } } }
         }),
+      setActiveTrip: (id) => set((s) => (s.trips[id] ? { activeTripId: id } : {})),
+      importTrip: (trip) => set((s) => ({ trips: { ...s.trips, [trip.id]: trip }, activeTripId: trip.id })),
       replaceAll: ({ trips, activeTripId }) => set({ trips, activeTripId }),
       reset: () => set({ trips: {}, activeTripId: null }),
     }),

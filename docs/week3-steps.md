@@ -8,8 +8,8 @@ Thứ tự theo độ ưu tiên trong proposal (mục 3): MUST trước, SHOULD 
       thống kê Plan B (theo lý do, tỉ lệ chấp nhận); câu nhận xét tự động (F9.5). Core: `src/core/insights.ts` + test.
 
 ## Bước 14 — Danh sách đã ghé + chia sẻ chuyến đi (M10, MUST)
-- [ ] F10.5: danh sách mọi địa điểm của chuyến với trạng thái, ngày, điểm đánh giá; lọc theo ngày.
-- [ ] F10.3: chia sẻ chuyến qua link (nén) hoặc mã QR; người nhận nhập vào máy mình.
+- [x] F10.5: danh sách mọi địa điểm của chuyến với trạng thái, ngày, điểm đánh giá; lọc theo ngày.
+- [x] F10.3: chia sẻ chuyến qua link (nén) hoặc mã QR; người nhận nhập vào máy mình.
 
 ## Bước 15 — Checklist chuẩn bị & hành lý (M7 F7.4, cả hai chế độ)
 - [ ] Danh sách việc cần làm / đồ cần mang theo nhóm; thêm, sửa, đánh dấu xong.
