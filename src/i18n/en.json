@@ -557,5 +557,50 @@
       "bookTransport": "Book train or bus tickets",
       "checkWeather": "Check the weather forecast"
     }
+  },
+  "phrases": {
+    "title": "Phrases",
+    "search": "Search in English or Korean",
+    "topics": "Topics",
+    "topic": {
+      "all": "All",
+      "basics": "Basics",
+      "restaurant": "Restaurant",
+      "cafe": "Cafe",
+      "transport": "Transport",
+      "shopping": "Shopping",
+      "hotel": "Hotel",
+      "emergency": "Emergency"
+    },
+    "listen": "Listen",
+    "show": "Show to staff",
+    "showTitle": "Korean text to show",
+    "close": "Close",
+    "noSpeech": "This browser cannot read Korean aloud. You can still show the text.",
+    "loadError": "Could not load the phrases. Check your connection and reload.",
+    "noMatch": "No phrase matches your search."
+  },
+  "taxi": {
+    "title": "Taxi card",
+    "help": "Show this to the taxi driver. It says: “Please take me to this address.”",
+    "noHotel": "Create a trip with your hotel to get a taxi card.",
+    "noAddress": "Add your hotel's address in Korean to the trip to get a taxi card."
+  },
+  "emergency": {
+    "title": "Emergency",
+    "tapToCall": "Tap a number to call. Emergency calls to 112 and 119 are free.",
+    "police": {
+      "name": "Police",
+      "help": "Crime, theft, lost items"
+    },
+    "fire": {
+      "name": "Fire and ambulance",
+      "help": "Fire, injury, sudden illness"
+    },
+    "travel": {
+      "name": "Korea travel hotline",
+      "help": "Tourist help and interpretation"
+    },
+    "whereStaying": "Where you are staying"
   }
 }

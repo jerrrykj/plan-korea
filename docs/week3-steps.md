@@ -15,8 +15,9 @@ Thứ tự theo độ ưu tiên trong proposal (mục 3): MUST trước, SHOULD 
 - [x] Danh sách việc cần làm / đồ cần mang theo nhóm; thêm, sửa, đánh dấu xong.
 
 ## Bước 16 — Bộ giao tiếp (M8, chỉ Visitor)
-- [ ] Phrasebook theo chủ đề + đọc to (Web Speech API ko-KR) + chế độ "đưa cho nhân viên xem".
-- [ ] Taxi card (tên + địa chỉ khách sạn tiếng Hàn, toàn màn hình). Emergency: 112, 119, 1330.
+- [x] Phrasebook theo chủ đề + đọc to (Web Speech API ko-KR) + chế độ "đưa cho nhân viên xem".
+- [x] Taxi card (tên + địa chỉ khách sạn tiếng Hàn, toàn màn hình). Emergency: 112, 119, 1330.
+      ⚠ Sinh viên nên đọc lại 92 câu trong `public/data/phrases.json` (tiếng Hàn + phiên âm) trước khi nộp.
 
 ## Bước 17 — Memories & Trend Board (M12, SHOULD)
 - [ ] Trend (chỉ lưu link), ảnh lưu IndexedDB (thu nhỏ 1080 px), đọc EXIF để gán ảnh vào địa điểm/ngày, album.

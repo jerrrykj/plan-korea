@@ -550,5 +550,50 @@
       "bookTransport": "기차·버스 표 예매",
       "checkWeather": "일기예보 확인"
     }
+  },
+  "phrases": {
+    "title": "여행 회화",
+    "search": "영어나 한국어로 검색",
+    "topics": "주제",
+    "topic": {
+      "all": "전체",
+      "basics": "기본",
+      "restaurant": "식당",
+      "cafe": "카페",
+      "transport": "교통",
+      "shopping": "쇼핑",
+      "hotel": "숙소",
+      "emergency": "긴급"
+    },
+    "listen": "듣기",
+    "show": "직원에게 보여주기",
+    "showTitle": "보여줄 한국어 문장",
+    "close": "닫기",
+    "noSpeech": "이 브라우저는 한국어 읽기를 지원하지 않아요. 문장은 보여줄 수 있어요.",
+    "loadError": "회화 문장을 불러오지 못했어요. 연결을 확인하고 새로고침하세요.",
+    "noMatch": "검색과 맞는 문장이 없어요."
+  },
+  "taxi": {
+    "title": "택시 카드",
+    "help": "택시 기사님께 보여주세요. “이 주소로 가 주세요.”라는 뜻이에요.",
+    "noHotel": "숙소가 있는 여행을 만들면 택시 카드를 쓸 수 있어요.",
+    "noAddress": "여행 정보에 숙소의 한국어 주소를 추가하면 택시 카드를 쓸 수 있어요."
+  },
+  "emergency": {
+    "title": "긴급 연락처",
+    "tapToCall": "번호를 누르면 전화가 걸려요. 112와 119 긴급 전화는 무료예요.",
+    "police": {
+      "name": "경찰",
+      "help": "범죄, 도난, 분실"
+    },
+    "fire": {
+      "name": "소방·구급",
+      "help": "화재, 부상, 응급 환자"
+    },
+    "travel": {
+      "name": "관광통역안내전화",
+      "help": "관광 안내와 통역"
+    },
+    "whereStaying": "묵고 있는 숙소"
   }
 }

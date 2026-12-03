@@ -2,6 +2,7 @@
 import { lazy, Suspense, type ReactNode } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { SETTINGS_PATH } from './config/navigation'
+import { FeatureGate } from './features/communication/FeatureGate'
 import AppLayout from './features/layout/AppLayout'
 import { useModeLanguage } from './features/layout/useModeLanguage'
 import HomePage from './features/home/HomePage'
@@ -15,6 +16,9 @@ import { useSettingsStore } from './store/settingsStore'
 const ExplorePage = lazy(() => import('./features/explore/ExplorePage'))
 const PlanPage = lazy(() => import('./features/plan/PlanPage'))
 const TripFormPage = lazy(() => import('./features/plan/TripFormPage'))
+const PhrasebookPage = lazy(() => import('./features/communication/PhrasebookPage'))
+const TaxiCardPage = lazy(() => import('./features/communication/TaxiCardPage'))
+const EmergencyPage = lazy(() => import('./features/communication/EmergencyPage'))
 const ChecklistPage = lazy(() => import('./features/checklist/ChecklistPage'))
 const VisitedPage = lazy(() => import('./features/plan/VisitedPage'))
 const ShareTripPage = lazy(() => import('./features/share/ShareTripPage'))
@@ -42,6 +46,9 @@ export default function App() {
         <Route path="share" element={lazyPage(<ReceiveSharePage />)} />
         <Route path="explore" element={lazyPage(<ExplorePage />)} />
         <Route path="wallet" element={<WalletPage />} />
+        <Route path="phrases" element={<FeatureGate feature="phrasebook">{lazyPage(<PhrasebookPage />)}</FeatureGate>} />
+        <Route path="taxi" element={<FeatureGate feature="taxiCard">{lazyPage(<TaxiCardPage />)}</FeatureGate>} />
+        <Route path="emergency" element={<FeatureGate feature="emergency">{lazyPage(<EmergencyPage />)}</FeatureGate>} />
         <Route path="memories" element={<MemoriesPage />} />
       </Route>
       <Route path={SETTINGS_PATH} element={<SettingsPage />} />

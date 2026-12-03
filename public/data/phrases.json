@@ -1,0 +1,646 @@
+[
+ {
+  "id": "basics-01",
+  "topic": "basics",
+  "ko": "안녕하세요.",
+  "romanization": "annyeonghaseyo.",
+  "en": "Hello."
+ },
+ {
+  "id": "basics-02",
+  "topic": "basics",
+  "ko": "감사합니다.",
+  "romanization": "gamsahamnida.",
+  "en": "Thank you."
+ },
+ {
+  "id": "basics-03",
+  "topic": "basics",
+  "ko": "죄송합니다.",
+  "romanization": "joesonghamnida.",
+  "en": "I'm sorry."
+ },
+ {
+  "id": "basics-04",
+  "topic": "basics",
+  "ko": "저기요!",
+  "romanization": "jeogiyo!",
+  "en": "Excuse me! (to call staff)"
+ },
+ {
+  "id": "basics-05",
+  "topic": "basics",
+  "ko": "네. / 아니요.",
+  "romanization": "ne. / aniyo.",
+  "en": "Yes. / No."
+ },
+ {
+  "id": "basics-06",
+  "topic": "basics",
+  "ko": "괜찮아요.",
+  "romanization": "gwaenchanayo.",
+  "en": "It's okay. / No, thank you."
+ },
+ {
+  "id": "basics-07",
+  "topic": "basics",
+  "ko": "한국어를 잘 못해요.",
+  "romanization": "hangugeoreul jal motaeyo.",
+  "en": "I don't speak Korean well."
+ },
+ {
+  "id": "basics-08",
+  "topic": "basics",
+  "ko": "영어 하실 수 있어요?",
+  "romanization": "yeongeo hasil su isseoyo?",
+  "en": "Do you speak English?"
+ },
+ {
+  "id": "basics-09",
+  "topic": "basics",
+  "ko": "천천히 말씀해 주세요.",
+  "romanization": "cheoncheonhi malsseumhae juseyo.",
+  "en": "Please speak slowly."
+ },
+ {
+  "id": "basics-10",
+  "topic": "basics",
+  "ko": "여기에 써 주시겠어요?",
+  "romanization": "yeogie sseo jusigesseoyo?",
+  "en": "Could you write it here?"
+ },
+ {
+  "id": "basics-11",
+  "topic": "basics",
+  "ko": "화장실이 어디예요?",
+  "romanization": "hwajangsiri eodiyeyo?",
+  "en": "Where is the restroom?"
+ },
+ {
+  "id": "basics-12",
+  "topic": "basics",
+  "ko": "사진 좀 찍어 주시겠어요?",
+  "romanization": "sajin jom jjigeo jusigesseoyo?",
+  "en": "Could you take a photo for us?"
+ },
+ {
+  "id": "restaurant-01",
+  "topic": "restaurant",
+  "ko": "세 명이에요. 자리 있어요?",
+  "romanization": "se myeongieyo. jari isseoyo?",
+  "en": "Is there a table for 3?"
+ },
+ {
+  "id": "restaurant-02",
+  "topic": "restaurant",
+  "ko": "얼마나 기다려야 해요?",
+  "romanization": "eolmana gidaryeoya haeyo?",
+  "en": "How long is the wait?"
+ },
+ {
+  "id": "restaurant-03",
+  "topic": "restaurant",
+  "ko": "메뉴판 주세요.",
+  "romanization": "menyupan juseyo.",
+  "en": "The menu, please."
+ },
+ {
+  "id": "restaurant-04",
+  "topic": "restaurant",
+  "ko": "영어 메뉴 있어요?",
+  "romanization": "yeongeo menyu isseoyo?",
+  "en": "Do you have an English menu?"
+ },
+ {
+  "id": "restaurant-05",
+  "topic": "restaurant",
+  "ko": "뭐가 제일 맛있어요?",
+  "romanization": "mwoga jeil masisseoyo?",
+  "en": "What do you recommend?"
+ },
+ {
+  "id": "restaurant-06",
+  "topic": "restaurant",
+  "ko": "이거 주세요.",
+  "romanization": "igeo juseyo.",
+  "en": "I'll have this, please."
+ },
+ {
+  "id": "restaurant-07",
+  "topic": "restaurant",
+  "ko": "이거 두 개 주세요.",
+  "romanization": "igeo du gae juseyo.",
+  "en": "Two of these, please."
+ },
+ {
+  "id": "restaurant-08",
+  "topic": "restaurant",
+  "ko": "안 맵게 해 주세요.",
+  "romanization": "an maepge hae juseyo.",
+  "en": "Not spicy, please."
+ },
+ {
+  "id": "restaurant-09",
+  "topic": "restaurant",
+  "ko": "고기 빼고 주세요.",
+  "romanization": "gogi ppaego juseyo.",
+  "en": "Without meat, please."
+ },
+ {
+  "id": "restaurant-10",
+  "topic": "restaurant",
+  "ko": "저는 채식주의자예요.",
+  "romanization": "jeoneun chaesikjuuijayeyo.",
+  "en": "I am vegetarian."
+ },
+ {
+  "id": "restaurant-11",
+  "topic": "restaurant",
+  "ko": "땅콩 알레르기가 있어요.",
+  "romanization": "ttangkong allereugiga isseoyo.",
+  "en": "I have a peanut allergy."
+ },
+ {
+  "id": "restaurant-12",
+  "topic": "restaurant",
+  "ko": "물 좀 주세요.",
+  "romanization": "mul jom juseyo.",
+  "en": "Some water, please."
+ },
+ {
+  "id": "restaurant-13",
+  "topic": "restaurant",
+  "ko": "반찬 더 주세요.",
+  "romanization": "banchan deo juseyo.",
+  "en": "More side dishes, please."
+ },
+ {
+  "id": "restaurant-14",
+  "topic": "restaurant",
+  "ko": "포장해 주세요.",
+  "romanization": "pojanghae juseyo.",
+  "en": "To go, please."
+ },
+ {
+  "id": "restaurant-15",
+  "topic": "restaurant",
+  "ko": "계산서 주세요.",
+  "romanization": "gyesanseo juseyo.",
+  "en": "The bill, please."
+ },
+ {
+  "id": "restaurant-16",
+  "topic": "restaurant",
+  "ko": "따로 계산할게요.",
+  "romanization": "ttaro gyesanhalgeyo.",
+  "en": "We'll pay separately."
+ },
+ {
+  "id": "restaurant-17",
+  "topic": "restaurant",
+  "ko": "잘 먹었습니다.",
+  "romanization": "jal meogeotseumnida.",
+  "en": "Thank you for the meal."
+ },
+ {
+  "id": "cafe-01",
+  "topic": "cafe",
+  "ko": "아이스 아메리카노 한 잔 주세요.",
+  "romanization": "aiseu amerikano han jan juseyo.",
+  "en": "One iced americano, please."
+ },
+ {
+  "id": "cafe-02",
+  "topic": "cafe",
+  "ko": "따뜻한 라떼 주세요.",
+  "romanization": "ttatteuthan latte juseyo.",
+  "en": "A hot latte, please."
+ },
+ {
+  "id": "cafe-03",
+  "topic": "cafe",
+  "ko": "디카페인 있어요?",
+  "romanization": "dikapein isseoyo?",
+  "en": "Do you have decaf?"
+ },
+ {
+  "id": "cafe-04",
+  "topic": "cafe",
+  "ko": "우유 대신 두유로 해 주세요.",
+  "romanization": "uyu daesin duyuro hae juseyo.",
+  "en": "Soy milk instead of milk, please."
+ },
+ {
+  "id": "cafe-05",
+  "topic": "cafe",
+  "ko": "덜 달게 해 주세요.",
+  "romanization": "deol dalge hae juseyo.",
+  "en": "Less sweet, please."
+ },
+ {
+  "id": "cafe-06",
+  "topic": "cafe",
+  "ko": "큰 사이즈로 주세요.",
+  "romanization": "keun saijeuro juseyo.",
+  "en": "A large size, please."
+ },
+ {
+  "id": "cafe-07",
+  "topic": "cafe",
+  "ko": "여기서 먹을게요.",
+  "romanization": "yeogiseo meogeulgeyo.",
+  "en": "For here."
+ },
+ {
+  "id": "cafe-08",
+  "topic": "cafe",
+  "ko": "가져갈게요.",
+  "romanization": "gajyeogalgeyo.",
+  "en": "To go."
+ },
+ {
+  "id": "cafe-09",
+  "topic": "cafe",
+  "ko": "와이파이 비밀번호가 뭐예요?",
+  "romanization": "waipai bimilbeonhoga mwoyeyo?",
+  "en": "What is the Wi-Fi password?"
+ },
+ {
+  "id": "cafe-10",
+  "topic": "cafe",
+  "ko": "콘센트 있어요?",
+  "romanization": "konsenteu isseoyo?",
+  "en": "Is there a power outlet?"
+ },
+ {
+  "id": "transport-01",
+  "topic": "transport",
+  "ko": "이 주소로 가 주세요.",
+  "romanization": "i jusoro ga juseyo.",
+  "en": "Please take me to this address."
+ },
+ {
+  "id": "transport-02",
+  "topic": "transport",
+  "ko": "여기서 세워 주세요.",
+  "romanization": "yeogiseo sewo juseyo.",
+  "en": "Please stop here."
+ },
+ {
+  "id": "transport-03",
+  "topic": "transport",
+  "ko": "얼마나 걸려요?",
+  "romanization": "eolmana geollyeoyo?",
+  "en": "How long does it take?"
+ },
+ {
+  "id": "transport-04",
+  "topic": "transport",
+  "ko": "카드로 낼게요.",
+  "romanization": "kadeuro naelgeyo.",
+  "en": "I'll pay by card."
+ },
+ {
+  "id": "transport-05",
+  "topic": "transport",
+  "ko": "트렁크 좀 열어 주세요.",
+  "romanization": "teureongkeu jom yeoreo juseyo.",
+  "en": "Please open the trunk."
+ },
+ {
+  "id": "transport-06",
+  "topic": "transport",
+  "ko": "지하철역이 어디예요?",
+  "romanization": "jihacheollyeogi eodiyeyo?",
+  "en": "Where is the subway station?"
+ },
+ {
+  "id": "transport-07",
+  "topic": "transport",
+  "ko": "이 버스 명동에 가요?",
+  "romanization": "i beoseu myeongdonge gayo?",
+  "en": "Does this bus go to Myeongdong?"
+ },
+ {
+  "id": "transport-08",
+  "topic": "transport",
+  "ko": "어디서 갈아타야 해요?",
+  "romanization": "eodiseo garataya haeyo?",
+  "en": "Where do I transfer?"
+ },
+ {
+  "id": "transport-09",
+  "topic": "transport",
+  "ko": "몇 번 출구로 나가야 해요?",
+  "romanization": "myeot beon chulguro nagaya haeyo?",
+  "en": "Which exit should I take?"
+ },
+ {
+  "id": "transport-10",
+  "topic": "transport",
+  "ko": "교통카드 충전해 주세요.",
+  "romanization": "gyotongkadeu chungjeonhae juseyo.",
+  "en": "Please top up my transit card."
+ },
+ {
+  "id": "transport-11",
+  "topic": "transport",
+  "ko": "다음 역이 어디예요?",
+  "romanization": "daeum yeogi eodiyeyo?",
+  "en": "What is the next station?"
+ },
+ {
+  "id": "transport-12",
+  "topic": "transport",
+  "ko": "공항 가는 버스 어디서 타요?",
+  "romanization": "gonghang ganeun beoseu eodiseo tayo?",
+  "en": "Where do I get the bus to the airport?"
+ },
+ {
+  "id": "transport-13",
+  "topic": "transport",
+  "ko": "걸어서 갈 수 있어요?",
+  "romanization": "georeoseo gal su isseoyo?",
+  "en": "Can I walk there?"
+ },
+ {
+  "id": "transport-14",
+  "topic": "transport",
+  "ko": "길을 잃었어요.",
+  "romanization": "gireul ireosseoyo.",
+  "en": "I am lost."
+ },
+ {
+  "id": "shopping-01",
+  "topic": "shopping",
+  "ko": "이거 얼마예요?",
+  "romanization": "igeo eolmayeyo?",
+  "en": "How much is this?"
+ },
+ {
+  "id": "shopping-02",
+  "topic": "shopping",
+  "ko": "입어 봐도 돼요?",
+  "romanization": "ibeo bwado dwaeyo?",
+  "en": "Can I try it on?"
+ },
+ {
+  "id": "shopping-03",
+  "topic": "shopping",
+  "ko": "다른 사이즈 있어요?",
+  "romanization": "dareun saijeu isseoyo?",
+  "en": "Do you have another size?"
+ },
+ {
+  "id": "shopping-04",
+  "topic": "shopping",
+  "ko": "다른 색 있어요?",
+  "romanization": "dareun saek isseoyo?",
+  "en": "Do you have another color?"
+ },
+ {
+  "id": "shopping-05",
+  "topic": "shopping",
+  "ko": "그냥 구경하는 거예요.",
+  "romanization": "geunyang gugyeonghaneun geoyeyo.",
+  "en": "I'm just looking."
+ },
+ {
+  "id": "shopping-06",
+  "topic": "shopping",
+  "ko": "좀 깎아 주세요.",
+  "romanization": "jom kkakka juseyo.",
+  "en": "Could you give me a discount?"
+ },
+ {
+  "id": "shopping-07",
+  "topic": "shopping",
+  "ko": "카드 돼요?",
+  "romanization": "kadeu dwaeyo?",
+  "en": "Do you take cards?"
+ },
+ {
+  "id": "shopping-08",
+  "topic": "shopping",
+  "ko": "면세 돼요?",
+  "romanization": "myeonse dwaeyo?",
+  "en": "Is this tax-free?"
+ },
+ {
+  "id": "shopping-09",
+  "topic": "shopping",
+  "ko": "택스 리펀드 서류 주세요.",
+  "romanization": "taekseu ripeondeu seoryu juseyo.",
+  "en": "The tax refund form, please."
+ },
+ {
+  "id": "shopping-10",
+  "topic": "shopping",
+  "ko": "봉투 주세요.",
+  "romanization": "bongtu juseyo.",
+  "en": "A bag, please."
+ },
+ {
+  "id": "shopping-11",
+  "topic": "shopping",
+  "ko": "영수증 주세요.",
+  "romanization": "yeongsujeung juseyo.",
+  "en": "A receipt, please."
+ },
+ {
+  "id": "shopping-12",
+  "topic": "shopping",
+  "ko": "교환할 수 있어요?",
+  "romanization": "gyohwanhal su isseoyo?",
+  "en": "Can I exchange this?"
+ },
+ {
+  "id": "shopping-13",
+  "topic": "shopping",
+  "ko": "환불할 수 있어요?",
+  "romanization": "hwanbulhal su isseoyo?",
+  "en": "Can I get a refund?"
+ },
+ {
+  "id": "shopping-14",
+  "topic": "shopping",
+  "ko": "선물 포장해 주세요.",
+  "romanization": "seonmul pojanghae juseyo.",
+  "en": "Please gift-wrap it."
+ },
+ {
+  "id": "hotel-01",
+  "topic": "hotel",
+  "ko": "체크인할게요.",
+  "romanization": "chekeuinhalgeyo.",
+  "en": "I'd like to check in."
+ },
+ {
+  "id": "hotel-02",
+  "topic": "hotel",
+  "ko": "예약했어요. 이름은 ...이에요.",
+  "romanization": "yeyakaesseoyo. ireumeun ...ieyo.",
+  "en": "I have a reservation. The name is ..."
+ },
+ {
+  "id": "hotel-03",
+  "topic": "hotel",
+  "ko": "체크아웃은 몇 시예요?",
+  "romanization": "chekeuauseun myeot siyeyo?",
+  "en": "What time is check-out?"
+ },
+ {
+  "id": "hotel-04",
+  "topic": "hotel",
+  "ko": "짐 좀 맡아 주실 수 있어요?",
+  "romanization": "jim jom mata jusil su isseoyo?",
+  "en": "Can you keep our luggage?"
+ },
+ {
+  "id": "hotel-05",
+  "topic": "hotel",
+  "ko": "방에 수건이 없어요.",
+  "romanization": "bange sugeoni eopseoyo.",
+  "en": "There are no towels in the room."
+ },
+ {
+  "id": "hotel-06",
+  "topic": "hotel",
+  "ko": "에어컨이 안 돼요.",
+  "romanization": "eeokeoni an dwaeyo.",
+  "en": "The air conditioner doesn't work."
+ },
+ {
+  "id": "hotel-07",
+  "topic": "hotel",
+  "ko": "난방이 안 돼요.",
+  "romanization": "nanbangi an dwaeyo.",
+  "en": "The heating doesn't work."
+ },
+ {
+  "id": "hotel-08",
+  "topic": "hotel",
+  "ko": "뜨거운 물이 안 나와요.",
+  "romanization": "tteugeoun muri an nawayo.",
+  "en": "There is no hot water."
+ },
+ {
+  "id": "hotel-09",
+  "topic": "hotel",
+  "ko": "방 키를 잃어버렸어요.",
+  "romanization": "bang kireul ireobeoryeosseoyo.",
+  "en": "I lost my room key."
+ },
+ {
+  "id": "hotel-10",
+  "topic": "hotel",
+  "ko": "택시 좀 불러 주세요.",
+  "romanization": "taeksi jom bulleo juseyo.",
+  "en": "Please call a taxi."
+ },
+ {
+  "id": "hotel-11",
+  "topic": "hotel",
+  "ko": "근처에 편의점 있어요?",
+  "romanization": "geuncheoe pyeonuijeom isseoyo?",
+  "en": "Is there a convenience store nearby?"
+ },
+ {
+  "id": "hotel-12",
+  "topic": "hotel",
+  "ko": "체크아웃할게요.",
+  "romanization": "chekeuauthalgeyo.",
+  "en": "I'd like to check out."
+ },
+ {
+  "id": "emergency-01",
+  "topic": "emergency",
+  "ko": "도와주세요!",
+  "romanization": "dowajuseyo!",
+  "en": "Help!"
+ },
+ {
+  "id": "emergency-02",
+  "topic": "emergency",
+  "ko": "경찰을 불러 주세요.",
+  "romanization": "gyeongchareul bulleo juseyo.",
+  "en": "Please call the police."
+ },
+ {
+  "id": "emergency-03",
+  "topic": "emergency",
+  "ko": "구급차를 불러 주세요.",
+  "romanization": "gugeupchareul bulleo juseyo.",
+  "en": "Please call an ambulance."
+ },
+ {
+  "id": "emergency-04",
+  "topic": "emergency",
+  "ko": "병원에 데려가 주세요.",
+  "romanization": "byeongwone deryeoga juseyo.",
+  "en": "Please take me to a hospital."
+ },
+ {
+  "id": "emergency-05",
+  "topic": "emergency",
+  "ko": "약국이 어디예요?",
+  "romanization": "yakgugi eodiyeyo?",
+  "en": "Where is a pharmacy?"
+ },
+ {
+  "id": "emergency-06",
+  "topic": "emergency",
+  "ko": "여기가 아파요.",
+  "romanization": "yeogiga apayo.",
+  "en": "It hurts here."
+ },
+ {
+  "id": "emergency-07",
+  "topic": "emergency",
+  "ko": "열이 나요.",
+  "romanization": "yeori nayo.",
+  "en": "I have a fever."
+ },
+ {
+  "id": "emergency-08",
+  "topic": "emergency",
+  "ko": "배가 아파요.",
+  "romanization": "baega apayo.",
+  "en": "I have a stomachache."
+ },
+ {
+  "id": "emergency-09",
+  "topic": "emergency",
+  "ko": "지갑을 잃어버렸어요.",
+  "romanization": "jigabeul ireobeoryeosseoyo.",
+  "en": "I lost my wallet."
+ },
+ {
+  "id": "emergency-10",
+  "topic": "emergency",
+  "ko": "휴대폰을 잃어버렸어요.",
+  "romanization": "hyudaeponeul ireobeoryeosseoyo.",
+  "en": "I lost my phone."
+ },
+ {
+  "id": "emergency-11",
+  "topic": "emergency",
+  "ko": "여권을 잃어버렸어요.",
+  "romanization": "yeogwoneul ireobeoryeosseoyo.",
+  "en": "I lost my passport."
+ },
+ {
+  "id": "emergency-12",
+  "topic": "emergency",
+  "ko": "대사관에 연락해 주세요.",
+  "romanization": "daesagwane yeollakae juseyo.",
+  "en": "Please contact my embassy."
+ },
+ {
+  "id": "emergency-13",
+  "topic": "emergency",
+  "ko": "영어 하는 사람 있어요?",
+  "romanization": "yeongeo haneun saram isseoyo?",
+  "en": "Is there someone who speaks English?"
+ }
+]
