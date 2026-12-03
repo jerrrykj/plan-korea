@@ -1,0 +1,202 @@
+// Plan B recommender (proposal M3: F3.1–F3.5, edge cases 8.1 "Plan B"). Pure, no React.
+// 1. Hard constraints remove places that cannot replace the original right now.
+// 2. The rest are ranked by a weighted score; the top N are returned with the facts the UI
+//    needs to explain each choice ("91% similar · 5 min walk · cheaper · open until 22:00").
+import type { Place } from '../data/placeSchema'
+import type { Category } from '../data/vocabulary'
+import { cosineSimilarity, featureVector, priceLevelOf } from './features'
+import { haversineMeters, walkingMinutes, type LatLng } from './geo'
+import { minutesUntilClose } from './hours'
+import { tasteScore, type TasteWeights } from './taste'
+
+export const PLAN_B_REASONS = ['FULL', 'LONG_QUEUE', 'CLOSED', 'NOT_MY_TASTE', 'TOO_EXPENSIVE'] as const
+export type PlanBReason = (typeof PLAN_B_REASONS)[number]
+
+export interface PlanBWeights {
+  similarity: number
+  taste: number
+  distance: number
+  overBudget: number
+  reason: number
+}
+
+/** F3.4 default weights. */
+export const DEFAULT_WEIGHTS: PlanBWeights = { similarity: 0.45, taste: 0.2, distance: 0.2, overBudget: 0.1, reason: 0.05 }
+
+export const DEFAULT_RADIUS_M = 800
+export const WIDE_RADIUS_M = 1500
+export const MIN_OPEN_MINUTES = 45
+export const DEFAULT_LIMIT = 3
+
+/** F3.2: which categories can replace which (food <-> food, cafe <-> cafe or dessert, sight <-> sight). */
+const CATEGORY_GROUP: Readonly<Record<Category, string>> = {
+  restaurant: 'food',
+  bar: 'food',
+  cafe: 'cafe',
+  dessert: 'cafe',
+  sight: 'sight',
+  activity: 'sight',
+  shopping: 'shopping',
+}
+
+export function compatibleCategory(a: Category, b: Category): boolean {
+  return CATEGORY_GROUP[a] === CATEGORY_GROUP[b]
+}
+
+export interface PlanBContext {
+  /** Where the user is now; usually the original place. */
+  origin: LatLng
+  weekday: number // 0 = Sunday, Korea time
+  minutes: number // minutes since midnight, Korea time
+  /** Max price per person in KRW, null = no budget. */
+  budgetPerPerson: number | null
+  taste: TasteWeights
+  /** Dismissed, replaced or unavailable places: never suggested again (8.1). */
+  excludeIds: readonly string[]
+}
+
+export interface PlanBOptions {
+  weights: PlanBWeights
+  limit: number
+}
+
+export type PriceCompare = 'cheaper' | 'same' | 'pricier'
+
+export interface PlanBCandidate {
+  place: Place
+  score: number
+  similarity: number // 0..1
+  distanceM: number
+  walkMinutes: number
+  /** Closing time as minutes since midnight (may be past 24:00 for late-night places). */
+  closesAt: number
+  price: PriceCompare | null // null when either price is unknown
+  /** KRW per person above the budget, null when within budget or unknown. */
+  overBudgetBy: number | null
+}
+
+export interface PlanBResult {
+  status: 'ok' | 'none'
+  candidates: PlanBCandidate[]
+  radiusM: number
+  /** True when fewer than 3 places fitted in 800 m and the search widened to 1,500 m. */
+  widened: boolean
+}
+
+const DAY = 24 * 60
+
+/** Arrival weekday and minutes, rolling over to the next day after midnight. */
+function arrivalTime(ctx: PlanBContext, walk: number) {
+  const total = ctx.minutes + walk
+  return total >= DAY ? { weekday: (ctx.weekday + 1) % 7, minutes: total - DAY } : { weekday: ctx.weekday, minutes: total }
+}
+
+function comparePrice(candidate: Place, original: Place): PriceCompare | null {
+  const a = priceLevelOf(candidate)
+  const b = priceLevelOf(original)
+  if (a === null || b === null) return null
+  return a < b ? 'cheaper' : a > b ? 'pricier' : 'same'
+}
+
+/** Is the place usually busy in the hour we would arrive? null = unknown. */
+function busyAt(place: Place, minutes: number): boolean | null {
+  if (place.tags.includes('long-queue')) return true
+  if (place.busyHours === undefined) return null
+  return place.busyHours.includes(Math.floor(minutes / 60) % 24)
+}
+
+/** F3.4 reason bonus in [-1, 1]. */
+function reasonBonus(reason: PlanBReason, c: Place, original: Place, similarity: number, arrival: number): number {
+  switch (reason) {
+    case 'TOO_EXPENSIVE': {
+      const price = comparePrice(c, original)
+      return price === 'cheaper' ? 1 : price === 'pricier' ? -1 : 0
+    }
+    case 'LONG_QUEUE':
+    case 'FULL': {
+      const busy = busyAt(c, arrival)
+      return busy === null ? 0 : busy ? -1 : 1
+    }
+    case 'NOT_MY_TASTE':
+      return 1 - 2 * similarity // lean towards a different style
+    case 'CLOSED':
+      return 0
+  }
+}
+
+/** Places that pass every hard constraint within `radiusM`, scored but not yet sorted. */
+function scoreCandidates(
+  original: Place,
+  places: readonly Place[],
+  reason: PlanBReason,
+  ctx: PlanBContext,
+  weights: PlanBWeights,
+  radiusM: number,
+): PlanBCandidate[] {
+  const originalVector = featureVector(original)
+  const result: PlanBCandidate[] = []
+
+  for (const place of places) {
+    if (place.id === original.id || ctx.excludeIds.includes(place.id)) continue
+    if (!compatibleCategory(place.category, original.category)) continue
+    const distanceM = haversineMeters(ctx.origin, place)
+    if (distanceM > radiusM) continue
+    const walk = walkingMinutes(distanceM)
+    const arrival = arrivalTime(ctx, walk)
+    // Unknown hours -> null -> excluded by default (8.1 "Hours unknown").
+    const left = minutesUntilClose(place.hours, arrival.weekday, arrival.minutes)
+    if (left === null || left < MIN_OPEN_MINUTES) continue
+
+    const similarity = cosineSimilarity(featureVector(place), originalVector)
+    const minPrice = place.pricePerPerson?.min
+    const overBudgetBy =
+      ctx.budgetPerPerson !== null && minPrice !== undefined && minPrice > ctx.budgetPerPerson
+        ? minPrice - ctx.budgetPerPerson
+        : null
+    const score =
+      weights.similarity * similarity +
+      weights.taste * tasteScore(place, ctx.taste) -
+      weights.distance * (distanceM / radiusM) -
+      weights.overBudget * (overBudgetBy === null ? 0 : 1) +
+      weights.reason * reasonBonus(reason, place, original, similarity, arrival.minutes)
+
+    result.push({
+      place,
+      score,
+      similarity,
+      distanceM,
+      walkMinutes: walk,
+      closesAt: ctx.minutes + walk + left,
+      price: comparePrice(place, original),
+      overBudgetBy,
+    })
+  }
+  return result
+}
+
+/**
+ * Top Plan B alternatives for `original`. Searches 800 m first and widens to 1,500 m when fewer than
+ * 3 places qualify; still none -> status "none" so the UI can offer to relax filters.
+ * Over-budget places are not removed, only ranked lower and labeled (8.1 "All candidates over budget").
+ */
+export function recommendPlanB(
+  original: Place,
+  places: readonly Place[],
+  reason: PlanBReason,
+  ctx: PlanBContext,
+  options: Partial<PlanBOptions> = {},
+): PlanBResult {
+  const weights = options.weights ?? DEFAULT_WEIGHTS
+  const limit = options.limit ?? DEFAULT_LIMIT
+
+  let radiusM = DEFAULT_RADIUS_M
+  let found = scoreCandidates(original, places, reason, ctx, weights, radiusM)
+  const widened = found.length < DEFAULT_LIMIT
+  if (widened) {
+    radiusM = WIDE_RADIUS_M
+    found = scoreCandidates(original, places, reason, ctx, weights, radiusM)
+  }
+
+  const candidates = found.sort((a, b) => b.score - a.score || a.distanceM - b.distanceM).slice(0, limit)
+  return { status: candidates.length > 0 ? 'ok' : 'none', candidates, radiusM, widened }
+}

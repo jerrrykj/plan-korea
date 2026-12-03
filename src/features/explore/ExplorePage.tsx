@@ -1,6 +1,149 @@
-// Explore tab. Placeholder until its features are built (proposal 6.1).
-import { TabPlaceholder } from '../../components/TabPlaceholder'
+// Explore tab (proposal M2, 6.2): Restaurant Finder controls on top, map in the middle,
+// results sheet at the bottom. All filtering and sorting happens in src/core/filters.ts.
+import { useEffect, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { BottomSheet } from '../../components/BottomSheet'
+import { MapView } from '../../components/MapView'
+import { DEFAULT_ORIGIN } from '../../config/map'
+import { haversineMeters } from '../../core/geo'
+import { activeFilterCount, DEFAULT_FILTERS, findPlaces, type FinderFilters } from '../../core/filters'
+import { usePlacesStore } from '../../store/placesStore'
+import { AddToPlanButton } from './AddToPlanButton'
+import { FilterChips } from './FilterChips'
+import { FinderBar } from './FinderBar'
+import { PlaceDetail } from './PlaceDetail'
+import { PlaceList } from './PlaceList'
+import { PlanBPanel } from '../planB/PlanBPanel'
+import { ResultNotes } from './ResultNotes'
+import { SheetHeader } from './SheetHeader'
+import { useDeviceLocation } from './useDeviceLocation'
+import { usePlanB } from '../planB/usePlanB'
+import { useTasteProfile } from '../planB/useTasteProfile'
+import { useActiveTrip } from '../../store/tripStore'
+import { useSeoulClock } from './useSeoulClock'
+
+const COLLAPSED_SHEET_PX = 128 // matches BottomSheet h-32
+const EXPANDED_SHEET_RATIO = 0.62 // matches BottomSheet h-[62%]
 
 export default function ExplorePage() {
-  return <TabPlaceholder tab="explore" />
+  const { t } = useTranslation()
+  const { places, status, load } = usePlacesStore()
+  const { location, status: locationStatus, request: requestLocation } = useDeviceLocation()
+  const clock = useSeoulClock()
+  const [filters, setFilters] = useState<FinderFilters>(DEFAULT_FILTERS)
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [expanded, setExpanded] = useState(false)
+
+  useEffect(() => {
+    void load()
+  }, [load])
+
+  const origin = location ?? DEFAULT_ORIGIN
+  const result = useMemo(
+    () => findPlaces(places, filters, { origin, weekday: clock.weekday, minutes: clock.minutes }),
+    [places, filters, origin, clock.weekday, clock.minutes],
+  )
+  // Look in all places, not only filtered ones: a Plan B suggestion may be outside the current filters.
+  const selectedPlace = places.find((p) => p.id === selectedId)
+  const selected = selectedPlace && { place: selectedPlace, distanceM: haversineMeters(origin, selectedPlace) }
+  const taste = useTasteProfile(useActiveTrip(), places)
+  const planB = usePlanB({
+    place: selectedPlace,
+    places,
+    weekday: clock.weekday,
+    minutes: clock.minutes,
+    budgetPerPerson: filters.maxPricePerPerson,
+    taste,
+  })
+  const shownPlaces = useMemo(() => {
+    // While Plan B suggestions are shown, the map shows only the original and its alternatives.
+    if (selectedPlace && planB.result?.status === 'ok') {
+      return [selectedPlace, ...planB.result.candidates.map((c) => c.place)]
+    }
+    const list = result.items.map((i) => i.place)
+    return selectedPlace && !list.includes(selectedPlace) ? [...list, selectedPlace] : list
+  },[result, selectedPlace, planB.result])
+
+  const update = (patch: Partial<FinderFilters>) => setFilters((f) => ({ ...f, ...patch }))
+  const select = (id: string) => {
+    setSelectedId(id)
+    setExpanded(true)
+  }
+
+  return (
+    // Fills the screen above the bottom navigation bar (3.5rem + 1px border + safe area).
+    <div className="fixed inset-x-0 top-0 bottom-[calc(3.5rem+1px+env(safe-area-inset-bottom))] mx-auto flex max-w-md flex-col bg-slate-100">
+      <div className="z-[1001] space-y-2 border-b border-slate-200 bg-white px-4 pb-2 pt-3 shadow-sm">
+        <FinderBar
+          partySize={filters.partySize}
+          maxPrice={filters.maxPricePerPerson}
+          onPartySize={(partySize) => update({ partySize })}
+          onMaxPrice={(maxPricePerPerson) => update({ maxPricePerPerson })}
+        />
+        <FilterChips filters={filters} onChange={update} />
+      </div>
+
+      <div className="relative min-h-0 flex-1 overflow-hidden">
+        {status === 'ready' && places.length > 0 && (
+          <MapView
+            places={shownPlaces}
+            allPlaces={places}
+            selectedId={selected ? selectedId : null}
+            onSelect={select}
+            userLocation={location}
+            bottomInsetPx={COLLAPSED_SHEET_PX}
+            selectedInsetRatio={EXPANDED_SHEET_RATIO}
+            label={t('explore.mapLabel')}
+          />
+        )}
+
+        <BottomSheet
+          expanded={expanded}
+          onToggle={() => setExpanded((e) => !e)}
+          toggleLabel={expanded ? t('explore.hideList') : t('explore.showList')}
+          header={
+            selected ? null : (
+              <SheetHeader
+                status={status}
+                shown={result.items.length}
+                total={places.length}
+                sortBy={filters.sortBy}
+                onSortBy={(sortBy) => update({ sortBy })}
+                usingLocation={location !== null}
+                locationStatus={locationStatus}
+                onRequestLocation={requestLocation}
+                onRetry={() => void load()}
+              />
+            )
+          }
+        >
+          {selected ? (
+            <PlaceDetail
+              place={selected.place}
+              distanceM={selected.distanceM}
+              onBack={() => setSelectedId(null)}
+              actions={
+                <>
+                  <AddToPlanButton place={selected.place} />
+                  <PlanBPanel planB={planB} onSelect={select} onShowAll={() => setSelectedId(null)} />
+                </>
+              }
+            />
+          ) : (
+            status === 'ready' && (
+              <div className="space-y-2">
+                <ResultNotes
+                  result={result}
+                  partySize={filters.partySize}
+                  canClear={activeFilterCount(filters) > 0}
+                  onClear={() => setFilters({ ...DEFAULT_FILTERS, partySize: filters.partySize })}
+                />
+                <PlaceList items={result.items} partySize={filters.partySize} onSelect={select} />
+              </div>
+            )
+          )}
+        </BottomSheet>
+      </div>
+    </div>
+  )
 }

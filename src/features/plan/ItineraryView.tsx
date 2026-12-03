@@ -1,0 +1,164 @@
+// Itinerary on the Plan tab (proposal 6.2, M4): Auto-plan, day tabs, the day's route map,
+// and a timeline of stops from the hotel and back. All planning logic lives in src/core.
+import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { MapView } from '../../components/MapView'
+import { minutesToTime, isClosedAllDay } from '../../core/hours'
+import { planBExclusions, removeStop, replaceStop, setStopStatus, toggleLock } from '../../core/itinerary'
+import { autoPlan, type AutoPlanResult } from '../../core/optimizer'
+import type { PlanBCandidate, PlanBReason } from '../../core/recommender'
+import type { Stars } from '../../core/taste'
+import { DAY_START_MINUTES } from '../../core/schedule'
+import { tripLength, tripPhase } from '../../core/tripProgress'
+import type { ItineraryStop, StopStatus, Trip } from '../../data/tripSchema'
+import { usePlacesStore } from '../../store/placesStore'
+import { newId, useTripStore } from '../../store/tripStore'
+import { useSeoulClock } from '../explore/useSeoulClock'
+import { useSeoulToday } from '../home/useSeoulToday'
+import { planBExplanation } from '../planB/planBText'
+import { useTasteProfile } from '../planB/useTasteProfile'
+import { AutoPlanBar } from './AutoPlanBar'
+import { DayTabs } from './DayTabs'
+import { StopCard, type StopAction } from './StopCard'
+import { useDayPlan } from './useDayPlan'
+
+const STATUS_FOR: Partial<Record<StopAction, StopStatus>> = { checkIn: 'VISITED', skip: 'SKIPPED' }
+
+export function ItineraryView({ trip }: { trip: Trip }) {
+  const { t, i18n } = useTranslation()
+  const { places, load } = usePlacesStore()
+  const { setStops, addPlanBEvent, ratePlace } = useTripStore()
+  const today = useSeoulToday()
+  const clock = useSeoulClock()
+  const totalDays = tripLength(trip.startDate, trip.endDate)
+  const phase = tripPhase(trip, today)
+  const todayDay = phase.phase === 'during' ? phase.day : null
+  const [selected, setSelected] = useState(todayDay ?? 1)
+  const [result, setResult] = useState<AutoPlanResult | null>(null)
+  const day = Math.min(selected, totalDays)
+  const plan = useDayPlan(trip, places, day)
+  const stops = trip.stops ?? []
+  const taste = useTasteProfile(trip, places)
+  const ratingOf = new Map((trip.ratings ?? []).map((r) => [r.placeId, r]))
+
+  useEffect(() => {
+    void load()
+  }, [load])
+
+  const runAutoPlan = () => {
+    if (!trip.hotel) return
+    // During the trip only today and later days change; after the trip nothing does.
+    const fromDay = phase.phase === 'during' ? phase.day : phase.phase === 'before' ? 1 : totalDays + 1
+    const r = autoPlan({
+      stops, places, hotel: trip.hotel, startDate: trip.startDate, totalDays, fromDay,
+      taste, budgetPerPerson: null, newId,
+    })
+    setStops(trip.id, r.stops)
+    setResult(r)
+  }
+
+  const act = (stop: ItineraryStop, action: StopAction) => {
+    const status = STATUS_FOR[action]
+    if (status) setStops(trip.id, setStopStatus(stops, stop.id, status))
+    if (action === 'lock') setStops(trip.id, toggleLock(stops, stop.id))
+    if (action === 'remove') setStops(trip.id, removeStop(stops, stop.id))
+  }
+
+  const replace = (stop: ItineraryStop, chosen: PlanBCandidate, reason: PlanBReason, shown: PlanBCandidate[]) => {
+    const { stops: next } = replaceStop(stops, stop.id, chosen.place.id, newId)
+    setStops(trip.id, next)
+    addPlanBEvent(trip.id, {
+      id: newId(),
+      stopId: stop.id,
+      originalPlaceId: stop.placeId,
+      reason,
+      candidates: shown.map((c) => ({ placeId: c.place.id, score: c.score, explanation: planBExplanation(c, t, i18n.language) })),
+      chosenPlaceId: chosen.place.id,
+      createdAt: new Date().toISOString(),
+    })
+  }
+
+  const rate = (placeId: string, stars: Stars) =>
+    ratePlace(trip.id, { id: ratingOf.get(placeId)?.id ?? newId(), placeId, stars, createdAt: new Date().toISOString() })
+
+  const excludeIds = planBExclusions(stops, day)
+  const hotel = trip.hotel
+  const dayPlaces = plan.active.map((i) => i.place)
+  const route = hotel ? [hotel, ...dayPlaces, hotel] : dayPlaces
+
+  return (
+    <section className="space-y-3">
+      <h2 className="text-lg font-bold text-slate-900">{t('itinerary.title')}</h2>
+      <AutoPlanBar hasHotel={hotel !== undefined} hasStops={stops.length > 0} result={result} onRun={runAutoPlan} />
+      <DayTabs startDate={trip.startDate} totalDays={totalDays} selected={day} today={todayDay} onSelect={setSelected} />
+
+      {(dayPlaces.length > 0 || hotel) && (
+        <div className="isolate h-48 overflow-hidden rounded-2xl border border-slate-200">
+          <MapView
+            key={`${day}-${dayPlaces.length}`}
+            places={dayPlaces}
+            selectedId={null}
+            onSelect={() => {}}
+            route={route}
+            hotel={hotel}
+            label={t('itinerary.mapLabel')}
+          />
+        </div>
+      )}
+
+      {plan.schedule && plan.active.length > 0 && (
+        <p className="text-sm text-slate-600">{t('itinerary.totalTravel', { minutes: plan.schedule.travelMinutes })}</p>
+      )}
+
+      {plan.active.length === 0 ? (
+        <p className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-600">{t('itinerary.empty')}</p>
+      ) : (
+        <ol className="space-y-2">
+          {hotel && (
+            <li className="text-sm text-slate-600">
+              {t('itinerary.leaveHotel', { time: minutesToTime(DAY_START_MINUTES), hotel: hotel.name })}
+            </li>
+          )}
+          {plan.active.map((item, i) => {
+            const visit = plan.schedule?.visits[i] ?? null
+            return (
+              <StopCard
+                key={item.stop.id}
+                item={item}
+                visit={visit}
+                closedAllDay={isClosedAllDay(item.place.hours, plan.weekday)}
+                places={places}
+                planBTime={day === todayDay ? clock : { weekday: plan.weekday, minutes: visit?.arrive ?? DAY_START_MINUTES }}
+                excludeIds={excludeIds}
+                taste={taste}
+                rating={ratingOf.get(item.place.id)?.stars}
+                onRate={(stars) => rate(item.place.id, stars)}
+                onAction={(action) => act(item.stop, action)}
+                onReplace={(c, reason, shown) => replace(item.stop, c, reason, shown)}
+              />
+            )
+          })}
+          {hotel && plan.schedule?.back && (
+            <li className="text-sm text-slate-600">
+              {t('itinerary.backHotel', { time: minutesToTime(plan.schedule.end), hotel: hotel.name, minutes: plan.schedule.back.minutes })}
+            </li>
+          )}
+        </ol>
+      )}
+
+      {plan.inactive.length > 0 && (
+        <div className="text-sm text-slate-500">
+          <h3 className="font-semibold">{t('itinerary.inactiveTitle')}</h3>
+          <ul className="mt-1 space-y-1">
+            {plan.inactive.map(({ stop, place }) => (
+              <li key={stop.id} className="flex items-center justify-between gap-2">
+                <span className="line-through">{i18n.language === 'ko' ? place.nameKo : place.nameEn}</span>
+                <span>{t(stop.status === 'SKIPPED' ? 'itinerary.skipped' : 'itinerary.replaced')}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  )
+}

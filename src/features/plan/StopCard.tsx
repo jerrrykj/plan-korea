@@ -1,0 +1,123 @@
+// One itinerary stop (proposal 6.2): travel line, time, name, warnings, and the stop menu
+// (Check in, Skip, Lock, Remove, Plan B). Plan B runs inside the card for this stop only.
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { CategoryDot } from '../../components/CategoryDot'
+import { minutesToTime } from '../../core/hours'
+import { naverMapSearchUrl } from '../../core/naverLinks'
+import type { PlanBCandidate, PlanBReason } from '../../core/recommender'
+import type { Visit } from '../../core/schedule'
+import type { Stars, TasteWeights } from '../../core/taste'
+import type { Place } from '../../data/placeSchema'
+import { placeNames } from '../explore/placeText'
+import { PlanBPanel } from '../planB/PlanBPanel'
+import { usePlanB } from '../planB/usePlanB'
+import { RatingPrompt } from './RatingPrompt'
+import type { StopItem } from './useDayPlan'
+
+export type StopAction = 'checkIn' | 'skip' | 'lock' | 'remove'
+
+interface StopCardProps {
+  item: StopItem
+  /** Times and travel; null when the trip has no hotel. */
+  visit: Visit<StopItem> | null
+  closedAllDay: boolean
+  places: readonly Place[]
+  /** When Plan B should assume we arrive: now on today's tab, else the planned time. */
+  planBTime: { weekday: number; minutes: number }
+  excludeIds: readonly string[]
+  taste: TasteWeights
+  /** The user's rating of this place, if any. */
+  rating: Stars | undefined
+  onRate: (stars: Stars) => void
+  onAction: (action: StopAction) => void
+  onReplace: (candidate: PlanBCandidate, reason: PlanBReason, shown: PlanBCandidate[]) => void
+}
+
+const MENU_BUTTON = 'min-h-10 rounded-xl border border-slate-200 px-3 text-sm font-medium text-slate-700 hover:bg-slate-50'
+
+export function StopCard(props: StopCardProps) {
+  const { item, visit, closedAllDay, places, planBTime, excludeIds, taste, rating, onRate, onAction, onReplace } = props
+  const { t, i18n } = useTranslation()
+  const { stop, place } = item
+  const names = placeNames(place, i18n.language)
+  const planB = usePlanB({ place, sessionKey: stop.id, excludeIds, places, ...planBTime, budgetPerPerson: null, taste })
+  const visited = stop.status === 'VISITED'
+  const [ratingSkipped, setRatingSkipped] = useState(false)
+
+  return (
+    <li className="space-y-1">
+      {visit && (
+        <p className="pl-14 text-xs text-slate-500">
+          {visit.travel.mode === 'walk'
+            ? t('finder.walkMinutes', { minutes: visit.travel.minutes })
+            : t('itinerary.transitMinutes', { minutes: visit.travel.minutes })}
+        </p>
+      )}
+      <div className={`rounded-2xl border bg-white p-3 ${visited ? 'border-emerald-200' : 'border-slate-200'}`}>
+        <div className="flex gap-3">
+          <span className="w-11 shrink-0 pt-0.5 text-sm font-semibold tabular-nums text-slate-900">
+            {visit ? minutesToTime(visit.start) : ''}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="flex items-center gap-2 font-semibold text-slate-900">
+              <CategoryDot category={place.category} />
+              <span className="truncate">{names.primary}</span>
+            </p>
+            <p className="truncate text-sm text-slate-500">{names.secondary}</p>
+            <p className="mt-1 flex flex-wrap gap-1 text-xs">
+              {item.isMeal && <span className="rounded-full bg-orange-100 px-2 py-0.5 text-orange-800">{t('itinerary.meal')}</span>}
+              {stop.locked && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-700">{t('itinerary.locked')}</span>}
+              {visited && <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-emerald-800">{t('itinerary.visited')}</span>}
+              {visit?.hoursUnknown && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-600">{t('itinerary.hoursUnknown')}</span>}
+            </p>
+            {visit && visit.waitMinutes > 0 && (
+              <p className="mt-1 text-xs text-amber-800">
+                {t('itinerary.wait', { time: minutesToTime(visit.start), minutes: visit.waitMinutes })}
+              </p>
+            )}
+            {(closedAllDay || visit?.closed) && (
+              <p className="mt-1 text-xs font-medium text-red-700">
+                {closedAllDay ? t('itinerary.closedDay') : t('itinerary.closedArrival')}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {visited && (rating !== undefined || !ratingSkipped) && (
+          <RatingPrompt value={rating} onRate={onRate} onSkip={() => setRatingSkipped(true)} />
+        )}
+
+        {!visited && (
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="button" className={MENU_BUTTON} onClick={() => onAction('checkIn')}>
+              {t('itinerary.checkIn')}
+            </button>
+            <button type="button" className={MENU_BUTTON} onClick={() => onAction('skip')}>
+              {t('itinerary.skip')}
+            </button>
+            <button type="button" className={MENU_BUTTON} aria-pressed={stop.locked} onClick={() => onAction('lock')}>
+              {stop.locked ? t('itinerary.unlock') : t('itinerary.lock')}
+            </button>
+            <button type="button" className={`${MENU_BUTTON} text-red-700`} onClick={() => onAction('remove')}>
+              {t('itinerary.remove')}
+            </button>
+            <a href={naverMapSearchUrl(place.nameKo)} target="_blank" rel="noreferrer" className={`${MENU_BUTTON} inline-flex items-center`}>
+              {t('itinerary.naver')}
+            </a>
+          </div>
+        )}
+
+        {!visited && (
+          <div className="mt-2">
+            <PlanBPanel
+              planB={planB}
+              compact
+              onChoose={(c) => planB.reason && onReplace(c, planB.reason, planB.result?.candidates ?? [])}
+            />
+          </div>
+        )}
+      </div>
+    </li>
+  )
+}

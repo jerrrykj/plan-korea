@@ -1,2 +1,12 @@
 id,nameKo,nameEn,category,cuisine,area,lat,lng,addressKo,priceMin,priceMax,maxGroupSize,soloFriendly,dietary,englishMenu,reservable,hours,busyHours,visitMinutes,tags,naverUrl,noteEn,noteKo,verifiedAt
 EXAMPLE-001,예시식당,Example Restaurant,restaurant,korean,Sinchon,37.5559,126.9368,서울 서대문구 예시로 1,9000,13000,6,true,mild,false,true,Mon-Sun 11:00-22:00; Tue closed,12;13;19,60,group-friendly;quiet,https://map.naver.com/...,Order the set menu; expect a 20-min queue on Friday nights,세트 메뉴 추천; 금요일 저녁 20분 대기,2026-11-27
+SC-001,그레인 서울,Grain Seoul,cafe,cafe,Sinchon,37.5656,126.9298,서울 서대문구 연희로11가길 53,12000,18000,,,,true,,Mon-Sun 09:00-16:00,,45,brunch;quiet;photo-spot,,,,
+SC-002,파이홀,The Pie Hole,dessert,dessert,Sinchon,37.5567,126.9355,서울 서대문구 연세로5나길 20,7000,12000,,true,,,,Mon-Sun 11:00-22:00,,45,cozy,,,,
+HD-001,땡스네이처카페,Thanks Nature Cafe,cafe,cafe,Hongdae,37.5535,126.9234,서울 마포구 홍익로 10,10000,15000,,,,true,,Mon-Sat 11:00-20:00; Sun 12:00-20:00,,45,dessert;photo-spot,,,,
+HD-002,카페공명 홍대점,Cafe Gong Myoung Hongdae,cafe,cafe,Hongdae,37.5501,126.9225,서울 마포구 와우산로17길 11-8,10000,16000,,,,,,Mon-Sun 10:00-22:00,,45,bakery;quiet;photo-spot,,,,
+MD-001,명동교자 본점,Myeongdong Kyoja Main Store,restaurant,noodles,Myeongdong,37.5625,126.9856,서울 중구 명동10길 29,11000,13000,,true,,true,,Mon-Sun 10:30-21:00,,60,long-queue,,,,
+GB-001,경복궁,Gyeongbokgung Palace,sight,,Gyeongbokgung,37.5796,126.9770,서울 종로구 사직로 161,3000,3000,,,,,,Mon 09:00-18:00; Wed-Sun 09:00-18:00; Tue closed,,90,history;photo-spot,,,,
+GB-002,국립고궁박물관,National Palace Museum of Korea,sight,,Gyeongbokgung,37.5765,126.9749,서울 종로구 효자로 12,0,0,,,,,,Mon-Fri 09:30-17:30; Sat 09:30-21:00; Sun 09:30-17:30,,90,indoor;quiet;history,,,,
+GN-001,알베르,Alver Coffee Gangnam,cafe,cafe,Gangnam,37.5023,127.0279,서울 강남구 강남대로102길 34,8000,14000,,,,,,Mon-Sun 10:00-23:00,,45,group-friendly;photo-spot;late-night,,,,
+JS-001,롯데월드타워 서울스카이,Lotte World Tower & Seoul Sky,sight,,Jamsil,37.5126,127.1025,서울 송파구 올림픽로 300,31000,31000,,,,,,Mon-Thu 10:30-22:00; Fri-Sun 10:30-23:00,,90,view;night-view;indoor;photo-spot,,,,
+JS-002,롯데월드 어드벤처,Lotte World Adventure,activity,,Jamsil,37.5111,127.0982,서울 송파구 올림픽로 240,62000,62000,,,,,,Mon-Wed 10:00-22:00; Thu 10:00-21:00; Fri-Sun 10:00-22:00,,240,indoor;group-friendly,,,,

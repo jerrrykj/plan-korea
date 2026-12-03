@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "name": { "en": "Seoul in 4 days (sample)", "ko": "서울 4일 여행 (샘플)" },
+  "city": { "en": "Seoul", "ko": "서울" },
+  "startOffsetDays": -1,
+  "days": 4,
+  "travelers": ["Minh", "Ji-woo", "Lan", "Sam"],
+  "hotel": {
+    "name": "Sample Guesthouse Hongdae",
+    "addressKo": "서울 마포구 (샘플 숙소)",
+    "lat": 37.5568,
+    "lng": 126.9237
+  },
+  "dailyBudgetPerPerson": 60000,
+  "homeCurrency": "USD",
+  "exchangeRate": 0.0007,
+  "itinerary": [
+    { "day": 1, "placeIds": ["SC-001", "SC-002", "HD-002"] },
+    { "day": 2, "placeIds": ["GB-001", "GB-002", "MD-001"] },
+    { "day": 3, "placeIds": ["JS-002", "JS-001", "GN-001"] },
+    { "day": 4, "placeIds": ["HD-001"] }
+  ],
+  "ratings": [
+    { "placeId": "SC-001", "stars": 5 },
+    { "placeId": "SC-002", "stars": 4 },
+    { "placeId": "HD-002", "stars": 2 }
+  ],
+  "expenses": [
+    { "day": 1, "amount": 24000, "payer": 0, "category": "food", "placeId": "SC-002", "note": "Pies and coffee" },
+    { "day": 1, "amount": 5600, "payer": 1, "category": "transport", "note": "Subway" },
+    { "day": 1, "amount": 38000, "payer": 2, "category": "food", "placeId": "HD-002", "note": "Cafe" },
+    { "day": 1, "amount": 30000, "payer": 3, "participants": [2, 3], "category": "shopping", "note": "Souvenirs" },
+    { "day": 2, "amount": 12000, "payer": 0, "category": "tickets", "placeId": "GB-001", "note": "Palace tickets" },
+    { "day": 2, "amount": 52000, "payer": 1, "category": "food", "placeId": "MD-001", "note": "Kalguksu lunch" }
+  ]
+}

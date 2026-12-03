@@ -1,0 +1,41 @@
+// "Next stop" on Home (proposal 6.2): the first planned stop of today with its planned time.
+// Before or after the trip, or with nothing planned today, it points to Explore and Plan.
+import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
+import { Card } from '../../components/Card'
+import { minutesToTime } from '../../core/hours'
+import { tripPhase } from '../../core/tripProgress'
+import type { Trip } from '../../data/tripSchema'
+import { usePlacesStore } from '../../store/placesStore'
+import { placeNames } from '../explore/placeText'
+import { useDayPlan } from '../plan/useDayPlan'
+
+export function NextStopCard({ trip, today }: { trip: Trip; today: string }) {
+  const { t, i18n } = useTranslation()
+  const { places, load } = usePlacesStore()
+  const phase = tripPhase(trip, today)
+  const plan = useDayPlan(trip, places, phase.phase === 'during' ? phase.day : 1)
+
+  useEffect(() => {
+    void load()
+  }, [load])
+
+  const index = phase.phase === 'during' ? plan.active.findIndex((i) => i.stop.status === 'PLANNED') : -1
+  const next = index >= 0 ? plan.active[index] : undefined
+  const visit = plan.schedule?.visits[index]
+  const name = next ? placeNames(next.place, i18n.language).primary : ''
+
+  return (
+    <Card>
+      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">{t('home.nextStop')}</h2>
+      {next ? (
+        <Link to="/plan" className="mt-1 block text-lg font-semibold text-slate-900">
+          {visit ? t('itinerary.nextStopAt', { time: minutesToTime(visit.start), name }) : name}
+        </Link>
+      ) : (
+        <p className="mt-1 text-slate-700">{t('home.noStops')}</p>
+      )}
+    </Card>
+  )
+}

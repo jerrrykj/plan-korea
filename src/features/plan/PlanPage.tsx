@@ -1,6 +1,38 @@
-// Plan tab. Placeholder until its features are built (proposal 6.1).
-import { TabPlaceholder } from '../../components/TabPlaceholder'
+// Plan tab: the active trip and its itinerary, or a prompt to create one. Checklist comes in a later step.
+import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
+import { Card } from '../../components/Card'
+import { PRIMARY_BUTTON } from '../../components/formStyles'
+import { PageHeader } from '../../components/PageHeader'
+import { useActiveTrip, useTripStore } from '../../store/tripStore'
+import { ItineraryView } from './ItineraryView'
+import { TasteCard } from './TasteCard'
+import { TripSummary } from './TripSummary'
 
 export default function PlanPage() {
-  return <TabPlaceholder tab="plan" />
+  const { t } = useTranslation()
+  const trip = useActiveTrip()
+  const deleteTrip = useTripStore((s) => s.deleteTrip)
+
+  return (
+    <>
+      <PageHeader title={t('nav.plan')} />
+      <div className="space-y-4 px-4">
+        {trip ? (
+          <>
+            <TripSummary trip={trip} onDelete={() => deleteTrip(trip.id)} />
+            <ItineraryView trip={trip} />
+            <TasteCard trip={trip} />
+          </>
+        ) : (
+          <Card className="space-y-3 text-center">
+            <p className="text-slate-700">{t('plan.noTrip')}</p>
+            <Link to="/plan/new" className={`${PRIMARY_BUTTON} w-full`}>
+              {t('home.createTrip')}
+            </Link>
+          </Card>
+        )}
+      </div>
+    </>
+  )
 }

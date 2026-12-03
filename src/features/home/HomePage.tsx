@@ -1,32 +1,52 @@
-// Home screen skeleton (proposal 6.2): header with settings gear, empty-state card, quick actions.
+// Home (proposal 6.2): trip header, countdown, next stop, quick actions. Without a trip: two big buttons.
 import { useTranslation } from 'react-i18next'
-import { Card } from '../../components/Card'
 import { IconButton } from '../../components/IconButton'
 import { GearIcon } from '../../components/icons'
 import { PageHeader } from '../../components/PageHeader'
 import { SETTINGS_PATH } from '../../config/navigation'
+import { formatDateRange } from '../../core/dates'
 import { useSettingsStore } from '../../store/settingsStore'
+import { useActiveTrip } from '../../store/tripStore'
+import { CountdownCard } from './CountdownCard'
+import { NextStopCard } from './NextStopCard'
+import { NoTripActions } from './NoTripActions'
 import { QuickActionGrid } from './QuickActionGrid'
+import { useSeoulToday } from './useSeoulToday'
 
 export default function HomePage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const mode = useSettingsStore((s) => s.mode)
+  const trip = useActiveTrip()
+  const today = useSeoulToday()
+  const locale = i18n.language === 'ko' ? 'ko-KR' : 'en-US'
+
+  const settingsButton = (
+    <IconButton label={t('settings.open')} to={SETTINGS_PATH}>
+      <GearIcon />
+    </IconButton>
+  )
+
+  if (!trip) {
+    return (
+      <>
+        <PageHeader title={t('app.name')} subtitle={t('app.tagline')} right={settingsButton} />
+        <div className="px-4">
+          <NoTripActions />
+        </div>
+      </>
+    )
+  }
+
   return (
     <>
       <PageHeader
-        title={t('app.name')}
-        subtitle={t('app.tagline')}
-        right={
-          <IconButton label={t('settings.open')} to={SETTINGS_PATH}>
-            <GearIcon />
-          </IconButton>
-        }
+        title={trip.name}
+        subtitle={`${trip.city} · ${formatDateRange(trip.startDate, trip.endDate, locale)}`}
+        right={settingsButton}
       />
       <div className="space-y-4 px-4">
-        <Card>
-          <h2 className="font-semibold text-slate-900">{t('home.noTripTitle')}</h2>
-          <p className="mt-1 text-sm text-slate-500">{t('home.noTripText')}</p>
-        </Card>
+        <CountdownCard trip={trip} today={today} />
+        <NextStopCard trip={trip} today={today} />
         {mode && <QuickActionGrid mode={mode} />}
       </div>
     </>

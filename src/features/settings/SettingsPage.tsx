@@ -1,4 +1,4 @@
-// Settings (gear on Home). For now: switch between Visitor and Local mode.
+// Settings (gear on Home): mode and language, and data management (M10, M11).
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Card } from '../../components/Card'
@@ -8,6 +8,7 @@ import { ModeOptionCard } from '../../components/ModeOptionCard'
 import { PageHeader } from '../../components/PageHeader'
 import { APP_MODES } from '../../config/modeFeatures'
 import { useSettingsStore } from '../../store/settingsStore'
+import { DataSection } from './DataSection'
 
 export default function SettingsPage() {
   const { t } = useTranslation()
@@ -24,7 +25,7 @@ export default function SettingsPage() {
           </IconButton>
         }
       />
-      <div className="px-4">
+      <div className="space-y-4 px-4">
         <Card>
           <h2 className="font-semibold text-slate-900">{t('settings.modeTitle')}</h2>
           <p className="mb-3 mt-1 text-sm text-slate-500">{t('settings.modeHelp')}</p>
@@ -34,6 +35,7 @@ export default function SettingsPage() {
             ))}
           </div>
         </Card>
+        <DataSection />
       </div>
     </div>
   )

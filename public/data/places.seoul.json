@@ -1,0 +1,662 @@
+[
+  {
+    "id": "SC-001",
+    "source": "curated",
+    "nameKo": "그레인 서울",
+    "nameEn": "Grain Seoul",
+    "category": "cafe",
+    "priceLevel": 2,
+    "lat": 37.5656,
+    "lng": 126.9298,
+    "area": "Sinchon",
+    "addressKo": "서울 서대문구 연희로11가길 53",
+    "hours": {
+      "0": [
+        {
+          "open": "09:00",
+          "close": "16:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "09:00",
+          "close": "16:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "09:00",
+          "close": "16:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "09:00",
+          "close": "16:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "09:00",
+          "close": "16:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "09:00",
+          "close": "16:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "09:00",
+          "close": "16:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [
+      "brunch",
+      "quiet",
+      "photo-spot"
+    ],
+    "cuisine": "cafe",
+    "pricePerPerson": {
+      "min": 12000,
+      "max": 18000
+    },
+    "englishMenu": true
+  },
+  {
+    "id": "SC-002",
+    "source": "curated",
+    "nameKo": "파이홀",
+    "nameEn": "The Pie Hole",
+    "category": "dessert",
+    "priceLevel": 2,
+    "lat": 37.5567,
+    "lng": 126.9355,
+    "area": "Sinchon",
+    "addressKo": "서울 서대문구 연세로5나길 20",
+    "hours": {
+      "0": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [
+      "cozy"
+    ],
+    "cuisine": "dessert",
+    "pricePerPerson": {
+      "min": 7000,
+      "max": 12000
+    },
+    "soloFriendly": true
+  },
+  {
+    "id": "HD-001",
+    "source": "curated",
+    "nameKo": "땡스네이처카페",
+    "nameEn": "Thanks Nature Cafe",
+    "category": "cafe",
+    "priceLevel": 2,
+    "lat": 37.5535,
+    "lng": 126.9234,
+    "area": "Hongdae",
+    "addressKo": "서울 마포구 홍익로 10",
+    "hours": {
+      "0": [
+        {
+          "open": "12:00",
+          "close": "20:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "11:00",
+          "close": "20:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "11:00",
+          "close": "20:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "11:00",
+          "close": "20:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "11:00",
+          "close": "20:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "11:00",
+          "close": "20:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "11:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [
+      "dessert",
+      "photo-spot"
+    ],
+    "cuisine": "cafe",
+    "pricePerPerson": {
+      "min": 10000,
+      "max": 15000
+    },
+    "englishMenu": true
+  },
+  {
+    "id": "HD-002",
+    "source": "curated",
+    "nameKo": "카페공명 홍대점",
+    "nameEn": "Cafe Gong Myoung Hongdae",
+    "category": "cafe",
+    "priceLevel": 2,
+    "lat": 37.5501,
+    "lng": 126.9225,
+    "area": "Hongdae",
+    "addressKo": "서울 마포구 와우산로17길 11-8",
+    "hours": {
+      "0": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [
+      "bakery",
+      "quiet",
+      "photo-spot"
+    ],
+    "cuisine": "cafe",
+    "pricePerPerson": {
+      "min": 10000,
+      "max": 16000
+    }
+  },
+  {
+    "id": "MD-001",
+    "source": "curated",
+    "nameKo": "명동교자 본점",
+    "nameEn": "Myeongdong Kyoja Main Store",
+    "category": "restaurant",
+    "priceLevel": 2,
+    "lat": 37.5625,
+    "lng": 126.9856,
+    "area": "Myeongdong",
+    "addressKo": "서울 중구 명동10길 29",
+    "hours": {
+      "0": [
+        {
+          "open": "10:30",
+          "close": "21:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "10:30",
+          "close": "21:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "10:30",
+          "close": "21:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "10:30",
+          "close": "21:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "10:30",
+          "close": "21:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "10:30",
+          "close": "21:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "10:30",
+          "close": "21:00"
+        }
+      ]
+    },
+    "visitMinutes": 60,
+    "tags": [
+      "long-queue"
+    ],
+    "cuisine": "noodles",
+    "pricePerPerson": {
+      "min": 11000,
+      "max": 13000
+    },
+    "soloFriendly": true,
+    "englishMenu": true
+  },
+  {
+    "id": "GB-001",
+    "source": "curated",
+    "nameKo": "경복궁",
+    "nameEn": "Gyeongbokgung Palace",
+    "category": "sight",
+    "priceLevel": 1,
+    "lat": 37.5796,
+    "lng": 126.977,
+    "area": "Gyeongbokgung",
+    "addressKo": "서울 종로구 사직로 161",
+    "hours": {
+      "0": [
+        {
+          "open": "09:00",
+          "close": "18:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "09:00",
+          "close": "18:00"
+        }
+      ],
+      "2": [],
+      "3": [
+        {
+          "open": "09:00",
+          "close": "18:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "09:00",
+          "close": "18:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "09:00",
+          "close": "18:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "09:00",
+          "close": "18:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [
+      "history",
+      "photo-spot"
+    ],
+    "pricePerPerson": {
+      "min": 3000,
+      "max": 3000
+    }
+  },
+  {
+    "id": "GB-002",
+    "source": "curated",
+    "nameKo": "국립고궁박물관",
+    "nameEn": "National Palace Museum of Korea",
+    "category": "sight",
+    "priceLevel": 1,
+    "lat": 37.5765,
+    "lng": 126.9749,
+    "area": "Gyeongbokgung",
+    "addressKo": "서울 종로구 효자로 12",
+    "hours": {
+      "0": [
+        {
+          "open": "09:30",
+          "close": "17:30"
+        }
+      ],
+      "1": [
+        {
+          "open": "09:30",
+          "close": "17:30"
+        }
+      ],
+      "2": [
+        {
+          "open": "09:30",
+          "close": "17:30"
+        }
+      ],
+      "3": [
+        {
+          "open": "09:30",
+          "close": "17:30"
+        }
+      ],
+      "4": [
+        {
+          "open": "09:30",
+          "close": "17:30"
+        }
+      ],
+      "5": [
+        {
+          "open": "09:30",
+          "close": "17:30"
+        }
+      ],
+      "6": [
+        {
+          "open": "09:30",
+          "close": "21:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [
+      "indoor",
+      "quiet",
+      "history"
+    ],
+    "pricePerPerson": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  {
+    "id": "GN-001",
+    "source": "curated",
+    "nameKo": "알베르",
+    "nameEn": "Alver Coffee Gangnam",
+    "category": "cafe",
+    "priceLevel": 2,
+    "lat": 37.5023,
+    "lng": 127.0279,
+    "area": "Gangnam",
+    "addressKo": "서울 강남구 강남대로102길 34",
+    "hours": {
+      "0": [
+        {
+          "open": "10:00",
+          "close": "23:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "10:00",
+          "close": "23:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "10:00",
+          "close": "23:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "10:00",
+          "close": "23:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "10:00",
+          "close": "23:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "10:00",
+          "close": "23:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "10:00",
+          "close": "23:00"
+        }
+      ]
+    },
+    "visitMinutes": 45,
+    "tags": [
+      "group-friendly",
+      "photo-spot",
+      "late-night"
+    ],
+    "cuisine": "cafe",
+    "pricePerPerson": {
+      "min": 8000,
+      "max": 14000
+    }
+  },
+  {
+    "id": "JS-001",
+    "source": "curated",
+    "nameKo": "롯데월드타워 서울스카이",
+    "nameEn": "Lotte World Tower & Seoul Sky",
+    "category": "sight",
+    "priceLevel": 3,
+    "lat": 37.5126,
+    "lng": 127.1025,
+    "area": "Jamsil",
+    "addressKo": "서울 송파구 올림픽로 300",
+    "hours": {
+      "0": [
+        {
+          "open": "10:30",
+          "close": "23:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "10:30",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "10:30",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "10:30",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "10:30",
+          "close": "22:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "10:30",
+          "close": "23:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "10:30",
+          "close": "23:00"
+        }
+      ]
+    },
+    "visitMinutes": 90,
+    "tags": [
+      "view",
+      "night-view",
+      "indoor",
+      "photo-spot"
+    ],
+    "pricePerPerson": {
+      "min": 31000,
+      "max": 31000
+    }
+  },
+  {
+    "id": "JS-002",
+    "source": "curated",
+    "nameKo": "롯데월드 어드벤처",
+    "nameEn": "Lotte World Adventure",
+    "category": "activity",
+    "priceLevel": 4,
+    "lat": 37.5111,
+    "lng": 127.0982,
+    "area": "Jamsil",
+    "addressKo": "서울 송파구 올림픽로 240",
+    "hours": {
+      "0": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "1": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "2": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "3": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "4": [
+        {
+          "open": "10:00",
+          "close": "21:00"
+        }
+      ],
+      "5": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "6": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "visitMinutes": 240,
+    "tags": [
+      "indoor",
+      "group-friendly"
+    ],
+    "pricePerPerson": {
+      "min": 62000,
+      "max": 62000
+    }
+  }
+]

@@ -13,9 +13,14 @@ function flattenKeys(obj: Record<string, unknown>, prefix = ''): string[] {
   })
 }
 
+/** Plural forms differ by language (English: _one/_other, Korean: _other only), so compare base keys. */
+const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/
+const baseKeys = (obj: Record<string, unknown>) =>
+  [...new Set(flattenKeys(obj).map((k) => k.replace(PLURAL_SUFFIX, '')))].sort()
+
 describe('i18n string files', () => {
   it('have the same keys in English and Korean', () => {
-    expect(flattenKeys(ko).sort()).toEqual(flattenKeys(en).sort())
+    expect(baseKeys(ko)).toEqual(baseKeys(en))
   })
 
   it('have no empty strings', () => {

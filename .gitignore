@@ -16,3 +16,6 @@ coverage
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# Submission archives
+*.zip

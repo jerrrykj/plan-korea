@@ -1,0 +1,11 @@
+// Map settings: OpenStreetMap tiles (free, no API key) and the default distance origin.
+import type { LatLng } from '../core/geo'
+
+export const TILE_URL = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
+export const TILE_ATTRIBUTION =
+  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+
+/** Used for distances until the user shares their location (the hotel will replace it in Step 6). */
+export const DEFAULT_ORIGIN: LatLng = { lat: 37.5663, lng: 126.9779 } // Seoul City Hall
+
+export const DETAIL_ZOOM = 15

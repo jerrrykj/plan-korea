@@ -39,38 +39,38 @@ Mẹo: bạn có thể chỉ gõ **"tiếp tục"** — Claude Code sẽ tự đ
 - **Commit:** `git add . && git commit -m "Step 2: app shell, modes, i18n" && git push`
 
 ## Bước 3 — Dữ liệu quán (schema + chuyển CSV sang JSON)
-- [ ] Trước đó: điền ít nhất **10 quán thật** vào `data/places-template.csv` (mở bằng Numbers hoặc Google Sheets, xuất lại dạng CSV). Xem hướng dẫn cột trong file `data/places-columns.md`.
-- [ ] Prompt:
+- [x] Trước đó: điền ít nhất **10 quán thật** vào `data/places-template.csv` (mở bằng Numbers hoặc Google Sheets, xuất lại dạng CSV). Xem hướng dẫn cột trong file `data/places-columns.md`.
+- [x] Prompt:
   > Theo proposal mục 4.1 và 5.3: tạo zod schema cho Place (gồm các trường restaurant ở phần Additions) trong src/data/. Viết script scripts/csv-to-json.ts đọc data/places-template.csv, kiểm tra từng dòng bằng schema (báo rõ dòng nào sai, sai gì), bỏ dòng EXAMPLE, rồi ghi ra public/data/places.seoul.json. Thêm lệnh `npm run data:build`. Thêm test kiểm tra file JSON hợp lệ và tọa độ nằm trong Hàn Quốc.
 - **Kiểm tra:** chạy `npm run data:build` → báo số quán hợp lệ; nếu báo lỗi dòng nào thì sửa CSV rồi chạy lại.
 - **Commit:** `git add . && git commit -m "Step 3: place schema and CSV pipeline" && git push`
 
 ## Bước 4 — Tab Explore: bản đồ và chi tiết quán
-- [ ] Prompt:
+- [x] Prompt:
   > Làm tab Explore theo proposal M2 (F2.1, F2.5, F2.6, F2.9) và mục 6.2: bản đồ Leaflet + OpenStreetMap toàn màn hình, marker các quán từ public/data/places.seoul.json (màu theo loại). Bottom sheet danh sách quán sắp theo khoảng cách. Bấm marker hoặc thẻ → chi tiết quán: tên Hàn + Anh, loại, giá mỗi người, giờ mở cửa, ghi chú, nút "Open in Naver Map", nút "Copy Korean name", nút "Read reviews on Naver". Hàm tính khoảng cách (haversine) để trong src/core/geo.ts kèm test.
 - **Kiểm tra:** thấy bản đồ Seoul có marker; bấm marker hiện chi tiết; nút Naver Map mở đúng quán; nút copy hoạt động.
 - **Commit:** `git add . && git commit -m "Step 4: explore map and place detail" && git push`
 
 ## Bước 5 — Bộ lọc tìm quán
-- [ ] Prompt:
+- [x] Prompt:
   > Làm Restaurant Finder theo proposal F2.7, F2.8, F2.12: thanh trên cùng có chọn số người (1–8) và thanh trượt giá mỗi người; dưới là các chip lọc (loại món, đang mở, khoảng cách, ăn kiêng, menu tiếng Anh, đặt bàn được). Toàn bộ logic lọc và sắp xếp để trong src/core/filters.ts (hàm thuần, không React) và src/core/hours.ts (isOpenAt, xử lý quán mở qua nửa đêm). Hiện tổng tiền = giá × số người. Quán thiếu thông tin giá thì ẩn khi đang lọc giá và ghi "N quán bị ẩn: chưa có giá". Viết test đầy đủ cho filters và hours, gồm các trường hợp ở mục 8.1.
 - **Kiểm tra:** chọn 6 người → chỉ còn quán chứa được 6 người; kéo giá → danh sách đổi ngay; `npm test` pass.
 - **Commit:** `git add . && git commit -m "Step 5: restaurant finder filters" && git push`
 
 ## Bước 6 — Tạo chuyến đi + Trang chủ
-- [ ] Prompt:
+- [x] Prompt:
   > Làm M1 Trip Setup (F1.1–F1.3) trong tab Plan: form tạo chuyến (tên, thành phố, ngày đi/về, tên các thành viên, khách sạn chọn bằng cách bấm bản đồ, ngân sách/người/ngày bằng KRW). Kiểm tra lỗi nhập theo mục 8.1 (ngày về trước ngày đi, quá 30 ngày...). Lưu vào store có persist. Trang chủ theo mục 6.2: header, thẻ đếm ngược "còn N ngày" hoặc "Ngày X/N", thẻ điểm tiếp theo (tạm để trống nếu chưa có lịch), lưới ô bấm nhanh khác nhau theo chế độ. Khi chưa có chuyến: chỉ hiện 2 nút "Create a trip" và "Load Sample Data".
 - **Kiểm tra:** tạo chuyến xong, Trang chủ hiện đếm ngược đúng; tải lại trang vẫn còn; chế độ Local hiện ô bấm khác Visitor.
 - **Commit:** `git add . && git commit -m "Step 6: trip setup and home" && git push`
 
 ## Bước 7 — Dữ liệu mẫu + Settings
-- [ ] Prompt:
+- [x] Prompt:
   > Làm M10 bản cơ bản: trong Settings có Load Sample Data (nạp public/data/sample-trip.json: chuyến 4 ngày ở Seoul, 4 người, dùng các quán có trong places.seoul.json), Export JSON, Import JSON (kiểm tra bằng zod, sai thì báo lỗi dễ hiểu), Reset (có xác nhận). Nếu đã có dữ liệu thì hỏi trước khi ghi đè. Tạo sample-trip.json từ các quán hiện có.
 - **Kiểm tra:** Reset → Load Sample Data → Trang chủ hiện chuyến mẫu; Export rồi Import lại được.
 - **Commit:** `git add . && git commit -m "Step 7: sample data and settings" && git push`
 
 ## Bước 8 — Đóng gói nộp Progress Check (trước 23:59 ngày 03/12)
-- [ ] Prompt:
+- [x] Prompt:
   > Viết README.md bản nháp: giới thiệu Plan Korea, cách chạy (npm install, npm run dev, npm test), tính năng đã xong và kế hoạch tuần 2–3, cấu trúc thư mục, nguồn dữ liệu. Tạo thư mục docs/progress/ và hướng dẫn tôi chụp màn hình các trang chính. Sau đó tạo file progress-check.zip bằng `git archive` (không chứa node_modules).
 - [ ] Chụp màn hình (Cmd + Shift + 4) Trang chủ, Explore, bộ lọc, tạo chuyến → lưu vào docs/progress/.
 - [ ] Viết 5–10 dòng ghi chú tiến độ vào docs/progress/notes.md (đã làm gì, còn gì, khó khăn).

@@ -1,7 +1,12 @@
 // Quick action tiles on Home. Which tiles appear depends on the mode (from modeFeatures).
-// Tiles are not clickable yet; each feature is wired up in a later step.
+// Tiles open their screen when it exists (QUICK_ACTION_PATH); the others are wired up in later steps.
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { quickActionsFor, type AppMode } from '../../config/modeFeatures'
+import { QUICK_ACTION_PATH } from '../../config/navigation'
+
+const TILE =
+  'flex min-h-20 items-center justify-center rounded-2xl border border-slate-200 bg-white p-2 text-center text-sm font-medium text-slate-700 shadow-sm'
 
 export function QuickActionGrid({ mode }: { mode: AppMode }) {
   const { t } = useTranslation()
@@ -15,11 +20,14 @@ export function QuickActionGrid({ mode }: { mode: AppMode }) {
       </h2>
       <ul className={`grid gap-3 ${columns}`}>
         {actions.map((id) => (
-          <li
-            key={id}
-            className="flex min-h-20 items-center justify-center rounded-2xl border border-slate-200 bg-white p-2 text-center text-sm font-medium text-slate-700 shadow-sm"
-          >
-            {t(`quickActions.${id}`)}
+          <li key={id}>
+            {QUICK_ACTION_PATH[id] ? (
+              <Link to={QUICK_ACTION_PATH[id]} className={`${TILE} hover:border-accent`}>
+                {t(`quickActions.${id}`)}
+              </Link>
+            ) : (
+              <div className={TILE}>{t(`quickActions.${id}`)}</div>
+            )}
           </li>
         ))}
       </ul>
