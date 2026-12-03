@@ -26,7 +26,7 @@ const STATUS_FOR: Partial<Record<StopAction, StopStatus>> = { checkIn: 'VISITED'
 
 export function ItineraryView({ trip }: { trip: Trip }) {
   const { t, i18n } = useTranslation()
-  const { places, load } = usePlacesStore()
+  const { places, status, load } = usePlacesStore()
   const { setStops, addPlanBEvent, ratePlace } = useTripStore()
   const today = useSeoulToday()
   const clock = useSeoulClock()
@@ -92,7 +92,9 @@ export function ItineraryView({ trip }: { trip: Trip }) {
       <AutoPlanBar hasHotel={hotel !== undefined} hasStops={stops.length > 0} result={result} onRun={runAutoPlan} />
       <DayTabs startDate={trip.startDate} totalDays={totalDays} selected={day} today={todayDay} onSelect={setSelected} />
 
-      {(dayPlaces.length > 0 || hotel) && (
+      {/* Wait for the places (or their failure): a map shown before would fit the hotel alone, load
+          close-up tiles, then remount and load a second set (slow first view, Lighthouse). */}
+      {(status === 'ready' || status === 'error') && (dayPlaces.length > 0 || hotel) && (
         <div className="isolate h-48 overflow-hidden rounded-2xl border border-slate-200">
           <MapView
             key={`${day}-${dayPlaces.length}`}

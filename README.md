@@ -110,9 +110,12 @@ A new rating changes the taste profile, which changes the next Plan B ranking, s
 | Optimizer travel saved vs. random order | ≥ 15 % | 4 % on the sample trip | Not met yet: sample days have only 2–3 stops, so few orders exist. To re-measure with fuller days |
 | Finder speed | < 100 ms | 0.2 ms with 100 places | Met |
 | No file over 300 lines | 0 files | 0 files | Met |
+| Lighthouse (mobile) | ≥ 90 | Accessibility 100, SEO 100, Best Practices 96–100 on all main pages; Performance 99–100 on Home, Wallet, Memories, about 88 on Explore and 83 on Plan (first visit, empty cache) | Partly met: the slow part on map pages is the OpenStreetMap tiles under Lighthouse's simulated slow 4G; Best Practices 96 is the tiles' resolution on high-density screens |
 | Zero-setup | Pages URL + double-click | Portable `index.html` checked from `file://` | Pages URL pending the first push |
 
-Not measured yet: Lighthouse score, hallway usability test, photo matching accuracy on real photos, Tier B region load time.
+Lighthouse 12 was run on the production build (`npm run build` + `vite preview`) with the sample trip loaded, three first-visit runs per map page.
+
+Not measured yet: hallway usability test, photo matching accuracy on real photos, Tier B region load time.
 
 ## Data sources and ethics
 
