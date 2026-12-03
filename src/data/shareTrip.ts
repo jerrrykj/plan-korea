@@ -49,6 +49,7 @@ export function shareableTrip(trip: Trip): Trip {
   delete shared.checklist
   delete shared.trends
   delete shared.photos
+  delete shared.sync
   return shared
 }
 

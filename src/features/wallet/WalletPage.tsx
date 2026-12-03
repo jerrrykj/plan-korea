@@ -4,7 +4,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Card } from '../../components/Card'
-import { PRIMARY_BUTTON } from '../../components/formStyles'
+import { PRIMARY_BUTTON, SECONDARY_BUTTON } from '../../components/formStyles'
 import { PageHeader } from '../../components/PageHeader'
 import { isPlanned } from '../../core/itinerary'
 import type { Expense } from '../../data/tripSchema'
@@ -96,6 +96,9 @@ export default function WalletPage() {
             <button type="button" className={`${PRIMARY_BUTTON} w-full`} onClick={() => setView({ kind: 'form', expense: null })}>
               + {t('wallet.add')}
             </button>
+            <Link to="/wallet/sync" className={`${SECONDARY_BUTTON} w-full`}>
+              {t('sync.open')}
+            </Link>
             <BudgetCard trip={trip} today={today} />
             <SettleUpCard trip={trip} />
             <Suspense fallback={null}>

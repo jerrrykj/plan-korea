@@ -25,7 +25,7 @@ interface ExpenseFormProps {
 export function ExpenseForm({ trip, expense, defaultDate, places, newId, onSave, onDelete, onCancel }: ExpenseFormProps) {
   const { t, i18n } = useTranslation()
   const locale = i18n.language === 'ko' ? 'ko-KR' : 'en-US'
-  const [draft, setDraft] = useState<ExpenseDraft>(() => (expense ? draftFromExpense(expense) : emptyExpenseDraft(trip.travelers, defaultDate)))
+  const [draft, setDraft] = useState<ExpenseDraft>(() => (expense ? draftFromExpense(expense) : emptyExpenseDraft(trip.travelers, defaultDate, trip.sync?.meId)))
   const [id] = useState(() => expense?.id ?? newId())
   const [submitted, setSubmitted] = useState(false)
   const [confirmingDelete, setConfirmingDelete] = useState(false)

@@ -22,6 +22,8 @@ const MemoriesPage = lazy(() => import('./features/memories/MemoriesPage'))
 const PlaceBoardPage = lazy(() => import('./features/memories/PlaceBoardPage'))
 const GuidePage = lazy(() => import('./features/guide/GuidePage'))
 const ChecklistPage = lazy(() => import('./features/checklist/ChecklistPage'))
+const ExpenseSyncPage = lazy(() => import('./features/wallet/ExpenseSyncPage'))
+const ReceiveExpensesPage = lazy(() => import('./features/wallet/ReceiveExpensesPage'))
 const VisitedPage = lazy(() => import('./features/plan/VisitedPage'))
 const ShareTripPage = lazy(() => import('./features/share/ShareTripPage'))
 const ReceiveSharePage = lazy(() => import('./features/share/ReceiveSharePage'))
@@ -48,6 +50,8 @@ export default function App() {
         <Route path="share" element={lazyPage(<ReceiveSharePage />)} />
         <Route path="explore" element={lazyPage(<ExplorePage />)} />
         <Route path="wallet" element={<WalletPage />} />
+        <Route path="wallet/sync" element={lazyPage(<ExpenseSyncPage />)} />
+        <Route path="expenses" element={lazyPage(<ReceiveExpensesPage />)} />
         <Route path="phrases" element={<FeatureGate feature="phrasebook">{lazyPage(<PhrasebookPage />)}</FeatureGate>} />
         <Route path="taxi" element={<FeatureGate feature="taxiCard">{lazyPage(<TaxiCardPage />)}</FeatureGate>} />
         <Route path="emergency" element={<FeatureGate feature="emergency">{lazyPage(<EmergencyPage />)}</FeatureGate>} />

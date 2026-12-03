@@ -65,3 +65,10 @@ describe('draftFromExpense', () => {
     expect(draftFromExpense(custom.value)).toMatchObject({ splitMode: 'custom', customShares: { a: '7000', b: '3000' } })
   })
 })
+
+describe('emptyExpenseDraft payer', () => {
+  it('starts with the person using this phone as payer, else the first traveler', () => {
+    expect(emptyExpenseDraft(travelers, '2026-12-03', travelers[1]!.id).payerId).toBe(travelers[1]!.id)
+    expect(emptyExpenseDraft(travelers, '2026-12-03', 'someone-else').payerId).toBe(travelers[0]!.id)
+  })
+})

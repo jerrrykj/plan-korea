@@ -62,6 +62,8 @@ export const ExpenseSchema = z
     placeId: z.string().min(1).optional(),
     date: z.iso.date(),
     note: z.string().max(200).optional(),
+    /** Set on every save; when two phones have the same expense, the newer one wins (expense sync). */
+    updatedAt: z.iso.datetime().optional(),
   })
   .refine((e) => e.split.reduce((sum, s) => sum + s.share, 0) === e.amount, 'shares must add up to the amount')
 
@@ -115,6 +117,16 @@ export const PhotoMetaSchema = z.object({
   addedAt: z.iso.datetime(),
 })
 
+/**
+ * groupKey: the same on every phone of the group (the organizer's trip id).
+ * meId: who uses this phone. lastSentAt: when "Send my expenses" last made a code.
+ */
+export const ExpenseSyncSchema = z.object({
+  groupKey: z.string().min(1),
+  meId: z.string().min(1).optional(),
+  lastSentAt: z.iso.datetime().optional(),
+})
+
 export const TripSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
@@ -141,6 +153,8 @@ export const TripSchema = z.object({
   /** Memories (M12): trend links and photo metadata per place. */
   trends: z.array(TrendRefSchema).optional(),
   photos: z.array(PhotoMetaSchema).optional(),
+  /** Expense sync between phones (this device only, never shared). */
+  sync: ExpenseSyncSchema.optional(),
 })
 
 export type Trip = z.infer<typeof TripSchema>
@@ -158,3 +172,4 @@ export type TrendRef = z.infer<typeof TrendRefSchema>
 export type TrendType = TrendRef['type']
 export type TrendPlatform = TrendRef['platform']
 export type PhotoMeta = z.infer<typeof PhotoMetaSchema>
+export type ExpenseSync = z.infer<typeof ExpenseSyncSchema>

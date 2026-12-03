@@ -30,11 +30,12 @@ export type ExpenseFormResult =
 
 export const MAX_NOTE_LENGTH = 200
 
-export function emptyExpenseDraft(travelers: readonly Traveler[], date: string): ExpenseDraft {
+/** `meId`: who uses this phone (expense sync); they are the default payer when they are in the trip. */
+export function emptyExpenseDraft(travelers: readonly Traveler[], date: string, meId?: string): ExpenseDraft {
   return {
     amount: '',
     category: EXPENSE_CATEGORIES[0],
-    payerId: travelers[0]?.id ?? '',
+    payerId: travelers.find((t) => t.id === meId)?.id ?? travelers[0]?.id ?? '',
     participantIds: travelers.map((t) => t.id),
     splitMode: 'equal',
     customShares: {},

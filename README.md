@@ -56,7 +56,7 @@ The build uses relative paths (`base: './'`) and HashRouter, so it works under a
 | M3 Plan B Recommender | MUST | Done | 5 reasons → top 3 open places nearby, ranked by cosine similarity, distance, budget, reason and taste, each with a one-line explanation; history saved |
 | M4 Itinerary Optimizer | MUST | Done | Split places into days (k-means), order each day from the hotel (exact search up to 8 stops, else nearest neighbor + 2-opt), lunch/dinner suggestions, locked stops, time saved shown |
 | M5 Ratings and Taste | SHOULD | Done | Check in → 1–5 stars; taste profile per category/tag used by Plan B and meal suggestions |
-| M6 Group Wallet | MUST | Done | Equal or custom split, balances, Settle up with the fewest transfers, budget warnings at 80 % / 100 %, home-currency amounts |
+| M6 Group Wallet | MUST | Done | Equal or custom split, balances, Settle up with the fewest transfers, budget warnings at 80 % / 100 %, home-currency amounts. Expense sharing between phones without a server: Join trip code, "I am …", Send my expenses code, merge on the treasurer's phone without duplicates |
 | M7 Prep and Arrival Guide | SHOULD | Done | Checklist in both modes; Arrival Guide (Visitor) by stage with official source links |
 | M8 Communication Kit | SHOULD | Done | 92 phrases in 7 topics, Korean audio (Web Speech API), "Show to staff", taxi card, emergency numbers |
 | M9 Insights Dashboard | MUST | Done | Insight sentences and Recharts charts: spending by day / category / person, travel time per day, Plan B use |
@@ -93,12 +93,13 @@ A new rating changes the taste profile, which changes the next Plan B ranking, s
 | Day order | `src/core/optimizer.ts` | Exact permutation search (≤ 8 stops), otherwise nearest neighbor + 2-opt; walking/transit time from distance |
 | Taste profile | `src/core/taste.ts` | Ratings → weights per category and tag (centered on 3 stars) |
 | Settle up | `src/core/settlement.ts` | Greedy: biggest debtor pays biggest creditor; integer won, remainder to the payer |
+| Expense merge | `src/core/mergeExpenses.ts` | Dedupe by expense id; an edited expense (same id) keeps the newer `updatedAt`; people matched by list position + name, unknown people rejected |
 | Photo matching | `src/core/photos.ts` | EXIF GPS → nearest trip place within 150 m on the matching trip day |
 | Opening hours | `src/core/hours.ts`, `weeklyHours.ts` | Parse "Mon-Fri 10:00-22:00" style text, handle past-midnight hours |
 
 ## Testing and measured indicators
 
-- **Tests:** 49 test files / 333 tests, all passing (`npm test`).
+- **Tests:** 53 test files / 380 tests, all passing (`npm test`).
 - **Coverage of `src/core`:** 98 % statements, 92 % branches, 99 % lines (`npm run coverage`).
 - **Measured on 2026-12-03** with `npm run metrics` (proposal section 9):
 
@@ -134,6 +135,7 @@ Not measured yet: hallway usability test, photo matching accuracy on real photos
 - Curated data: 10 of 80–100 places, not yet verified on Naver Map.
 - Tier B nationwide public data and place packs (Tier C import) are not built.
 - M13 Deals is not built (COULD).
+- Expense sharing between phones sends new and edited expenses only: a deleted expense is not removed on the other phone.
 - Desktop sidebar layout, price range slider, "typical wait" filter, "best match" sort, backup import in merge mode.
 - `react-router` v6 has an `npm audit` advisory; the fix needs v7 (a major upgrade), left for after the course.
 - Electron desktop build: only after the web app is stable (proposal 7.3).
