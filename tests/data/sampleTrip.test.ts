@@ -42,6 +42,14 @@ describe('buildSampleTrip', () => {
     expect(buildSampleTrip(sample, '2026-12-03', 'ko', ids, now).name).toBe(sample.name.ko)
   })
 
+  it('has a checklist for the mode of its language, with the steps before the trip done', () => {
+    const en = buildSampleTrip(sample, '2026-12-03', 'en', ids, now).checklist ?? []
+    const ko = buildSampleTrip(sample, '2026-12-03', 'ko', ids, now).checklist ?? []
+    expect(en.some((i) => i.textKey === 'passport' && i.done)).toBe(true)
+    expect(ko.some((i) => i.textKey === 'passport')).toBe(false)
+    expect(en.filter((i) => i.group === 'BEFORE_RETURN').every((i) => !i.done)).toBe(true)
+  })
+
   it('turns the itinerary into planned stops per day', () => {
     const trip = buildSampleTrip(sample, '2026-12-03', 'en', ids, now)
     const planned = trip.stops!.filter((s) => s.status !== 'REPLACED')

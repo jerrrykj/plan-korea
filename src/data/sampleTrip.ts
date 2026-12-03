@@ -2,11 +2,14 @@
 // so the app opens on "Day 2 of 4". Dates are relative; names exist in English and Korean.
 // The itinerary lists seed place ids per day; it becomes the trip's stops (in the given order).
 import { z } from 'zod'
+import { defaultChecklist } from '../core/checklist'
 import { addDays } from '../core/dates'
 import { renumber } from '../core/itinerary'
 import { PLAN_B_REASONS } from '../core/recommender'
 import { equalSplit } from '../core/settlement'
-import { EXPENSE_CATEGORIES, HotelSchema, RatingSchema, type ItineraryStop, type PlanBEvent, type Trip } from './tripSchema'
+import {
+  EXPENSE_CATEGORIES, HotelSchema, RatingSchema, type ChecklistGroup, type ChecklistItem, type ItineraryStop, type PlanBEvent, type Trip,
+} from './tripSchema'
 
 const LocalizedText = z.object({ en: z.string().min(1), ko: z.string().min(1) })
 
@@ -92,6 +95,7 @@ export function buildSampleTrip(sample: SampleTrip, today: string, language: 'en
     stops: renumber(stops),
     planBEvents,
     ratings: sample.ratings.map((r) => ({ id: newId(), ...r, createdAt: now.toISOString() })),
+    checklist: sampleChecklist(language, newId),
     expenses: sample.expenses.map((e) => {
       const payerId = travelerId(e.payer)
       const participants = e.participants ? e.participants.map(travelerId) : travelers.map((t) => t.id)
@@ -107,6 +111,12 @@ export function buildSampleTrip(sample: SampleTrip, today: string, language: 'en
       }
     }),
   }
+}
+
+/** The suggested checklist for the mode that uses this language, with the steps before the trip already done. */
+function sampleChecklist(language: 'en' | 'ko', newId: () => string): ChecklistItem[] {
+  const doneGroups: readonly ChecklistGroup[] = ['BEFORE_FLIGHT', 'AIRPORT', 'DAY_1', 'PACKING']
+  return defaultChecklist(language === 'en' ? 'visitor' : 'local', newId).map((i) => ({ ...i, done: doneGroups.includes(i.group) }))
 }
 
 export async function loadSampleTrip(fetchFn: typeof fetch = fetch): Promise<SampleTrip> {

@@ -6,7 +6,7 @@ import type { BackupData } from '../data/backup'
 import { clampToDays } from '../core/itinerary'
 import { tripLength } from '../core/tripProgress'
 import { upsertRating } from '../core/taste'
-import type { Expense, ItineraryStop, PlanBEvent, Rating, Trip } from '../data/tripSchema'
+import type { ChecklistItem, Expense, ItineraryStop, PlanBEvent, Rating, Trip } from '../data/tripSchema'
 
 export const TRIPS_STORAGE_KEY = 'plan-korea-trips'
 
@@ -25,6 +25,7 @@ interface TripState {
   saveExpense: (tripId: string, expense: Expense) => void
   deleteExpense: (tripId: string, expenseId: string) => void
   /** Replaces every trip at once (import, sample data). */
+  setChecklist: (tripId: string, items: ChecklistItem[]) => void
   setActiveTrip: (id: string) => void
   /** Adds (or replaces, same id) one trip, e.g. from a share link, and makes it active. */
   importTrip: (trip: Trip) => void
@@ -54,6 +55,7 @@ export const useTripStore = create<TripState>()(
               planBEvents: existing.planBEvents,
               ratings: existing.ratings,
               expenses: existing.expenses,
+              checklist: existing.checklist,
             }
           : { id: newId(), status: 'DRAFT', createdAt: new Date().toISOString(), ...fields }
         set((s) => ({ trips: { ...s.trips, [trip.id]: trip }, activeTripId: trip.id }))
@@ -95,6 +97,11 @@ export const useTripStore = create<TripState>()(
           const trip = s.trips[tripId]
           if (!trip) return {}
           return { trips: { ...s.trips, [tripId]: { ...trip, expenses: (trip.expenses ?? []).filter((e) => e.id !== expenseId) } } }
+        }),
+      setChecklist: (tripId, items) =>
+        set((s) => {
+          const trip = s.trips[tripId]
+          return trip ? { trips: { ...s.trips, [tripId]: { ...trip, checklist: items } } } : {}
         }),
       setActiveTrip: (id) => set((s) => (s.trips[id] ? { activeTripId: id } : {})),
       importTrip: (trip) => set((s) => ({ trips: { ...s.trips, [trip.id]: trip }, activeTripId: trip.id })),

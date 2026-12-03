@@ -47,7 +47,9 @@
     "enjoy": "즐거운 하루 보내세요.",
     "tripOver": "여행 종료",
     "nextStop": "다음 장소",
-    "noStops": "아직 계획된 장소가 없어요. 탐색에서 장소를 추가한 뒤 일정에서 날짜별로 계획하세요."
+    "noStops": "아직 계획된 장소가 없어요. 탐색에서 장소를 추가한 뒤 일정에서 날짜별로 계획하세요.",
+    "prepProgress": "여행 준비: {{total}}개 중 {{done}}개 완료",
+    "prepStart": "짐·할 일 체크리스트 시작하기 →"
   },
   "quickActions": {
     "taxiCard": "택시 카드",
@@ -462,7 +464,7 @@
     "sendLink": "링크 보내기…",
     "downloadFile": "여행 파일 내려받기",
     "included": "공유 항목: 여행 정보, 일행, 일정, 지출.",
-    "private": "공유하지 않음: 내 평점, 플랜 B 기록, 사진.",
+    "private": "공유하지 않음: 내 평점, 플랜 B 기록, 체크리스트, 사진.",
     "fileHelp": "여행 파일은 설정 → 가져오기로 열며, 받는 사람의 데이터를 대체해요.",
     "receiveTitle": "공유받은 여행",
     "contents": "일정 속 장소 {{stops}}곳 · 지출 {{expenses}}건",
@@ -498,6 +500,55 @@
       "VISITED": "방문 {{count}}",
       "SKIPPED": "건너뜀 {{count}}",
       "REPLACED": "대체 {{count}}"
+    }
+  },
+  "checklist": {
+    "title": "체크리스트",
+    "startHelp": "할 일과 챙길 짐을 정리해요. 추천 목록으로 시작해 고치거나, 빈 목록으로 시작하세요.",
+    "useSuggested": "추천 목록 사용",
+    "startEmpty": "빈 목록으로 시작",
+    "empty": "아직 항목이 없어요. 아래에서 추가하세요.",
+    "progress": "{{total}}개 중 {{done}}개 완료",
+    "edit": "수정",
+    "delete": "삭제",
+    "editLabel": "항목 내용",
+    "editItem": "“{{text}}” 수정",
+    "deleteItem": "“{{text}}” 삭제",
+    "addTitle": "항목 추가",
+    "group": "분류",
+    "itemText": "새 항목",
+    "addPlaceholder": "예: 우산",
+    "add": "추가",
+    "groups": {
+      "BEFORE_FLIGHT": "출발 전",
+      "AIRPORT": "공항 도착 후",
+      "DAY_1": "첫날",
+      "DURING": "여행 중",
+      "BEFORE_RETURN": "돌아가기 전",
+      "PACKING": "짐 챙기기"
+    },
+    "items": {
+      "entryRules": "국적별 입국 조건 확인 (입국 가이드 참고)",
+      "insurance": "여행자 보험 가입",
+      "bookStay": "숙소 예약 확인",
+      "installApps": "네이버 지도와 번역 앱 설치",
+      "offlineCopies": "티켓과 예약 내역 오프라인 저장",
+      "simCard": "유심, eSIM 또는 포켓 와이파이 준비",
+      "transitCard": "지하철·버스용 교통카드 준비",
+      "cashOrCard": "현금이나 해외에서 쓸 수 있는 카드 준비",
+      "topUpCard": "교통카드 충전",
+      "logExpenses": "공동 지출은 지갑에 기록",
+      "taxRefund": "쇼핑 택스 리펀드 확인",
+      "settleUp": "지갑에서 정산하기",
+      "passport": "여권",
+      "plugAdapter": "한국 콘센트용 어댑터",
+      "charger": "휴대폰 충전기와 보조배터리",
+      "shoes": "편한 신발",
+      "medicine": "상비약",
+      "weatherClothes": "날씨에 맞는 옷",
+      "idCard": "신분증",
+      "bookTransport": "기차·버스 표 예매",
+      "checkWeather": "일기예보 확인"
     }
   }
 }

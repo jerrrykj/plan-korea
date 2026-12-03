@@ -12,7 +12,7 @@ Thứ tự theo độ ưu tiên trong proposal (mục 3): MUST trước, SHOULD 
 - [x] F10.3: chia sẻ chuyến qua link (nén) hoặc mã QR; người nhận nhập vào máy mình.
 
 ## Bước 15 — Checklist chuẩn bị & hành lý (M7 F7.4, cả hai chế độ)
-- [ ] Danh sách việc cần làm / đồ cần mang theo nhóm; thêm, sửa, đánh dấu xong.
+- [x] Danh sách việc cần làm / đồ cần mang theo nhóm; thêm, sửa, đánh dấu xong.
 
 ## Bước 16 — Bộ giao tiếp (M8, chỉ Visitor)
 - [ ] Phrasebook theo chủ đề + đọc to (Web Speech API ko-KR) + chế độ "đưa cho nhân viên xem".

@@ -49,7 +49,9 @@
     "enjoy": "Have a great day in Korea.",
     "tripOver": "Trip finished",
     "nextStop": "Next stop",
-    "noStops": "No stops planned yet. Add places from Explore, then plan your days in Plan."
+    "noStops": "No stops planned yet. Add places from Explore, then plan your days in Plan.",
+    "prepProgress": "Preparation: {{done}} of {{total}} done",
+    "prepStart": "Start your packing and to-do checklist →"
   },
   "quickActions": {
     "taxiCard": "Taxi card",
@@ -469,7 +471,7 @@
     "sendLink": "Send link…",
     "downloadFile": "Download trip file",
     "included": "Shared: trip details, travelers, the plan and expenses.",
-    "private": "Not shared: your ratings, Plan B history and photos.",
+    "private": "Not shared: your ratings, Plan B history, checklist and photos.",
     "fileHelp": "A trip file is opened with Settings → Import, which replaces the receiver's data.",
     "receiveTitle": "Shared trip",
     "contents": "{{stops}} places in the plan · {{expenses}} expenses",
@@ -505,6 +507,55 @@
       "VISITED": "{{count}} visited",
       "SKIPPED": "{{count}} skipped",
       "REPLACED": "{{count}} replaced"
+    }
+  },
+  "checklist": {
+    "title": "Checklist",
+    "startHelp": "Keep track of what to do and what to pack. Start with a suggested list and change it, or start empty.",
+    "useSuggested": "Use the suggested list",
+    "startEmpty": "Start empty",
+    "empty": "No items yet. Add your first one below.",
+    "progress": "{{done}} of {{total}} done",
+    "edit": "Edit",
+    "delete": "Delete",
+    "editLabel": "Item text",
+    "editItem": "Edit “{{text}}”",
+    "deleteItem": "Delete “{{text}}”",
+    "addTitle": "Add an item",
+    "group": "Group",
+    "itemText": "New item",
+    "addPlaceholder": "e.g. Umbrella",
+    "add": "Add",
+    "groups": {
+      "BEFORE_FLIGHT": "Before you leave",
+      "AIRPORT": "On arrival at the airport",
+      "DAY_1": "First day",
+      "DURING": "During the trip",
+      "BEFORE_RETURN": "Before going home",
+      "PACKING": "Packing"
+    },
+    "items": {
+      "entryRules": "Check the entry rules for your nationality (see Arrival Guide)",
+      "insurance": "Get travel insurance",
+      "bookStay": "Confirm where you are staying",
+      "installApps": "Install Naver Map and a translator app",
+      "offlineCopies": "Save offline copies of tickets and bookings",
+      "simCard": "Get a SIM, eSIM or pocket Wi-Fi",
+      "transitCard": "Get a transit card for subway and bus",
+      "cashOrCard": "Have some cash or a card that works abroad",
+      "topUpCard": "Top up the transit card",
+      "logExpenses": "Log shared costs in Wallet",
+      "taxRefund": "Ask about a tax refund for your shopping",
+      "settleUp": "Settle up in Wallet",
+      "passport": "Passport",
+      "plugAdapter": "Plug adapter for Korean sockets",
+      "charger": "Phone charger and power bank",
+      "shoes": "Comfortable walking shoes",
+      "medicine": "Personal medicine",
+      "weatherClothes": "Clothes for the weather",
+      "idCard": "ID card",
+      "bookTransport": "Book train or bus tickets",
+      "checkWeather": "Check the weather forecast"
     }
   }
 }

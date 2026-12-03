@@ -15,6 +15,7 @@ import { useSettingsStore } from './store/settingsStore'
 const ExplorePage = lazy(() => import('./features/explore/ExplorePage'))
 const PlanPage = lazy(() => import('./features/plan/PlanPage'))
 const TripFormPage = lazy(() => import('./features/plan/TripFormPage'))
+const ChecklistPage = lazy(() => import('./features/checklist/ChecklistPage'))
 const VisitedPage = lazy(() => import('./features/plan/VisitedPage'))
 const ShareTripPage = lazy(() => import('./features/share/ShareTripPage'))
 const ReceiveSharePage = lazy(() => import('./features/share/ReceiveSharePage'))
@@ -35,6 +36,7 @@ export default function App() {
         <Route path="plan" element={lazyPage(<PlanPage />)} />
         <Route path="plan/new" element={lazyPage(<TripFormPage key="create" mode="create" />)} />
         <Route path="plan/edit" element={lazyPage(<TripFormPage key="edit" mode="edit" />)} />
+        <Route path="plan/checklist" element={lazyPage(<ChecklistPage />)} />
         <Route path="plan/visited" element={lazyPage(<VisitedPage />)} />
         <Route path="plan/share" element={lazyPage(<ShareTripPage />)} />
         <Route path="share" element={lazyPage(<ReceiveSharePage />)} />

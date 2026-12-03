@@ -1,5 +1,5 @@
 // Card describing the active trip on the Plan tab, with Edit and Delete (F1.1),
-// and links to the visited checklist (F10.5) and sharing (F10.3).
+// and links to the packing/to-do checklist (F7.4), the visited list (F10.5) and sharing (F10.3).
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -63,6 +63,9 @@ export function TripSummary({ trip, onDelete }: TripSummaryProps) {
         />
       ) : (
         <div className="grid grid-cols-2 gap-2">
+          <Link to="/plan/checklist" className={SECONDARY_BUTTON}>
+            {t('checklist.title')}
+          </Link>
           <Link to="/plan/visited" className={SECONDARY_BUTTON}>
             {t('visited.open')}
           </Link>
@@ -72,7 +75,7 @@ export function TripSummary({ trip, onDelete }: TripSummaryProps) {
           <Link to="/plan/edit" className={SECONDARY_BUTTON}>
             {t('trip.edit')}
           </Link>
-          <button type="button" className={`${SECONDARY_BUTTON} text-red-700`} onClick={() => setConfirming(true)}>
+          <button type="button" className={`${SECONDARY_BUTTON} col-span-2 text-red-700`} onClick={() => setConfirming(true)}>
             {t('trip.delete')}
           </button>
         </div>

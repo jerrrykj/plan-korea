@@ -22,4 +22,5 @@ export const SETTINGS_PATH = '/settings'
 export const QUICK_ACTION_PATH: Readonly<Partial<Record<QuickActionId, string>>> = {
   nearbyFood: '/explore',
   addExpense: '/wallet?add=1',
+  checklist: '/plan/checklist',
 }

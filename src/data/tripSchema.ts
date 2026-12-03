@@ -65,6 +65,21 @@ export const ExpenseSchema = z
   })
   .refine((e) => e.split.reduce((sum, s) => sum + s.share, 0) === e.amount, 'shares must add up to the amount')
 
+/** Checklist groups (proposal 4.1 ChecklistItem.stage); PACKING is the packing list. */
+export const CHECKLIST_GROUPS = ['BEFORE_FLIGHT', 'AIRPORT', 'DAY_1', 'DURING', 'BEFORE_RETURN', 'PACKING'] as const
+export const MAX_CHECKLIST_TEXT = 120
+
+/** Proposal 4.1 ChecklistItem (F7.4). Built-in items have a textKey (translated); user items have customText. */
+export const ChecklistItemSchema = z
+  .object({
+    id: z.string().min(1),
+    group: z.enum(CHECKLIST_GROUPS),
+    textKey: z.string().min(1).optional(),
+    customText: z.string().min(1).max(MAX_CHECKLIST_TEXT).optional(),
+    done: z.boolean(),
+  })
+  .refine((i) => (i.textKey === undefined) !== (i.customText === undefined), 'needs either textKey or customText')
+
 export const TripSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
@@ -86,6 +101,8 @@ export const TripSchema = z.object({
   /** The taste profile is rebuilt from these (src/core/taste.ts), so it is not stored. */
   ratings: z.array(RatingSchema).optional(),
   expenses: z.array(ExpenseSchema).optional(),
+  /** Packing and to-do list (F7.4). Undefined until the user starts it. */
+  checklist: z.array(ChecklistItemSchema).optional(),
 })
 
 export type Trip = z.infer<typeof TripSchema>
@@ -97,3 +114,5 @@ export type PlanBEvent = z.infer<typeof PlanBEventSchema>
 export type Rating = z.infer<typeof RatingSchema>
 export type Expense = z.infer<typeof ExpenseSchema>
 export type ExpenseCategory = Expense['category']
+export type ChecklistItem = z.infer<typeof ChecklistItemSchema>
+export type ChecklistGroup = ChecklistItem['group']

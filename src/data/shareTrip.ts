@@ -1,6 +1,6 @@
 // Share one trip as a link or QR code (proposal F10.3, 5.4). The trip is packed, compressed with
 // lz-string and put in the link (#/share?d=...). Opening the link checks the data with zod before
-// anything is saved. Ratings and Plan B history stay private: only the trip, its stops and expenses are shared.
+// anything is saved. Ratings, Plan B history and the checklist stay private: only the trip, its stops and expenses are shared.
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string'
 import { TripSchema, type Expense, type ItineraryStop, type Trip } from './tripSchema'
 
@@ -46,6 +46,7 @@ export function shareableTrip(trip: Trip): Trip {
   }
   delete shared.ratings
   delete shared.planBEvents
+  delete shared.checklist
   return shared
 }
 
