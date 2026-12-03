@@ -1,99 +1,163 @@
 # Plan Korea
 
-> Draft README — Progress Check (2026-12-03). Final version due 2026-12-17.
-
 **Plan Korea** is a bilingual (English / 한국어) web app that keeps a Korea trip on track when plans break.
 It is the individual final project of PHAN CONG DUNG (20252256) for the course *Data & AI*, Sogang University.
 
-Planned features (from `docs/proposal.txt`): context-aware "Plan B" alternatives, an itinerary optimizer
-starting from the hotel, a restaurant finder with filters, group cost splitting, and per-place memories
-(trend references + photos). Everything runs in the browser: no backend, no paid API keys, no model training.
+When a place is full, closed or not to your taste, Plan Korea suggests three open alternatives nearby (Plan B).
+It also orders each day of the trip starting from the hotel, finds restaurants with honest filters,
+splits group costs and keeps a memory board for each place (trend links and photos).
+Everything runs in the browser. There is no backend, no paid API key and no model training.
 
-## How to run
+- **Live demo:** https://jerrrykj.github.io/plan-korea/ (after GitHub Pages is enabled, see *Deploy* below)
+- **Specification:** [`docs/proposal.txt`](docs/proposal.txt)
+- **Demo video script:** [`docs/demo-script.md`](docs/demo-script.md)
+- **Final report outline:** [`docs/final-report-outline.md`](docs/final-report-outline.md)
+
+## Run it with zero setup
+
+1. Unzip `plan-korea-final.zip`.
+2. Double-click `plan-korea/app/index.html`. The whole app is one file, and it works offline from `file://`.
+   Only the map tiles need the internet.
+3. Choose **Visitor** (English) or **Local** (한국어).
+4. Open the gear icon on Home → **Load sample trip**. The app then opens on "Day 2 of 4" of a Seoul trip.
+
+## Run from source
 
 Requirements: Node.js 20 or newer (developed on Node 26, macOS Apple Silicon).
 
 ```bash
-npm install          # install dependencies (once)
-npm run dev          # start the dev server → open http://localhost:5173
-npm test             # run all unit and component tests (Vitest)
-npm run build        # type-check and build the production site into dist/
-npm run lint         # ESLint
-npm run data:build   # convert data/places-template.csv → public/data/places.seoul.json
+npm install            # install dependencies (once)
+npm run dev            # dev server → http://localhost:5173
+npm test               # all unit and component tests (Vitest)
+npm run metrics        # measure the success indicators (prints [metric] lines)
+npm run coverage       # test coverage of src/core
+npm run lint           # ESLint
+npm run build          # type-check + build the website into dist/
+npm run build:portable # build the single-file app into dist-portable/index.html
+npm run zip:final      # portable build + committed source → plan-korea-final.zip
+npm run data:build     # data/places-template.csv → public/data/places.seoul.json
 ```
 
-If `npm install` fails with `EACCES` on `~/.npm`, fix the cache owner once:
-`sudo chown -R $(whoami) ~/.npm`.
+`zip:final` packs only **committed** files, so commit first.
+If `npm install` fails with `EACCES` on `~/.npm`, fix the cache owner once: `sudo chown -R $(whoami) ~/.npm`.
 
-First launch shows a mode screen: **Visitor** (English UI) or **Local** (한국어 UI).
-To explore quickly, open the gear icon on Home → Settings → *Load sample trip*.
+## Deploy (GitHub Pages)
 
-## Done in week 1
+`.github/workflows/deploy.yml` runs lint, tests and build on every push to `master`, then publishes `dist/`.
+One-time setup in the GitHub repository: **Settings → Pages → Source: GitHub Actions**.
+The build uses relative paths (`base: './'`) and HashRouter, so it works under any repository name.
 
-| Area | What works |
-|---|---|
-| App shell | Bottom navigation (Home · Plan · Explore · Wallet · Memories), Settings via gear icon, mobile-first card UI |
-| Modes + i18n | Visitor / Local mode saved in localStorage; every visible string in `en.json` and `ko.json`; `src/config/modeFeatures.ts` decides which modules each mode shows |
-| Place data | CSV template → validated JSON pipeline (zod schema, opening hours parser, Korea bounds check) |
-| Explore | Leaflet + OpenStreetMap map, bottom sheet list sorted by distance, place detail (hours this week, open now, price, tags, Naver Map links, copy Korean address) |
-| Restaurant finder | Filters: open now, max price, walking time, cuisine, dietary needs, party size, open late; places with missing data are hidden and counted instead of guessed |
-| Trip setup | Create / edit / delete a trip (dates, travelers, hotel on a map, daily budget, currency); Home shows a countdown or "day N of the trip" in Korea time |
-| Data tools | Load a sample trip, export a backup file (JSON), import it back (validated, all-or-nothing), reset all data |
-| Auto-plan (started early, week 2) | Add places to the trip from Explore; Auto-plan splits them into days (k-means), orders each day from the hotel (exhaustive search up to 8 stops, else nearest neighbor + 2-opt), adds lunch/dinner and shows travel time saved; day tabs with route map and timeline |
-| Ratings + taste (week 2) | Check in a stop → rate 1–5 stars; a taste profile (weights per category/tag, F5.2) is learned and used to rank Plan B and meal suggestions; "Your taste" card on Plan |
-| Group wallet (week 2) | Log expenses (equal or custom split, rounding remainder to the payer), balances per traveler, Settle up with the fewest transfers (greedy), budget bars with 80 %/100 % warnings, amounts also in the home currency |
-| Plan B (started early, week 2) | On a place detail or an itinerary stop: pick a reason (full, long queue, closed, not my taste, too expensive) → top 3 open alternatives nearby, ranked by cosine similarity, distance, budget and reason, each with a one-line explanation |
-| Insights (week 3) | Wallet: automatic insight sentences and spending charts by day (stacked by category), by category and per person; Plan: travel time per day (your order vs. best order) and Plan B use by reason with acceptance rate |
-| Visited list + sharing (week 3) | "Places & visits": every place of the trip with status, date and rating, filter by day. Share a trip as a QR code or link (packed + lz-string compressed, checked with zod on import; ratings and Plan B history stay private), or as a file when too long; import as a new trip or replace; trip switcher when there are several trips |
-| Checklist (week 3) | Packing and to-do checklist in groups (both modes): start from a suggested list per mode or empty; add, edit, tick, delete; preparation progress on Home before the trip |
-| Communication kit (week 3, Visitor only) | Phrasebook: 92 phrases in 7 topics with romanization and meaning, search in English or Korean, read aloud with the browser's Korean voice (Web Speech API), "Show to staff" full screen; taxi card with the hotel's Korean address; emergency numbers 112 / 119 / 1330 with tap-to-call |
-| Memories (week 3) | Per-place board: trend links (TikTok / Reels / Shorts, saved as links only) with type, note, hashtags and To shoot / Shot; import photos (resized to 1080 px, stored in IndexedDB on the device), EXIF GPS + time match each photo to the nearest trip place within 150 m and the trip day, others go to an Unassigned tray; link a photo to a trend (marks it shot), offer to mark the place visited; album by day with download; Home next stop shows trends to shoot |
-| Arrival Guide (week 3, Visitor only) | Items by stage (before the flight, airport, first day, during, before going home) covering entry rules, SIM, transit card, airport transfer, apps, money, tax refund, etiquette and waste sorting; the stage for today is highlighted; every item links to an official source and shows when the source was last checked (no prices) |
-| Quality | 48 test files / 328 tests; strict TypeScript; all algorithms are pure functions in `src/core/` |
+## Features (proposal section 4)
 
-Known gaps (planned): desktop sidebar layout, price range (min–max) slider, "typical wait" filter,
-"best match" sort, import in merge mode. Curated places are not yet verified on Naver Map.
+| Module | Priority | Status | What works |
+|---|---|---|---|
+| M1 Trip Setup | MUST | Done | Dates, travelers, hotel on a map, daily budget, home currency; countdown or "Day N of M" in Korea time |
+| M2 Places, Map, Restaurant Finder | MUST | Done (Tier A only) | Leaflet + OpenStreetMap, list by distance, place detail (hours, open now, price, Naver Map links). Finder filters: open now, open late, price, walking time, cuisine, dietary, party size, English menu, reservable. Places with missing data are hidden and counted, never guessed |
+| M3 Plan B Recommender | MUST | Done | 5 reasons → top 3 open places nearby, ranked by cosine similarity, distance, budget, reason and taste, each with a one-line explanation; history saved |
+| M4 Itinerary Optimizer | MUST | Done | Split places into days (k-means), order each day from the hotel (exact search up to 8 stops, else nearest neighbor + 2-opt), lunch/dinner suggestions, locked stops, time saved shown |
+| M5 Ratings and Taste | SHOULD | Done | Check in → 1–5 stars; taste profile per category/tag used by Plan B and meal suggestions |
+| M6 Group Wallet | MUST | Done | Equal or custom split, balances, Settle up with the fewest transfers, budget warnings at 80 % / 100 %, home-currency amounts |
+| M7 Prep and Arrival Guide | SHOULD | Done | Checklist in both modes; Arrival Guide (Visitor) by stage with official source links |
+| M8 Communication Kit | SHOULD | Done | 92 phrases in 7 topics, Korean audio (Web Speech API), "Show to staff", taxi card, emergency numbers |
+| M9 Insights Dashboard | MUST | Done | Insight sentences and Recharts charts: spending by day / category / person, travel time per day, Plan B use |
+| M10 Data Management + Visited | MUST | Done | Sample trip, JSON backup export/import (validated), reset; visited list; share a trip by QR code or link |
+| M11 Internationalization | MUST | Done | Every visible string in `en.json` and `ko.json`; Visitor / Local mode switch in Settings |
+| M12 Memories and Trend Board | SHOULD | Done | Trend links per place (links only), photo import with EXIF GPS + time matching, Unassigned tray, album by day |
+| M13 Deals for Visitors | COULD | Not built | Left out to keep time for testing and data quality |
 
-## Plan for weeks 2–3
+## Data loop (input → processing → storage → visualization)
 
-**Week 2 (by 2026-12-10)**
-- Grow curated data to 80–100 Seoul places; more unit tests
+1. **Input:** trip form, places added from Explore, check-ins and star ratings, expenses, photos (EXIF), trend links.
+2. **Processing:** pure functions in `src/core/`, for example Plan B ranking, route optimization,
+   taste learning, settlement and photo matching.
+3. **Storage:** Zustand stores saved to `localStorage`; photo bytes in IndexedDB; JSON backup file.
+4. **Visualization:** route map, day timeline, Plan B cards, Insights charts, Wallet balances, Memories album.
 
-**Week 3 (by 2026-12-17)**
-- Visitor-only Deals (optional)
-- Nationwide public data script (Korea Tourism Organization open API, split per province)
-- Polish, deploy to GitHub Pages, 5-minute demo video, final report
+A new rating changes the taste profile, which changes the next Plan B ranking, so the loop closes.
+
+## Architecture
+
+- `src/core/` holds every algorithm as a pure function with no React import. Each has unit tests.
+- `src/data/` holds zod schemas, loaders and the backup/share formats. Data is validated before it is used.
+- `src/store/` holds the Zustand stores (settings, places, trips), persisted to `localStorage`.
+- `src/features/` has one folder per screen. Components only display data and call `src/core`.
+- `src/config/modeFeatures.ts` decides which modules each mode shows. `FeatureGate` blocks Visitor-only routes in Local mode.
+- Routes are lazy-loaded, and no source file is longer than 300 lines.
+
+### Key algorithms
+
+| Algorithm | File | Idea |
+|---|---|---|
+| Plan B ranking | `src/core/recommender.ts` | Feature vector per place → cosine similarity to the original + distance, budget, reason and taste terms; only places open now |
+| Day split | `src/core/kmeans.ts` | k-means on coordinates, k = number of days |
+| Day order | `src/core/optimizer.ts` | Exact permutation search (≤ 8 stops), otherwise nearest neighbor + 2-opt; walking/transit time from distance |
+| Taste profile | `src/core/taste.ts` | Ratings → weights per category and tag (centered on 3 stars) |
+| Settle up | `src/core/settlement.ts` | Greedy: biggest debtor pays biggest creditor; integer won, remainder to the payer |
+| Photo matching | `src/core/photos.ts` | EXIF GPS → nearest trip place within 150 m on the matching trip day |
+| Opening hours | `src/core/hours.ts`, `weeklyHours.ts` | Parse "Mon-Fri 10:00-22:00" style text, handle past-midnight hours |
+
+## Testing and measured indicators
+
+- **Tests:** 49 test files / 333 tests, all passing (`npm test`).
+- **Coverage of `src/core`:** 98 % statements, 92 % branches, 99 % lines (`npm run coverage`).
+- **Measured on 2026-12-03** with `npm run metrics` (proposal section 9):
+
+| Indicator | Target | Measured | Note |
+|---|---|---|---|
+| Plan B speed | < 300 ms | 0.4 ms with 500 places | Met |
+| Plan B gives 3 candidates | ≥ 90 % of triggers | 17 % (2 of 12) | Not met yet: only 10 seed places, so few open places of a similar kind are nearby. Expected to rise with 80–100 places |
+| Optimizer speed (8 stops) | < 1 s | 15 ms (exact search) | Met |
+| Optimizer travel saved vs. random order | ≥ 15 % | 4 % on the sample trip | Not met yet: sample days have only 2–3 stops, so few orders exist. To re-measure with fuller days |
+| Finder speed | < 100 ms | 0.2 ms with 100 places | Met |
+| No file over 300 lines | 0 files | 0 files | Met |
+| Zero-setup | Pages URL + double-click | Portable `index.html` checked from `file://` | Pages URL pending the first push |
+
+Not measured yet: Lighthouse score, hallway usability test, photo matching accuracy on real photos, Tier B region load time.
+
+## Data sources and ethics
+
+- **Tier A — curated Seoul places:** entered by the student in `data/places-template.csv`
+  (10 places now, target 80–100), to be checked on Naver Map.
+- **Tier B — public data:** Korea Tourism Organization open API. *Not built yet* (see Known gaps).
+- **Tier C — user places:** places the user adds to a trip; shared trips carry only place ids.
+- **Map tiles:** © OpenStreetMap contributors.
+- **Naver Map:** search links only; no review scraping.
+- **Trend references:** links only. Other creators' videos are never downloaded or embedded.
+- **Photos** stay on the device (IndexedDB) and are never uploaded. Shared links leave out ratings, Plan B history, checklist, trends and photos.
+- **Arrival Guide** items link to official sources and show when each source was last checked. They contain no prices.
+
+## Known gaps and future work
+
+- Curated data: 10 of 80–100 places, not yet verified on Naver Map.
+- Tier B nationwide public data and place packs (Tier C import) are not built.
+- M13 Deals is not built (COULD).
+- Desktop sidebar layout, price range slider, "typical wait" filter, "best match" sort, backup import in merge mode.
+- `react-router` v6 has an `npm audit` advisory; the fix needs v7 (a major upgrade), left for after the course.
+- Electron desktop build: only after the web app is stable (proposal 7.3).
 
 ## Folder structure
 
 ```
 data/                 places-template.csv — curated places entered by hand (Tier A source)
-docs/                 proposal, project context, weekly steps, progress/ (screenshots + notes)
-public/data/          generated JSON loaded by the app (places.seoul.json, sample-trip.json)
+docs/                 proposal, project context, weekly steps, demo script, report outline, progress/
+public/data/          JSON loaded by the app (places.seoul.json, sample-trip.json, phrases.json, guide.json)
 scripts/              dev scripts (csv-to-json.ts)
 src/
-  core/               pure algorithms, no React (geo, hours, filters, dates, money, trip form …)
-  data/               schemas (zod), CSV parsing, loaders, backup format
-  config/             mode features, navigation, map, finder options, category colors
-  store/              Zustand stores (settings, places, trips) persisted to localStorage
+  core/               pure algorithms, no React (recommender, optimizer, kmeans, taste, settlement, photos …)
+  data/               zod schemas, CSV parsing, loaders, backup and share formats
+  config/             mode features, navigation, map, finder options, category colors, emergency numbers
+  store/              Zustand stores (settings, places, trips)
+  hooks/              small React hooks (copy text, loading state)
   components/         reusable UI blocks (cards, chips, bottom sheet, map, form fields)
-  features/           one folder per screen: home, plan, explore, wallet, memories, settings, onboarding, layout
+  features/           home, plan, planB, explore, wallet, insights, memories, checklist,
+                      communication, guide, share, settings, onboarding, layout
   i18n/               en.json, ko.json and i18next setup
-tests/                Vitest tests mirroring src/ (core, data, config, store, features)
+tests/                Vitest tests mirroring src/, plus tests/metrics (success indicators)
+.github/workflows/    GitHub Pages deploy
 ```
-
-## Data sources
-
-- **Tier A — curated Seoul places**: entered by the student in `data/places-template.csv`
-  (10 places so far, target 80–100). Each place will be checked on Naver Map before the final version.
-- **Tier B — public data (planned)**: Korea Tourism Organization open API, downloaded once by a dev script.
-  The API key stays in `.env`, which is git-ignored.
-- **Tier C — user places (planned)**: places added or imported by the user.
-- **Map tiles**: © OpenStreetMap contributors.
-- **Naver Map**: only search links that open Naver Map; no review scraping.
-- **Trend references**: links only; other creators' videos are never downloaded or embedded.
 
 ## Tech stack
 
 Vite · React · TypeScript (strict) · Tailwind CSS · Zustand · React Router (HashRouter) ·
-Leaflet + react-leaflet · i18next · zod · Recharts · Vitest + Testing Library.
+Leaflet + react-leaflet · Recharts · i18next · zod · lz-string · qrcode · idb-keyval · exifr ·
+Vitest + Testing Library · vite-plugin-singlefile (portable build).

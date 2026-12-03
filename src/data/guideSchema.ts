@@ -2,6 +2,7 @@
 // Every item needs at least one official source link. `lastChecked` is filled in by hand after
 // reading the source; items without it are shown as "not checked yet".
 import { z } from 'zod'
+import { loadDataFile } from './staticData'
 
 export const GUIDE_STAGES = ['BEFORE_FLIGHT', 'AIRPORT', 'DAY_1', 'DURING', 'BEFORE_RETURN'] as const
 
@@ -23,10 +24,6 @@ export const GuideListSchema = z
 export type GuideItem = z.infer<typeof GuideItemSchema>
 export type GuideStage = GuideItem['stage']
 
-export const GUIDE_URL = `${import.meta.env.BASE_URL}data/guide.json`
-
 export async function loadGuide(fetchFn: typeof fetch = fetch): Promise<GuideItem[]> {
-  const response = await fetchFn(GUIDE_URL)
-  if (!response.ok) throw new Error(`Could not load the guide (HTTP ${response.status})`)
-  return GuideListSchema.parse(await response.json())
+  return GuideListSchema.parse(await loadDataFile('guide.json', fetchFn))
 }

@@ -2,6 +2,7 @@
 // so the app opens on "Day 2 of 4". Dates are relative; names exist in English and Korean.
 // The itinerary lists seed place ids per day; it becomes the trip's stops (in the given order).
 import { z } from 'zod'
+import { loadDataFile } from './staticData'
 import { defaultChecklist } from '../core/checklist'
 import { addDays } from '../core/dates'
 import { renumber } from '../core/itinerary'
@@ -59,7 +60,6 @@ export const SampleTripSchema = z.object({
 
 export type SampleTrip = z.infer<typeof SampleTripSchema>
 
-export const SAMPLE_TRIP_URL = `${import.meta.env.BASE_URL}data/sample-trip.json`
 
 /** Turns the sample file into a real Trip for `today` (Korea date), in the UI language. */
 export function buildSampleTrip(sample: SampleTrip, today: string, language: 'en' | 'ko', newId: () => string, now: Date): Trip {
@@ -120,9 +120,7 @@ function sampleChecklist(language: 'en' | 'ko', newId: () => string): ChecklistI
 }
 
 export async function loadSampleTrip(fetchFn: typeof fetch = fetch): Promise<SampleTrip> {
-  const response = await fetchFn(SAMPLE_TRIP_URL)
-  if (!response.ok) throw new Error(`Could not load sample trip (HTTP ${response.status})`)
-  return SampleTripSchema.parse(await response.json())
+  return SampleTripSchema.parse(await loadDataFile('sample-trip.json', fetchFn))
 }
 
 /** Turns the sample Plan B history into events (and REPLACED stops for accepted ones). Mutates `stops`. */

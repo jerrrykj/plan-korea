@@ -30,3 +30,5 @@ Thứ tự theo độ ưu tiên trong proposal (mục 3): MUST trước, SHOULD 
 
 ## Bước 19 — Đóng gói
 - [ ] GitHub Pages, README hoàn chỉnh, quay video demo 5 phút, báo cáo cuối kỳ.
+  - [x] Phần code: workflow GitHub Pages (`.github/workflows/deploy.yml`), bản chạy 1 file (`npm run build:portable`), `npm run zip:final`, đo chỉ số (`npm run metrics`, `npm run coverage`), README hoàn chỉnh, kịch bản video (`docs/demo-script.md`), dàn ý báo cáo (`docs/final-report-outline.md`).
+  - [ ] Sinh viên: `git push origin master`, bật Settings → Pages → Source: GitHub Actions, quay video, viết báo cáo, chạy `npm run zip:final` rồi nộp.
