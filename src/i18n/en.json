@@ -422,5 +422,38 @@
       "sharesUnder": "The shares are {{amount}} less than the amount.",
       "invalidDate": "Enter a valid date."
     }
+  },
+  "insights": {
+    "title": "Insights",
+    "spendingTitle": "Spending",
+    "by": {
+      "day": "By day",
+      "category": "By category",
+      "person": "By person"
+    },
+    "noSpending": "No spending yet. Charts appear after the first expense.",
+    "dayShort": "D{{day}}",
+    "total": "Total",
+    "consumed": "Their share",
+    "paid": "Paid",
+    "tripTitle": "Trip insights",
+    "travelTitle": "Travel time per day",
+    "currentOrder": "Your order",
+    "bestOrder": "Best order",
+    "travelHelp": "Estimated minutes from the hotel through all stops and back. “Best order” keeps the same stops.",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "planBTitle": "Plan B",
+    "planBSummary_one": "Used {{count}} time; you took a suggestion in {{accepted}} of them ({{pct}}%).",
+    "planBSummary_other": "Used {{count}} times; you took a suggestion in {{accepted}} of them ({{pct}}%).",
+    "sentences": {
+      "overBudgetDay": "Day {{day}} went {{pct}}% over the daily budget, mostly on {{category}}.",
+      "topCategory": "{{category}} is your biggest cost: {{pct}}% of all spending.",
+      "tripBudget": "You have used {{pct}}% of the whole-trip budget.",
+      "topPayer": "{{name}} has paid the most so far: {{amount}}.",
+      "planB_one": "Plan B was used {{count}} time; you took a suggestion in {{accepted}} of them.",
+      "planB_other": "Plan B was used {{count}} times; you took a suggestion in {{accepted}} of them.",
+      "travelSaving": "Day {{day}}: reordering the stops could save about {{minutes}} min of travel."
+    }
   }
 }

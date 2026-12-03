@@ -3,8 +3,10 @@
 // The itinerary lists seed place ids per day; it becomes the trip's stops (in the given order).
 import { z } from 'zod'
 import { addDays } from '../core/dates'
+import { renumber } from '../core/itinerary'
+import { PLAN_B_REASONS } from '../core/recommender'
 import { equalSplit } from '../core/settlement'
-import { EXPENSE_CATEGORIES, HotelSchema, RatingSchema, type Trip } from './tripSchema'
+import { EXPENSE_CATEGORIES, HotelSchema, RatingSchema, type ItineraryStop, type PlanBEvent, type Trip } from './tripSchema'
 
 const LocalizedText = z.object({ en: z.string().min(1), ko: z.string().min(1) })
 
@@ -36,6 +38,20 @@ export const SampleTripSchema = z.object({
       }),
     )
     .default([]),
+  /**
+   * Plan B history. An accepted event adds the original as a REPLACED stop on that day, replaced by the
+   * chosen place (which must already be planned that day); a dismissed one points at the original's stop.
+   */
+  planBEvents: z
+    .array(
+      z.object({
+        day: z.number().int().min(1),
+        originalPlaceId: z.string().min(1),
+        reason: z.enum(PLAN_B_REASONS),
+        chosenPlaceId: z.string().min(1).optional(),
+      }),
+    )
+    .default([]),
 })
 
 export type SampleTrip = z.infer<typeof SampleTripSchema>
@@ -48,6 +64,18 @@ export function buildSampleTrip(sample: SampleTrip, today: string, language: 'en
   const rated = new Set(sample.ratings.map((r) => r.placeId))
   const travelers = sample.travelers.map((name) => ({ id: newId(), name }))
   const travelerId = (index: number) => travelers[index]?.id ?? travelers[0]!.id
+  const stops: ItineraryStop[] = sample.itinerary.flatMap(({ day, placeIds }) =>
+    placeIds.map((placeId, order) => ({
+      id: newId(),
+      placeId,
+      day,
+      order,
+      locked: false,
+      isMeal: false,
+      status: rated.has(placeId) ? ('VISITED' as const) : ('PLANNED' as const),
+    })),
+  )
+  const planBEvents = buildSamplePlanB(sample, stops, newId, now)
   return {
     id: newId(),
     name: sample.name[language],
@@ -61,17 +89,8 @@ export function buildSampleTrip(sample: SampleTrip, today: string, language: 'en
     exchangeRate: sample.exchangeRate,
     status: 'ACTIVE',
     createdAt: now.toISOString(),
-    stops: sample.itinerary.flatMap(({ day, placeIds }) =>
-      placeIds.map((placeId, order) => ({
-        id: newId(),
-        placeId,
-        day,
-        order,
-        locked: false,
-        isMeal: false,
-        status: rated.has(placeId) ? ('VISITED' as const) : ('PLANNED' as const),
-      })),
-    ),
+    stops: renumber(stops),
+    planBEvents,
     ratings: sample.ratings.map((r) => ({ id: newId(), ...r, createdAt: now.toISOString() })),
     expenses: sample.expenses.map((e) => {
       const payerId = travelerId(e.payer)
@@ -94,4 +113,27 @@ export async function loadSampleTrip(fetchFn: typeof fetch = fetch): Promise<Sam
   const response = await fetchFn(SAMPLE_TRIP_URL)
   if (!response.ok) throw new Error(`Could not load sample trip (HTTP ${response.status})`)
   return SampleTripSchema.parse(await response.json())
+}
+
+/** Turns the sample Plan B history into events (and REPLACED stops for accepted ones). Mutates `stops`. */
+function buildSamplePlanB(sample: SampleTrip, stops: ItineraryStop[], newId: () => string, now: Date): PlanBEvent[] {
+  const stopOn = (day: number, placeId: string) => stops.find((s) => s.day === day && s.placeId === placeId)
+  return sample.planBEvents.flatMap((e) => {
+    let stop = stopOn(e.day, e.originalPlaceId)
+    const chosen = e.chosenPlaceId ? stopOn(e.day, e.chosenPlaceId) : undefined
+    if (chosen && !stop) {
+      stop = { id: newId(), placeId: e.originalPlaceId, day: e.day, order: chosen.order - 0.5, locked: false, isMeal: false, status: 'REPLACED', replacedById: chosen.id }
+      stops.push(stop)
+    }
+    if (!stop) return []
+    return [{
+      id: newId(),
+      stopId: stop.id,
+      originalPlaceId: e.originalPlaceId,
+      reason: e.reason,
+      candidates: chosen ? [{ placeId: chosen.placeId, score: 0, explanation: '' }] : [],
+      ...(chosen ? { chosenPlaceId: chosen.placeId } : {}),
+      createdAt: now.toISOString(),
+    }]
+  })
 }

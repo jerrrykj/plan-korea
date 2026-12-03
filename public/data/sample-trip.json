@@ -32,5 +32,9 @@
     { "day": 1, "amount": 30000, "payer": 3, "participants": [2, 3], "category": "shopping", "note": "Souvenirs" },
     { "day": 2, "amount": 12000, "payer": 0, "category": "tickets", "placeId": "GB-001", "note": "Palace tickets" },
     { "day": 2, "amount": 52000, "payer": 1, "category": "food", "placeId": "MD-001", "note": "Kalguksu lunch" }
+  ],
+  "planBEvents": [
+    { "day": 1, "originalPlaceId": "HD-001", "reason": "LONG_QUEUE", "chosenPlaceId": "HD-002" },
+    { "day": 2, "originalPlaceId": "GB-002", "reason": "CLOSED" }
   ]
 }

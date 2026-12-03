@@ -43,7 +43,8 @@ To explore quickly, open the gear icon on Home → Settings → *Load sample tri
 | Ratings + taste (week 2) | Check in a stop → rate 1–5 stars; a taste profile (weights per category/tag, F5.2) is learned and used to rank Plan B and meal suggestions; "Your taste" card on Plan |
 | Group wallet (week 2) | Log expenses (equal or custom split, rounding remainder to the payer), balances per traveler, Settle up with the fewest transfers (greedy), budget bars with 80 %/100 % warnings, amounts also in the home currency |
 | Plan B (started early, week 2) | On a place detail or an itinerary stop: pick a reason (full, long queue, closed, not my taste, too expensive) → top 3 open alternatives nearby, ranked by cosine similarity, distance, budget and reason, each with a one-line explanation |
-| Quality | 38 test files / 261 tests; strict TypeScript; all algorithms are pure functions in `src/core/` |
+| Insights (week 3) | Wallet: automatic insight sentences and spending charts by day (stacked by category), by category and per person; Plan: travel time per day (your order vs. best order) and Plan B use by reason with acceptance rate |
+| Quality | 39 test files / 274 tests; strict TypeScript; all algorithms are pure functions in `src/core/` |
 
 Known gaps (planned): desktop sidebar layout, price range (min–max) slider, "typical wait" filter,
 "best match" sort, import in merge mode. Curated places are not yet verified on Naver Map.
@@ -56,7 +57,6 @@ Known gaps (planned): desktop sidebar layout, price range (min–max) slider, "t
 **Week 3 (by 2026-12-17)**
 - Memories: trend board (links only) + photos per place + album view (IndexedDB, EXIF)
 - Visitor-only modules: Arrival Guide, Deals, Phrasebook with audio (Web Speech API, ko-KR), Emergency, Taxi card
-- Trip insights charts (Recharts)
 - Nationwide public data script (Korea Tourism Organization open API, split per province)
 - Polish, deploy to GitHub Pages, 5-minute demo video, final report
 

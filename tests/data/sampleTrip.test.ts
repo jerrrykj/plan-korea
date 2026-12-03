@@ -44,8 +44,10 @@ describe('buildSampleTrip', () => {
 
   it('turns the itinerary into planned stops per day', () => {
     const trip = buildSampleTrip(sample, '2026-12-03', 'en', ids, now)
-    expect(trip.stops).toHaveLength(sample.itinerary.reduce((sum, d) => sum + d.placeIds.length, 0))
-    expect(trip.stops!.filter((s) => s.day === 1).map((s) => s.placeId)).toEqual(sample.itinerary[0]!.placeIds)
+    const planned = trip.stops!.filter((s) => s.status !== 'REPLACED')
+    expect(planned).toHaveLength(sample.itinerary.reduce((sum, d) => sum + d.placeIds.length, 0))
+    const day1 = planned.filter((s) => s.day === 1).sort((a, b) => a.order - b.order)
+    expect(day1.map((s) => s.placeId)).toEqual(sample.itinerary[0]!.placeIds)
   })
 
   it('marks rated places as visited and keeps their ratings', () => {
@@ -60,6 +62,15 @@ describe('buildSampleTrip', () => {
     expect(trip.expenses).toHaveLength(sample.expenses.length)
     expect(trip.expenses!.every((e) => e.date >= trip.startDate && e.date <= trip.endDate)).toBe(true)
     expect(trip.expenses!.every((e) => trip.travelers.some((t) => t.id === e.payerId))).toBe(true)
+  })
+
+  it('includes Plan B history; an accepted event leaves a REPLACED stop', () => {
+    const trip = buildSampleTrip(sample, '2026-12-03', 'en', ids, now)
+    expect(trip.planBEvents).toHaveLength(sample.planBEvents.length)
+    const accepted = trip.planBEvents!.find((e) => e.chosenPlaceId)!
+    const original = trip.stops!.find((s) => s.id === accepted.stopId)!
+    expect(original.status).toBe('REPLACED')
+    expect(trip.stops!.find((s) => s.id === original.replacedById)!.placeId).toBe(accepted.chosenPlaceId)
   })
 
   it('gives every traveler a different id', () => {

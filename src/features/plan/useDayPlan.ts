@@ -1,6 +1,6 @@
 // Everything the Plan screen shows for one day, computed from the stored stops with src/core.
 import { useMemo } from 'react'
-import { activeStopsOfDay, stopsOfDay } from '../../core/itinerary'
+import { activeStopsOfDay, stopsOfDay, toPlanItems } from '../../core/itinerary'
 import { dayWeekday } from '../../core/optimizer'
 import { scheduleDay, type DaySchedule, type PlanItem } from '../../core/schedule'
 import type { Place } from '../../data/placeSchema'
@@ -24,11 +24,7 @@ export function useDayPlan(trip: Trip, places: readonly Place[], day: number): D
   return useMemo(() => {
     const byId = new Map(places.map((p) => [p.id, p]))
     const stops = trip.stops ?? []
-    const toItems = (list: ItineraryStop[]): StopItem[] =>
-      list.flatMap((stop) => {
-        const place = byId.get(stop.placeId)
-        return place ? [{ stop, place, isMeal: stop.isMeal || place.category === 'restaurant' }] : []
-      })
+    const toItems = (list: ItineraryStop[]): StopItem[] => toPlanItems(list, byId)
     const weekday = dayWeekday(trip.startDate, day)
     const active = toItems(activeStopsOfDay(stops, day))
     const inactive = toItems(stopsOfDay(stops, day).filter((s) => s.status === 'SKIPPED' || s.status === 'REPLACED'))

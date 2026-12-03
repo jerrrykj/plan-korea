@@ -88,3 +88,21 @@ export function planBExclusions(stops: readonly ItineraryStop[], day: number): s
   const planned = stops.filter((s) => s.status === 'PLANNED' || s.status === 'VISITED').map((s) => s.placeId)
   return [...new Set([...stopsOfDay(stops, day).map((s) => s.placeId), ...planned])]
 }
+
+/** A stop with its place, ready for scheduling. Restaurants always count as meals. */
+export interface StopPlanItem<P extends { category: string }> {
+  stop: ItineraryStop
+  place: P
+  isMeal: boolean
+}
+
+/** Turns stops into plan items, dropping stops whose place is unknown (e.g. a removed place pack). */
+export function toPlanItems<P extends { category: string }>(
+  stops: readonly ItineraryStop[],
+  places: ReadonlyMap<string, P>,
+): StopPlanItem<P>[] {
+  return stops.flatMap((stop) => {
+    const place = places.get(stop.placeId)
+    return place ? [{ stop, place, isMeal: stop.isMeal || place.category === 'restaurant' }] : []
+  })
+}

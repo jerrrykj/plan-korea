@@ -415,5 +415,38 @@
       "sharesUnder": "나눈 금액 합계가 {{amount}} 부족해요.",
       "invalidDate": "올바른 날짜를 입력하세요."
     }
+  },
+  "insights": {
+    "title": "인사이트",
+    "spendingTitle": "지출",
+    "by": {
+      "day": "날짜별",
+      "category": "항목별",
+      "person": "사람별"
+    },
+    "noSpending": "아직 지출이 없어요. 첫 지출을 추가하면 차트가 보여요.",
+    "dayShort": "{{day}}일차",
+    "total": "합계",
+    "consumed": "부담액",
+    "paid": "결제액",
+    "tripTitle": "여행 인사이트",
+    "travelTitle": "일자별 이동 시간",
+    "currentOrder": "현재 순서",
+    "bestOrder": "최적 순서",
+    "travelHelp": "숙소에서 출발해 모든 장소를 거쳐 돌아오는 예상 시간(분)이에요. ‘최적 순서’는 같은 장소로 계산해요.",
+    "minutes_one": "{{count}}분",
+    "minutes_other": "{{count}}분",
+    "planBTitle": "플랜 B",
+    "planBSummary_one": "{{count}}번 사용, 추천을 {{accepted}}번 선택했어요 ({{pct}}%).",
+    "planBSummary_other": "{{count}}번 사용, 추천을 {{accepted}}번 선택했어요 ({{pct}}%).",
+    "sentences": {
+      "overBudgetDay": "{{day}}일차는 하루 예산을 {{pct}}% 넘었어요. 주로 {{category}} 지출이에요.",
+      "topCategory": "가장 큰 지출은 {{category}}로, 전체의 {{pct}}%예요.",
+      "tripBudget": "전체 여행 예산의 {{pct}}%를 썼어요.",
+      "topPayer": "지금까지 {{name}}님이 가장 많이 결제했어요: {{amount}}",
+      "planB_one": "플랜 B를 {{count}}번 사용했고, 추천을 {{accepted}}번 선택했어요.",
+      "planB_other": "플랜 B를 {{count}}번 사용했고, 추천을 {{accepted}}번 선택했어요.",
+      "travelSaving": "{{day}}일차: 순서를 바꾸면 이동 시간을 약 {{minutes}}분 줄일 수 있어요."
+    }
   }
 }

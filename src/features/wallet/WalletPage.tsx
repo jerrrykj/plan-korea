@@ -1,6 +1,6 @@
 // Wallet tab (proposal M6, 6.2): budget bars, balances and Settle up, expense list, add/edit form.
 // All money math lives in src/core/settlement.ts and src/core/expenseForm.ts.
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Card } from '../../components/Card'
@@ -15,6 +15,9 @@ import { BudgetCard } from './BudgetCard'
 import { ExpenseForm } from './ExpenseForm'
 import { ExpenseList } from './ExpenseList'
 import { SettleUpCard } from './SettleUpCard'
+
+// The chart library is large, so the charts are downloaded only when the Wallet list is shown.
+const WalletInsights = lazy(() => import('../insights/WalletInsights'))
 
 type View = { kind: 'list' } | { kind: 'form'; expense: Expense | null }
 
@@ -95,6 +98,9 @@ export default function WalletPage() {
             </button>
             <BudgetCard trip={trip} today={today} />
             <SettleUpCard trip={trip} />
+            <Suspense fallback={null}>
+              <WalletInsights trip={trip} places={places} />
+            </Suspense>
             <section className="space-y-2">
               <h2 className="text-lg font-bold text-slate-900">{t('wallet.expenses')}</h2>
               <ExpenseList trip={trip} placeName={nameOf} onEdit={(expense) => setView({ kind: 'form', expense })} />

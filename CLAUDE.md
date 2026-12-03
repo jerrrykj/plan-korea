@@ -54,8 +54,9 @@ Same family as the professor's sample "Focus Sprint Coach" (Vite, React, TS, Tai
 - [x] Proposal submitted (`docs/proposal.txt`)
 - Full history of requirements, professor guidance and decisions: `docs/project-context.md` (Vietnamese)
 - [ ] Week 1 steps in `docs/week1-steps.md` — Steps 1–7 done (scaffold, app shell + modes + i18n, place schema + CSV pipeline, Explore map + place detail, restaurant finder filters, trip setup + home, sample data + settings data tools); Step 8: README + notes draft + zip script done, student still needs screenshots, commit, zip, submit (tonight)
-- [ ] Week 2 steps in `docs/week2-steps.md` — Steps 9–12 done (Plan B recommender; itinerary optimizer + Plan day view + Plan B on stops; ratings + taste learning; group wallet + settle up); week 2 feature steps finished — next: grow seed data to 80–100 places, then week 3 (Memories, Visitor guides, insights)
+- [ ] Week 2 steps in `docs/week2-steps.md` — Steps 9–12 done (Plan B recommender; itinerary optimizer + Plan day view + Plan B on stops; ratings + taste learning; group wallet + settle up); week 2 feature steps finished; student still needs to grow seed data to 80–100 places
+- [ ] Week 3 steps in `docs/week3-steps.md` — Step 13 done (insights: Wallet charts + sentences, Plan travel/Plan B stats)
 - [ ] Seed data: student fills `data/places-template.csv` — 10 places entered (not yet verified on Naver Map); run `npm run data:build` after edits
 
-When the student says "tiếp tục" (continue), read `docs/week1-steps.md` then `docs/week2-steps.md`, find the first unchecked step, and do only that step.
-After finishing a step, update the checkbox in `docs/week1-steps.md` and the status list above.
+When the student says "tiếp tục" (continue), read `docs/week1-steps.md`, `docs/week2-steps.md`, then `docs/week3-steps.md`, find the first unchecked step, and do only that step.
+After finishing a step, update the checkbox in the matching steps file and the status list above.
