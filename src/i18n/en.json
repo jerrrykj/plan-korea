@@ -670,5 +670,21 @@
     "notNow": "Not now",
     "toShootHere_one": "{{count}} trend to shoot here",
     "toShootHere_other": "{{count}} trends to shoot here"
+  },
+  "guide": {
+    "title": "Arrival Guide",
+    "intro": "What to do before and during your trip, step by step. Rules change, so every item links to an official source.",
+    "now": "Now",
+    "loadError": "Could not load the guide. Check your connection and reload.",
+    "notChecked": "Source not checked yet: read the official page before relying on this.",
+    "checked": "Source last checked {{date}}",
+    "checkedLongAgo": "Source last checked {{date}}: check it again.",
+    "stage": {
+      "BEFORE_FLIGHT": "Before your flight",
+      "AIRPORT": "At the airport",
+      "DAY_1": "First day",
+      "DURING": "During the trip",
+      "BEFORE_RETURN": "Before going home"
+    }
   }
 }

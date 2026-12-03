@@ -20,6 +20,7 @@ const TaxiCardPage = lazy(() => import('./features/communication/TaxiCardPage'))
 const EmergencyPage = lazy(() => import('./features/communication/EmergencyPage'))
 const MemoriesPage = lazy(() => import('./features/memories/MemoriesPage'))
 const PlaceBoardPage = lazy(() => import('./features/memories/PlaceBoardPage'))
+const GuidePage = lazy(() => import('./features/guide/GuidePage'))
 const ChecklistPage = lazy(() => import('./features/checklist/ChecklistPage'))
 const VisitedPage = lazy(() => import('./features/plan/VisitedPage'))
 const ShareTripPage = lazy(() => import('./features/share/ShareTripPage'))
@@ -50,6 +51,7 @@ export default function App() {
         <Route path="phrases" element={<FeatureGate feature="phrasebook">{lazyPage(<PhrasebookPage />)}</FeatureGate>} />
         <Route path="taxi" element={<FeatureGate feature="taxiCard">{lazyPage(<TaxiCardPage />)}</FeatureGate>} />
         <Route path="emergency" element={<FeatureGate feature="emergency">{lazyPage(<EmergencyPage />)}</FeatureGate>} />
+        <Route path="guide" element={<FeatureGate feature="arrivalGuide">{lazyPage(<GuidePage />)}</FeatureGate>} />
         <Route path="memories" element={lazyPage(<MemoriesPage />)} />
         <Route path="memories/place/:placeId" element={lazyPage(<PlaceBoardPage />)} />
       </Route>

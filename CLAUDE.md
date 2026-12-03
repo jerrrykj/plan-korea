@@ -55,7 +55,7 @@ Same family as the professor's sample "Focus Sprint Coach" (Vite, React, TS, Tai
 - Full history of requirements, professor guidance and decisions: `docs/project-context.md` (Vietnamese)
 - [ ] Week 1 steps in `docs/week1-steps.md` — Steps 1–7 done (scaffold, app shell + modes + i18n, place schema + CSV pipeline, Explore map + place detail, restaurant finder filters, trip setup + home, sample data + settings data tools); Step 8: README + notes draft + zip script done, student still needs screenshots, commit, zip, submit (tonight)
 - [ ] Week 2 steps in `docs/week2-steps.md` — Steps 9–12 done (Plan B recommender; itinerary optimizer + Plan day view + Plan B on stops; ratings + taste learning; group wallet + settle up); week 2 feature steps finished; student still needs to grow seed data to 80–100 places
-- [ ] Week 3 steps in `docs/week3-steps.md` — Steps 13–16 done (insights charts; visited list + share trip by QR/link; packing/to-do checklist; phrasebook + taxi card + emergency; Memories trend board + photos)
+- [ ] Week 3 steps in `docs/week3-steps.md` — Steps 13–16 done (insights charts; visited list + share trip by QR/link; packing/to-do checklist; phrasebook + taxi card + emergency; Memories trend board + photos; Arrival Guide — sources still to be checked by the student)
 - [ ] Seed data: student fills `data/places-template.csv` — 10 places entered (not yet verified on Naver Map); run `npm run data:build` after edits
 
 When the student says "tiếp tục" (continue), read `docs/week1-steps.md`, `docs/week2-steps.md`, then `docs/week3-steps.md`, find the first unchecked step, and do only that step.

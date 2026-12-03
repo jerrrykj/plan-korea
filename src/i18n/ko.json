@@ -663,5 +663,21 @@
     "notNow": "나중에",
     "toShootHere_one": "여기서 찍을 트렌드 {{count}}개",
     "toShootHere_other": "여기서 찍을 트렌드 {{count}}개"
+  },
+  "guide": {
+    "title": "입국 가이드",
+    "intro": "여행 전과 여행 중에 할 일을 단계별로 정리했어요. 규정은 바뀔 수 있어 모든 항목에 공식 출처 링크를 달았어요.",
+    "now": "지금",
+    "loadError": "가이드를 불러오지 못했어요. 연결을 확인하고 새로고침하세요.",
+    "notChecked": "출처를 아직 확인하지 않았어요. 공식 페이지를 꼭 확인하세요.",
+    "checked": "출처 확인일 {{date}}",
+    "checkedLongAgo": "출처 확인일 {{date}}: 다시 확인하세요.",
+    "stage": {
+      "BEFORE_FLIGHT": "출발 전",
+      "AIRPORT": "공항에서",
+      "DAY_1": "첫날",
+      "DURING": "여행 중",
+      "BEFORE_RETURN": "돌아가기 전"
+    }
   }
 }

@@ -27,4 +27,5 @@ export const QUICK_ACTION_PATH: Readonly<Partial<Record<QuickActionId, string>>>
   taxiCard: '/taxi',
   emergency: '/emergency',
   addPhotos: '/memories',
+  arrivalGuide: '/guide',
 }

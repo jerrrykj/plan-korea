@@ -48,7 +48,8 @@ To explore quickly, open the gear icon on Home → Settings → *Load sample tri
 | Checklist (week 3) | Packing and to-do checklist in groups (both modes): start from a suggested list per mode or empty; add, edit, tick, delete; preparation progress on Home before the trip |
 | Communication kit (week 3, Visitor only) | Phrasebook: 92 phrases in 7 topics with romanization and meaning, search in English or Korean, read aloud with the browser's Korean voice (Web Speech API), "Show to staff" full screen; taxi card with the hotel's Korean address; emergency numbers 112 / 119 / 1330 with tap-to-call |
 | Memories (week 3) | Per-place board: trend links (TikTok / Reels / Shorts, saved as links only) with type, note, hashtags and To shoot / Shot; import photos (resized to 1080 px, stored in IndexedDB on the device), EXIF GPS + time match each photo to the nearest trip place within 150 m and the trip day, others go to an Unassigned tray; link a photo to a trend (marks it shot), offer to mark the place visited; album by day with download; Home next stop shows trends to shoot |
-| Quality | 47 test files / 322 tests; strict TypeScript; all algorithms are pure functions in `src/core/` |
+| Arrival Guide (week 3, Visitor only) | Items by stage (before the flight, airport, first day, during, before going home) covering entry rules, SIM, transit card, airport transfer, apps, money, tax refund, etiquette and waste sorting; the stage for today is highlighted; every item links to an official source and shows when the source was last checked (no prices) |
+| Quality | 48 test files / 328 tests; strict TypeScript; all algorithms are pure functions in `src/core/` |
 
 Known gaps (planned): desktop sidebar layout, price range (min–max) slider, "typical wait" filter,
 "best match" sort, import in merge mode. Curated places are not yet verified on Naver Map.
@@ -59,7 +60,7 @@ Known gaps (planned): desktop sidebar layout, price range (min–max) slider, "t
 - Grow curated data to 80–100 Seoul places; more unit tests
 
 **Week 3 (by 2026-12-17)**
-- Visitor-only modules: Arrival Guide, Deals
+- Visitor-only Deals (optional)
 - Nationwide public data script (Korea Tourism Organization open API, split per province)
 - Polish, deploy to GitHub Pages, 5-minute demo video, final report
 

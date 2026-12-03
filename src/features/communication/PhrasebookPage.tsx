@@ -5,16 +5,18 @@ import { BackHeader } from '../../components/BackHeader'
 import { Card } from '../../components/Card'
 import { INPUT_CLASS } from '../../components/formStyles'
 import { findPhrases } from '../../core/phrases'
-import { PHRASE_TOPICS, type Phrase, type PhraseTopic } from '../../data/phraseSchema'
+import { loadPhrases, PHRASE_TOPICS, type Phrase, type PhraseTopic } from '../../data/phraseSchema'
+import { useLoaded } from '../../hooks/useLoaded'
 import { ShowToStaff } from './ShowToStaff'
 import { canSpeak, speakKorean } from './speech'
-import { usePhrases } from './usePhrases'
 
 const TOPIC_FILTERS = ['all', ...PHRASE_TOPICS] as const
 
 export default function PhrasebookPage() {
   const { t } = useTranslation()
-  const { phrases, status } = usePhrases()
+  const loaded = useLoaded(loadPhrases)
+  const phrases = loaded.status === 'ready' ? loaded.data : []
+  const { status } = loaded
   const [topic, setTopic] = useState<PhraseTopic | 'all'>('basics')
   const [query, setQuery] = useState('')
   const [shown, setShown] = useState<Phrase | null>(null)

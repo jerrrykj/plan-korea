@@ -24,7 +24,9 @@ Thứ tự theo độ ưu tiên trong proposal (mục 3): MUST trước, SHOULD 
       (Chưa làm: ảnh chụp màn hình tham khảo cho trend — tuỳ chọn trong F12.1.)
 
 ## Bước 18 — Arrival Guide (M7, SHOULD) — cần sinh viên kiểm tra nguồn
-- [ ] Các mục theo giai đoạn, mỗi mục có link nguồn chính thức và ngày kiểm tra.
+- [x] Các mục theo giai đoạn, mỗi mục có link nguồn chính thức và ngày kiểm tra.
+      ⚠ Việc của sinh viên: mở từng link trong `public/data/guide.json`, đọc, sửa nội dung nếu cần,
+      rồi thêm `"lastChecked": "YYYY-MM-DD"` vào mục đó. Mục chưa có ngày sẽ hiện "chưa kiểm tra".
 
 ## Bước 19 — Đóng gói
 - [ ] GitHub Pages, README hoàn chỉnh, quay video demo 5 phút, báo cáo cuối kỳ.
