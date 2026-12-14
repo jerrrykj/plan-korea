@@ -71,10 +71,15 @@ export function PlanBPanel({ planB, onChoose, onSelect, onShowAll, compact = fal
         type="button"
         aria-expanded={open}
         onClick={planB.toggle}
-        className={`flex w-full items-center justify-center rounded-xl bg-amber-400 font-bold text-slate-900 hover:bg-amber-300 ${
-          compact ? 'min-h-10 text-sm' : 'min-h-12 text-base'
-        }`}
+        className={`flex w-full items-center justify-center gap-2 rounded-full font-bold ${
+          open ? 'bg-slate-100 text-slate-800 hover:bg-slate-200' : 'bg-accent-soft text-accent hover:bg-accent hover:text-white'
+        } ${compact ? 'min-h-11 text-sm' : 'min-h-12 text-base'}`}
       >
+        {!open && (
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5" />
+          </svg>
+        )}
         {open ? t('planB.close') : t('planB.button')}
       </button>
 

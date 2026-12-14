@@ -44,7 +44,7 @@ export default function HomePage() {
         subtitle={`${trip.city} · ${formatDateRange(trip.startDate, trip.endDate, locale)}`}
         right={settingsButton}
       />
-      <div className="space-y-4 px-4">
+      <div className="space-y-5 px-4">
         <CountdownCard trip={trip} today={today} />
         <NextStopCard trip={trip} today={today} />
         {mode && <QuickActionGrid mode={mode} />}

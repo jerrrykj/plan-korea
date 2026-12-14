@@ -13,8 +13,10 @@ export function Chip({ active, onClick, children }: ChipProps) {
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`min-h-9 shrink-0 whitespace-nowrap rounded-full border px-3 text-sm font-medium transition ${
-        active ? 'border-accent bg-accent text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+      className={`min-h-10 shrink-0 whitespace-nowrap rounded-full border px-4 text-sm font-semibold ${
+        active
+          ? 'border-slate-900 bg-slate-900 text-white'
+          : 'border-slate-200 bg-white text-slate-700 hover:border-slate-400'
       }`}
     >
       {children}

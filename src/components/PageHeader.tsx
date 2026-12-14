@@ -10,11 +10,11 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, subtitle, left, right }: PageHeaderProps) {
   return (
-    <header className="flex items-center gap-2 px-4 pb-2 pt-6">
+    <header className="flex items-center gap-2 px-5 pb-3 pt-7">
       {left}
       <div className="min-w-0 flex-1">
-        <h1 className="truncate text-2xl font-bold text-slate-900">{title}</h1>
-        {subtitle && <p className="text-sm text-slate-500">{subtitle}</p>}
+        <h1 className="line-clamp-2 text-[1.75rem] font-extrabold leading-tight text-slate-900">{title}</h1>
+        {subtitle && <p className="mt-0.5 truncate text-sm font-medium text-slate-500">{subtitle}</p>}
       </div>
       {right}
     </header>

@@ -24,11 +24,31 @@ export function CountdownCard({ trip, today }: { trip: Trip; today: string }) {
   }
 
   return (
-    <section className="rounded-2xl bg-accent p-5 text-white shadow-sm">
-      <p className="text-3xl font-bold">{headline}</p>
-      <p className="mt-1 text-sm text-white/85">{detail}</p>
+    <section className="relative animate-enter overflow-hidden rounded-[2rem] bg-slate-900 p-6 text-white shadow-float">
+      {/* Jade and vermilion glows: the two brand colours, decorative only. */}
+      <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#2fa395]/70 blur-3xl" />
+      <span aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-10 h-44 w-44 rounded-full bg-brand-red/25 blur-3xl" />
+      <div className="relative">
+        <p className="text-[2.5rem] font-extrabold leading-none tracking-tight">{headline}</p>
+        <p className="mt-2 text-sm font-medium text-white/75">{detail}</p>
+        {p.phase === 'during' && <DayDots day={p.day} total={p.totalDays} />}
+      </div>
       {p.phase === 'before' && <PrepProgress trip={trip} />}
     </section>
+  )
+}
+
+/** One dot per trip day: done days filled, today a longer bar. */
+function DayDots({ day, total }: { day: number; total: number }) {
+  return (
+    <div aria-hidden="true" className="mt-5 flex gap-1.5">
+      {Array.from({ length: total }, (_, i) => (
+        <span
+          key={i}
+          className={`h-1.5 rounded-full ${i + 1 === day ? 'w-8 bg-white' : i + 1 < day ? 'w-4 bg-white/70' : 'w-4 bg-white/25'}`}
+        />
+      ))}
+    </div>
   )
 }
 
@@ -36,12 +56,12 @@ function PrepProgress({ trip }: { trip: Trip }) {
   const { t } = useTranslation()
   const { done, total, ratio } = checklistProgress(trip.checklist ?? [])
   return (
-    <Link to="/plan/checklist" className="mt-3 block space-y-1 rounded-xl bg-white/15 p-3 text-sm hover:bg-white/20">
+    <Link to="/plan/checklist" className="relative mt-4 block space-y-2 rounded-2xl bg-white/10 p-3.5 text-sm ring-1 ring-white/15 hover:bg-white/15">
       {total > 0 ? (
         <>
           <span className="block font-semibold">{t('home.prepProgress', { done, total })}</span>
-          <span className="block h-2 overflow-hidden rounded-full bg-white/30">
-            <span className="block h-full bg-white" style={{ width: `${ratio * 100}%` }} />
+          <span className="block h-1.5 overflow-hidden rounded-full bg-white/20">
+            <span className="block h-full rounded-full bg-white" style={{ width: `${ratio * 100}%` }} />
           </span>
         </>
       ) : (

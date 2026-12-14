@@ -1,17 +1,108 @@
 @import "tailwindcss";
 
-/* One accent color for primary actions and Plan B (proposal 6.4). */
+/*
+ * Plan Korea design tokens (one system for every screen).
+ * Ground: warm hanji paper; ink: warm near-black; accent: celadon jade (primary actions and Plan B,
+ * proposal 6.4); brand red: dancheong vermilion, used only for small highlights (today, the logo mark).
+ * The slate scale is replaced by warm ink tones, so every screen built with slate-* follows the system.
+ */
 @theme {
-  --color-accent: #2f54eb;
-  --font-sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic",
-    "Segoe UI", Roboto, sans-serif;
+  --color-accent: #1f6f66;
+  --color-accent-strong: #175a53;
+  --color-accent-soft: #e2efec;
+  --color-brand-red: #c8432f;
+  --color-brand-red-soft: #fbe9e4;
+
+  --color-slate-50: #f7f5f0;
+  --color-slate-100: #efebe3;
+  --color-slate-200: #e3ddd2;
+  --color-slate-300: #cdc5b7;
+  --color-slate-400: #a1998b;
+  --color-slate-500: #6f695d;
+  --color-slate-600: #575247;
+  --color-slate-700: #423e36;
+  --color-slate-800: #2d2a25;
+  --color-slate-900: #1d1b18;
+  --color-slate-950: #12110f;
+
+  --font-sans: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR",
+    "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(29 27 24 / 0.04), 0 6px 20px -8px rgb(29 27 24 / 0.12);
+  --shadow-float: 0 8px 28px -10px rgb(29 27 24 / 0.28);
+
+  --animate-enter: enter 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-body {
-  @apply bg-slate-50 text-base text-slate-900 antialiased;
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-base text-slate-900 antialiased;
+    font-feature-settings: "tnum" 0;
+    letter-spacing: -0.01em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Press feedback on every control (house rule: buttons step on hover and press on click). */
+  button:not(:disabled),
+  a[href] {
+    transition:
+      transform 0.12s ease,
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      box-shadow 0.15s ease,
+      color 0.15s ease;
+  }
+  button:not(:disabled):active,
+  a[href]:active {
+    transform: scale(0.97);
+  }
+  /* Map tiles and controls must not jump. */
+  .leaflet-container a[href]:active {
+    transform: none;
+  }
 }
 
 /* Korean wraps at spaces, not in the middle of a word. */
 :lang(ko) {
   word-break: keep-all;
+}
+
+/* Numbers in money and times line up. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

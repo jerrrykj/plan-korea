@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Card } from '../../components/Card'
 import { ConfirmPanel } from '../../components/ConfirmPanel'
-import { SECONDARY_BUTTON } from '../../components/formStyles'
 import { formatDateRange } from '../../core/dates'
 import { formatKrw } from '../../core/money'
 import { tripLength } from '../../core/tripProgress'
@@ -16,6 +15,10 @@ interface TripSummaryProps {
   onDelete: () => void
 }
 
+
+/** Compact tool links inside the trip card (smaller than page-level buttons). */
+const TOOL =
+  'inline-flex min-h-11 items-center justify-center rounded-2xl bg-slate-100 px-3 text-center text-sm font-semibold leading-tight text-slate-800 hover:bg-slate-200'
 export function TripSummary({ trip, onDelete }: TripSummaryProps) {
   const { t, i18n } = useTranslation()
   const [confirming, setConfirming] = useState(false)
@@ -24,7 +27,7 @@ export function TripSummary({ trip, onDelete }: TripSummaryProps) {
   return (
     <Card className="space-y-3">
       <div>
-        <h2 className="text-xl font-bold text-slate-900">{trip.name}</h2>
+        <h2 className="text-2xl font-extrabold leading-tight text-slate-900">{trip.name}</h2>
         <p className="text-sm text-slate-600">
           {trip.city} · {formatDateRange(trip.startDate, trip.endDate, locale)} · {t('trip.days', { count: tripLength(trip.startDate, trip.endDate) })}
         </p>
@@ -35,7 +38,7 @@ export function TripSummary({ trip, onDelete }: TripSummaryProps) {
           <dt className="font-semibold text-slate-500">{t('trip.travelers')}</dt>
           <dd className="mt-1 flex flex-wrap gap-1.5">
             {trip.travelers.map((tr) => (
-              <span key={tr.id} className="rounded-full bg-slate-100 px-2.5 py-1 text-slate-800">
+              <span key={tr.id} className="rounded-full bg-accent-soft px-3 py-1 font-semibold text-accent">
                 {tr.name}
               </span>
             ))}
@@ -63,19 +66,23 @@ export function TripSummary({ trip, onDelete }: TripSummaryProps) {
         />
       ) : (
         <div className="grid grid-cols-2 gap-2">
-          <Link to="/plan/checklist" className={SECONDARY_BUTTON}>
+          <Link to="/plan/checklist" className={TOOL}>
             {t('checklist.title')}
           </Link>
-          <Link to="/plan/visited" className={SECONDARY_BUTTON}>
+          <Link to="/plan/visited" className={TOOL}>
             {t('visited.open')}
           </Link>
-          <Link to="/plan/share" className={SECONDARY_BUTTON}>
+          <Link to="/plan/share" className={TOOL}>
             {t('share.open')}
           </Link>
-          <Link to="/plan/edit" className={SECONDARY_BUTTON}>
+          <Link to="/plan/edit" className={TOOL}>
             {t('trip.edit')}
           </Link>
-          <button type="button" className={`${SECONDARY_BUTTON} col-span-2 text-red-700`} onClick={() => setConfirming(true)}>
+          <button
+            type="button"
+            className="col-span-2 min-h-11 rounded-full text-sm font-semibold text-red-700 hover:bg-red-50"
+            onClick={() => setConfirming(true)}
+          >
             {t('trip.delete')}
           </button>
         </div>

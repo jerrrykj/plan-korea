@@ -1,6 +1,7 @@
 // Phrasebook (F8.1, F8.2): topics, search, Korean + romanization + meaning, listen, show to staff.
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Chip } from '../../components/Chip'
 import { BackHeader } from '../../components/BackHeader'
 import { Card } from '../../components/Card'
 import { INPUT_CLASS } from '../../components/formStyles'
@@ -23,8 +24,6 @@ export default function PhrasebookPage() {
   // While searching, look in every topic.
   const list = findPhrases(phrases, query.trim() ? 'all' : topic, query)
   const speech = canSpeak()
-  const chip = (active: boolean) =>
-    `shrink-0 rounded-full px-3 py-1.5 text-sm font-medium ${active ? 'bg-accent text-white' : 'bg-white text-slate-700 ring-1 ring-slate-300'}`
 
   return (
     <>
@@ -32,11 +31,11 @@ export default function PhrasebookPage() {
       <div className="space-y-3 px-4 pb-6">
         <input className={INPUT_CLASS} type="search" value={query} placeholder={t('phrases.search')} aria-label={t('phrases.search')} onChange={(e) => setQuery(e.target.value)} />
         {!query.trim() && (
-          <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label={t('phrases.topics')}>
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]" role="group" aria-label={t('phrases.topics')}>
             {TOPIC_FILTERS.map((tp) => (
-              <button key={tp} type="button" className={chip(topic === tp)} aria-pressed={topic === tp} onClick={() => setTopic(tp)}>
+              <Chip key={tp} active={topic === tp} onClick={() => setTopic(tp)}>
                 {t(`phrases.topic.${tp}`)}
-              </button>
+              </Chip>
             ))}
           </div>
         )}

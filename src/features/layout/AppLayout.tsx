@@ -4,7 +4,7 @@ import { BottomNav } from '../../components/BottomNav'
 
 export default function AppLayout() {
   return (
-    <div className="mx-auto min-h-screen max-w-md pb-24">
+    <div className="mx-auto min-h-screen max-w-md pb-28">
       <Outlet />
       <BottomNav />
     </div>

@@ -19,12 +19,12 @@ export function ModeOptionCard({ mode, selected, onSelect }: ModeOptionCardProps
       lang={lng}
       aria-pressed={selected}
       onClick={() => onSelect(mode)}
-      className={`flex w-full items-center gap-3 rounded-2xl border-2 bg-white p-4 text-left shadow-sm transition ${
+      className={`flex w-full items-center gap-3 rounded-3xl border-2 bg-white p-5 text-left shadow-card hover:-translate-y-0.5 ${
         selected ? 'border-accent ring-2 ring-accent/20' : 'border-slate-200 hover:border-slate-300'
       }`}
     >
       <span className="flex-1">
-        <span className="block text-lg font-semibold text-slate-900">{t(`mode.${mode}.name`, { lng })}</span>
+        <span className="block text-lg font-bold text-slate-900">{t(`mode.${mode}.name`, { lng })}</span>
         <span className="block text-sm text-slate-500">{t(`mode.${mode}.description`, { lng })}</span>
       </span>
       {selected && (

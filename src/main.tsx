@@ -14,6 +14,10 @@ if (savedMode) void i18n.changeLanguage(languageForMode(savedMode))
 
 watchPhotoCleanup()
 
+// Pretendard (Korean + Latin UI font), self-hosted in subsets: the browser downloads only the parts a page
+// uses. The single-file portable build skips it and uses the system font, to stay small and work offline.
+if (import.meta.env.MODE !== 'portable') void import('pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css')
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HashRouter>

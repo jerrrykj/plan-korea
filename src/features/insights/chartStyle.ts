@@ -1,8 +1,10 @@
 // Shared Recharts settings so every chart in the app looks the same.
-export const AXIS_TICK = { fontSize: 11, fill: '#64748b' }
+import { THEME } from '../../config/theme'
+
+export const AXIS_TICK = { fontSize: 11, fill: THEME.muted }
 export const CHART_HEIGHT = 200
-export const ACCENT = '#2f54eb'
-export const MUTED = '#adb5bd'
+export const ACCENT = THEME.accent
+export const MUTED = THEME.line
 
 /** "₩80K" / "8만": short numbers for chart axes. */
 export function compactNumber(locale: string): (n: number) => string {

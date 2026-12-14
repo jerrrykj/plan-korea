@@ -1,5 +1,6 @@
 // Small Leaflet map: tap to choose a point (proposal F1.2, hotel location).
 import 'leaflet/dist/leaflet.css'
+import { THEME } from '../config/theme'
 import { AttributionControl, CircleMarker, MapContainer, TileLayer, useMapEvents } from 'react-leaflet'
 import { DEFAULT_ORIGIN, TILE_ATTRIBUTION, TILE_URL } from '../config/map'
 import type { LatLng } from '../core/geo'
@@ -29,7 +30,7 @@ export function LocationPicker({ value, onPick, label }: LocationPickerProps) {
           <CircleMarker
             center={[value.lat, value.lng]}
             radius={10}
-            pathOptions={{ color: '#ffffff', weight: 3, fillColor: '#2f54eb', fillOpacity: 1 }}
+            pathOptions={{ color: '#ffffff', weight: 3, fillColor: THEME.accent, fillOpacity: 1 }}
           />
         )}
       </MapContainer>

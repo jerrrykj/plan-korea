@@ -3,9 +3,9 @@ import type { ExpenseCategory } from '../data/tripSchema'
 
 export const EXPENSE_COLORS: Readonly<Record<ExpenseCategory, string>> = {
   food: '#e8590c',
-  transport: '#1c7ed6',
+  transport: '#1f3a5f',
   shopping: '#f08c00',
   tickets: '#2b8a3e',
-  lodging: '#7048e8',
+  lodging: '#a61e4d',
   other: '#868e96',
 }

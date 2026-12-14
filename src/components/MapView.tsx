@@ -5,6 +5,7 @@ import { useEffect } from 'react'
 import { AttributionControl, CircleMarker, MapContainer, Polyline, TileLayer, useMap } from 'react-leaflet'
 import { latLngBounds } from 'leaflet'
 import { CATEGORY_COLORS } from '../config/categories'
+import { THEME } from '../config/theme'
 import { DETAIL_ZOOM, TILE_ATTRIBUTION, TILE_URL } from '../config/map'
 import type { LatLng } from '../core/geo'
 import type { Place } from '../data/placeSchema'
@@ -67,13 +68,13 @@ export function MapView({
         <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} />
         <AttributionControl position="topright" prefix={false} />
         {route && route.length > 1 && (
-          <Polyline positions={route.map((p) => [p.lat, p.lng])} pathOptions={{ color: '#2f54eb', weight: 3, opacity: 0.7, dashArray: '6 6' }} />
+          <Polyline positions={route.map((p) => [p.lat, p.lng])} pathOptions={{ color: THEME.accent, weight: 3, opacity: 0.7, dashArray: '6 6' }} />
         )}
         {hotel && (
           <CircleMarker
             center={[hotel.lat, hotel.lng]}
             radius={9}
-            pathOptions={{ color: '#ffffff', weight: 3, fillColor: '#0f172a', fillOpacity: 1 }}
+            pathOptions={{ color: '#ffffff', weight: 3, fillColor: THEME.ink, fillOpacity: 1 }}
           />
         )}
         {places.map((p) => (
@@ -94,7 +95,7 @@ export function MapView({
           <CircleMarker
             center={[userLocation.lat, userLocation.lng]}
             radius={7}
-            pathOptions={{ color: '#ffffff', weight: 3, fillColor: '#2f54eb', fillOpacity: 1 }}
+            pathOptions={{ color: '#ffffff', weight: 3, fillColor: THEME.accent, fillOpacity: 1 }}
           />
         )}
         <FlyToSelected place={selected} insetRatio={selectedInsetRatio} />

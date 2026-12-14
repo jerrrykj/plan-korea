@@ -2,6 +2,7 @@
 // results sheet at the bottom. All filtering and sorting happens in src/core/filters.ts.
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link, useLocation } from 'react-router-dom'
 import { BottomSheet } from '../../components/BottomSheet'
 import { MapView } from '../../components/MapView'
 import { DEFAULT_ORIGIN } from '../../config/map'
@@ -31,8 +32,10 @@ export default function ExplorePage() {
   const { location, status: locationStatus, request: requestLocation } = useDeviceLocation()
   const clock = useSeoulClock()
   const [filters, setFilters] = useState<FinderFilters>(DEFAULT_FILTERS)
-  const [selectedId, setSelectedId] = useState<string | null>(null)
-  const [expanded, setExpanded] = useState(false)
+  // The Places list opens a place here with router state { placeId }.
+  const openedId = (useLocation().state as { placeId?: string } | null)?.placeId ?? null
+  const [selectedId, setSelectedId] = useState<string | null>(openedId)
+  const [expanded, setExpanded] = useState(openedId !== null)
 
   useEffect(() => {
     void load()
@@ -71,9 +74,18 @@ export default function ExplorePage() {
   }
 
   return (
-    // Fills the screen above the bottom navigation bar (3.5rem + 1px border + safe area).
-    <div className="fixed inset-x-0 top-0 bottom-[calc(3.5rem+1px+env(safe-area-inset-bottom))] mx-auto flex max-w-md flex-col bg-slate-100">
-      <div className="z-[1001] space-y-2 border-b border-slate-200 bg-white px-4 pb-2 pt-3 shadow-sm">
+    // Fills the screen above the floating bottom navigation bar (70px bar + its bottom gap / safe area).
+    <div className="fixed inset-x-0 top-0 bottom-[calc(70px+max(0.75rem,env(safe-area-inset-bottom)))] mx-auto flex max-w-md flex-col bg-slate-100">
+      <div className="z-[1001] space-y-3 rounded-b-3xl bg-white px-4 pb-3 pt-4 shadow-card">
+        <div className="flex items-center justify-between gap-2">
+          <h1 className="text-xl font-extrabold text-slate-900">{t('nav.explore')}</h1>
+          <Link
+            to="/explore/places"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-800"
+          >
+            {t('places.open')} <span aria-hidden="true">→</span>
+          </Link>
+        </div>
         <FinderBar
           partySize={filters.partySize}
           maxPrice={filters.maxPricePerPerson}

@@ -13,7 +13,7 @@ interface BottomSheetProps {
 export function BottomSheet({ expanded, onToggle, toggleLabel, header, children }: BottomSheetProps) {
   return (
     <div
-      className={`absolute inset-x-0 bottom-0 z-[1000] flex flex-col rounded-t-3xl border-t border-slate-200 bg-white shadow-[0_-4px_20px_rgba(0,0,0,0.08)] transition-[height] duration-300 ${
+      className={`absolute inset-x-0 bottom-0 z-[1000] flex flex-col rounded-3xl border border-slate-200/70 bg-white shadow-float transition-[height] duration-300 ${
         expanded ? 'h-[62%]' : 'h-32'
       }`}
     >

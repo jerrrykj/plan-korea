@@ -5,7 +5,7 @@ export interface IconProps {
   className?: string
 }
 
-function Svg({ className = 'h-6 w-6', children }: IconProps & { children: ReactNode }) {
+export function Svg({ className = 'h-6 w-6', children }: IconProps & { children: ReactNode }) {
   return (
     <svg
       viewBox="0 0 24 24"

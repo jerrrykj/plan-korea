@@ -740,5 +740,37 @@
     "openSync": "Open expense sharing",
     "joinExplain": "You get the trip and the plan with an empty wallet. Then pick your name and send your expenses to the treasurer.",
     "joinButton": "Join trip"
+  },
+  "places": {
+    "open": "All places",
+    "title": "All places",
+    "summary_one": "{{count}} place in Seoul",
+    "summary_other": "{{count}} places in Seoul",
+    "searchLabel": "Search places",
+    "searchPlaceholder": "Search name, area or address",
+    "categories": "Filter by category",
+    "allCategories": "All",
+    "shown_one": "{{count}} place shown",
+    "shown_other": "{{count}} places shown",
+    "none": "No places match. Try another word or category.",
+    "noArea": "Other areas",
+    "draft": "Not checked"
+  },
+  "areas": {
+    "Seongsu": "Seongsu",
+    "Yeonnam": "Yeonnam",
+    "Hapjeong": "Hapjeong",
+    "Hongdae": "Hongdae",
+    "Mangwon": "Mangwon",
+    "Sinchon": "Sinchon",
+    "Gyeongbokgung": "Gyeongbokgung",
+    "Jamsil": "Jamsil",
+    "Mapo": "Mapo",
+    "Myeongdong": "Myeongdong",
+    "Gangnam": "Gangnam",
+    "Insadong": "Insadong",
+    "Itaewon": "Itaewon",
+    "Bukchon": "Bukchon",
+    "Jongno": "Jongno"
   }
 }

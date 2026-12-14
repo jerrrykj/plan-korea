@@ -1,4 +1,4 @@
-// Basic white rounded card used across all screens.
+// Basic white card (one card style for the whole app) used across all screens.
 import type { ReactNode } from 'react'
 
 interface CardProps {
@@ -8,7 +8,7 @@ interface CardProps {
 
 export function Card({ children, className = '' }: CardProps) {
   return (
-    <section className={`rounded-2xl border border-slate-200 bg-white p-4 shadow-sm ${className}`}>
+    <section className={`rounded-3xl border border-slate-200/70 bg-white p-5 shadow-card ${className}`}>
       {children}
     </section>
   )

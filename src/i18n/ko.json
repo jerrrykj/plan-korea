@@ -733,5 +733,35 @@
     "openSync": "지출 공유 열기",
     "joinExplain": "여행과 일정을 받고, 지갑은 비어 있는 상태로 시작해요. 그다음 내 이름을 고르고 총무에게 지출을 보내세요.",
     "joinButton": "여행 참여"
+  },
+  "places": {
+    "open": "전체 장소",
+    "title": "전체 장소",
+    "summary_other": "서울 장소 {{count}}곳",
+    "searchLabel": "장소 검색",
+    "searchPlaceholder": "이름, 동네, 주소로 검색",
+    "categories": "종류로 거르기",
+    "allCategories": "전체",
+    "shown_other": "{{count}}곳 표시",
+    "none": "맞는 장소가 없어요. 다른 단어나 종류로 찾아보세요.",
+    "noArea": "기타 지역",
+    "draft": "확인 전"
+  },
+  "areas": {
+    "Seongsu": "성수",
+    "Yeonnam": "연남",
+    "Hapjeong": "합정",
+    "Hongdae": "홍대",
+    "Mangwon": "망원",
+    "Sinchon": "신촌",
+    "Gyeongbokgung": "경복궁",
+    "Jamsil": "잠실",
+    "Mapo": "마포",
+    "Myeongdong": "명동",
+    "Gangnam": "강남",
+    "Insadong": "인사동",
+    "Itaewon": "이태원",
+    "Bukchon": "북촌",
+    "Jongno": "종로"
   }
 }

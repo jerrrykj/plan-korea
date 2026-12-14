@@ -9,7 +9,7 @@ export function NoTripActions() {
   const sample = useSampleLoader()
   return (
     <div className="space-y-3 pt-6">
-      <p className="text-center text-slate-600">{t('home.noTripText')}</p>
+      <p className="pb-2 text-center text-slate-600">{t('home.noTripText')}</p>
       <Link to="/plan/new" className={`${PRIMARY_BUTTON} w-full`}>
         {t('home.createTrip')}
       </Link>

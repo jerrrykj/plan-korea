@@ -34,7 +34,8 @@ interface StopCardProps {
   onReplace: (candidate: PlanBCandidate, reason: PlanBReason, shown: PlanBCandidate[]) => void
 }
 
-const MENU_BUTTON = 'min-h-10 rounded-xl border border-slate-200 px-3 text-sm font-medium text-slate-700 hover:bg-slate-50'
+const MENU_BUTTON =
+  'inline-flex min-h-10 shrink-0 items-center rounded-full bg-slate-100 px-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-200'
 
 export function StopCard(props: StopCardProps) {
   const { item, visit, closedAllDay, places, planBTime, excludeIds, taste, rating, onRate, onAction, onReplace } = props
@@ -48,19 +49,20 @@ export function StopCard(props: StopCardProps) {
   return (
     <li className="space-y-1">
       {visit && (
-        <p className="pl-14 text-xs text-slate-500">
+        <p className="flex items-center gap-2 pl-5 text-xs font-medium text-slate-500">
+          <span aria-hidden="true" className="h-5 border-l-2 border-dashed border-slate-300" />
           {visit.travel.mode === 'walk'
             ? t('finder.walkMinutes', { minutes: visit.travel.minutes })
             : t('itinerary.transitMinutes', { minutes: visit.travel.minutes })}
         </p>
       )}
-      <div className={`rounded-2xl border bg-white p-3 ${visited ? 'border-emerald-200' : 'border-slate-200'}`}>
+      <div className={`rounded-3xl border bg-white p-4 shadow-card ${visited ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200/70'}`}>
         <div className="flex gap-3">
-          <span className="w-11 shrink-0 pt-0.5 text-sm font-semibold tabular-nums text-slate-900">
+          <span className="w-12 shrink-0 pt-0.5 text-[15px] font-bold tabular-nums text-accent">
             {visit ? minutesToTime(visit.start) : ''}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="flex items-center gap-2 font-semibold text-slate-900">
+            <p className="flex items-center gap-2 text-[17px] font-bold leading-snug text-slate-900">
               <CategoryDot category={place.category} />
               <span className="truncate">{names.primary}</span>
             </p>
@@ -89,8 +91,8 @@ export function StopCard(props: StopCardProps) {
         )}
 
         {!visited && (
-          <div className="mt-2 flex flex-wrap gap-2">
-            <button type="button" className={MENU_BUTTON} onClick={() => onAction('checkIn')}>
+          <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-0.5 [scrollbar-width:none]">
+            <button type="button" className={`${MENU_BUTTON} bg-slate-900 text-white hover:bg-slate-800`} onClick={() => onAction('checkIn')}>
               {t('itinerary.checkIn')}
             </button>
             <button type="button" className={MENU_BUTTON} onClick={() => onAction('skip')}>
@@ -99,17 +101,17 @@ export function StopCard(props: StopCardProps) {
             <button type="button" className={MENU_BUTTON} aria-pressed={stop.locked} onClick={() => onAction('lock')}>
               {stop.locked ? t('itinerary.unlock') : t('itinerary.lock')}
             </button>
-            <button type="button" className={`${MENU_BUTTON} text-red-700`} onClick={() => onAction('remove')}>
+            <button type="button" className={`${MENU_BUTTON} text-red-700 hover:bg-red-50`} onClick={() => onAction('remove')}>
               {t('itinerary.remove')}
             </button>
-            <a href={naverMapSearchUrl(place.nameKo)} target="_blank" rel="noreferrer" className={`${MENU_BUTTON} inline-flex items-center`}>
+            <a href={naverMapSearchUrl(place.nameKo)} target="_blank" rel="noreferrer" className={MENU_BUTTON}>
               {t('itinerary.naver')}
             </a>
           </div>
         )}
 
         {!visited && (
-          <div className="mt-2">
+          <div className="mt-3">
             <PlanBPanel
               planB={planB}
               compact

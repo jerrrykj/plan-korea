@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Navigate } from 'react-router-dom'
 import { BackHeader } from '../../components/BackHeader'
 import { Card } from '../../components/Card'
+import { Chip } from '../../components/Chip'
 import { tripLength } from '../../core/tripProgress'
 import { statusCounts, visitRows } from '../../core/visitLog'
 import { STOP_STATUSES, type StopStatus } from '../../data/tripSchema'
@@ -36,21 +37,19 @@ export default function VisitedPage() {
     const p = places.find((x) => x.id === id)
     return p ? (i18n.language === 'ko' ? p.nameKo : p.nameEn) : id
   }
-  const chip = (active: boolean) =>
-    `shrink-0 rounded-full px-3 py-1.5 text-sm font-medium ${active ? 'bg-accent text-white' : 'bg-white text-slate-700 ring-1 ring-slate-300'}`
 
   return (
     <>
       <BackHeader title={t('visited.title')} subtitle={trip.name} to="/plan" />
       <div className="space-y-3 px-4 pb-6">
-        <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label={t('visited.filter')}>
-          <button type="button" className={chip(day === undefined)} aria-pressed={day === undefined} onClick={() => setDay(undefined)}>
+        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]" role="group" aria-label={t('visited.filter')}>
+          <Chip active={day === undefined} onClick={() => setDay(undefined)}>
             {t('visited.allDays')}
-          </button>
+          </Chip>
           {days.map((d) => (
-            <button key={d} type="button" className={chip(day === d)} aria-pressed={day === d} onClick={() => setDay(d)}>
+            <Chip key={d} active={day === d} onClick={() => setDay(d)}>
               {t('visited.day', { day: d })}
-            </button>
+            </Chip>
           ))}
         </div>
         <p className="text-sm text-slate-600">
