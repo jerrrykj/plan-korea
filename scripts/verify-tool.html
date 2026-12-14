@@ -78,6 +78,7 @@ function field(p, [key, label, hint]) {
     input = el('select', { name: key })
     for (const [v, t] of [['', '—'], ['true', 'yes'], ['false', 'no']]) input.append(el('option', { value: v }, t))
     input.value = value
+    input.dataset.initial = value
   } else {
     input = el('input', { name: key, value, placeholder: key === 'hours' || key === 'cuisine' ? '' : hint })
   }
@@ -126,7 +127,12 @@ function card(p, open) {
 }
 
 async function submit(p, form, msg, extra) {
-  const values = Object.fromEntries(new FormData(form))
+  // Only the cells changed in this form are sent, so a page opened earlier never empties newer cells.
+  const values = {}
+  for (const input of form.querySelectorAll('input[name], select[name]')) {
+    const before = input.tagName === 'SELECT' ? input.dataset.initial : input.defaultValue
+    if (input.value !== before) values[input.name] = input.value
+  }
   if (values.coords !== undefined) {
     const m = /^\s*(-?\d{1,3}(?:\.\d+)?)\s*[,\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/.exec(values.coords)
     if (values.coords.trim() && !m) { msg.className = 'msg err'; msg.textContent = 'Coordinates must look like: 37.55636, 126.92365'; return }

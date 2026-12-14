@@ -38,9 +38,9 @@ export function checkingOrder(rows: readonly CsvRow[], sampleIds: ReadonlySet<st
     .map((x) => x.row)
 }
 
-/** What to search on the map sites: the Korean name, else the English name and area. */
+/** What to search on the map sites: the Korean name, else the Korean address, else the English name and area. */
 export function searchQuery(row: CsvRow): string {
-  return (row.nameKo ?? '').trim() || `${row.nameEn ?? ''} ${row.area ?? ''} Seoul`.trim()
+  return (row.nameKo ?? '').trim() || (row.addressKo ?? '').trim() || `${row.nameEn ?? ''} ${row.area ?? ''} Seoul`.trim()
 }
 
 /** "37.55636, 126.92365" (copied from Google Maps) -> numbers with 6 decimals; null when it is not a pair. */

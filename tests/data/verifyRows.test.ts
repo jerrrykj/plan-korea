@@ -27,6 +27,7 @@ describe('form input', () => {
   it('searches by Korean name, else English name and area', () => {
     expect(searchQuery(row({ nameKo: '망원시장' }))).toBe('망원시장')
     expect(searchQuery(row({}))).toBe('Place Hongdae Seoul')
+    expect(searchQuery(row({ addressKo: '서울 마포구 연남로 15' }))).toBe('서울 마포구 연남로 15')
   })
 
   it('reads coordinates pasted from Google Maps', () => {
