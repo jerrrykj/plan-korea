@@ -20,3 +20,6 @@ coverage
 
 # Submission archives
 *.zip
+
+# Local checking tool backup
+data/places-template.backup.csv

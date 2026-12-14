@@ -41,3 +41,11 @@ Notes:
 - `npm run data:build -- --include-unverified`: also loads unverified places into the app for testing (an empty Korean name shows the English name;
   empty hours show "hours unknown"). **Testing only.**
 - `npm run data:build`: the submission build — only rows with `verifiedAt`. `npm run zip:final` stops if the JSON still contains unverified places.
+
+## Checking tool (npm run data:verify)
+
+`npm run data:verify` opens a checklist at http://localhost:5180 that saves straight into this CSV
+(a backup is written to `data/places-template.backup.csv` on start). Places of the sample trip come first,
+then places without coordinates. Each place has buttons for Naver Map, Google Maps (to copy coordinates),
+the current pin and the source. "Save + mark verified today" only works when the row passes the same checks
+as `npm run data:build`. Do not edit the CSV in another app while the tool is running.

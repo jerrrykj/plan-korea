@@ -1,0 +1,165 @@
+<!doctype html>
+<!-- Page of the local checking tool (scripts/verify-server.ts). Dev tool only, not part of the app. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Plan Korea – check places</title>
+<style>
+  body { font: 15px/1.45 system-ui, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
+  header { position: sticky; top: 0; z-index: 1; background: #fff; border-bottom: 1px solid #e2e8f0; padding: 10px 16px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  header h1 { font-size: 17px; margin: 0; }
+  .bar { flex: 1; min-width: 160px; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: #16a34a; }
+  main { max-width: 860px; margin: 0 auto; padding: 12px 16px 60px; }
+  details { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 8px; }
+  summary { cursor: pointer; padding: 10px 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #e2e8f0; }
+  .ok { background: #dcfce7; color: #166534; } .todo { background: #fef3c7; color: #92400e; } .first { background: #dbeafe; color: #1e40af; }
+  .body { padding: 0 14px 14px; }
+  .links a { display: inline-block; margin: 0 8px 8px 0; padding: 6px 10px; border-radius: 8px; background: #2f54eb; color: #fff; text-decoration: none; font-size: 14px; }
+  .links a.light { background: #e2e8f0; color: #0f172a; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 12px; }
+  label { font-size: 13px; color: #475569; display: block; }
+  input, select { width: 100%; box-sizing: border-box; font: inherit; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 8px; }
+  input.empty { border-color: #f59e0b; background: #fffbeb; }
+  .hint { font-size: 12px; color: #64748b; }
+  .actions { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+  button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; }
+  button.primary { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .msg { margin-top: 8px; font-size: 14px; white-space: pre-line; }
+  .msg.err { color: #b91c1c; } .msg.good { color: #166534; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Check places</h1>
+  <span id="count"></span>
+  <div class="bar"><span id="progress"></span></div>
+  <select id="filter" aria-label="Show">
+    <option value="todo">To check</option><option value="done">Verified</option><option value="all">All</option>
+  </select>
+  <input id="search" placeholder="Search name or id" style="width: 180px" />
+</header>
+<main id="list"></main>
+<script>
+const MAIN = [
+  ['nameKo', 'Korean name (from Naver Map)', ''],
+  ['coords', 'Coordinates: paste from Google Maps (right-click on the place, click the numbers)', '37.55636, 126.92365'],
+  ['addressKo', 'Korean address (Naver Map)', '서울 마포구 ...'],
+  ['hours', 'Opening hours', 'Mon-Sun 11:00-22:00; Tue closed   (break: 11:30-15:00/17:00-21:00)'],
+  ['priceMin', 'Price per person, cheapest (KRW)', '9000'],
+  ['priceMax', 'Price per person, usual order (KRW)', '15000'],
+  ['naverUrl', 'Naver Map link (Share → copy link)', 'https://naver.me/...'],
+]
+const MORE = [
+  ['nameEn', 'English name', ''], ['cuisine', 'Cuisine', 'korean bbq chicken noodles seafood japanese chinese asian western cafe dessert bar'],
+  ['maxGroupSize', 'Biggest table (people)', '6'], ['soloFriendly', 'OK alone?', 'bool'], ['englishMenu', 'English menu?', 'bool'],
+  ['reservable', 'Can reserve?', 'bool'], ['dietary', 'Dietary (;)', 'vegetarian;halal;mild'],
+  ['tags', 'Tags (;)', 'quiet;cozy;group-friendly;photo-spot;late-night;view;brunch;date-spot ...'],
+  ['busyHours', 'Busy hours (;)', '12;13;19'], ['visitMinutes', 'Visit length (minutes)', '60'],
+  ['noteEn', 'Your note (English, your own words)', ''], ['noteKo', 'Your note (Korean)', ''],
+]
+const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' })
+let places = []
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag)
+  for (const [k, v] of Object.entries(attrs)) k === 'class' ? (node.className = v) : node.setAttribute(k, v)
+  for (const c of children) node.append(c)
+  return node
+}
+
+function field(p, [key, label, hint]) {
+  const row = p.row
+  const value = key === 'coords' ? (row.lat && row.lng ? `${row.lat}, ${row.lng}` : '') : row[key] ?? ''
+  let input
+  if (hint === 'bool') {
+    input = el('select', { name: key })
+    for (const [v, t] of [['', '—'], ['true', 'yes'], ['false', 'no']]) input.append(el('option', { value: v }, t))
+    input.value = value
+  } else {
+    input = el('input', { name: key, value, placeholder: key === 'hours' || key === 'cuisine' ? '' : hint })
+  }
+  const empty = key === 'coords' ? p.missing.includes('lat') : p.missing.includes(key)
+  if (empty) input.classList.add('empty')
+  const wrap = el('div', {}, el('label', {}, label), input)
+  if (key === 'hours' || key === 'cuisine' || key === 'tags') wrap.append(el('div', { class: 'hint' }, hint))
+  return wrap
+}
+
+function card(p, open) {
+  const r = p.row
+  const verified = !!r.verifiedAt
+  const status = verified ? el('span', { class: 'chip ok' }, `verified ${r.verifiedAt}`)
+    : el('span', { class: 'chip todo' }, p.missing.length ? `${p.missing.length} empty` : 'ready to verify')
+  const summary = el('summary', {}, el('b', {}, r.id), `${r.nameKo || r.nameEn} · ${r.category} · ${r.area}`, status)
+  if (p.priority === 'sample') summary.append(el('span', { class: 'chip first' }, 'sample trip – do first'))
+  if (p.priority === 'noCoords') summary.append(el('span', { class: 'chip first' }, 'no coordinates'))
+
+  const links = el('div', { class: 'links' },
+    el('a', { href: p.links.naver, target: '_blank', rel: 'noopener' }, 'Naver Map'),
+    el('a', { href: p.links.google, target: '_blank', rel: 'noopener', class: 'light' }, 'Google Maps (coordinates)'))
+  if (p.links.pin) links.append(el('a', { href: p.links.pin, target: '_blank', rel: 'noopener', class: 'light' }, 'Check current pin'))
+  if (p.links.source) links.append(el('a', { href: p.links.source, target: '_blank', rel: 'noopener', class: 'light' }, 'Source'))
+
+  const form = el('form', {}, el('div', { class: 'grid' }, ...MAIN.map((f) => field(p, f))))
+  const more = el('details', { style: 'border:0;margin-top:8px' }, el('summary', { style: 'padding:4px 0' }, 'More fields (optional)'),
+    el('div', { class: 'grid' }, ...MORE.map((f) => field(p, f))))
+  form.append(more)
+  const msg = el('div', { class: 'msg' })
+  if (p.problems.length && !verified) msg.textContent = 'Before verifying, fix:\n' + p.problems.join('\n')
+  const actions = el('div', { class: 'actions' })
+  const btn = (text, cls, extra) => {
+    const b = el('button', { type: 'button', class: cls }, text)
+    b.onclick = () => submit(p, form, msg, extra)
+    return b
+  }
+  actions.append(btn('Save', '', {}))
+  if (!verified) actions.append(btn('Save + mark verified today', 'primary', { markVerified: today() }))
+  else actions.append(btn('Unmark verified', '', { values: { verifiedAt: '' } }))
+  form.append(actions, msg)
+
+  const box = el('details', { 'data-id': r.id }, summary, el('div', { class: 'body' }, links, form))
+  if (open) box.open = true
+  return box
+}
+
+async function submit(p, form, msg, extra) {
+  const values = Object.fromEntries(new FormData(form))
+  if (values.coords !== undefined) {
+    const m = /^\s*(-?\d{1,3}(?:\.\d+)?)\s*[,\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/.exec(values.coords)
+    if (values.coords.trim() && !m) { msg.className = 'msg err'; msg.textContent = 'Coordinates must look like: 37.55636, 126.92365'; return }
+    values.lat = m ? m[1] : ''; values.lng = m ? m[2] : ''
+    delete values.coords
+  }
+  Object.assign(values, extra.values ?? {})
+  const res = await fetch('/api/place', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: p.row.id, values, markVerified: extra.markVerified }) })
+  const data = await res.json()
+  if (!res.ok) { msg.className = 'msg err'; msg.textContent = data.error + (data.place ? '\n' + data.place.problems.join('\n') : ''); return }
+  places = places.map((x) => (x.row.id === p.row.id ? data.place : x))
+  const nextId = extra.markVerified ? places.find((x) => !x.row.verifiedAt)?.row.id : p.row.id
+  render(nextId)
+  const box = document.querySelector(`[data-id="${CSS.escape(nextId ?? '')}"]`)
+  if (box) { box.scrollIntoView({ block: 'start' }); const m = box.querySelector('.msg'); if (m && !extra.markVerified) { m.className = 'msg good'; m.textContent = 'Saved.' } }
+}
+
+function render(openId) {
+  const filter = document.getElementById('filter').value
+  const q = document.getElementById('search').value.trim().toLowerCase()
+  const done = places.filter((p) => p.row.verifiedAt).length
+  document.getElementById('count').textContent = `${done} / ${places.length} verified`
+  document.getElementById('progress').style.width = `${(done / Math.max(places.length, 1)) * 100}%`
+  const shown = places.filter((p) => (filter === 'all' || (filter === 'done') === !!p.row.verifiedAt)
+    && (!q || `${p.row.id} ${p.row.nameKo} ${p.row.nameEn}`.toLowerCase().includes(q)))
+  const list = document.getElementById('list')
+  list.replaceChildren(...shown.map((p, i) => card(p, openId ? p.row.id === openId : i === 0)))
+  if (!shown.length) list.append(el('p', {}, 'Nothing here.'))
+}
+
+document.getElementById('filter').onchange = () => render()
+document.getElementById('search').oninput = () => render()
+fetch('/api/places').then((r) => r.json()).then((d) => { places = d.places; render() })
+</script>
+</body>
+</html>
