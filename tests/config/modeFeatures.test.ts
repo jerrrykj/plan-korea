@@ -11,7 +11,7 @@ import {
   type FeatureId,
 } from '../../src/config/modeFeatures'
 
-const VISITOR_ONLY: FeatureId[] = ['arrivalGuide', 'phrasebook', 'taxiCard', 'emergency', 'deals']
+const VISITOR_ONLY: FeatureId[] = ['arrivalGuide', 'phrasebook', 'taxiCard', 'emergency', 'deals', 'exchange']
 
 describe('modeFeatures', () => {
   it('enables every feature in Visitor mode', () => {
@@ -34,7 +34,7 @@ describe('modeFeatures', () => {
 
   it('returns the quick actions from proposal 6.2 in order', () => {
     expect(quickActionsFor('visitor')).toEqual([
-      'taxiCard', 'phrases', 'emergency', 'arrivalGuide', 'deals', 'checklist',
+      'taxiCard', 'phrases', 'emergency', 'arrivalGuide', 'exchange', 'checklist',
     ])
     expect(quickActionsFor('local')).toEqual(['nearbyFood', 'addExpense', 'addPhotos', 'checklist'])
   })

@@ -29,6 +29,7 @@ export type FeatureId =
   | 'i18n'
   | 'memories'
   | 'deals'
+  | 'exchange'
 
 export interface FeatureRule {
   module: ModuleId
@@ -57,6 +58,8 @@ export const FEATURES: Readonly<Record<FeatureId, FeatureRule>> = {
   i18n: { module: 'M11', priority: 'MUST', modes: BOTH },
   memories: { module: 'M12', priority: 'SHOULD', modes: BOTH },
   deals: { module: 'M13', priority: 'COULD', modes: VISITOR_ONLY },
+  /** Extra (2026-12-15): where to exchange money + calculator. */
+  exchange: { module: 'M7', priority: 'SHOULD', modes: VISITOR_ONLY },
 }
 
 export type QuickActionId =
@@ -69,6 +72,7 @@ export type QuickActionId =
   | 'nearbyFood'
   | 'addExpense'
   | 'addPhotos'
+  | 'exchange'
 
 /** Which feature each Home quick action belongs to. */
 export const QUICK_ACTION_FEATURE: Readonly<Record<QuickActionId, FeatureId>> = {
@@ -81,11 +85,12 @@ export const QUICK_ACTION_FEATURE: Readonly<Record<QuickActionId, FeatureId>> = 
   nearbyFood: 'placesMap',
   addExpense: 'wallet',
   addPhotos: 'memories',
+  exchange: 'exchange',
 }
 
 /** Quick action grid order per mode (proposal 6.2, Home item 5). */
 const QUICK_ACTION_ORDER: Readonly<Record<AppMode, readonly QuickActionId[]>> = {
-  visitor: ['taxiCard', 'phrases', 'emergency', 'arrivalGuide', 'deals', 'checklist'],
+  visitor: ['taxiCard', 'phrases', 'emergency', 'arrivalGuide', 'exchange', 'checklist'],
   local: ['nearbyFood', 'addExpense', 'addPhotos', 'checklist'],
 }
 

@@ -62,7 +62,8 @@
     "checklist": "Checklist",
     "nearbyFood": "Nearby food",
     "addExpense": "Add expense",
-    "addPhotos": "Add photos"
+    "addPhotos": "Add photos",
+    "exchange": "Money exchange"
   },
   "explore": {
     "mapLabel": "Map of places",
@@ -841,5 +842,51 @@
     "from": "Route from {{place}}:",
     "kakao": "Kakao Map",
     "google": "Google Maps"
+  },
+  "exchange": {
+    "title": "Money exchange",
+    "intro": "Where to change money in Korea, how much cash you need, and how many won you will get.",
+    "calcTitle": "How many won will I get?",
+    "amount": "Amount ({{currency}})",
+    "rate": "1 {{currency}} = ? won",
+    "youGet": "You get about {{krw}}",
+    "enterRate": "Type the rate shown on the exchange board.",
+    "otherRate": "Compare: another booth, 1 {{currency}} = ? won",
+    "otherBetter": "The other booth gives {{krw}} more.",
+    "firstBetter": "The first booth gives {{krw}} more.",
+    "same": "Both booths give the same.",
+    "rateHelp": "Use the \"We buy\" rate on the board for your currency. The first rate comes from your trip settings if you set one.",
+    "findTitle": "Find an exchange office",
+    "nearNaver": "Near me (Naver Map)",
+    "nearKakao": "Near me (Kakao Map)",
+    "myeongdong": "Exchange offices in Myeongdong",
+    "tipsTitle": "Where and how to exchange",
+    "checked": "Checked on {{date}}; rates and fees change.",
+    "tips": {
+      "airport": {
+        "title": "Airport: only a little",
+        "body": "Rates at the airport are worse. Change only what you need for the first hours (about US$30–50: train or bus, T-money top-up, a meal)."
+      },
+      "myeongdong": {
+        "title": "Myeongdong booths: usually the best rate",
+        "body": "The private exchange offices in Myeongdong and Euljiro usually beat banks and the airport. Compare a few rate boards before you change, and bring your passport."
+      },
+      "bank": {
+        "title": "Banks",
+        "body": "Banks exchange on weekdays during office hours and ask for your passport. Rates are between the airport and Myeongdong."
+      },
+      "wowpass": {
+        "title": "WOWPASS card",
+        "body": "A prepaid card for visitors: put cash or card money on it at WOWPASS kiosks (stations, hotels), then pay by card. It includes T-money for transport, but T-money is topped up separately with won cash."
+      },
+      "cash": {
+        "title": "Keep some cash",
+        "body": "Cards work almost everywhere, but you still need won cash for traditional markets, street food and topping up T-money at subway machines."
+      },
+      "currency": {
+        "title": "Which currency to bring",
+        "body": "US dollars, euros, Japanese yen and Chinese yuan get the best rates; other currencies may get a poor rate or not be accepted at small booths."
+      }
+    }
   }
 }
