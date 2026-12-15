@@ -41,7 +41,7 @@ export function ImportPhotosButton({ memories }: { memories: Memories }) {
       <input
         ref={input}
         type="file"
-        accept="image/*"
+        accept="image/*,video/*"
         multiple
         hidden
         onChange={(e) => {

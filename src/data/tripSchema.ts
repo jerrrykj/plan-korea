@@ -110,6 +110,10 @@ export const PhotoMetaSchema = z.object({
   lat: z.number().min(-90).max(90).optional(),
   lng: z.number().min(-180).max(180).optional(),
   trendId: z.string().min(1).optional(),
+  /** Left out = photo (data saved before videos were allowed). */
+  kind: z.enum(['photo', 'video']).optional(),
+  /** Video length in seconds. */
+  durationS: z.number().positive().optional(),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
   bytes: z.number().int().nonnegative(),

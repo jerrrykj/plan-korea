@@ -933,5 +933,23 @@
     "none": "No places match. Choose more interests or a longer distance.",
     "tripOver": "This trip has ended, so there are no days left to plan.",
     "noTrip": "Create a trip first (dates and hotel), then plan it from your wishes."
+  },
+  "slideshow": {
+    "title": "Memories video",
+    "scope": "Show",
+    "wholeTrip": "Whole trip",
+    "summary_one": "{{count}} place · about {{seconds}} seconds",
+    "summary_other": "{{count}} places · about {{seconds}} seconds",
+    "empty": "No photos or clips on places yet. Import photos in Memories (or put the ones in Unassigned on a place), then come back.",
+    "canvasLabel": "Slideshow of your memories: {{scope}}",
+    "loading": "Loading…",
+    "play": "Play",
+    "stop": "Stop",
+    "save": "Save as video",
+    "recording": "Recording… keep this screen open until it finishes.",
+    "download": "Download the video",
+    "noRecording": "This browser cannot save video; you can still play the slideshow.",
+    "privacy": "One photo or clip per place, in the order you visited, with the place name in the middle. The video is made on this device; nothing is uploaded.",
+    "open": "Play memories video"
   }
 }

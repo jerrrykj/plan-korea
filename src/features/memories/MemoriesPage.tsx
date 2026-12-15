@@ -48,6 +48,11 @@ export default function MemoriesPage() {
       <PageHeader title={t('nav.memories')} subtitle={trip.name} />
       <div className="space-y-4 px-4 pb-6">
         <ImportPhotosButton memories={memories} />
+        <Link to="/memories/slideshow" className="flex min-h-12 items-center gap-3 rounded-2xl bg-slate-900 px-4 font-semibold text-white shadow-card hover:bg-slate-800">
+          <span aria-hidden="true">▶</span>
+          <span className="flex-1">{t('slideshow.open')}</span>
+          <span aria-hidden="true">→</span>
+        </Link>
         <p className="text-xs text-slate-500">{t('memories.privacy')}</p>
         {tray.length > 0 && (
           <Card className="space-y-2">

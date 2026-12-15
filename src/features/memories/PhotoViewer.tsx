@@ -40,7 +40,10 @@ export function PhotoViewer({ photoId, memories, onClose }: { photoId: string; m
         </button>
       </div>
       <div className="flex min-h-[40vh] flex-1 items-center justify-center px-2">
-        {url && <img src={url} alt={t('memories.photoAlt', { place: placeName(photo.placeId) })} className="max-h-[60vh] max-w-full object-contain" />}
+        {url && photo.kind === 'video' && (
+          <video src={url} controls playsInline aria-label={t('memories.photoAlt', { place: placeName(photo.placeId) })} className="max-h-[60vh] max-w-full" />
+        )}
+        {url && photo.kind !== 'video' && <img src={url} alt={t('memories.photoAlt', { place: placeName(photo.placeId) })} className="max-h-[60vh] max-w-full object-contain" />}
         {missing && <p className="text-white/70">{t('memories.notOnDevice')}</p>}
       </div>
       <div className="space-y-3 rounded-t-2xl bg-white p-4 text-slate-900">

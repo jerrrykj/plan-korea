@@ -1,7 +1,9 @@
 // Photo import (F12.4, F12.6): read EXIF GPS and camera time, resize to 1080 px JPEG, store the bytes,
 // and return metadata matched to a trip place. Files the browser cannot decode (e.g. some HEIC) are skipped.
+// Short videos are stored as they are (no GPS can be read): their day comes from the file date and
+// the place is chosen by hand from the Unassigned tray.
 import exifr from 'exifr'
-import { assignPhoto, fitWithin } from '../../core/photos'
+import { assignPhoto, dayOfPhoto, fitWithin } from '../../core/photos'
 import type { LatLng } from '../../core/geo'
 import type { ItineraryStop, PhotoMeta } from '../../data/tripSchema'
 import { savePhotoBlob } from './photoStorage'
@@ -58,11 +60,63 @@ export interface ImportContext {
   now: () => Date
 }
 
+/** Largest video kept (IndexedDB space on phones is limited). */
+export const MAX_VIDEO_BYTES = 60 * 1024 * 1024
+
+function localTime(ms: number): string {
+  const d = new Date(ms)
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`
+}
+
+/** Width, height and length of a video file, read by the browser's video element. */
+function readVideoInfo(file: File): Promise<{ width: number; height: number; durationS: number }> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file)
+    const video = document.createElement('video')
+    video.preload = 'metadata'
+    video.muted = true
+    video.onloadedmetadata = () => {
+      resolve({ width: video.videoWidth || 1, height: video.videoHeight || 1, durationS: Number.isFinite(video.duration) ? video.duration : 5 })
+      URL.revokeObjectURL(url)
+    }
+    video.onerror = () => {
+      URL.revokeObjectURL(url)
+      reject(new Error('Could not read the video'))
+    }
+    video.src = url
+  })
+}
+
+async function importVideo(file: File, ctx: ImportContext): Promise<PhotoMeta> {
+  if (file.size > MAX_VIDEO_BYTES) throw new Error('Video too large')
+  const info = await readVideoInfo(file)
+  const id = ctx.newId()
+  await savePhotoBlob(id, file)
+  const takenAt = localTime(file.lastModified)
+  const day = dayOfPhoto(takenAt, ctx.startDate, ctx.totalDays)
+  return {
+    id,
+    ...(day ? { day } : {}),
+    takenAt,
+    kind: 'video',
+    durationS: Math.round(info.durationS * 10) / 10,
+    width: info.width,
+    height: info.height,
+    bytes: file.size,
+    favorite: false,
+    addedAt: ctx.now().toISOString(),
+  }
+}
+
 export async function importPhotos(files: readonly File[], ctx: ImportContext): Promise<{ photos: PhotoMeta[]; failed: number }> {
   const photos: PhotoMeta[] = []
   let failed = 0
   for (const file of files) {
     try {
+      if (file.type.startsWith('video/')) {
+        photos.push(await importVideo(file, ctx))
+        continue
+      }
       const [clues, image] = await Promise.all([readClues(file), resize(file)])
       const id = ctx.newId()
       await savePhotoBlob(id, image.blob)
