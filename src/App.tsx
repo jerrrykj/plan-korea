@@ -16,6 +16,7 @@ const ExplorePage = lazy(() => import('./features/explore/ExplorePage'))
 const SlideshowPage = lazy(() => import('./features/memories/SlideshowPage'))
 const WishesPage = lazy(() => import('./features/plan/WishesPage'))
 const ExchangePage = lazy(() => import('./features/exchange/ExchangePage'))
+const HighlightsPage = lazy(() => import('./features/highlights/HighlightsPage'))
 const SeasonsPage = lazy(() => import('./features/seasons/SeasonsPage'))
 const PlanPage = lazy(() => import('./features/plan/PlanPage'))
 const TripFormPage = lazy(() => import('./features/plan/TripFormPage'))
@@ -56,6 +57,7 @@ export default function App() {
         <Route path="share" element={lazyPage(<ReceiveSharePage />)} />
         <Route path="explore" element={lazyPage(<ExplorePage />)} />
         <Route path="explore/places" element={lazyPage(<PlacesPage />)} />
+        <Route path="explore/famous" element={lazyPage(<HighlightsPage />)} />
         <Route path="explore/seasons" element={lazyPage(<SeasonsPage />)} />
         <Route path="wallet" element={<WalletPage />} />
         <Route path="wallet/sync" element={lazyPage(<ExpenseSyncPage />)} />

@@ -101,9 +101,14 @@ export default function ExplorePage() {
             {t('places.open')} <span aria-hidden="true">→</span>
           </Link>
         </div>
-        <Link to="/explore/seasons" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-amber-50 px-4 text-sm font-semibold text-amber-900 hover:bg-amber-100">
-          {t('seasons.title')} <span aria-hidden="true">→</span>
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link to="/explore/seasons" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-amber-50 px-4 text-sm font-semibold text-amber-900 hover:bg-amber-100">
+            {t('seasons.title')} <span aria-hidden="true">→</span>
+          </Link>
+          <Link to="/explore/famous" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-red-50 px-4 text-sm font-semibold text-red-900 hover:bg-red-100">
+            {t('highlights.open')} <span aria-hidden="true">→</span>
+          </Link>
+        </div>
         <FinderBar
           partySize={filters.partySize}
           maxPrice={filters.maxPricePerPerson}

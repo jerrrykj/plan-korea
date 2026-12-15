@@ -1,0 +1,529 @@
+{
+  "checkedAt": "2026-12-15",
+  "entries": [
+    {
+      "nameEn": "Mingles",
+      "nameKo": "밍글스",
+      "destination": "seoul",
+      "placeIds": [
+        "KK-2867713"
+      ],
+      "michelin": 3,
+      "en": "MICHELIN Guide Seoul 2026 · Korean",
+      "ko": "미쉐린 가이드 서울 2026 · 한식",
+      "sources": [
+        "https://guide.michelin.com/sg/en/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026"
+      ]
+    },
+    {
+      "nameEn": "Jungsik",
+      "nameKo": "정식당",
+      "destination": "seoul",
+      "placeIds": [
+        "KK-1290945"
+      ],
+      "michelin": 2,
+      "en": "MICHELIN Guide Seoul 2026 · Contemporary",
+      "ko": "미쉐린 가이드 서울 2026 · 컨템퍼러리",
+      "sources": [
+        "https://guide.michelin.com/sg/en/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026"
+      ]
+    },
+    {
+      "nameEn": "Kwonsooksoo",
+      "nameKo": "권숙수",
+      "destination": "seoul",
+      "placeIds": [
+        "KK-2870435"
+      ],
+      "michelin": 2,
+      "en": "MICHELIN Guide Seoul 2026 · Korean",
+      "ko": "미쉐린 가이드 서울 2026 · 한식",
+      "sources": [
+        "https://guide.michelin.com/sg/en/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026"
+      ]
+    },
+    {
+      "nameEn": "alla prima",
+      "nameKo": "알라프리마",
+      "destination": "seoul",
+      "placeIds": [
+        "KK-2870803"
+      ],
+      "michelin": 2,
+      "en": "MICHELIN Guide Seoul 2026 · Innovative",
+      "ko": "미쉐린 가이드 서울 2026 · 이노베이티브",
+      "sources": [
+        "https://guide.michelin.com/sg/en/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026"
+      ]
+    },
+    {
+      "nameEn": "Evett",
+      "nameKo": "에빗",
+      "destination": "seoul",
+      "placeIds": [
+        "KK-3108201"
+      ],
+      "michelin": 2,
+      "en": "MICHELIN Guide Seoul 2026 · Innovative",
+      "ko": "미쉐린 가이드 서울 2026 · 이노베이티브",
+      "sources": [
+        "https://guide.michelin.com/sg/en/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026"
+      ]
+    },
+    {
+      "nameEn": "Bicena",
+      "nameKo": "비채나",
+      "destination": "seoul",
+      "placeIds": [
+        "KT-2478929"
+      ],
+      "michelin": 1,
+      "en": "MICHELIN Guide Seoul 2026 · Korean",
+      "ko": "미쉐린 가이드 서울 2026 · 한식",
+      "sources": [
+        "https://guide.michelin.com/sg/en/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026"
+      ]
+    },
+    {
+      "nameEn": "Muoki",
+      "nameKo": "무오키(MUOKI)",
+      "destination": "seoul",
+      "placeIds": [
+        "KK-2869380"
+      ],
+      "michelin": 1,
+      "en": "MICHELIN Guide Seoul 2026 · Contemporary",
+      "ko": "미쉐린 가이드 서울 2026 · 컨템퍼러리",
+      "sources": [
+        "https://guide.michelin.com/sg/en/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026"
+      ]
+    },
+    {
+      "nameEn": "Woo Lae Oak",
+      "nameKo": "우래옥",
+      "destination": "seoul",
+      "placeIds": [
+        "KK-133339"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Naengmyeon",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 냉면",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Pildong Myeonok",
+      "nameKo": "필동면옥",
+      "destination": "seoul",
+      "placeIds": [
+        "KT-2438422"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Naengmyeon",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 냉면",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Gaeseong Mandu Koong",
+      "nameKo": "개성만두 궁",
+      "destination": "seoul",
+      "placeIds": [
+        "KT-398470"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Mandu",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 만두",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Mijin",
+      "nameKo": "미진",
+      "destination": "seoul",
+      "placeIds": [
+        "KT-1659042"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Memil-guksu",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 메밀국수",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Geumdwaeji Sikdang",
+      "nameKo": "금돼지식당",
+      "destination": "seoul",
+      "placeIds": [
+        "KT-3104225"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Barbecue",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 고기구이",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Hwangsaengga Kalguksu",
+      "nameKo": "황생가칼국수",
+      "destination": "seoul",
+      "placeIds": [
+        "KK-837020"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Kalguksu",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 칼국수",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Yonggeumok",
+      "nameKo": "용금옥",
+      "destination": "seoul",
+      "placeIds": [
+        "KT-2438216"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Chueotang",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 추어탕",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Daesungjip",
+      "nameKo": "대성집",
+      "destination": "seoul",
+      "placeIds": [
+        "KT-2441772"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Doganitang",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 도가니탕",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Jaha Son Mandu",
+      "nameKo": "자하손만두",
+      "destination": "seoul",
+      "placeIds": [
+        "KK-834669"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Mandu",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 만두",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Hwanggeum Kongbat",
+      "nameKo": "황금콩밭",
+      "destination": "seoul",
+      "placeIds": [
+        "MP-001"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Dubu",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 두부",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Base is nice",
+      "nameKo": "베이스이즈나이스",
+      "destination": "seoul",
+      "placeIds": [
+        "MP-002"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Vegetarian",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 채식",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Kyewol Gomtang",
+      "nameKo": "계월곰탕",
+      "destination": "seoul",
+      "placeIds": [
+        "SS-001"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Gomtang",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 곰탕",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Nishimuramen Yeonnam",
+      "nameKo": "니시무라멘 연남본점",
+      "destination": "seoul",
+      "placeIds": [
+        "YN-001"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Ramen",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 라멘",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Sarukame Ramen",
+      "nameKo": "사루카메",
+      "destination": "seoul",
+      "placeIds": [
+        "YN-002"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Ramen",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 라멘",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Jin Jin",
+      "nameKo": "진진",
+      "destination": "seoul",
+      "placeIds": [
+        "HD-003"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Chinese",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 중식",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Okdongsik",
+      "nameKo": "옥동식",
+      "destination": "seoul",
+      "placeIds": [
+        "HJ-001"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Dwaeji-gukbap",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 돼지국밥",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Seokyo Nanmyunbang",
+      "nameKo": "서교난면방",
+      "destination": "seoul",
+      "placeIds": [
+        "HD-004"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Noodles",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 국수",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Mipildam",
+      "nameKo": "미필담",
+      "destination": "seoul",
+      "placeIds": [
+        "HJ-002"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Mandu",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 만두",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Jungin Myeonok",
+      "nameKo": "정인면옥",
+      "destination": "seoul",
+      "placeIds": [
+        "KK-2439432"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Naengmyeon",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 냉면",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Hapjeongok",
+      "nameKo": "합정옥",
+      "destination": "seoul",
+      "placeIds": [
+        "KK-2871395"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Gomtang",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 곰탕",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Samcheongdong Sujebi",
+      "nameKo": "삼청동수제비",
+      "destination": "seoul",
+      "placeIds": [
+        "KK-402994"
+      ],
+      "michelin": "bib",
+      "en": "Bib Gourmand 2026 (good meal under ₩45,000) · Sujebi",
+      "ko": "빕 구르망 2026 (₩45,000 이하 맛집) · 수제비",
+      "sources": [
+        "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurants/bib-gourmand"
+      ]
+    },
+    {
+      "nameEn": "Myeongdong Kyoja Main Store",
+      "nameKo": "명동교자 본점",
+      "destination": "seoul",
+      "placeIds": [
+        "MD-001"
+      ],
+      "famous": true,
+      "en": "Famous for kalguksu and garlicky kimchi since 1966; the line moves fast and refills are free.",
+      "ko": "1966년부터 이어온 칼국수와 마늘 김치로 유명합니다. 줄은 빨리 줄고 리필은 무료입니다."
+    },
+    {
+      "nameEn": "Tosokchon Samgyetang",
+      "nameKo": "토속촌삼계탕",
+      "destination": "seoul",
+      "placeIds": [
+        "KT-582457"
+      ],
+      "famous": true,
+      "en": "The best-known samgyetang (ginseng chicken soup) near Gyeongbokgung; long lines at lunch and on hot days.",
+      "ko": "경복궁 근처의 가장 유명한 삼계탕집입니다. 점심과 더운 날에는 줄이 깁니다."
+    },
+    {
+      "nameEn": "Gwangjang Market",
+      "nameKo": "광장시장",
+      "destination": "seoul",
+      "placeIds": [
+        "KT-273761"
+      ],
+      "famous": true,
+      "unique": true,
+      "market": true,
+      "en": "Seoul's oldest market food alley: mung-bean pancakes (bindaetteok), mayak gimbap and yukhoe at counter stalls.",
+      "ko": "서울에서 가장 오래된 시장 먹거리 골목입니다. 빈대떡, 마약김밥, 육회를 노점 카운터에서 먹습니다."
+    },
+    {
+      "nameEn": "Noryangjin Fisheries Wholesale Market",
+      "nameKo": "노량진수산물도매시장",
+      "destination": "seoul",
+      "placeIds": [
+        "KT-1025329"
+      ],
+      "unique": true,
+      "market": true,
+      "en": "Pick live seafood at the stalls downstairs, then a restaurant upstairs cooks it for a small table fee.",
+      "ko": "아래층에서 해산물을 고르면 위층 식당이 상차림비를 받고 요리해 줍니다."
+    },
+    {
+      "nameEn": "Tongin Market",
+      "nameKo": "통인시장",
+      "destination": "seoul",
+      "placeIds": [
+        "KT-1823985"
+      ],
+      "unique": true,
+      "market": true,
+      "en": "Dosirak café: buy old brass coins (yeopjeon) and fill a lunch box from the market stalls.",
+      "ko": "엽전을 사서 시장 가게를 돌며 도시락을 채우는 도시락카페가 있습니다."
+    },
+    {
+      "nameEn": "Mangwon Market",
+      "nameKo": "망원시장",
+      "destination": "seoul",
+      "placeIds": [
+        "KT-2592401",
+        "MW-008"
+      ],
+      "famous": true,
+      "market": true,
+      "en": "A local market loved for cheap street food: croquettes, fried chicken and tteokbokki.",
+      "ko": "고로케, 닭강정, 떡볶이 등 저렴한 길거리 음식으로 사랑받는 동네 시장입니다."
+    },
+    {
+      "nameEn": "Onion Seongsu",
+      "nameKo": "어니언 성수",
+      "destination": "seoul",
+      "placeIds": [
+        "KK-2835889"
+      ],
+      "famous": true,
+      "unique": true,
+      "en": "Bakery café in a renovated old factory building; one of the most photographed cafés in Seongsu.",
+      "ko": "오래된 공장 건물을 고친 베이커리 카페로, 성수에서 가장 사진이 많이 찍히는 곳 중 하나입니다."
+    },
+    {
+      "nameEn": "Gukje Market",
+      "nameKo": "국제시장",
+      "destination": "busan",
+      "placeIds": [
+        "KT-705873",
+        "KT-1024670"
+      ],
+      "famous": true,
+      "market": true,
+      "en": "Busan's big traditional market; try ssiat hotteok (seed-filled pancakes) and eomuk (fish cakes) nearby.",
+      "ko": "부산의 큰 전통시장입니다. 근처에서 씨앗호떡과 어묵을 맛보세요."
+    },
+    {
+      "nameEn": "Gaya Halmae Milmyeon",
+      "nameKo": "가야할매밀면",
+      "destination": "busan",
+      "placeIds": [
+        "KT-1969613"
+      ],
+      "famous": true,
+      "en": "Classic Busan milmyeon (cold wheat noodles), a summer favourite; expect a queue at lunchtime.",
+      "ko": "부산식 밀면의 대표 가게로 여름에 특히 인기입니다. 점심에는 줄을 각오하세요."
+    },
+    {
+      "nameEn": "Busan Jagalchi Yanggopchang Alley",
+      "nameKo": "부산 자갈치 양곱창 골목",
+      "destination": "busan",
+      "placeIds": [
+        "KT-4231109"
+      ],
+      "unique": true,
+      "market": true,
+      "en": "Alley of grilled beef tripe (yanggopchang) over charcoal next to Jagalchi fish market.",
+      "ko": "자갈치 시장 옆, 숯불에 양곱창을 굽는 골목입니다."
+    },
+    {
+      "nameEn": "Busan Haeundae Market",
+      "nameKo": "부산 해운대시장",
+      "destination": "busan",
+      "placeIds": [
+        "KT-1468918"
+      ],
+      "famous": true,
+      "market": true,
+      "en": "Market street near Haeundae Beach with tteokbokki, eomuk and grilled seafood.",
+      "ko": "해운대 해수욕장 근처의 시장 골목으로 떡볶이, 어묵, 해산물 구이가 있습니다."
+    }
+  ]
+}

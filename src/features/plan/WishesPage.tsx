@@ -15,6 +15,7 @@ import type { Place } from '../../data/placeSchema'
 import { useLoaded } from '../../hooks/useLoaded'
 import { tripDestination, usePlacesStore } from '../../store/placesStore'
 import { newId, useActiveTrip, useTripStore } from '../../store/tripStore'
+import { useHighlights } from '../explore/useHighlights'
 import { useSeoulToday } from '../home/useSeoulToday'
 import { useTasteProfile } from '../planB/useTasteProfile'
 import { WishPickList } from './WishPickList'
@@ -62,7 +63,9 @@ export default function WishesPage() {
   const fromDay = trip ? firstPlannableDay(tripPhase(trip, today), totalDays) : 1
   const days = Math.max(0, totalDays - fromDay + 1)
   const ticketList = useMemo<Ticket[]>(() => (tickets.status === 'ready' ? tickets.data : []), [tickets])
-  const famous = useMemo(() => new Set(indexTickets(ticketList).keys()), [ticketList])
+  const highlights = useHighlights()
+  // Famous = sights with ticket info, plus MICHELIN / famous / unusual places (extra D).
+  const famous = useMemo(() => new Set([...indexTickets(ticketList).keys(), ...highlights.keys()]), [ticketList, highlights])
   const inSeason = useMemo(() => {
     if (!trip) return new Set<string>()
     const season = seasonOfMonth(Number(trip.startDate.slice(5, 7)))

@@ -951,5 +951,41 @@
     "noRecording": "This browser cannot save video; you can still play the slideshow.",
     "privacy": "One photo or clip per place, in the order you visited, with the place name in the middle. The video is made on this device; nothing is uploaded.",
     "open": "Play memories video"
+  },
+  "highlights": {
+    "title": "Famous & MICHELIN",
+    "intro": "MICHELIN Guide 2026 restaurants that are in this app, and well-known or unusual places. Tap one to see it on the map.",
+    "city": "City",
+    "error": "Could not load the list.",
+    "michelinSource": "See it in the MICHELIN Guide",
+    "group": {
+      "stars_one": "MICHELIN stars ({{count}})",
+      "stars_other": "MICHELIN stars ({{count}})",
+      "bib_one": "Bib Gourmand ({{count}})",
+      "bib_other": "Bib Gourmand ({{count}})",
+      "famous_one": "Famous & unusual ({{count}})",
+      "famous_other": "Famous & unusual ({{count}})"
+    },
+    "label": {
+      "michelin3": "★★★ MICHELIN",
+      "michelin2": "★★ MICHELIN",
+      "michelin1": "★ MICHELIN",
+      "bib": "Bib Gourmand",
+      "famous": "Famous",
+      "unique": "Unusual"
+    },
+    "note": "MICHELIN picks are copied from the official 2026 lists on guide.michelin.com (checked 2026-12-15); only restaurants found in this app's data are shown. \"Famous\" and \"Unusual\" are the app author's picks.",
+    "busyTitle": "If it is crowded",
+    "tip": {
+      "reserve": "Book ahead on CatchTable or the restaurant's own site, often weeks before; walk-ins rarely get a table.",
+      "remoteQueue": "Many popular places take a remote queue: sign up on the tablet at the door or in the Tabling / CatchTable app, then walk around until you are called.",
+      "offPeakMeal": "Go before 11:30 or between 14:00 and 17:00, and on a weekday if you can.",
+      "smallGroup": "One or two people are seated faster: ask for counter or shared seats.",
+      "takeout": "Ask for takeout (\"포장 돼요?\" = \"Can I take it away?\") and eat in a nearby park.",
+      "marketEarly": "Markets are calmest on weekday mornings; food stalls are busiest from 18:00 and at weekends.",
+      "sightEdges": "Arrive at opening time or in the last two hours; weekdays are much quieter.",
+      "planB": "Still too long? Tap Plan B to see similar places nearby (on a plan stop or on this page)."
+    },
+    "open": "Famous & MICHELIN"
   }
 }
