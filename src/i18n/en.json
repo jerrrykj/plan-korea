@@ -214,7 +214,7 @@
     "addTraveler": "Add traveler",
     "removeTraveler": "Remove {{name}}",
     "hotel": "Hotel",
-    "hotelHelp": "Tap the map to place your hotel, or type its coordinates. Needed for Auto-plan; you can add it later.",
+    "hotelHelp": "Type the hotel address (or its name) and press \"Find on the map\", or tap the map. Needed for Auto-plan and route links; you can add it later.",
     "hotelName": "Hotel name",
     "hotelAddress": "Address in Korean",
     "hotelAddressPlaceholder": "서울 마포구 …",
@@ -252,7 +252,13 @@
       "outsideKorea": "This location is outside Korea. Tick to save it anyway.",
       "invalidCurrency": "Use a 3-letter code such as USD, VND or EUR.",
       "travelerHasExpenses": "This traveler has expenses. Reassign or delete them in Wallet first."
-    }
+    },
+    "findAddress": "Find on the map from the address",
+    "findingAddress": "Searching…",
+    "findAddressHelp": "Type the address (or just the hotel name) and press the button. You can still move the pin by tapping the map.",
+    "addressFound": "Found: {{label}}. Check the pin below and tap the map to move it if needed.",
+    "addressNotFound": "Address not found. Check the spelling, or tap the hotel on the map.",
+    "addressError": "Could not search right now (no internet?). Tap the hotel on the map instead."
   },
   "plan": {
     "noTrip": "You have no trip yet.",
@@ -830,5 +836,10 @@
       "winter": "Ski resorts and snowy mountains"
     },
     "area": "{{city}} area"
+  },
+  "route": {
+    "from": "Route from {{place}}:",
+    "kakao": "Kakao Map",
+    "google": "Google Maps"
   }
 }

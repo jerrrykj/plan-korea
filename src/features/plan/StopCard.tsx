@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { CategoryDot } from '../../components/CategoryDot'
 import { minutesToTime } from '../../core/hours'
 import { naverMapSearchUrl } from '../../core/naverLinks'
+import type { MapPoint } from '../../core/directions'
 import type { PlanBCandidate, PlanBReason } from '../../core/recommender'
 import type { Visit } from '../../core/schedule'
 import type { Stars, TasteWeights } from '../../core/taste'
@@ -13,6 +14,7 @@ import { placeNames } from '../explore/placeText'
 import { PlanBPanel } from '../planB/PlanBPanel'
 import { usePlanB } from '../planB/usePlanB'
 import { RatingPrompt } from './RatingPrompt'
+import { RouteLinks } from './RouteLinks'
 import type { StopItem } from './useDayPlan'
 
 export type StopAction = 'checkIn' | 'skip' | 'lock' | 'remove'
@@ -22,6 +24,10 @@ interface StopCardProps {
   /** Times and travel; null when the trip has no hotel. */
   visit: Visit<StopItem> | null
   closedAllDay: boolean
+  /** Where the user comes from (hotel or previous stop), for the route links; null without one. */
+  from: MapPoint | null
+  /** Name of `from` in the UI language. */
+  fromLabel: string
   places: readonly Place[]
   /** When Plan B should assume we arrive: now on today's tab, else the planned time. */
   planBTime: { weekday: number; minutes: number }
@@ -38,7 +44,7 @@ const MENU_BUTTON =
   'inline-flex min-h-10 shrink-0 items-center rounded-full bg-slate-100 px-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-200'
 
 export function StopCard(props: StopCardProps) {
-  const { item, visit, closedAllDay, places, planBTime, excludeIds, taste, rating, onRate, onAction, onReplace } = props
+  const { item, visit, closedAllDay, from, fromLabel, places, planBTime, excludeIds, taste, rating, onRate, onAction, onReplace } = props
   const { t, i18n } = useTranslation()
   const { stop, place } = item
   const names = placeNames(place, i18n.language)
@@ -85,6 +91,12 @@ export function StopCard(props: StopCardProps) {
             )}
           </div>
         </div>
+
+        {!visited && from && (
+          <div className="mt-3">
+            <RouteLinks from={from} fromLabel={fromLabel} to={{ name: place.nameKo, lat: place.lat, lng: place.lng }} />
+          </div>
+        )}
 
         {visited && (rating !== undefined || !ratingSkipped) && (
           <RatingPrompt value={rating} onRate={onRate} onSkip={() => setRatingSkipped(true)} />

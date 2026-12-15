@@ -19,6 +19,10 @@ import { planBExplanation } from '../planB/planBText'
 import { useTasteProfile } from '../planB/useTasteProfile'
 import { AutoPlanBar } from './AutoPlanBar'
 import { DayTabs } from './DayTabs'
+import type { MapPoint } from '../../core/directions'
+import type { Place } from '../../data/placeSchema'
+import { placeNames } from '../explore/placeText'
+import { RouteLinks } from './RouteLinks'
 import { StopCard, type StopAction } from './StopCard'
 import { useDayPlan } from './useDayPlan'
 
@@ -123,12 +127,17 @@ export function ItineraryView({ trip }: { trip: Trip }) {
           )}
           {plan.active.map((item, i) => {
             const visit = plan.schedule?.visits[i] ?? null
+            const prev = plan.active[i - 1]?.place
+            const from = prev ? { name: prev.nameKo, lat: prev.lat, lng: prev.lng } : (hotel ?? null)
+            const fromLabel = prev ? placeNames(prev, i18n.language).primary : (hotel?.name ?? '')
             return (
               <StopCard
                 key={item.stop.id}
                 item={item}
                 visit={visit}
                 closedAllDay={isClosedAllDay(item.place.hours, plan.weekday)}
+                from={from}
+                fromLabel={fromLabel}
                 places={places}
                 planBTime={day === todayDay ? clock : { weekday: plan.weekday, minutes: visit?.arrive ?? DAY_START_MINUTES }}
                 excludeIds={excludeIds}
@@ -141,8 +150,9 @@ export function ItineraryView({ trip }: { trip: Trip }) {
             )
           })}
           {hotel && plan.schedule?.back && (
-            <li className="text-sm text-slate-600">
-              {t('itinerary.backHotel', { time: minutesToTime(plan.schedule.end), hotel: hotel.name, minutes: plan.schedule.back.minutes })}
+            <li className="space-y-1.5 text-sm text-slate-600">
+              <p>{t('itinerary.backHotel', { time: minutesToTime(plan.schedule.end), hotel: hotel.name, minutes: plan.schedule.back.minutes })}</p>
+              <BackToHotel last={plan.active[plan.active.length - 1]?.place} hotel={hotel} />
             </li>
           )}
         </ol>
@@ -162,5 +172,18 @@ export function ItineraryView({ trip }: { trip: Trip }) {
         </div>
       )}
     </section>
+  )
+}
+
+/** Route links from the day's last stop back to the hotel. */
+function BackToHotel({ last, hotel }: { last: Place | undefined; hotel: MapPoint }) {
+  const { i18n } = useTranslation()
+  if (!last) return null
+  return (
+    <RouteLinks
+      from={{ name: last.nameKo, lat: last.lat, lng: last.lng }}
+      fromLabel={placeNames(last, i18n.language).primary}
+      to={hotel}
+    />
   )
 }

@@ -208,7 +208,7 @@
     "addTraveler": "여행자 추가",
     "removeTraveler": "{{name}} 삭제",
     "hotel": "숙소",
-    "hotelHelp": "지도를 눌러 숙소 위치를 정하거나 좌표를 입력하세요. 자동 일정에 필요하며 나중에 추가해도 돼요.",
+    "hotelHelp": "호텔 주소(또는 이름)를 입력하고 \"주소로 지도에서 찾기\"를 누르거나 지도를 누르세요. 자동 일정과 길찾기에 필요하며 나중에 추가해도 됩니다.",
     "hotelName": "숙소 이름",
     "hotelAddress": "한국어 주소",
     "hotelAddressPlaceholder": "서울 마포구 …",
@@ -245,7 +245,13 @@
       "outsideKorea": "한국 밖의 위치예요. 그래도 저장하려면 체크하세요.",
       "invalidCurrency": "USD, VND, EUR 같은 3글자 코드를 입력하세요.",
       "travelerHasExpenses": "이 여행자의 지출이 있어요. 먼저 지갑에서 지출을 옮기거나 삭제하세요."
-    }
+    },
+    "findAddress": "주소로 지도에서 찾기",
+    "findingAddress": "찾는 중…",
+    "findAddressHelp": "주소(또는 호텔 이름만)를 입력하고 버튼을 누르세요. 지도를 눌러 핀을 옮길 수도 있습니다.",
+    "addressFound": "찾음: {{label}}. 아래 핀을 확인하고 필요하면 지도를 눌러 옮기세요.",
+    "addressNotFound": "주소를 찾지 못했습니다. 철자를 확인하거나 지도에서 호텔을 눌러 주세요.",
+    "addressError": "지금은 검색할 수 없습니다(인터넷 연결 확인). 지도에서 호텔을 눌러 주세요."
   },
   "plan": {
     "noTrip": "아직 여행이 없어요.",
@@ -819,5 +825,10 @@
       "winter": "스키장과 설경"
     },
     "area": "{{city}} 권역"
+  },
+  "route": {
+    "from": "{{place}}에서 가는 길:",
+    "kakao": "카카오맵",
+    "google": "구글 지도"
   }
 }

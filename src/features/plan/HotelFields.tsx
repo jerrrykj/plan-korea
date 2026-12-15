@@ -1,9 +1,12 @@
 // Hotel section of the trip form: name, Korean address, and location by map tap or coordinates (F1.2).
+import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FormField } from '../../components/FormField'
 import { INPUT_CLASS } from '../../components/formStyles'
 import { LocationPicker } from '../../components/LocationPicker'
+import type { GeocodeHit } from '../../core/geocode'
 import type { TripDraft, TripError } from '../../core/tripForm'
+import { useGeocode } from './useGeocode'
 
 interface HotelFieldsProps {
   draft: TripDraft
@@ -12,7 +15,13 @@ interface HotelFieldsProps {
 }
 
 export function HotelFields({ draft, error, onChange }: HotelFieldsProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const placePin = useCallback(
+    (hit: GeocodeHit) => onChange({ hotelLat: hit.lat.toFixed(6), hotelLng: hit.lng.toFixed(6), confirmOutsideKorea: false }),
+    [onChange],
+  )
+  const geocode = useGeocode(placePin, i18n.language === 'ko' ? 'ko' : 'en')
+  const canSearch = (draft.hotelAddressKo.trim() !== '' || draft.hotelName.trim() !== '') && geocode.state.status !== 'searching'
   const lat = Number(draft.hotelLat)
   const lng = Number(draft.hotelLng)
   const point = draft.hotelLat !== '' && draft.hotelLng !== '' && Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : null
@@ -35,6 +44,22 @@ export function HotelFields({ draft, error, onChange }: HotelFieldsProps) {
           onChange={(e) => onChange({ hotelAddressKo: e.target.value })}
         />
       </FormField>
+      <div className="space-y-1">
+        <button
+          type="button"
+          disabled={!canSearch}
+          onClick={() => void geocode.find(draft.hotelAddressKo, draft.hotelName)}
+          className="flex min-h-11 w-full items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white disabled:bg-slate-300"
+        >
+          {geocode.state.status === 'searching' ? t('trip.findingAddress') : t('trip.findAddress')}
+        </button>
+        <p aria-live="polite" className="text-xs text-slate-600">
+          {geocode.state.status === 'found' && t('trip.addressFound', { label: geocode.state.hit.label })}
+          {geocode.state.status === 'notFound' && t('trip.addressNotFound')}
+          {geocode.state.status === 'error' && t('trip.addressError')}
+          {geocode.state.status === 'idle' && t('trip.findAddressHelp')}
+        </p>
+      </div>
       <LocationPicker
         value={point}
         label={t('trip.hotelMap')}

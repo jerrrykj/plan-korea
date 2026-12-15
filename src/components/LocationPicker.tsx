@@ -1,7 +1,8 @@
 // Small Leaflet map: tap to choose a point (proposal F1.2, hotel location).
 import 'leaflet/dist/leaflet.css'
 import { THEME } from '../config/theme'
-import { AttributionControl, CircleMarker, MapContainer, TileLayer, useMapEvents } from 'react-leaflet'
+import { useEffect } from 'react'
+import { AttributionControl, CircleMarker, MapContainer, TileLayer, useMap, useMapEvents } from 'react-leaflet'
 import { DEFAULT_ORIGIN, TILE_ATTRIBUTION, TILE_URL } from '../config/map'
 import type { LatLng } from '../core/geo'
 
@@ -18,6 +19,15 @@ function ClickHandler({ onPick }: { onPick: (p: LatLng) => void }) {
   return null
 }
 
+/** Moves the map to a point set from outside (address search) when it is out of view; taps stay put. */
+function FollowValue({ value }: { value: LatLng | null }) {
+  const map = useMap()
+  useEffect(() => {
+    if (value && !map.getBounds().contains([value.lat, value.lng])) map.setView([value.lat, value.lng], 16)
+  }, [map, value])
+  return null
+}
+
 export function LocationPicker({ value, onPick, label }: LocationPickerProps) {
   const center = value ?? DEFAULT_ORIGIN
   return (
@@ -26,6 +36,7 @@ export function LocationPicker({ value, onPick, label }: LocationPickerProps) {
         <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} />
         <AttributionControl position="bottomright" prefix={false} />
         <ClickHandler onPick={onPick} />
+        <FollowValue value={value} />
         {value && (
           <CircleMarker
             center={[value.lat, value.lng]}
