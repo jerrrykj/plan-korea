@@ -1,13 +1,13 @@
 // Leaflet + OpenStreetMap map with one colored circle per place (proposal F2.1).
 // Circle markers avoid Leaflet's default PNG icons, which break under bundlers.
 import 'leaflet/dist/leaflet.css'
-import { useEffect } from 'react'
-import { AttributionControl, CircleMarker, MapContainer, Polyline, TileLayer, useMap } from 'react-leaflet'
+import { useEffect, useMemo, useState } from 'react'
+import { AttributionControl, CircleMarker, MapContainer, Polyline, TileLayer, useMap, useMapEvents } from 'react-leaflet'
 import { latLngBounds } from 'leaflet'
 import { CATEGORY_COLORS } from '../config/categories'
 import { THEME } from '../config/theme'
-import { DETAIL_ZOOM, TILE_ATTRIBUTION, TILE_URL } from '../config/map'
-import type { LatLng } from '../core/geo'
+import { DETAIL_ZOOM, MAX_PUBLIC_MARKERS, PUBLIC_MIN_ZOOM, TILE_ATTRIBUTION, TILE_URL } from '../config/map'
+import { pickInBox, type Box, type LatLng } from '../core/geo'
 import type { Place } from '../data/placeSchema'
 
 interface MapViewProps {
@@ -40,6 +40,57 @@ function FlyToSelected({ place, insetRatio }: { place: Place | undefined; insetR
     map.flyTo(map.unproject(point, zoom), zoom, { duration: 0.6 })
   }, [map, place, insetRatio])
   return null
+}
+
+/** Current view of the map (padded box + zoom), updated after each move or zoom. */
+function useMapView(): { box: Box; zoom: number } {
+  const read = (m: ReturnType<typeof useMap>) => {
+    const b = m.getBounds().pad(0.25)
+    return { box: { south: b.getSouth(), west: b.getWest(), north: b.getNorth(), east: b.getEast() }, zoom: m.getZoom() }
+  }
+  const map = useMapEvents({ moveend: () => setView(read(map)) })
+  const [view, setView] = useState(() => read(map))
+  return view
+}
+
+interface PlaceMarkersProps {
+  places: readonly Place[]
+  selectedId: string | null
+  onSelect: (id: string) => void
+}
+
+/**
+ * Curated places are always drawn. Public places (thousands) are drawn smaller, only when zoomed in
+ * and only those in view, so moving the map and changing filters stay fast.
+ */
+function PlaceMarkers({ places, selectedId, onSelect }: PlaceMarkersProps) {
+  const { box, zoom } = useMapView()
+  const drawn = useMemo(() => {
+    const curated = places.filter((p) => p.source !== 'public')
+    const publicPlaces = places.filter((p) => p.source === 'public')
+    const visible = zoom >= PUBLIC_MIN_ZOOM ? pickInBox(publicPlaces, box, MAX_PUBLIC_MARKERS) : []
+    const selected = publicPlaces.find((p) => p.id === selectedId)
+    if (selected && !visible.includes(selected)) visible.push(selected)
+    // Public first, so curated places are drawn on top.
+    return [...visible, ...curated]
+  }, [places, box, zoom, selectedId])
+  return drawn.map((p) => {
+    const isPublic = p.source === 'public'
+    return (
+      <CircleMarker
+        key={p.id}
+        center={[p.lat, p.lng]}
+        radius={p.id === selectedId ? 12 : isPublic ? 5 : 8}
+        pathOptions={{
+          color: '#ffffff',
+          weight: isPublic ? 1 : 2,
+          fillColor: CATEGORY_COLORS[p.category],
+          fillOpacity: isPublic ? 0.75 : 1,
+        }}
+        eventHandlers={{ click: () => onSelect(p.id) }}
+      />
+    )
+  })
 }
 
 export function MapView({
@@ -79,21 +130,7 @@ export function MapView({
             pathOptions={{ color: '#ffffff', weight: 3, fillColor: THEME.ink, fillOpacity: 1 }}
           />
         )}
-        {/* Public places (Tier B) first and smaller, so curated places are drawn on top and stand out. */}
-        {[...places].sort((a, b) => Number(b.source === 'public') - Number(a.source === 'public')).map((p) => (
-          <CircleMarker
-            key={p.id}
-            center={[p.lat, p.lng]}
-            radius={p.id === selectedId ? 12 : p.source === 'public' ? 5 : 8}
-            pathOptions={{
-              color: '#ffffff',
-              weight: p.source === 'public' ? 1 : 2,
-              fillColor: CATEGORY_COLORS[p.category],
-              fillOpacity: p.source === 'public' ? 0.75 : 1,
-            }}
-            eventHandlers={{ click: () => onSelect(p.id) }}
-          />
-        ))}
+        <PlaceMarkers places={places} selectedId={selectedId} onSelect={onSelect} />
         {userLocation && (
           <CircleMarker
             center={[userLocation.lat, userLocation.lng]}

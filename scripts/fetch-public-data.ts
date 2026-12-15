@@ -36,7 +36,9 @@ if (wanted.length && regions.length !== wanted.length) {
 const curated = JSON.parse(readFileSync(resolve(ROOT, 'public/data/places.seoul.json'), 'utf8')) as Place[]
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
-async function fetchPage(areaCode: string, contentTypeId: string, pageNo: number): Promise<{ items: KtoItem[]; total: number }> {
+type RegionQuery = { areaCode: string } | { lDongRegnCd: string }
+
+async function fetchPage(query: RegionQuery, contentTypeId: string, pageNo: number): Promise<{ items: KtoItem[]; total: number }> {
   const params = new URLSearchParams({
     serviceKey: KEY,
     MobileOS: 'ETC',
@@ -45,7 +47,7 @@ async function fetchPage(areaCode: string, contentTypeId: string, pageNo: number
     arrange: 'A',
     numOfRows: String(PAGE_SIZE),
     pageNo: String(pageNo),
-    areaCode,
+    ...query,
     contentTypeId,
   })
   const res = await fetch(`${ENDPOINT}?${params}`)
@@ -68,9 +70,11 @@ let grandTotal = 0
 for (const region of regions) {
   const byId = new Map<string, Place>()
   let rejected = 0
-  for (const contentTypeId of Object.keys(KTO_CONTENT_TYPES)) {
+  // Newer records carry only the legal-district code, older ones only the area code: ask both, merge by id.
+  const queries: RegionQuery[] = [{ lDongRegnCd: region.ldongCode }, ...region.areaCodes.map((areaCode) => ({ areaCode }))]
+  for (const query of queries) for (const contentTypeId of Object.keys(KTO_CONTENT_TYPES)) {
     for (let page = 1; ; page++) {
-      const { items, total } = await fetchPage(region.areaCode, contentTypeId, page)
+      const { items, total } = await fetchPage(query, contentTypeId, page)
       for (const item of items) {
         const parsed = PlaceSchema.safeParse(ktoItemToPlace(item))
         if (parsed.success) byId.set(parsed.data.id, parsed.data)

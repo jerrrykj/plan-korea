@@ -61,3 +61,22 @@ export function travelEstimate(a: LatLng, b: LatLng): TravelEstimate {
   if (routeM <= WALK_LIMIT_M) return { mode: 'walk', minutes: Math.round(routeM / WALK_METERS_PER_MINUTE) }
   return { mode: 'transit', minutes: Math.round(TRANSIT_OVERHEAD_MINUTES + routeM / TRANSIT_METERS_PER_MINUTE) }
 }
+
+export interface Box {
+  south: number
+  west: number
+  north: number
+  east: number
+}
+
+/** Up to `max` items inside `box`, nearest to the box center first (used to draw only the markers in view). */
+export function pickInBox<T extends LatLng>(items: readonly T[], box: Box, max: number): T[] {
+  const inside = items.filter(
+    (item) => item.lat >= box.south && item.lat <= box.north && item.lng >= box.west && item.lng <= box.east,
+  )
+  if (inside.length <= max) return inside
+  const center = { lat: (box.south + box.north) / 2, lng: (box.west + box.east) / 2 }
+  // Squared degree distance is enough to rank points this close together.
+  const d = (p: LatLng) => (p.lat - center.lat) ** 2 + (p.lng - center.lng) ** 2
+  return [...inside].sort((a, b) => d(a) - d(b)).slice(0, max)
+}

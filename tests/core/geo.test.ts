@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatDistance, haversineMeters, sortByDistance, walkingMinutes } from '../../src/core/geo'
+import { formatDistance, haversineMeters, pickInBox, sortByDistance, walkingMinutes } from '../../src/core/geo'
 
 const cityHall = { lat: 37.5663, lng: 126.9779 }
 const gangnamStation = { lat: 37.4979, lng: 127.0276 }
@@ -60,5 +60,19 @@ describe('walkingMinutes', () => {
   it('uses a 1.3 detour factor at 4.5 km/h (proposal F4.1)', () => {
     expect(walkingMinutes(0)).toBe(0)
     expect(walkingMinutes(750)).toBe(13) // 975 m at 75 m/min
+  })
+})
+
+describe('pickInBox', () => {
+  const box = { south: 37.5, west: 126.9, north: 37.6, east: 127.0 }
+  const inside = [{ lat: 37.55, lng: 126.95 }, { lat: 37.51, lng: 126.99 }]
+  const outside = { lat: 37.7, lng: 126.95 }
+
+  it('keeps only items inside the box, in order, when they fit', () => {
+    expect(pickInBox([inside[0]!, outside, inside[1]!], box, 10)).toEqual(inside)
+  })
+
+  it('keeps the ones nearest the box center when there are too many', () => {
+    expect(pickInBox([inside[1]!, inside[0]!], box, 1)).toEqual([inside[0]])
   })
 })

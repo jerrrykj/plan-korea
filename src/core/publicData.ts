@@ -1,12 +1,14 @@
 // Helpers for public place data (Tier B). Pure functions, no React.
 import { haversineMeters, type LatLng } from './geo.ts'
 
-/** Slug of the region whose center is nearest to `point` (a rough guess, good enough to pick a data file). */
-export function nearestRegion(point: LatLng, regions: readonly { slug: string; center: LatLng }[]): string | null {
+/** Slug of the region with a center nearest to `point` (a rough guess, good enough to pick a data file). */
+export function nearestRegion(point: LatLng, regions: readonly { slug: string; centers: readonly LatLng[] }[]): string | null {
   let best: { slug: string; d: number } | null = null
   for (const r of regions) {
-    const d = haversineMeters(point, r.center)
-    if (!best || d < best.d) best = { slug: r.slug, d }
+    for (const center of r.centers) {
+      const d = haversineMeters(point, center)
+      if (!best || d < best.d) best = { slug: r.slug, d }
+    }
   }
   return best?.slug ?? null
 }

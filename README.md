@@ -124,7 +124,7 @@ Not measured yet: hallway usability test, photo matching accuracy on real photos
   (100 places: 10 hand-entered + 90 sourced candidates), each checked on Naver Map before the final build.
 - **Tier B — public data:** Korea Tourism Organization English tourism API (EngService2, data.go.kr; no usage
   restrictions). `npm run data:public` downloads attractions, cultural sites, leisure, shopping and food for the
-  17 provinces once and writes `public/data/regions/<province>.json`; duplicates of curated places (same name
+  whole country once (16 files in `public/data/regions/`; the API groups Gwangju and Jeonnam together); duplicates of curated places (same name
   within 50 m) are left out. The app loads only the province of the trip's hotel (Seoul by default) and never
   calls the API. Each public place shows the source and download date; it has no hours or prices.
   Setup: get a free service key on data.go.kr, copy `.env.example` to `.env`, paste the key, run `npm run data:public`.

@@ -9,6 +9,9 @@ describe('nearestRegion', () => {
     expect(nearestRegion({ lat: 37.5563, lng: 126.9236 }, REGIONS)).toBe('seoul')
     expect(nearestRegion({ lat: 35.1587, lng: 129.1604 }, REGIONS)).toBe('busan')
     expect(nearestRegion({ lat: 33.25, lng: 126.56 }, REGIONS)).toBe('jeju')
+    // Gwangju and Jeonnam share one file; either city picks it.
+    expect(nearestRegion({ lat: 35.15, lng: 126.85 }, REGIONS)).toBe('gwangju-jeonnam')
+    expect(nearestRegion({ lat: 34.81, lng: 126.39 }, REGIONS)).toBe('gwangju-jeonnam')
   })
 
   it('returns null without regions', () => {
