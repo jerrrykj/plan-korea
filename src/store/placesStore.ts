@@ -43,7 +43,7 @@ export const destinationOf = (slug: string): Destination =>
   DESTINATIONS.find((d) => d.slug === slug) ?? DESTINATIONS[0]!
 
 /** Destination of the active trip (by city name, then hotel); Seoul when unknown. */
-function tripDestination(): string {
+export function tripDestination(): string {
   const { trips, activeTripId } = useTripStore.getState()
   const trip = activeTripId ? trips[activeTripId] : undefined
   return pickDestination(trip ?? null, DESTINATIONS, DESTINATION_NAMES) ?? DEFAULT_DESTINATION

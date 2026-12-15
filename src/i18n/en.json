@@ -888,5 +888,50 @@
         "body": "US dollars, euros, Japanese yen and Chinese yuan get the best rates; other currencies may get a poor rate or not be accepted at small booths."
       }
     }
+  },
+  "wishes": {
+    "title": "Plan from my wishes",
+    "entry": "Tell us what you like; we pick the places and plan your days.",
+    "intro": "Choose what you like. The app scores the places near your hotel (famous sights, best this season, your interests, distance), shows why each one was picked, then plans your days by area with lunch and dinner.",
+    "interestsLabel": "What do you like?",
+    "paceLabel": "How busy should each day be?",
+    "distanceLabel": "How far from the hotel?",
+    "interest": {
+      "history": "History",
+      "culture": "Museums & art",
+      "nature": "Nature & beaches",
+      "views": "Views",
+      "shopping": "Shopping & markets",
+      "food": "Food markets",
+      "cafe": "Cafés & desserts",
+      "nightlife": "Nightlife",
+      "kids": "Kids & theme parks",
+      "experience": "Experiences"
+    },
+    "pace": {
+      "relaxed": "Relaxed · {{count}}/day",
+      "normal": "Normal · {{count}}/day",
+      "packed": "Packed · {{count}}/day"
+    },
+    "distance": {
+      "near": "Near · {{km}} km",
+      "city": "City · {{km}} km",
+      "far": "Day trips · {{km}} km"
+    },
+    "keep": "Keep the places already in my plan",
+    "suggest_one": "Suggest places for {{count}} day",
+    "suggest_other": "Suggest places for {{count}} days",
+    "loading": "Loading places…",
+    "picksTitle_one": "{{count}} place picked for you",
+    "picksTitle_other": "{{count}} places picked for you",
+    "picksHelp": "Untick any place you do not want. Meals are added when the days are planned.",
+    "famous": "Famous",
+    "inSeason": "Best this season",
+    "fromHotel": "{{distance}} from hotel",
+    "make_one": "Plan my days with {{count}} place",
+    "make_other": "Plan my days with {{count}} places",
+    "none": "No places match. Choose more interests or a longer distance.",
+    "tripOver": "This trip has ended, so there are no days left to plan.",
+    "noTrip": "Create a trip first (dates and hotel), then plan it from your wishes."
   }
 }

@@ -18,3 +18,9 @@ export function tripPhase(trip: { startDate: string; endDate: string }, today: s
   if (fromStart < totalDays) return { phase: 'during', day: fromStart + 1, totalDays }
   return { phase: 'after', totalDays }
 }
+
+/** First day that planning may change: 1 before the trip, today during it, none (total + 1) after it. */
+export function firstPlannableDay(phase: TripPhase, totalDays: number): number {
+  if (phase.phase === 'during') return phase.day
+  return phase.phase === 'before' ? 1 : totalDays + 1
+}

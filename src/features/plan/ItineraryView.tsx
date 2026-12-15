@@ -2,6 +2,7 @@
 // and a timeline of stops from the hotel and back. All planning logic lives in src/core.
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { MapView } from '../../components/MapView'
 import { minutesToTime, isClosedAllDay } from '../../core/hours'
 import { planBExclusions, removeStop, replaceStop, setStopStatus, toggleLock } from '../../core/itinerary'
@@ -9,7 +10,7 @@ import { autoPlan, type AutoPlanResult } from '../../core/optimizer'
 import type { PlanBCandidate, PlanBReason } from '../../core/recommender'
 import type { Stars } from '../../core/taste'
 import { DAY_START_MINUTES } from '../../core/schedule'
-import { tripLength, tripPhase } from '../../core/tripProgress'
+import { firstPlannableDay, tripLength, tripPhase } from '../../core/tripProgress'
 import type { ItineraryStop, StopStatus, Trip } from '../../data/tripSchema'
 import { usePlacesStore } from '../../store/placesStore'
 import { newId, useTripStore } from '../../store/tripStore'
@@ -52,7 +53,7 @@ export function ItineraryView({ trip }: { trip: Trip }) {
   const runAutoPlan = () => {
     if (!trip.hotel) return
     // During the trip only today and later days change; after the trip nothing does.
-    const fromDay = phase.phase === 'during' ? phase.day : phase.phase === 'before' ? 1 : totalDays + 1
+    const fromDay = firstPlannableDay(phase, totalDays)
     const r = autoPlan({
       stops, places, hotel: trip.hotel, startDate: trip.startDate, totalDays, fromDay,
       taste, budgetPerPerson: null, newId,
@@ -93,6 +94,17 @@ export function ItineraryView({ trip }: { trip: Trip }) {
   return (
     <section className="space-y-3">
       <h2 className="text-lg font-bold text-slate-900">{t('itinerary.title')}</h2>
+      <Link
+        to="/plan/wishes"
+        className="flex min-h-12 items-center gap-3 rounded-2xl bg-accent px-4 text-white shadow-card hover:opacity-95"
+      >
+        <span aria-hidden="true" className="text-xl">✨</span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold">{t('wishes.title')}</span>
+          <span className="block text-xs text-white/85">{t('wishes.entry')}</span>
+        </span>
+        <span aria-hidden="true">→</span>
+      </Link>
       <AutoPlanBar hasHotel={hotel !== undefined} hasStops={stops.length > 0} result={result} onRun={runAutoPlan} />
       <DayTabs startDate={trip.startDate} totalDays={totalDays} selected={day} today={todayDay} onSelect={setSelected} />
 
