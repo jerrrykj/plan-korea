@@ -1,23 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { REGIONS } from '../../src/config/regions'
-import { dropDuplicates, nearestRegion, normalizeName } from '../../src/core/publicData'
+import { DESTINATIONS } from '../../src/config/destinations'
+import { dropDuplicates, normalizeName, pickDestination } from '../../src/core/publicData'
 
 const at = (lat: number, lng: number, nameEn: string, nameKo = nameEn) => ({ lat, lng, nameEn, nameKo })
-
-describe('nearestRegion', () => {
-  it('picks Seoul for a Hongdae hotel and Busan for Haeundae', () => {
-    expect(nearestRegion({ lat: 37.5563, lng: 126.9236 }, REGIONS)).toBe('seoul')
-    expect(nearestRegion({ lat: 35.1587, lng: 129.1604 }, REGIONS)).toBe('busan')
-    expect(nearestRegion({ lat: 33.25, lng: 126.56 }, REGIONS)).toBe('jeju')
-    // Gwangju and Jeonnam share one file; either city picks it.
-    expect(nearestRegion({ lat: 35.15, lng: 126.85 }, REGIONS)).toBe('gwangju-jeonnam')
-    expect(nearestRegion({ lat: 34.81, lng: 126.39 }, REGIONS)).toBe('gwangju-jeonnam')
-  })
-
-  it('returns null without regions', () => {
-    expect(nearestRegion({ lat: 37, lng: 127 }, [])).toBeNull()
-  })
-})
 
 describe('normalizeName', () => {
   it('keeps letters, digits and Hangul only', () => {
@@ -37,5 +22,24 @@ describe('dropDuplicates', () => {
     const far = at(37.6, 127.0, 'Jinjin')
     const other = at(37.5501, 126.92, 'Cafe Layered', '카페 레이어드')
     expect(dropDuplicates([far, other], curated)).toEqual([far, other])
+  })
+})
+
+describe('pickDestination', () => {
+  const names = { seoul: ['Seoul', '서울'], busan: ['Busan', '부산'], jeju: ['Jeju', '제주'] }
+
+  it('matches the trip city in English or Korean', () => {
+    expect(pickDestination({ city: 'Busan trip' }, DESTINATIONS, names)).toBe('busan')
+    expect(pickDestination({ city: '제주도' }, DESTINATIONS, names)).toBe('jeju')
+  })
+
+  it('falls back to the destination nearest the hotel, within 60 km', () => {
+    expect(pickDestination({ city: 'Korea', hotel: { lat: 35.16, lng: 129.16 } }, DESTINATIONS, names)).toBe('busan')
+    expect(pickDestination({ city: 'Korea', hotel: { lat: 36.35, lng: 127.38 } }, DESTINATIONS, names)).toBeNull() // Daejeon
+  })
+
+  it('returns null without a trip or a match', () => {
+    expect(pickDestination(null, DESTINATIONS, names)).toBeNull()
+    expect(pickDestination({ city: 'Somewhere' }, DESTINATIONS, names)).toBeNull()
   })
 })

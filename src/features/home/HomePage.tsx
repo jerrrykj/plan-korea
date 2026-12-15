@@ -10,6 +10,7 @@ import { useActiveTrip } from '../../store/tripStore'
 import { CountdownCard } from './CountdownCard'
 import { NextStopCard } from './NextStopCard'
 import { NoTripActions } from './NoTripActions'
+import { AvailableIn } from './AvailableIn'
 import { QuickActionGrid } from './QuickActionGrid'
 import { useSeoulToday } from './useSeoulToday'
 
@@ -32,6 +33,7 @@ export default function HomePage() {
         <PageHeader title={t('app.name')} subtitle={t('app.tagline')} right={settingsButton} />
         <div className="px-4">
           <NoTripActions />
+          <AvailableIn />
         </div>
       </>
     )
@@ -48,6 +50,7 @@ export default function HomePage() {
         <CountdownCard trip={trip} today={today} />
         <NextStopCard trip={trip} today={today} />
         {mode && <QuickActionGrid mode={mode} />}
+        <AvailableIn />
       </div>
     </>
   )

@@ -10,6 +10,8 @@ interface SheetHeaderProps {
   sortBy: SortBy
   onSortBy: (s: SortBy) => void
   usingLocation: boolean
+  /** Destination name, used when distances are measured from its centre. */
+  cityName: string
   locationStatus: LocationStatus
   onRequestLocation: () => void
   onRetry: () => void
@@ -18,7 +20,7 @@ interface SheetHeaderProps {
 const SMALL_BUTTON = 'min-h-9 shrink-0 rounded-xl border border-slate-200 px-3 text-sm font-semibold text-accent'
 
 export function SheetHeader(props: SheetHeaderProps) {
-  const { status, shown, total, sortBy, onSortBy, usingLocation, locationStatus, onRequestLocation, onRetry } = props
+  const { status, shown, total, sortBy, onSortBy, usingLocation, cityName, locationStatus, onRequestLocation, onRetry } = props
   const { t } = useTranslation()
 
   if (status === 'error') {
@@ -50,7 +52,7 @@ export function SheetHeader(props: SheetHeaderProps) {
       </div>
       <div className="flex items-center gap-2 text-xs">
         <p className="min-w-0 truncate text-slate-500">
-          {usingLocation ? t('explore.distanceFromYou') : t('explore.distanceFromCityHall')}
+          {usingLocation ? t('explore.distanceFromYou') : t('explore.distanceFromCityHall', { city: cityName })}
         </p>
         {!usingLocation && (
           <button

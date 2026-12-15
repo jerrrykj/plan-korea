@@ -25,11 +25,22 @@ export async function loadDataFile(file: DataFile, fetchFn: typeof fetch = fetch
 
 /**
  * Public place file of one region (Tier B), or null when it does not exist yet
- * (the developer has not run `npm run data:public`). The portable build bundles only Seoul.
+ * (the developer has not run `npm run data:public`). The portable build bundles the regions of the
+ * 10 destinations (src/config/destinations.ts); keep this list in step with it.
  */
 export async function loadRegionFile(region: string, fetchFn: typeof fetch = fetch): Promise<unknown> {
   if (import.meta.env.MODE === 'portable') {
-    const bundled = import.meta.glob<{ default: unknown }>('../../public/data/regions/seoul.json')
+    const bundled = import.meta.glob<{ default: unknown }>([
+      '../../public/data/regions/seoul.json',
+      '../../public/data/regions/busan.json',
+      '../../public/data/regions/jeju.json',
+      '../../public/data/regions/incheon.json',
+      '../../public/data/regions/gyeongbuk.json',
+      '../../public/data/regions/gangwon.json',
+      '../../public/data/regions/daegu.json',
+      '../../public/data/regions/jeonbuk.json',
+      '../../public/data/regions/gwangju-jeonnam.json',
+    ])
     const loader = bundled[`../../public/data/regions/${region}.json`]
     return loader ? (await loader()).default : null
   }

@@ -26,6 +26,8 @@ interface MapViewProps {
   route?: readonly LatLng[]
   /** Hotel drawn as a dark marker. */
   hotel?: LatLng | null
+  /** Start view (center + zoom) instead of fitting `allPlaces`, e.g. a destination without curated places. */
+  startView?: { center: LatLng; zoom: number }
   label: string
 }
 
@@ -104,6 +106,7 @@ export function MapView({
   route,
   hotel,
   label,
+  startView,
 }: MapViewProps) {
   const fitPoints: LatLng[] = [...(allPlaces ?? places), ...(hotel ? [hotel] : [])]
   const bounds = latLngBounds(fitPoints.map((p) => [p.lat, p.lng]))
@@ -111,8 +114,9 @@ export function MapView({
   return (
     <div role="region" aria-label={label} className="h-full w-full">
       <MapContainer
-        bounds={bounds}
-        boundsOptions={{ paddingTopLeft: [24, 24], paddingBottomRight: [24, bottomInsetPx + 24] }}
+        {...(startView
+          ? { center: [startView.center.lat, startView.center.lng] as [number, number], zoom: startView.zoom }
+          : { bounds, boundsOptions: { paddingTopLeft: [24, 24] as [number, number], paddingBottomRight: [24, bottomInsetPx + 24] as [number, number] } })}
         attributionControl={false}
         // Canvas draws thousands of circle markers (public data) much faster than SVG.
         preferCanvas

@@ -1,18 +1,6 @@
 // Helpers for public place data (Tier B). Pure functions, no React.
 import { haversineMeters, type LatLng } from './geo.ts'
 
-/** Slug of the region with a center nearest to `point` (a rough guess, good enough to pick a data file). */
-export function nearestRegion(point: LatLng, regions: readonly { slug: string; centers: readonly LatLng[] }[]): string | null {
-  let best: { slug: string; d: number } | null = null
-  for (const r of regions) {
-    for (const center of r.centers) {
-      const d = haversineMeters(point, center)
-      if (!best || d < best.d) best = { slug: r.slug, d }
-    }
-  }
-  return best?.slug ?? null
-}
-
 /** Lowercase letters, digits and Hangul only, so "Jinjin (진진)" and "jinjin" compare equal. */
 export const normalizeName = (name: string): string => name.toLowerCase().replace(/[^a-z0-9가-힣]/g, '')
 
@@ -35,4 +23,34 @@ export function dropDuplicates<T extends Named>(publicPlaces: readonly T[], cura
   return publicPlaces.filter(
     (p) => !curated.some((c) => haversineMeters(p, c) <= radiusM && sameName(p, c)),
   )
+}
+
+interface DestinationLike {
+  slug: string
+  center: LatLng
+}
+
+/**
+ * Destination of a trip: the one whose name matches the trip's city (any language, e.g. "Busan", "부산"),
+ * else the one nearest the hotel (within `maxKm`), else null. `names` maps slug -> known names.
+ */
+export function pickDestination(
+  trip: { city?: string; hotel?: LatLng } | null,
+  destinations: readonly DestinationLike[],
+  names: Readonly<Record<string, readonly string[]>>,
+  maxKm = 60,
+): string | null {
+  if (!trip) return null
+  const city = normalizeName(trip.city ?? '')
+  if (city) {
+    const byName = destinations.find((d) => (names[d.slug] ?? []).some((n) => city.includes(normalizeName(n))))
+    if (byName) return byName.slug
+  }
+  if (!trip.hotel) return null
+  let best: { slug: string; d: number } | null = null
+  for (const d of destinations) {
+    const dist = haversineMeters(trip.hotel, d.center)
+    if (!best || dist < best.d) best = { slug: d.slug, d: dist }
+  }
+  return best && best.d <= maxKm * 1000 ? best.slug : null
 }

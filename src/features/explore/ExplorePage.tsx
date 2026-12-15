@@ -5,10 +5,10 @@ import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router-dom'
 import { BottomSheet } from '../../components/BottomSheet'
 import { MapView } from '../../components/MapView'
-import { DEFAULT_ORIGIN } from '../../config/map'
 import { haversineMeters } from '../../core/geo'
 import { activeFilterCount, DEFAULT_FILTERS, findPlaces, type FinderFilters } from '../../core/filters'
-import { usePlacesStore } from '../../store/placesStore'
+import { destinationOf, useDestinationPlaces, usePlacesStore } from '../../store/placesStore'
+import { DestinationSelect } from './DestinationSelect'
 import { AddToPlanButton } from './AddToPlanButton'
 import { FilterChips } from './FilterChips'
 import { FinderBar } from './FinderBar'
@@ -28,7 +28,11 @@ const EXPANDED_SHEET_RATIO = 0.62 // matches BottomSheet h-[62%]
 
 export default function ExplorePage() {
   const { t } = useTranslation()
-  const { places, status, load } = usePlacesStore()
+  const { status, load, destination, setDestination } = usePlacesStore()
+  const places = useDestinationPlaces()
+  // Plan B and an opened place may come from any loaded region, not only the destination's.
+  const allLoaded = usePlacesStore((s) => s.places)
+  const city = destinationOf(destination)
   const { location, status: locationStatus, request: requestLocation } = useDeviceLocation()
   const clock = useSeoulClock()
   const [filters, setFilters] = useState<FinderFilters>(DEFAULT_FILTERS)
@@ -41,13 +45,13 @@ export default function ExplorePage() {
     void load()
   }, [load])
 
-  const origin = location ?? DEFAULT_ORIGIN
+  const origin = location ?? city.center
   const result = useMemo(
     () => findPlaces(places, filters, { origin, weekday: clock.weekday, minutes: clock.minutes }),
     [places, filters, origin, clock.weekday, clock.minutes],
   )
   // Look in all places, not only filtered ones: a Plan B suggestion may be outside the current filters.
-  const selectedPlace = places.find((p) => p.id === selectedId)
+  const selectedPlace = allLoaded.find((p) => p.id === selectedId)
   const selected = selectedPlace && { place: selectedPlace, distanceM: haversineMeters(origin, selectedPlace) }
   const taste = useTasteProfile(useActiveTrip(), places)
   const planB = usePlanB({
@@ -67,11 +71,13 @@ export default function ExplorePage() {
     return selectedPlace && !list.includes(selectedPlace) ? [...list, selectedPlace] : list
   },[result, selectedPlace, planB.result])
 
-  // The first map view fits the curated places (the demo areas), not the whole province of public data.
-  const viewPlaces = useMemo(() => {
-    const curated = places.filter((p) => p.source !== 'public')
-    return curated.length > 0 ? curated : places
-  }, [places])
+  // Seoul starts on the curated places (the demo areas); other cities start on their centre.
+  const curatedHere = useMemo(() => places.filter((p) => p.source !== 'public'), [places])
+  const startView = destination === 'seoul' && curatedHere.length > 0 ? undefined : { center: city.center, zoom: city.zoom }
+  const changeDestination = (slug: string) => {
+    setSelectedId(null)
+    void setDestination(slug)
+  }
 
   const update = (patch: Partial<FinderFilters>) => setFilters((f) => ({ ...f, ...patch }))
   const select = (id: string) => {
@@ -84,7 +90,10 @@ export default function ExplorePage() {
     <div className="fixed inset-x-0 top-0 bottom-[calc(70px+max(0.75rem,env(safe-area-inset-bottom)))] mx-auto flex max-w-md flex-col bg-slate-100">
       <div className="z-[1001] space-y-3 rounded-b-3xl bg-white px-4 pb-3 pt-4 shadow-card">
         <div className="flex items-center justify-between gap-2">
-          <h1 className="text-xl font-extrabold text-slate-900">{t('nav.explore')}</h1>
+          <div className="flex min-w-0 items-center gap-2">
+            <h1 className="text-xl font-extrabold text-slate-900">{t('nav.explore')}</h1>
+            <DestinationSelect value={destination} onChange={changeDestination} />
+          </div>
           <Link
             to="/explore/places"
             className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-800"
@@ -104,8 +113,10 @@ export default function ExplorePage() {
       <div className="relative min-h-0 flex-1 overflow-hidden">
         {status === 'ready' && places.length > 0 && (
           <MapView
+            key={destination}
             places={shownPlaces}
-            allPlaces={viewPlaces}
+            allPlaces={curatedHere.length > 0 ? curatedHere : places}
+            startView={startView}
             selectedId={selected ? selectedId : null}
             onSelect={select}
             userLocation={location}
@@ -128,6 +139,7 @@ export default function ExplorePage() {
                 sortBy={filters.sortBy}
                 onSortBy={(sortBy) => update({ sortBy })}
                 usingLocation={location !== null}
+                cityName={t(`destinations.${destination}`)}
                 locationStatus={locationStatus}
                 onRequestLocation={requestLocation}
                 onRetry={() => void load()}

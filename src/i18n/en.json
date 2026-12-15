@@ -70,7 +70,7 @@
     "loadError": "Could not load places.",
     "retry": "Try again",
     "placeCount": "{{count}} places",
-    "distanceFromCityHall": "Distances from Seoul City Hall",
+    "distanceFromCityHall": "Distances from the centre of {{city}}",
     "distanceFromYou": "Distances from your location",
     "useMyLocation": "Use my location",
     "locating": "Locating…",
@@ -748,8 +748,8 @@
   "places": {
     "open": "All places",
     "title": "All places",
-    "summary_one": "{{count}} place in Seoul",
-    "summary_other": "{{count}} places in Seoul",
+    "summary_one": "{{count}} place in {{city}}",
+    "summary_other": "{{count}} places in {{city}}",
     "searchLabel": "Search places",
     "searchPlaceholder": "Search name, area or address",
     "categories": "Filter by category",
@@ -779,5 +779,19 @@
     "Itaewon": "Itaewon",
     "Bukchon": "Bukchon",
     "Jongno": "Jongno"
+  },
+  "destinations": {
+    "label": "City",
+    "availableIn": "Available in {{list}}",
+    "seoul": "Seoul",
+    "busan": "Busan",
+    "jeju": "Jeju",
+    "incheon": "Incheon",
+    "gyeongju": "Gyeongju",
+    "gangneung": "Gangneung",
+    "sokcho": "Sokcho",
+    "daegu": "Daegu",
+    "jeonju": "Jeonju",
+    "yeosu": "Yeosu"
   }
 }

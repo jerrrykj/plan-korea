@@ -8,7 +8,7 @@ import { Chip } from '../../components/Chip'
 import { INPUT_CLASS } from '../../components/formStyles'
 import { categoryCounts, groupByArea, limitGroups } from '../../core/placeDirectory'
 import { CATEGORIES, type Category } from '../../data/vocabulary'
-import { usePlacesStore } from '../../store/placesStore'
+import { useDestinationPlaces, usePlacesStore } from '../../store/placesStore'
 import { placeNames } from '../explore/placeText'
 import { PlaceRow } from './PlaceRow'
 
@@ -17,7 +17,8 @@ const MAX_ROWS = 150
 
 export default function PlacesPage() {
   const { t, i18n } = useTranslation()
-  const { places, status, load } = usePlacesStore()
+  const { status, load, destination } = usePlacesStore()
+  const places = useDestinationPlaces()
   const [text, setText] = useState('')
   const [categories, setCategories] = useState<Category[]>([])
 
@@ -39,7 +40,7 @@ export default function PlacesPage() {
     <>
       <BackHeader
         title={t('places.title')}
-        subtitle={status === 'ready' ? t('places.summary', { count: places.length }) : undefined}
+        subtitle={status === 'ready' ? t('places.summary', { count: places.length, city: t(`destinations.${destination}`) }) : undefined}
         to="/explore"
       />
       <div className="space-y-4 px-4 pb-6">

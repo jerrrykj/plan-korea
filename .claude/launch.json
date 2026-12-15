@@ -21,6 +21,18 @@
         "--strictPort"
       ],
       "port": 4173
+    },
+    {
+      "name": "portable",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4174",
+        "--directory",
+        "dist-portable"
+      ],
+      "port": 4174
     }
   ]
 }

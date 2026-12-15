@@ -12,6 +12,6 @@ export const DEFAULT_ORIGIN: LatLng = { lat: 37.5663, lng: 126.9779 } // Seoul C
 export const DETAIL_ZOOM = 15
 
 /** Public places (Tier B, thousands) are drawn only from this zoom (about a neighbourhood) ... */
-export const PUBLIC_MIN_ZOOM = 14
+export const PUBLIC_MIN_ZOOM = 13
 /** ... and only those in view, at most this many, so the map stays fast. */
 export const MAX_PUBLIC_MARKERS = 400

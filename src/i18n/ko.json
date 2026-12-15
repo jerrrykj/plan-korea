@@ -68,7 +68,7 @@
     "loadError": "장소를 불러오지 못했어요.",
     "retry": "다시 시도",
     "placeCount": "장소 {{count}}곳",
-    "distanceFromCityHall": "서울시청 기준 거리",
+    "distanceFromCityHall": "{{city}} 중심 기준 거리",
     "distanceFromYou": "내 위치 기준 거리",
     "useMyLocation": "내 위치 사용",
     "locating": "위치 확인 중…",
@@ -740,7 +740,7 @@
   "places": {
     "open": "전체 장소",
     "title": "전체 장소",
-    "summary_other": "서울 장소 {{count}}곳",
+    "summary_other": "{{city}} 장소 {{count}}곳",
     "searchLabel": "장소 검색",
     "searchPlaceholder": "이름, 동네, 주소로 검색",
     "categories": "종류로 거르기",
@@ -768,5 +768,19 @@
     "Itaewon": "이태원",
     "Bukchon": "북촌",
     "Jongno": "종로"
+  },
+  "destinations": {
+    "label": "도시",
+    "availableIn": "이용 가능 지역: {{list}}",
+    "seoul": "서울",
+    "busan": "부산",
+    "jeju": "제주",
+    "incheon": "인천",
+    "gyeongju": "경주",
+    "gangneung": "강릉",
+    "sokcho": "속초",
+    "daegu": "대구",
+    "jeonju": "전주",
+    "yeosu": "여수"
   }
 }
