@@ -101,6 +101,9 @@ export default function ExplorePage() {
             {t('places.open')} <span aria-hidden="true">→</span>
           </Link>
         </div>
+        <Link to="/explore/seasons" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-amber-50 px-4 text-sm font-semibold text-amber-900 hover:bg-amber-100">
+          {t('seasons.title')} <span aria-hidden="true">→</span>
+        </Link>
         <FinderBar
           partySize={filters.partySize}
           maxPrice={filters.maxPricePerPerson}

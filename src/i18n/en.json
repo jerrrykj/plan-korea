@@ -793,5 +793,42 @@
     "daegu": "Daegu",
     "jeonju": "Jeonju",
     "yeosu": "Yeosu"
+  },
+  "tickets": {
+    "title": "Tickets and booking",
+    "free": "Free entry",
+    "varies": "Price depends on the ride or route",
+    "adult": "Adult {{price}}",
+    "booking": {
+      "free": "No ticket needed",
+      "onsite": "Buy at the entrance",
+      "online": "Book online ahead",
+      "reservation": "Reservation required"
+    },
+    "book": "Official site and booking",
+    "officialSite": "Official site",
+    "checked": "Checked on {{date}}; prices can change.",
+    "source": "Source {{number}}",
+    "badge": "Ticket info"
+  },
+  "seasons": {
+    "title": "What to do this season",
+    "help": "Places for each season, with ticket prices and how to book. Your chosen city comes first.",
+    "spring": "Spring",
+    "summer": "Summer",
+    "autumn": "Autumn",
+    "winter": "Winter",
+    "best": "Best in {{season}}",
+    "allYear": "Good all year",
+    "loading": "Loading…",
+    "error": "Could not load the season guide.",
+    "bannerTitle": "{{season}} in Korea",
+    "bannerText": {
+      "spring": "Cherry blossoms and flower roads",
+      "summer": "Beaches and water parks",
+      "autumn": "Red and yellow leaves in the mountains",
+      "winter": "Ski resorts and snowy mountains"
+    },
+    "area": "{{city}} area"
   }
 }

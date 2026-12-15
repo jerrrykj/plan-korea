@@ -7,6 +7,8 @@ import { formatDistance } from '../../core/geo'
 import { naverMapSearchUrl, naverReviewsUrl } from '../../core/naverLinks'
 import type { Place } from '../../data/placeSchema'
 import { HoursList } from './HoursList'
+import { TicketSection } from './TicketSection'
+import { useTickets } from './useTickets'
 import { placeNames, priceText } from './placeText'
 import { useCopyText } from '../../hooks/useCopyText'
 import { usePlacesStore } from '../../store/placesStore'
@@ -36,6 +38,7 @@ export function PlaceDetail({ place, distanceM, onBack, actions }: PlaceDetailPr
   const names = placeNames(place, i18n.language)
   const { state: copyState, copy } = useCopyText()
   const snapshot = usePlacesStore((s) => s.publicSnapshot)
+  const ticket = useTickets().get(place.id)
   const note = i18n.language === 'ko' ? (place.noteKo ?? place.noteEn) : (place.noteEn ?? place.noteKo)
 
   return (
@@ -68,6 +71,8 @@ export function PlaceDetail({ place, distanceM, onBack, actions }: PlaceDetailPr
           {t('place.reviews')}
         </a>
       </div>
+
+      {ticket && <TicketSection ticket={ticket} />}
 
       {actions}
 

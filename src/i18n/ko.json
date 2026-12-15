@@ -782,5 +782,42 @@
     "daegu": "대구",
     "jeonju": "전주",
     "yeosu": "여수"
+  },
+  "tickets": {
+    "title": "입장권·예매",
+    "free": "무료 입장",
+    "varies": "요금은 탑승 구간에 따라 다름",
+    "adult": "성인 {{price}}",
+    "booking": {
+      "free": "입장권 필요 없음",
+      "onsite": "현장 구매",
+      "online": "온라인 사전 예매 추천",
+      "reservation": "예약 필수"
+    },
+    "book": "공식 사이트·예매",
+    "officialSite": "공식 사이트",
+    "checked": "{{date}} 확인, 요금은 바뀔 수 있습니다.",
+    "source": "출처 {{number}}",
+    "badge": "입장권 정보"
+  },
+  "seasons": {
+    "title": "계절별 추천",
+    "help": "계절마다 가기 좋은 곳과 입장권 가격, 예매 방법입니다. 선택한 도시가 먼저 나옵니다.",
+    "spring": "봄",
+    "summer": "여름",
+    "autumn": "가을",
+    "winter": "겨울",
+    "best": "{{season}}에 가기 좋은 곳",
+    "allYear": "사계절 언제나",
+    "loading": "불러오는 중…",
+    "error": "계절 안내를 불러오지 못했습니다.",
+    "bannerTitle": "한국의 {{season}}",
+    "bannerText": {
+      "spring": "벚꽃과 꽃길",
+      "summer": "해수욕장과 워터파크",
+      "autumn": "산과 단풍",
+      "winter": "스키장과 설경"
+    },
+    "area": "{{city}} 권역"
   }
 }

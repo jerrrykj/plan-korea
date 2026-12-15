@@ -1,0 +1,637 @@
+[
+  {
+    "id": "gyeongbokgung",
+    "nameEn": "Gyeongbokgung Palace",
+    "nameKo": "경복궁",
+    "destination": "seoul",
+    "placeIds": [
+      "GB-001",
+      "KT-264337"
+    ],
+    "adultKrw": {
+      "min": 3000,
+      "max": 3000
+    },
+    "booking": "onsite",
+    "officialUrl": "https://royal.khs.go.kr/gbg",
+    "en": "Buy at the gate. Closed on Tuesdays. Free if you wear hanbok, for children 6 and under, for seniors 65+, and for everyone on the last Wednesday of the month.",
+    "ko": "매표소에서 구매. 화요일 휴궁. 한복 착용자, 만 6세 이하, 만 65세 이상은 무료이며 매달 마지막 수요일(문화가 있는 날)은 모두 무료.",
+    "sources": [
+      "https://www.theseoulguide.com/gyeongbokgung-palace/",
+      "https://creatrip.com/en/blog/12643"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "changdeokgung",
+    "nameEn": "Changdeokgung Palace and Secret Garden",
+    "nameKo": "창덕궁과 후원",
+    "destination": "seoul",
+    "placeIds": [
+      "KT-264348"
+    ],
+    "adultKrw": {
+      "min": 3000,
+      "max": 8000
+    },
+    "booking": "online",
+    "officialUrl": "https://royal.khs.go.kr/cdg",
+    "en": "Palace ₩3,000 at the gate. The Secret Garden (Huwon) is a guided tour (+₩5,000) at a fixed time and language, about 100 people per tour, and it sells out: book online days ahead. Closed on Mondays.",
+    "ko": "궁궐 관람 3,000원(현장 구매). 후원은 시간·언어가 정해진 해설 관람(+5,000원)이며 회차당 약 100명으로 빨리 매진되니 며칠 전에 온라인 예매하세요. 월요일 휴궁.",
+    "sources": [
+      "https://www.seoultourism.org/changdeokgung-secret-garden-guide/"
+    ],
+    "checkedAt": "2026-12-15",
+    "seasons": [
+      "spring",
+      "autumn"
+    ]
+  },
+  {
+    "id": "n-seoul-tower",
+    "nameEn": "N Seoul Tower",
+    "nameKo": "남산서울타워",
+    "destination": "seoul",
+    "placeIds": [
+      "KT-264550"
+    ],
+    "adultKrw": {
+      "min": 24000,
+      "max": 29000
+    },
+    "booking": "online",
+    "officialUrl": "https://www.seoultower.co.kr",
+    "en": "About ₩29,000 at the counter, cheaper as an e-ticket (Klook and similar). Resellers say the observatory is closed from 1 January to 31 March 2027: check the official site first.",
+    "ko": "현장 약 29,000원, 온라인 e-티켓이 더 저렴. 판매처에 따르면 2027년 1월 1일~3월 31일 전망대 운영 중단 예정이니 공식 사이트를 먼저 확인하세요.",
+    "sources": [
+      "https://www.seoultourism.org/n-seoul-tower-guide/",
+      "https://www.klook.com/activity/412-n-seoul-tower-seoul/"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "seoul-sky",
+    "nameEn": "Lotte World Tower Seoul Sky",
+    "nameKo": "롯데월드타워 서울스카이",
+    "destination": "seoul",
+    "placeIds": [
+      "JS-001",
+      "KT-2003918"
+    ],
+    "adultKrw": {
+      "min": 29000,
+      "max": 33000
+    },
+    "booking": "online",
+    "officialUrl": "https://seoulsky.lotteworld.com",
+    "en": "Timed tickets. Booking online saves queueing at weekends and sunset. Prices differ between sources, so check the official site.",
+    "ko": "입장 시간 지정 티켓. 주말·일몰 시간에는 온라인 예매가 대기 시간을 줄여 줍니다. 출처마다 가격이 달라 공식 사이트 확인을 권장합니다.",
+    "sources": [
+      "https://www.seoultourism.org/seoul-sky-lotte-world-tower/"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "national-museum",
+    "nameEn": "National Museum of Korea",
+    "nameKo": "국립중앙박물관",
+    "destination": "seoul",
+    "placeIds": [
+      "KT-268137"
+    ],
+    "adultKrw": {
+      "min": 0,
+      "max": 0
+    },
+    "booking": "free",
+    "officialUrl": "https://www.museum.go.kr",
+    "en": "The permanent galleries are free. Special exhibitions charge separately and can be booked on the official site.",
+    "ko": "상설전시는 무료. 특별전시는 별도 유료이며 공식 사이트에서 예매할 수 있습니다.",
+    "sources": [
+      "https://www.museum.go.kr"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "busan-x-the-sky",
+    "nameEn": "BUSAN X the SKY",
+    "nameKo": "부산엑스더스카이",
+    "destination": "busan",
+    "placeIds": [
+      "KT-2815428"
+    ],
+    "adultKrw": {
+      "min": 22000,
+      "max": 27000
+    },
+    "booking": "online",
+    "officialUrl": "https://www.busanxthesky.com",
+    "en": "About 20% cheaper booked online (MyRealTrip, NOL) than at the counter. Children under 3 are free.",
+    "ko": "현장보다 온라인(마이리얼트립, NOL) 예매가 약 20% 저렴. 만 3세 미만 무료.",
+    "sources": [
+      "https://www.trvlogue.com/en/busan-x-the-sky-tickets-2"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "blueline-park",
+    "nameEn": "Haeundae Blueline Park",
+    "nameKo": "해운대 블루라인파크",
+    "destination": "busan",
+    "placeIds": [
+      "KT-2812440"
+    ],
+    "booking": "online",
+    "officialUrl": "https://www.bluelinepark.com",
+    "en": "Book Sky Capsule time slots on the official site (in English, foreign cards accepted); weekends sell out. Beach Train tickets are also sold at machines in every station. Price depends on the ride and route.",
+    "ko": "스카이캡슐은 공식 사이트에서 시간대를 예약(영어 지원, 해외 카드 가능), 주말은 매진이 잦습니다. 해변열차는 각 역 자동발매기에서도 구매 가능. 요금은 탑승 구간에 따라 다릅니다.",
+    "sources": [
+      "https://creatrip.com/en/blog/8890",
+      "https://travel-stained.com/sky-capsule-busan/"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "busan-air-cruise",
+    "nameEn": "Songdo Sea Cable Car (Busan Air Cruise)",
+    "nameKo": "송도해상케이블카",
+    "destination": "busan",
+    "placeIds": [
+      "KT-2657034"
+    ],
+    "booking": "onsite",
+    "officialUrl": "https://www.busanaircruise.co.kr",
+    "en": "Songdo sea cable car. Buy at the station; the crystal (glass-floor) cabin costs more and has a longer queue.",
+    "ko": "송도 해상케이블카. 탑승장에서 구매하며, 바닥이 투명한 크리스탈 캐빈은 더 비싸고 대기 줄이 깁니다.",
+    "sources": [
+      "https://www.busanaircruise.co.kr"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "seongsan-ilchulbong",
+    "nameEn": "Seongsan Ilchulbong",
+    "nameKo": "성산일출봉",
+    "destination": "jeju",
+    "placeIds": [
+      "KT-264207"
+    ],
+    "adultKrw": {
+      "min": 5000,
+      "max": 5000
+    },
+    "booking": "onsite",
+    "officialUrl": "https://www.visitjeju.net",
+    "en": "Buy at the gate. The ticket office opens early (about 06:00 in winter, 04:30 in summer) for the sunrise. Closed on the first Monday of each month.",
+    "ko": "매표소에서 구매. 일출을 위해 이른 시간(겨울 약 06:00, 여름 04:30)부터 운영. 매달 첫째 월요일 휴무.",
+    "sources": [
+      "https://www.ktriptips.com/eng/tourspot/264207"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "hallasan",
+    "nameEn": "Hallasan Mountain",
+    "nameKo": "한라산",
+    "destination": "jeju",
+    "placeIds": [
+      "KT-264172"
+    ],
+    "adultKrw": {
+      "min": 0,
+      "max": 0
+    },
+    "booking": "reservation",
+    "officialUrl": "https://visithalla.jeju.go.kr",
+    "en": "Free, but the two summit trails (Seongpanak, Gwaneumsa) need an online reservation: your QR code and ID are checked at the entrance. Eorimok, Yeongsil and Donnaeko trails need none. In winter the snowy summit is famous: crampons are required and trails close early.",
+    "ko": "무료지만 정상 코스(성판악·관음사)는 온라인 예약 필수이며 입구에서 QR 코드와 신분증을 확인합니다. 어리목·영실·돈내코 코스는 예약이 필요 없습니다. 겨울에는 설경이 유명하며 아이젠이 필수이고 입산 통제 시간이 이릅니다.",
+    "sources": [
+      "https://visithalla.jeju.go.kr",
+      "https://view.asiae.co.kr/en/article/2026091816475667880"
+    ],
+    "checkedAt": "2026-12-15",
+    "seasons": [
+      "autumn",
+      "winter"
+    ]
+  },
+  {
+    "id": "bulguksa",
+    "nameEn": "Bulguksa Temple",
+    "nameKo": "불국사",
+    "destination": "gyeongju",
+    "placeIds": [
+      "KT-264261"
+    ],
+    "adultKrw": {
+      "min": 0,
+      "max": 0
+    },
+    "booking": "free",
+    "officialUrl": "https://www.bulguksa.or.kr",
+    "en": "Free since 4 May 2023, when heritage viewing fees were abolished. Parking is paid.",
+    "ko": "2023년 5월 4일 문화재 관람료 폐지로 무료. 주차는 유료입니다.",
+    "sources": [
+      "https://www.koreaetour.com/?p=58120"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "seokguram",
+    "nameEn": "Seokguram Grotto",
+    "nameKo": "석굴암",
+    "destination": "gyeongju",
+    "placeIds": [
+      "KT-264260"
+    ],
+    "adultKrw": {
+      "min": 0,
+      "max": 0
+    },
+    "booking": "free",
+    "officialUrl": "https://www.seokguram.org",
+    "en": "Free since the 2023 heritage fee change (older guides still list ₩5,000–6,000). Buses from Bulguksa run about once an hour.",
+    "ko": "2023년 문화재 관람료 폐지 이후 무료(오래된 안내서에는 5,000~6,000원으로 남아 있음). 불국사에서 버스가 약 1시간 간격으로 운행합니다.",
+    "sources": [
+      "https://korlens.vercel.app/blog/gyeongju-temple-tour-bulguksa-seokguram"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "donggung-wolji",
+    "nameEn": "Donggung Palace and Wolji Pond",
+    "nameKo": "동궁과 월지",
+    "destination": "gyeongju",
+    "placeIds": [
+      "KT-264367"
+    ],
+    "adultKrw": {
+      "min": 3000,
+      "max": 3000
+    },
+    "booking": "onsite",
+    "officialUrl": "https://www.gyeongju.go.kr/tour",
+    "en": "Buy at the gate. Best after dark, when the palace and pond are lit; the queue is longest around sunset.",
+    "ko": "매표소에서 구매. 조명이 켜지는 해진 뒤가 가장 아름답고, 일몰 무렵 줄이 가장 깁니다.",
+    "sources": [
+      "https://koreatodo.com/gyeongju-day-trip"
+    ],
+    "checkedAt": "2026-12-15",
+    "seasons": [
+      "spring",
+      "autumn"
+    ]
+  },
+  {
+    "id": "arte-museum-gangneung",
+    "nameEn": "ARTE MUSEUM Gangneung",
+    "nameKo": "아르떼뮤지엄 강릉",
+    "destination": "gangneung",
+    "placeIds": [
+      "KT-2817223"
+    ],
+    "adultKrw": {
+      "min": 12000,
+      "max": 17000
+    },
+    "booking": "onsite",
+    "officialUrl": "https://artemuseum.com/GANGNEUNG",
+    "en": "No reservation needed: buy at the door and go in. The official FAQ says online tickets (for example on Naver) cost the same.",
+    "ko": "예약 없이 현장 구매 후 바로 입장 가능. 공식 FAQ에 따르면 네이버 등 온라인 구매 가격도 같습니다.",
+    "sources": [
+      "https://artemuseum.com/faq-gangenung"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "seorak-cable-car",
+    "nameEn": "Seoraksan Cable Car",
+    "nameKo": "설악산 케이블카",
+    "destination": "sokcho",
+    "placeIds": [
+      "KT-658343",
+      "KT-264248"
+    ],
+    "adultKrw": {
+      "min": 10000,
+      "max": 15000
+    },
+    "booking": "onsite",
+    "officialUrl": "https://www.sorakcablecar.co.kr",
+    "en": "Best in autumn: leaves peak around 20 October (Korea Forest Service 2026 forecast). Same-day tickets at the station only, with a boarding time printed on them. In autumn and at weekends they can sell out by midday: arrive early.",
+    "ko": "가을 단풍 명소: 2026년 산림청 예측 절정 약 10월 20일. 당일 현장 판매만 가능하며 티켓에 탑승 시간이 적혀 있습니다. 가을·주말에는 정오 전에 매진될 수 있으니 일찍 도착하세요.",
+    "sources": [
+      "https://www.trazy.com/spot/3391/sorak-cable-car-설악-케이블카",
+      "https://korea.stripes.com/travel/fall-foliage-forecast-south-korea.html"
+    ],
+    "checkedAt": "2026-12-15",
+    "seasons": [
+      "autumn"
+    ]
+  },
+  {
+    "id": "yeosu-cable-car",
+    "nameEn": "Yeosu Maritime Cable Car",
+    "nameKo": "여수 해상케이블카",
+    "destination": "yeosu",
+    "placeIds": [
+      "KT-1997301"
+    ],
+    "adultKrw": {
+      "min": 15000,
+      "max": 20000
+    },
+    "booking": "onsite",
+    "officialUrl": "http://www.yeosucablecar.com",
+    "en": "Round trip: standard cabin about ₩15,000, crystal (glass-floor) cabin about ₩20,000. Best at sunset and at night over the sea.",
+    "ko": "왕복 기준 일반 캐빈 약 15,000원, 크리스탈 캐빈 약 20,000원. 일몰과 야경 시간이 가장 인기입니다.",
+    "sources": [
+      "https://thisiskoreatours.com/project/yeosu-cable-car/",
+      "https://blog.waug.com/things-to-do-yeosu"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "yeouido-blossoms",
+    "nameEn": "Yeouido cherry blossoms (Yunjung-ro)",
+    "nameKo": "여의도 벚꽃길(윤중로)",
+    "destination": "seoul",
+    "placeIds": [
+      "KT-1064767",
+      "KT-264340"
+    ],
+    "seasons": [
+      "spring"
+    ],
+    "adultKrw": {
+      "min": 0,
+      "max": 0
+    },
+    "booking": "free",
+    "officialUrl": "https://hangang.seoul.go.kr",
+    "en": "Seoul's best-known cherry blossom road, usually early to mid April (the 2026 festival ran 3–7 April). Free; go on a weekday morning to avoid crowds.",
+    "ko": "서울 대표 벚꽃길로 보통 4월 초·중순에 핍니다(2026년 축제 4월 3~7일). 무료이며 평일 오전이 덜 붐빕니다.",
+    "sources": [
+      "https://blog.namanecard.com/en/seoul-cherry-blossom-2026-festival-dates-spots/"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "seokchon-lake",
+    "nameEn": "Seokchon Lake cherry blossoms",
+    "nameKo": "석촌호수 벚꽃",
+    "destination": "seoul",
+    "placeIds": [
+      "KT-1542646"
+    ],
+    "seasons": [
+      "spring"
+    ],
+    "adultKrw": {
+      "min": 0,
+      "max": 0
+    },
+    "booking": "free",
+    "officialUrl": "https://www.songpa.go.kr",
+    "en": "A 2.5 km walk of cherry trees around the lake next to Lotte World Tower, early April. Free.",
+    "ko": "롯데월드타워 옆 호수를 따라 2.5km 벚꽃 산책로, 4월 초. 무료.",
+    "sources": [
+      "https://www.klook.com/en-SG/blog/korea-cherry-blossom-spots/"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "bomun-lake",
+    "nameEn": "Bomun Lake cherry blossoms",
+    "nameKo": "보문호 벚꽃",
+    "destination": "gyeongju",
+    "placeIds": [
+      "KT-994021",
+      "KT-264264"
+    ],
+    "seasons": [
+      "spring"
+    ],
+    "adultKrw": {
+      "min": 0,
+      "max": 0
+    },
+    "booking": "free",
+    "officialUrl": "https://www.gyeongju.go.kr/tour",
+    "en": "Gyeongju blooms about a week before Seoul, usually late March to early April. Walk or rent a bike around the lake. Free.",
+    "ko": "경주는 서울보다 약 1주일 빨라 보통 3월 말~4월 초에 핍니다. 호숫가를 걷거나 자전거를 빌려 돌아보세요. 무료.",
+    "sources": [
+      "https://korea.stripes.com/travel/cherry-blossom-forecast-korea.html"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "haeundae-beach",
+    "nameEn": "Haeundae Beach",
+    "nameKo": "해운대해수욕장",
+    "destination": "busan",
+    "placeIds": [
+      "KT-264155"
+    ],
+    "seasons": [
+      "summer"
+    ],
+    "adultKrw": {
+      "min": 0,
+      "max": 0
+    },
+    "booking": "free",
+    "officialUrl": "https://www.visitbusan.net",
+    "en": "Korea's most famous beach. Swimming with lifeguards in the official season (early summer to August; dates are announced each year). Parasols and tubes are rented on the sand.",
+    "ko": "한국에서 가장 유명한 해수욕장. 공식 개장 기간(초여름~8월, 매년 발표)에 안전요원이 배치됩니다. 파라솔·튜브는 해변에서 대여.",
+    "sources": [
+      "https://www.visitbusan.net"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "hyeopjae-beach",
+    "nameEn": "Hyeopjae Beach",
+    "nameKo": "협재해수욕장",
+    "destination": "jeju",
+    "placeIds": [
+      "KT-264170"
+    ],
+    "seasons": [
+      "summer"
+    ],
+    "adultKrw": {
+      "min": 0,
+      "max": 0
+    },
+    "booking": "free",
+    "officialUrl": "https://www.visitjeju.net/en",
+    "en": "Shallow, clear emerald water with a view of Biyangdo island: good for families. Free.",
+    "ko": "수심이 얕고 물이 맑은 에메랄드빛 해변으로 비양도가 보입니다. 가족 여행에 좋아요. 무료.",
+    "sources": [
+      "https://www.visitjeju.net/en"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "gyeongpo-beach",
+    "nameEn": "Gyeongpo Beach",
+    "nameKo": "경포해수욕장",
+    "destination": "gangneung",
+    "placeIds": [
+      "KT-264253"
+    ],
+    "seasons": [
+      "summer"
+    ],
+    "adultKrw": {
+      "min": 0,
+      "max": 0
+    },
+    "booking": "free",
+    "officialUrl": "https://www.gn.go.kr/tour",
+    "en": "Gangneung's biggest beach, next to Gyeongpo Lake and the coffee street at Anmok. Free.",
+    "ko": "강릉 최대 해수욕장으로 경포호, 안목 커피거리와 가깝습니다. 무료.",
+    "sources": [
+      "https://www.gn.go.kr/tour"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "ocean-world",
+    "nameEn": "Vivaldi Park Ocean World",
+    "nameKo": "비발디파크 오션월드",
+    "destination": "seoul",
+    "placeIds": [
+      "KT-749176"
+    ],
+    "seasons": [
+      "summer"
+    ],
+    "booking": "online",
+    "officialUrl": "https://www.sonohotelsresorts.com",
+    "en": "One of Korea's biggest water parks (Hongcheon, about 1.5 hours from Seoul). Tickets are much cheaper booked online ahead; weekends in July–August are very crowded.",
+    "ko": "국내 최대급 워터파크(홍천, 서울에서 약 1시간 30분). 온라인 사전 구매가 훨씬 저렴하며 7~8월 주말은 매우 붐빕니다.",
+    "sources": [
+      "https://www.sonohotelsresorts.com"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "naejangsan",
+    "nameEn": "Naejangsan National Park",
+    "nameKo": "내장산국립공원",
+    "destination": "jeonju",
+    "placeIds": [
+      "KT-264295",
+      "KT-3468443"
+    ],
+    "seasons": [
+      "autumn"
+    ],
+    "adultKrw": {
+      "min": 0,
+      "max": 0
+    },
+    "booking": "free",
+    "officialUrl": "https://www.knps.or.kr",
+    "en": "Korea's most famous maple valley, about 1 hour from Jeonju. Leaves peak in early November (4 November in the Korea Forest Service 2026 forecast). Entry is free; parking and the cable car are paid, and buses fill up early at weekends.",
+    "ko": "전주에서 약 1시간 거리의 대표 단풍 명소. 2026년 산림청 예측 절정 11월 4일 무렵. 입장 무료, 주차·케이블카는 유료이며 주말에는 일찍 붐빕니다.",
+    "sources": [
+      "https://korea.stripes.com/travel/fall-foliage-forecast-south-korea.html",
+      "https://www.ivisitkorea.com/autumn-in-korea/"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "seoraksan-autumn",
+    "nameEn": "Seoraksan National Park",
+    "nameKo": "설악산국립공원",
+    "destination": "sokcho",
+    "placeIds": [
+      "KT-264211"
+    ],
+    "seasons": [
+      "autumn",
+      "winter"
+    ],
+    "adultKrw": {
+      "min": 0,
+      "max": 0
+    },
+    "booking": "free",
+    "officialUrl": "https://www.knps.or.kr",
+    "en": "The first place in Korea where leaves turn: peak around 20 October in the 2026 forecast. In winter, snow on the peaks. Entry is free; parking is paid.",
+    "ko": "한국에서 가장 먼저 단풍이 드는 곳으로 2026년 예측 절정 10월 20일 무렵. 겨울에는 설경. 입장 무료, 주차 유료.",
+    "sources": [
+      "https://korea.stripes.com/travel/fall-foliage-forecast-south-korea.html"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "vivaldi-ski",
+    "nameEn": "Vivaldi Park Ski World",
+    "nameKo": "비발디파크 스키월드",
+    "destination": "seoul",
+    "placeIds": [
+      "KT-266845"
+    ],
+    "seasons": [
+      "winter"
+    ],
+    "adultKrw": {
+      "min": 66000,
+      "max": 111000
+    },
+    "booking": "online",
+    "officialUrl": "https://www.sonohotelsresorts.com",
+    "en": "The closest big ski resort to Seoul (shuttle buses), open from early December. Lift tickets about ₩66,000 (3 hours) to ₩111,000 (full day); online packages with rental are cheaper.",
+    "ko": "서울에서 가장 가까운 대형 스키장(셔틀버스 운행), 12월 초 개장. 리프트 약 66,000원(3시간)~111,000원(종일), 장비 대여 포함 온라인 패키지가 더 저렴.",
+    "sources": [
+      "https://www.koreaherald.com/article/10958528",
+      "https://www.ivisitkorea.com/best-ski-resorts-in-korea/"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "yongpyong-ski",
+    "nameEn": "Mona Yongpyong Ski Resort",
+    "nameKo": "모나 용평 스키장",
+    "destination": "gangneung",
+    "placeIds": [
+      "KT-266890"
+    ],
+    "seasons": [
+      "winter"
+    ],
+    "booking": "online",
+    "officialUrl": "https://www.yongpyong.co.kr",
+    "en": "The 2018 Olympic area in Pyeongchang, about 40 minutes from Gangneung. Opens in late November; packages with rental and a shuttle from Seoul are sold online (NOL, Klook).",
+    "ko": "2018 평창 올림픽 지역으로 강릉에서 약 40분. 11월 말 개장, 서울 출발 셔틀·장비 대여 패키지를 온라인(NOL, 클룩)에서 판매.",
+    "sources": [
+      "https://www.koreaherald.com/article/10958528",
+      "https://www.ivisitkorea.com/best-ski-resorts-in-korea/"
+    ],
+    "checkedAt": "2026-12-15"
+  },
+  {
+    "id": "high1-ski",
+    "nameEn": "High1 Ski Resort",
+    "nameKo": "하이원리조트 스키장",
+    "destination": "gangneung",
+    "placeIds": [
+      "KT-266941"
+    ],
+    "seasons": [
+      "winter"
+    ],
+    "booking": "online",
+    "officialUrl": "https://www.high1.com",
+    "en": "A large resort in Jeongseon with long runs, about 1.5 hours from Gangneung. Usually opens in late November; check the official site for lift prices.",
+    "ko": "긴 슬로프가 있는 정선의 대형 리조트로 강릉에서 약 1시간 30분. 보통 11월 말 개장, 리프트 요금은 공식 사이트 확인.",
+    "sources": [
+      "https://www.trvlogue.com/en/korea-ski-resort-tickets"
+    ],
+    "checkedAt": "2026-12-15"
+  }
+]

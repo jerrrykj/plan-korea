@@ -63,6 +63,7 @@ The build uses relative paths (`base: './'`) and HashRouter, so it works under a
 | M10 Data Management + Visited | MUST | Done | Sample trip, JSON backup export/import (validated), reset; visited list; share a trip by QR code or link |
 | M11 Internationalization | MUST | Done | Every visible string in `en.json` and `ko.json`; Visitor / Local mode switch in Settings |
 | M12 Memories and Trend Board | SHOULD | Done | Trend links per place (links only), photo import with EXIF GPS + time matching, Unassigned tray, album by day |
+| Extra: Tickets and seasons | — | Done | 28 popular places in the 10 cities with adult price, how to book (free / at the gate / book online / reservation required), tips, official link, sources and the date checked (`public/data/tickets.json`). Shown in the place detail with a "Ticket info" label in the list. "What to do this season" (`#/explore/seasons`, Home card): spring blossoms, summer beaches and water parks, autumn leaves, winter ski resorts and snow; opens on the current season in Korea. Links out only, no ticket sales in the app |
 | M13 Deals for Visitors | COULD | Not built | Left out to keep time for testing and data quality |
 
 ## Data loop (input → processing → storage → visualization)

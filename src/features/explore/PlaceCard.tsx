@@ -5,6 +5,7 @@ import { formatDistance } from '../../core/geo'
 import type { FinderItem } from '../../core/filters'
 import { formatKrwRange } from '../../core/money'
 import { placeNames, priceText } from './placeText'
+import { useTickets } from './useTickets'
 
 interface PlaceCardProps {
   item: FinderItem
@@ -16,6 +17,7 @@ export function PlaceCard({ item, partySize, onSelect }: PlaceCardProps) {
   const { t, i18n } = useTranslation()
   const { place, distanceM, walkMinutes, openNow, partyTotal } = item
   const names = placeNames(place, i18n.language)
+  const hasTicket = useTickets().has(place.id)
   const locale = i18n.language === 'ko' ? 'ko-KR' : 'en-US'
   const showTotal = partyTotal !== null && partySize > 1 && partyTotal.max > 0
 
@@ -41,6 +43,11 @@ export function PlaceCard({ item, partySize, onSelect }: PlaceCardProps) {
           )}
         </span>
         <span className="block text-sm text-slate-600">{priceText(place, t, i18n.language)}</span>
+        {hasTicket && (
+          <span className="mt-1 inline-block rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800">
+            {t('tickets.badge')}
+          </span>
+        )}
         {showTotal && (
           <span className="block text-sm font-semibold text-slate-900">
             {t('finder.partyTotal', { price: formatKrwRange(partyTotal, locale), count: partySize })}

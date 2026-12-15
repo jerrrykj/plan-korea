@@ -13,6 +13,7 @@ import { useSettingsStore } from './store/settingsStore'
 
 // The map library is large, so screens with a map are downloaded only when they are opened.
 const ExplorePage = lazy(() => import('./features/explore/ExplorePage'))
+const SeasonsPage = lazy(() => import('./features/seasons/SeasonsPage'))
 const PlanPage = lazy(() => import('./features/plan/PlanPage'))
 const TripFormPage = lazy(() => import('./features/plan/TripFormPage'))
 const PhrasebookPage = lazy(() => import('./features/communication/PhrasebookPage'))
@@ -51,6 +52,7 @@ export default function App() {
         <Route path="share" element={lazyPage(<ReceiveSharePage />)} />
         <Route path="explore" element={lazyPage(<ExplorePage />)} />
         <Route path="explore/places" element={lazyPage(<PlacesPage />)} />
+        <Route path="explore/seasons" element={lazyPage(<SeasonsPage />)} />
         <Route path="wallet" element={<WalletPage />} />
         <Route path="wallet/sync" element={lazyPage(<ExpenseSyncPage />)} />
         <Route path="expenses" element={lazyPage(<ReceiveExpensesPage />)} />

@@ -12,6 +12,7 @@ import { NextStopCard } from './NextStopCard'
 import { NoTripActions } from './NoTripActions'
 import { AvailableIn } from './AvailableIn'
 import { QuickActionGrid } from './QuickActionGrid'
+import { SeasonBanner } from './SeasonBanner'
 import { useSeoulToday } from './useSeoulToday'
 
 export default function HomePage() {
@@ -33,6 +34,9 @@ export default function HomePage() {
         <PageHeader title={t('app.name')} subtitle={t('app.tagline')} right={settingsButton} />
         <div className="px-4">
           <NoTripActions />
+          <div className="mt-5">
+            <SeasonBanner />
+          </div>
           <AvailableIn />
         </div>
       </>
@@ -49,6 +53,7 @@ export default function HomePage() {
       <div className="space-y-5 px-4">
         <CountdownCard trip={trip} today={today} />
         <NextStopCard trip={trip} today={today} />
+        <SeasonBanner />
         {mode && <QuickActionGrid mode={mode} />}
         <AvailableIn />
       </div>
