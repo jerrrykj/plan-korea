@@ -4,10 +4,10 @@ import { formatKrwRange } from '../../core/money'
 import type { Place } from '../../data/placeSchema'
 
 /** Korean UI shows the Korean name first; English UI shows the English name first. */
+/** Name in the UI language first. `secondary` is empty when both names are the same (public places with a Korean name only). */
 export function placeNames(place: Place, language: string): { primary: string; secondary: string } {
-  return language === 'ko'
-    ? { primary: place.nameKo, secondary: place.nameEn }
-    : { primary: place.nameEn, secondary: place.nameKo }
+  const [primary, other] = language === 'ko' ? [place.nameKo, place.nameEn] : [place.nameEn, place.nameKo]
+  return { primary, secondary: other === primary ? '' : other }
 }
 
 /** "₩12,000–18,000 per person", "Free", or "No price info" (never estimated, F2.12). */

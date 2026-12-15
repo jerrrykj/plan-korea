@@ -33,4 +33,15 @@ describe('ktoItemToPlace', () => {
     expect(ktoItemToPlace({ ...item, mapx: '0', mapy: '0' })).toBeNull()
     expect(ktoItemToPlace({ ...item, mapy: undefined })).toBeNull()
   })
+
+  it('reads a Korean API restaurant with its new food class', () => {
+    const ko = { contentid: '2871024', contenttypeid: '39', title: '가나돈까스의집', mapx: '127.03776', mapy: '37.50991', cat3: '', lclsSystm2: 'FD01' }
+    const place = ktoItemToPlace(ko, 'ko')
+    expect(place).toMatchObject({ id: 'KK-2871024', nameKo: '가나돈까스의집', nameEn: '가나돈까스의집', category: 'restaurant', cuisine: 'korean' })
+    expect(PlaceSchema.safeParse(place).success).toBe(true)
+    expect(ktoItemToPlace({ ...ko, lclsSystm2: 'FD05' }, 'ko')).toMatchObject({ category: 'cafe', cuisine: 'cafe' })
+    expect(ktoItemToPlace({ ...ko, lclsSystm2: 'FD02' }, 'ko')).not.toHaveProperty('cuisine')
+    // The Korean API is used for restaurants only.
+    expect(ktoItemToPlace({ ...ko, contenttypeid: '12' }, 'ko')).toBeNull()
+  })
 })

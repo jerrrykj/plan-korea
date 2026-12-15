@@ -47,7 +47,7 @@ export function PlaceDetail({ place, distanceM, onBack, actions }: PlaceDetailPr
 
       <header>
         <h2 className="text-xl font-bold text-slate-900">{names.primary}</h2>
-        <p className="text-slate-500">{names.secondary}</p>
+        {names.secondary && <p className="text-slate-500">{names.secondary}</p>}
         <p className="mt-1 flex items-center gap-2 text-sm text-slate-700">
           <CategoryDot category={place.category} />
           {t(`category.${place.category}`)}

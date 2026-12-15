@@ -66,7 +66,7 @@ export function StopCard(props: StopCardProps) {
               <CategoryDot category={place.category} />
               <span className="truncate">{names.primary}</span>
             </p>
-            <p className="truncate text-sm text-slate-500">{names.secondary}</p>
+            {names.secondary && <p className="truncate text-sm text-slate-500">{names.secondary}</p>}
             <p className="mt-1 flex flex-wrap gap-1 text-xs">
               {item.isMeal && <span className="rounded-full bg-orange-100 px-2 py-0.5 text-orange-800">{t('itinerary.meal')}</span>}
               {stop.locked && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-700">{t('itinerary.locked')}</span>}

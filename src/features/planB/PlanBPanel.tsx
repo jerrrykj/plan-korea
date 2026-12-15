@@ -39,7 +39,7 @@ function CandidateCard({ candidate, onChoose, onSelect }: CandidateCardProps) {
         <CategoryDot category={place.category} />
         <span className="truncate">{names.primary}</span>
       </p>
-      <p className="truncate text-sm text-slate-500">{names.secondary}</p>
+      {names.secondary && <p className="truncate text-sm text-slate-500">{names.secondary}</p>}
       <p className="mt-1 text-sm text-slate-700">{planBExplanation(candidate, t, i18n.language)}</p>
       <div className="mt-2 flex gap-2">
         <a
