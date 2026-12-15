@@ -1570,66 +1570,6 @@
     "noteEn": "Shabu-shabu with kalguksu"
   },
   {
-    "id": "SS-005",
-    "source": "curated",
-    "nameKo": "Now Night Seongsu",
-    "nameEn": "Now Night Seongsu",
-    "category": "bar",
-    "lat": 37.54628,
-    "lng": 127.057367,
-    "area": "Seongsu",
-    "addressKo": "서울 성동구 성수이로 127",
-    "hours": {
-      "0": [
-        {
-          "open": "16:00",
-          "close": "25:00"
-        }
-      ],
-      "1": [
-        {
-          "open": "16:00",
-          "close": "25:00"
-        }
-      ],
-      "2": [
-        {
-          "open": "16:00",
-          "close": "25:00"
-        }
-      ],
-      "3": [
-        {
-          "open": "16:00",
-          "close": "25:00"
-        }
-      ],
-      "4": [
-        {
-          "open": "16:00",
-          "close": "25:00"
-        }
-      ],
-      "5": [
-        {
-          "open": "16:00",
-          "close": "25:00"
-        }
-      ],
-      "6": [
-        {
-          "open": "16:00",
-          "close": "25:00"
-        }
-      ]
-    },
-    "visitMinutes": 90,
-    "tags": [],
-    "sourceUrl": "https://www.catchtable.net/discovery/koreas-chart-topping-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
-    "cuisine": "japanese",
-    "noteEn": "Izakaya; aged sashimi"
-  },
-  {
     "id": "SS-006",
     "source": "curated",
     "nameKo": "오와리 뚝섬점",
@@ -1898,94 +1838,6 @@
     "noteEn": "Aged pork BBQ near Seongsu Station"
   },
   {
-    "id": "SS-010",
-    "source": "curated",
-    "nameKo": "Namjimreut Seongsu",
-    "nameEn": "Namjimreut Seongsu",
-    "category": "restaurant",
-    "lat": 37.543065,
-    "lng": 127.055811,
-    "area": "Seongsu",
-    "addressKo": "서울 성동구 연무장5가길 32",
-    "hours": {
-      "0": [
-        {
-          "open": "11:00",
-          "close": "14:30"
-        },
-        {
-          "open": "17:00",
-          "close": "21:00"
-        }
-      ],
-      "1": [
-        {
-          "open": "11:00",
-          "close": "14:30"
-        },
-        {
-          "open": "17:00",
-          "close": "21:00"
-        }
-      ],
-      "2": [
-        {
-          "open": "11:00",
-          "close": "14:30"
-        },
-        {
-          "open": "17:00",
-          "close": "21:00"
-        }
-      ],
-      "3": [
-        {
-          "open": "11:00",
-          "close": "14:30"
-        },
-        {
-          "open": "17:00",
-          "close": "21:00"
-        }
-      ],
-      "4": [
-        {
-          "open": "11:00",
-          "close": "14:30"
-        },
-        {
-          "open": "17:00",
-          "close": "21:00"
-        }
-      ],
-      "5": [
-        {
-          "open": "11:00",
-          "close": "14:30"
-        },
-        {
-          "open": "17:00",
-          "close": "21:00"
-        }
-      ],
-      "6": [
-        {
-          "open": "11:00",
-          "close": "14:30"
-        },
-        {
-          "open": "17:00",
-          "close": "21:00"
-        }
-      ]
-    },
-    "visitMinutes": 60,
-    "tags": [],
-    "sourceUrl": "https://www.catchtable.net/discovery/koreas-top-rated-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
-    "cuisine": "asian",
-    "noteEn": "Thai"
-  },
-  {
     "id": "SS-011",
     "source": "curated",
     "nameKo": "Sketch Table Seongsu",
@@ -2074,66 +1926,6 @@
     "noteEn": "Seafood with in-house shellfish tanks"
   },
   {
-    "id": "SS-012",
-    "source": "curated",
-    "nameKo": "Dokbo Seongsu",
-    "nameEn": "Dokbo Seongsu",
-    "category": "bar",
-    "lat": 37.548803,
-    "lng": 127.048633,
-    "area": "Seongsu",
-    "addressKo": "서울 성동구 상원길 50-15",
-    "hours": {
-      "0": [
-        {
-          "open": "18:00",
-          "close": "24:00"
-        }
-      ],
-      "1": [
-        {
-          "open": "18:00",
-          "close": "24:00"
-        }
-      ],
-      "2": [
-        {
-          "open": "18:00",
-          "close": "24:00"
-        }
-      ],
-      "3": [
-        {
-          "open": "18:00",
-          "close": "24:00"
-        }
-      ],
-      "4": [
-        {
-          "open": "18:00",
-          "close": "24:00"
-        }
-      ],
-      "5": [
-        {
-          "open": "18:00",
-          "close": "24:00"
-        }
-      ],
-      "6": [
-        {
-          "open": "18:00",
-          "close": "24:00"
-        }
-      ]
-    },
-    "visitMinutes": 90,
-    "tags": [],
-    "sourceUrl": "https://www.catchtable.net/discovery/koreas-top-rated-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
-    "cuisine": "korean",
-    "noteEn": "Korean tavern; traditional liquors"
-  },
-  {
     "id": "SS-013",
     "source": "curated",
     "nameKo": "샤브인서울 성수점",
@@ -2220,66 +2012,6 @@
     "sourceUrl": "https://www.catchtable.net/discovery/koreas-buzzworthy-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
     "cuisine": "korean",
     "noteEn": "Shabu-shabu; six broths"
-  },
-  {
-    "id": "SS-014",
-    "source": "curated",
-    "nameKo": "Haneum 1st Branch",
-    "nameEn": "Haneum 1st Branch",
-    "category": "bar",
-    "lat": 37.546729,
-    "lng": 127.045596,
-    "area": "Seongsu",
-    "addressKo": "서울 성동구 왕십리로10길 10",
-    "hours": {
-      "0": [
-        {
-          "open": "17:00",
-          "close": "24:00"
-        }
-      ],
-      "1": [
-        {
-          "open": "17:00",
-          "close": "24:00"
-        }
-      ],
-      "2": [
-        {
-          "open": "17:00",
-          "close": "24:00"
-        }
-      ],
-      "3": [
-        {
-          "open": "17:00",
-          "close": "24:00"
-        }
-      ],
-      "4": [
-        {
-          "open": "17:00",
-          "close": "24:00"
-        }
-      ],
-      "5": [
-        {
-          "open": "17:00",
-          "close": "24:00"
-        }
-      ],
-      "6": [
-        {
-          "open": "17:00",
-          "close": "24:00"
-        }
-      ]
-    },
-    "visitMinutes": 90,
-    "tags": [],
-    "sourceUrl": "https://www.catchtable.net/discovery/koreas-buzzworthy-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
-    "cuisine": "korean",
-    "noteEn": "Korean pub; good for groups"
   },
   {
     "id": "SS-015",
@@ -2462,23 +2194,6 @@
     "noteEn": "European comfort food"
   },
   {
-    "id": "SS-018",
-    "source": "curated",
-    "nameKo": "쿠나",
-    "nameEn": "Kuna Seongsu",
-    "category": "restaurant",
-    "lat": 37.544418,
-    "lng": 127.052678,
-    "area": "Seongsu",
-    "addressKo": "서울 성동구 연무장5길 9-16",
-    "hours": {},
-    "visitMinutes": 60,
-    "tags": [],
-    "sourceUrl": "https://www.catchtable.net/discovery/koreas-iconic-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
-    "cuisine": "western",
-    "noteEn": "Pasta bar"
-  },
-  {
     "id": "SS-019",
     "source": "curated",
     "nameKo": "안홍마오",
@@ -2565,23 +2280,6 @@
     "sourceUrl": "https://www.catchtable.net/discovery/koreas-influential-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
     "cuisine": "asian",
     "noteEn": "Asian plates"
-  },
-  {
-    "id": "SS-020",
-    "source": "curated",
-    "nameKo": "맥시크",
-    "nameEn": "Mcchic",
-    "category": "restaurant",
-    "lat": 37.546655,
-    "lng": 127.047257,
-    "area": "Seongsu",
-    "addressKo": "서울 성동구 상원1길 35",
-    "hours": {},
-    "visitMinutes": 60,
-    "tags": [],
-    "sourceUrl": "https://www.catchtable.net/discovery/koreas-influential-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
-    "cuisine": "western",
-    "noteEn": "Fusion plates; patio"
   },
   {
     "id": "SS-021",
@@ -2730,94 +2428,6 @@
     "sourceUrl": "https://www.catchtable.net/discovery/koreas-highly-regarded-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
     "cuisine": "western",
     "noteEn": "Sicilian arancini"
-  },
-  {
-    "id": "SS-023",
-    "source": "curated",
-    "nameKo": "성수명당",
-    "nameEn": "Seongsu Myeongdang",
-    "category": "restaurant",
-    "lat": 37.541262,
-    "lng": 127.062667,
-    "area": "Seongsu",
-    "addressKo": "서울 성동구 연무장19길 10",
-    "hours": {
-      "0": [
-        {
-          "open": "11:30",
-          "close": "15:00"
-        },
-        {
-          "open": "17:00",
-          "close": "22:00"
-        }
-      ],
-      "1": [
-        {
-          "open": "11:30",
-          "close": "15:00"
-        },
-        {
-          "open": "17:00",
-          "close": "22:00"
-        }
-      ],
-      "2": [
-        {
-          "open": "11:30",
-          "close": "15:00"
-        },
-        {
-          "open": "17:00",
-          "close": "22:00"
-        }
-      ],
-      "3": [
-        {
-          "open": "11:30",
-          "close": "15:00"
-        },
-        {
-          "open": "17:00",
-          "close": "22:00"
-        }
-      ],
-      "4": [
-        {
-          "open": "11:30",
-          "close": "15:00"
-        },
-        {
-          "open": "17:00",
-          "close": "22:00"
-        }
-      ],
-      "5": [
-        {
-          "open": "11:30",
-          "close": "15:00"
-        },
-        {
-          "open": "17:00",
-          "close": "22:00"
-        }
-      ],
-      "6": [
-        {
-          "open": "11:30",
-          "close": "15:00"
-        },
-        {
-          "open": "17:00",
-          "close": "22:00"
-        }
-      ]
-    },
-    "visitMinutes": 60,
-    "tags": [],
-    "sourceUrl": "https://www.catchtable.net/discovery/koreas-highly-regarded-restaurants-in-seongsu-seoul-with-catchtable-global-data.html",
-    "cuisine": "japanese",
-    "noteEn": "Japanese; lunch-friendly"
   },
   {
     "id": "SS-024",
@@ -4054,126 +3664,6 @@
     "noteEn": "Cafe near Seoul Forest"
   },
   {
-    "id": "SS-044",
-    "source": "curated",
-    "nameKo": "Backerin Seongsu",
-    "nameEn": "Backerin Seongsu",
-    "category": "cafe",
-    "lat": 37.543065,
-    "lng": 127.055811,
-    "area": "Seongsu",
-    "addressKo": "서울 성동구 연무장5가길 32",
-    "hours": {
-      "0": [
-        {
-          "open": "09:00",
-          "close": "20:00"
-        }
-      ],
-      "1": [
-        {
-          "open": "09:00",
-          "close": "20:00"
-        }
-      ],
-      "2": [
-        {
-          "open": "09:00",
-          "close": "20:00"
-        }
-      ],
-      "3": [
-        {
-          "open": "09:00",
-          "close": "20:00"
-        }
-      ],
-      "4": [
-        {
-          "open": "09:00",
-          "close": "20:00"
-        }
-      ],
-      "5": [
-        {
-          "open": "09:00",
-          "close": "20:00"
-        }
-      ],
-      "6": [
-        {
-          "open": "09:00",
-          "close": "20:00"
-        }
-      ]
-    },
-    "visitMinutes": 45,
-    "tags": [],
-    "sourceUrl": "https://www.catchtable.net/discovery/koreas-10-must-visit-cafe-dessert-restaurants-in-seongsu.html",
-    "cuisine": "dessert",
-    "noteEn": "German bakery; pretzels"
-  },
-  {
-    "id": "HJ-003",
-    "source": "curated",
-    "nameKo": "Burgundy Wine Bar Hapjeong",
-    "nameEn": "Burgundy Wine Bar Hapjeong",
-    "category": "bar",
-    "lat": 37.549926,
-    "lng": 126.91966,
-    "area": "Hapjeong",
-    "addressKo": "서울 마포구 독막로7길 47",
-    "hours": {
-      "0": [
-        {
-          "open": "17:00",
-          "close": "25:00"
-        }
-      ],
-      "1": [
-        {
-          "open": "17:00",
-          "close": "25:00"
-        }
-      ],
-      "2": [
-        {
-          "open": "17:00",
-          "close": "25:00"
-        }
-      ],
-      "3": [
-        {
-          "open": "17:00",
-          "close": "25:00"
-        }
-      ],
-      "4": [
-        {
-          "open": "17:00",
-          "close": "25:00"
-        }
-      ],
-      "5": [
-        {
-          "open": "17:00",
-          "close": "25:00"
-        }
-      ],
-      "6": [
-        {
-          "open": "17:00",
-          "close": "25:00"
-        }
-      ]
-    },
-    "visitMinutes": 90,
-    "tags": [],
-    "sourceUrl": "https://www.catchtable.net/discovery/koreas-fan-favorite-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
-    "cuisine": "bar",
-    "noteEn": "Wine bar; dog-friendly"
-  },
-  {
     "id": "HD-005",
     "source": "curated",
     "nameKo": "육현전 홍대직영점",
@@ -4292,66 +3782,6 @@
     "sourceUrl": "https://www.catchtable.net/discovery/koreas-most-visited-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
     "cuisine": "bar",
     "noteEn": "Self-serve wine taps"
-  },
-  {
-    "id": "HJ-005",
-    "source": "curated",
-    "nameKo": "Jangsalon reserve",
-    "nameEn": "Jangsalon reserve",
-    "category": "bar",
-    "lat": 37.545796,
-    "lng": 126.921261,
-    "area": "Hapjeong",
-    "addressKo": "서울 마포구 와우산로3길 31",
-    "hours": {
-      "0": [
-        {
-          "open": "19:00",
-          "close": "24:00"
-        }
-      ],
-      "1": [
-        {
-          "open": "19:00",
-          "close": "24:00"
-        }
-      ],
-      "2": [
-        {
-          "open": "19:00",
-          "close": "24:00"
-        }
-      ],
-      "3": [
-        {
-          "open": "19:00",
-          "close": "24:00"
-        }
-      ],
-      "4": [
-        {
-          "open": "19:00",
-          "close": "24:00"
-        }
-      ],
-      "5": [
-        {
-          "open": "19:00",
-          "close": "24:00"
-        }
-      ],
-      "6": [
-        {
-          "open": "19:00",
-          "close": "24:00"
-        }
-      ]
-    },
-    "visitMinutes": 90,
-    "tags": [],
-    "sourceUrl": "https://www.catchtable.net/discovery/koreas-most-visited-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
-    "cuisine": "bar",
-    "noteEn": "Natural wine bar"
   },
   {
     "id": "HJ-006",
@@ -5775,66 +5205,6 @@
     "noteEn": "Neapolitan pizza and pasta"
   },
   {
-    "id": "HJ-016",
-    "source": "curated",
-    "nameKo": "Hwaryu Hapjeong",
-    "nameEn": "Hwaryu Hapjeong",
-    "category": "bar",
-    "lat": 37.54625,
-    "lng": 126.913991,
-    "area": "Hapjeong",
-    "addressKo": "서울 마포구 성지5길 19",
-    "hours": {
-      "0": [
-        {
-          "open": "16:00",
-          "close": "24:00"
-        }
-      ],
-      "1": [
-        {
-          "open": "16:00",
-          "close": "24:00"
-        }
-      ],
-      "2": [
-        {
-          "open": "16:00",
-          "close": "24:00"
-        }
-      ],
-      "3": [
-        {
-          "open": "16:00",
-          "close": "24:00"
-        }
-      ],
-      "4": [
-        {
-          "open": "16:00",
-          "close": "24:00"
-        }
-      ],
-      "5": [
-        {
-          "open": "16:00",
-          "close": "24:00"
-        }
-      ],
-      "6": [
-        {
-          "open": "16:00",
-          "close": "24:00"
-        }
-      ]
-    },
-    "visitMinutes": 90,
-    "tags": [],
-    "sourceUrl": "https://www.catchtable.net/discovery/koreas-critically-acclaimed-restaurants-in-hongdae-seoul-with-catchtable-global-data.html",
-    "cuisine": "japanese",
-    "noteEn": "Skewers; terrace"
-  },
-  {
     "id": "YN-008",
     "source": "curated",
     "nameKo": "제스티살룬 연남점",
@@ -6510,65 +5880,6 @@
     "tags": [],
     "sourceUrl": "https://www.ivisitkorea.com/?p=57166",
     "noteEn": "Caricature drawing"
-  },
-  {
-    "id": "SS-045",
-    "source": "curated",
-    "nameKo": "Arc N Book Seongsu",
-    "nameEn": "Arc N Book Seongsu",
-    "category": "shopping",
-    "lat": 37.541405,
-    "lng": 127.056912,
-    "area": "Seongsu",
-    "addressKo": "서울 성동구 성수이로14길 14",
-    "hours": {
-      "0": [
-        {
-          "open": "10:00",
-          "close": "22:00"
-        }
-      ],
-      "1": [
-        {
-          "open": "10:00",
-          "close": "22:00"
-        }
-      ],
-      "2": [
-        {
-          "open": "10:00",
-          "close": "22:00"
-        }
-      ],
-      "3": [
-        {
-          "open": "10:00",
-          "close": "22:00"
-        }
-      ],
-      "4": [
-        {
-          "open": "10:00",
-          "close": "22:00"
-        }
-      ],
-      "5": [
-        {
-          "open": "10:00",
-          "close": "22:00"
-        }
-      ],
-      "6": [
-        {
-          "open": "10:00",
-          "close": "22:00"
-        }
-      ]
-    },
-    "visitMinutes": 60,
-    "tags": [],
-    "sourceUrl": "https://thesmartlocal.com/korea/seongsu-dong-guide",
-    "noteEn": "Bookstore"
   },
   {
     "id": "YN-016",
