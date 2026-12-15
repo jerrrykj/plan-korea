@@ -53,7 +53,9 @@ export function groupByArea<P extends DirectoryPlace>(
   for (const place of places) {
     if (!matchesQuery(place, query)) continue
     const key = place.area?.trim() || null
-    groups.set(key, [...(groups.get(key) ?? []), place])
+    const list = groups.get(key)
+    if (list) list.push(place)
+    else groups.set(key, [place])
   }
   return [...groups.entries()]
     .map(([area, list]) => ({ area, places: [...list].sort((a, b) => nameOf(a).localeCompare(nameOf(b))) }))
@@ -71,4 +73,21 @@ export function categoryCounts(places: readonly DirectoryPlace[], text: string):
     counts[place.category] = (counts[place.category] ?? 0) + 1
   }
   return counts
+}
+
+/**
+ * Keeps at most `max` places in total, in group order, so a long list (with public data: thousands)
+ * stays fast. `hidden` = how many places were cut; the user narrows the list with search or categories.
+ */
+export function limitGroups<P extends DirectoryPlace>(groups: readonly AreaGroup<P>[], max: number): { groups: AreaGroup<P>[]; hidden: number } {
+  let left = max
+  let hidden = 0
+  const kept: AreaGroup<P>[] = []
+  for (const group of groups) {
+    const take = Math.max(0, Math.min(left, group.places.length))
+    hidden += group.places.length - take
+    left -= take
+    if (take > 0) kept.push({ area: group.area, places: group.places.slice(0, take) })
+  }
+  return { groups: kept, hidden }
 }

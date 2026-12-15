@@ -63,6 +63,8 @@ export function MapView({
         bounds={bounds}
         boundsOptions={{ paddingTopLeft: [24, 24], paddingBottomRight: [24, bottomInsetPx + 24] }}
         attributionControl={false}
+        // Canvas draws thousands of circle markers (public data) much faster than SVG.
+        preferCanvas
         className="h-full w-full"
       >
         <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} />
@@ -77,16 +79,17 @@ export function MapView({
             pathOptions={{ color: '#ffffff', weight: 3, fillColor: THEME.ink, fillOpacity: 1 }}
           />
         )}
-        {places.map((p) => (
+        {/* Public places (Tier B) first and smaller, so curated places are drawn on top and stand out. */}
+        {[...places].sort((a, b) => Number(b.source === 'public') - Number(a.source === 'public')).map((p) => (
           <CircleMarker
             key={p.id}
             center={[p.lat, p.lng]}
-            radius={p.id === selectedId ? 12 : 8}
+            radius={p.id === selectedId ? 12 : p.source === 'public' ? 5 : 8}
             pathOptions={{
               color: '#ffffff',
-              weight: 2,
+              weight: p.source === 'public' ? 1 : 2,
               fillColor: CATEGORY_COLORS[p.category],
-              fillOpacity: 1,
+              fillOpacity: p.source === 'public' ? 0.75 : 1,
             }}
             eventHandlers={{ click: () => onSelect(p.id) }}
           />

@@ -6,11 +6,14 @@ import { BackHeader } from '../../components/BackHeader'
 import { Card } from '../../components/Card'
 import { Chip } from '../../components/Chip'
 import { INPUT_CLASS } from '../../components/formStyles'
-import { categoryCounts, groupByArea } from '../../core/placeDirectory'
+import { categoryCounts, groupByArea, limitGroups } from '../../core/placeDirectory'
 import { CATEGORIES, type Category } from '../../data/vocabulary'
 import { usePlacesStore } from '../../store/placesStore'
 import { placeNames } from '../explore/placeText'
 import { PlaceRow } from './PlaceRow'
+
+/** Rows drawn at once; with public data there can be thousands, so the rest is reached by search. */
+const MAX_ROWS = 150
 
 export default function PlacesPage() {
   const { t, i18n } = useTranslation()
@@ -22,12 +25,13 @@ export default function PlacesPage() {
     void load()
   }, [load])
 
-  const groups = useMemo(
+  const all = useMemo(
     () => groupByArea(places, { text, categories }, (p) => placeNames(p, i18n.language).primary),
     [places, text, categories, i18n.language],
   )
+  const { groups, hidden } = useMemo(() => limitGroups(all, MAX_ROWS), [all])
   const counts = useMemo(() => categoryCounts(places, text), [places, text])
-  const shown = groups.reduce((sum, g) => sum + g.places.length, 0)
+  const shown = all.reduce((sum, g) => sum + g.places.length, 0)
   const toggle = (c: Category) =>
     setCategories((list) => (list.includes(c) ? list.filter((x) => x !== c) : [...list, c]))
 
@@ -69,6 +73,7 @@ export default function PlacesPage() {
             {t('places.shown', { count: shown })}
           </p>
         )}
+        {hidden > 0 && <p className="text-sm text-slate-500">{t('places.limited', { count: MAX_ROWS })}</p>}
         {status === 'ready' && groups.length === 0 && (
           <Card>
             <p className="text-slate-600">{t('places.none')}</p>

@@ -23,10 +23,14 @@ export function PlaceRow({ place }: { place: Place }) {
             {t(`category.${place.category}`)} · {priceText(place, t, i18n.language)}
           </span>
         </span>
-        {!place.verifiedAt && (
-          <span className="shrink-0 text-xs font-semibold text-amber-800">
-            {t('places.draft')}
-          </span>
+        {place.source === 'public' ? (
+          <span className="shrink-0 text-xs font-semibold text-slate-500">{t('places.public')}</span>
+        ) : (
+          !place.verifiedAt && (
+            <span className="shrink-0 text-xs font-semibold text-amber-800">
+              {t('places.draft')}
+            </span>
+          )
         )}
         <span aria-hidden="true" className="shrink-0 text-slate-300">›</span>
       </Link>

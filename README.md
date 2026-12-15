@@ -52,7 +52,7 @@ The build uses relative paths (`base: './'`) and HashRouter, so it works under a
 | Module | Priority | Status | What works |
 |---|---|---|---|
 | M1 Trip Setup | MUST | Done | Dates, travelers, hotel on a map, daily budget, home currency; countdown or "Day N of M" in Korea time |
-| M2 Places, Map, Restaurant Finder | MUST | Done (Tier A only) | Leaflet + OpenStreetMap, list by distance, place detail (hours, open now, price, Naver Map links). Finder filters: open now, open late, price, walking time, cuisine, dietary, party size, English menu, reservable. Places with missing data are hidden and counted, never guessed |
+| M2 Places, Map, Restaurant Finder | MUST | Done (Tier A + Tier B pipeline) | Leaflet + OpenStreetMap, list by distance, place detail (hours, open now, price, Naver Map links). Finder filters: open now, open late, price, walking time, cuisine, dietary, party size, English menu, reservable. Places with missing data are hidden and counted, never guessed |
 | M3 Plan B Recommender | MUST | Done | 5 reasons → top 3 open places nearby, ranked by cosine similarity, distance, budget, reason and taste, each with a one-line explanation; history saved |
 | M4 Itinerary Optimizer | MUST | Done | Split places into days (k-means), order each day from the hotel (exact search up to 8 stops, else nearest neighbor + 2-opt), lunch/dinner suggestions, locked stops, time saved shown |
 | M5 Ratings and Taste | SHOULD | Done | Check in → 1–5 stars; taste profile per category/tag used by Plan B and meal suggestions |
@@ -121,8 +121,13 @@ Not measured yet: hallway usability test, photo matching accuracy on real photos
 ## Data sources and ethics
 
 - **Tier A — curated Seoul places:** entered by the student in `data/places-template.csv`
-  (10 places now, target 80–100), to be checked on Naver Map.
-- **Tier B — public data:** Korea Tourism Organization open API. *Not built yet* (see Known gaps).
+  (100 places: 10 hand-entered + 90 sourced candidates), each checked on Naver Map before the final build.
+- **Tier B — public data:** Korea Tourism Organization English tourism API (EngService2, data.go.kr; no usage
+  restrictions). `npm run data:public` downloads attractions, cultural sites, leisure, shopping and food for the
+  17 provinces once and writes `public/data/regions/<province>.json`; duplicates of curated places (same name
+  within 50 m) are left out. The app loads only the province of the trip's hotel (Seoul by default) and never
+  calls the API. Each public place shows the source and download date; it has no hours or prices.
+  Setup: get a free service key on data.go.kr, copy `.env.example` to `.env`, paste the key, run `npm run data:public`.
 - **Tier C — user places:** places the user adds to a trip; shared trips carry only place ids.
 - **Map tiles:** © OpenStreetMap contributors.
 - **Naver Map:** search links only; no review scraping.
@@ -132,8 +137,8 @@ Not measured yet: hallway usability test, photo matching accuracy on real photos
 
 ## Known gaps and future work
 
-- Curated data: 10 of 80–100 places, not yet verified on Naver Map.
-- Tier B nationwide public data and place packs (Tier C import) are not built.
+- Curated data: 100 places, verification on Naver Map in progress.
+- Place packs (Tier C import) are not built. Tier B places have no opening hours or prices (the list API does not include them).
 - M13 Deals is not built (COULD).
 - Expense sharing between phones sends new and edited expenses only: a deleted expense is not removed on the other phone.
 - Desktop sidebar layout, price range slider, "typical wait" filter, "best match" sort, backup import in merge mode.

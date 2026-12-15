@@ -1,6 +1,6 @@
 // Places list: search, category filter and grouping by area.
 import { describe, expect, it } from 'vitest'
-import { categoryCounts, groupByArea, matchesQuery, type DirectoryPlace } from '../../src/core/placeDirectory'
+import { categoryCounts, groupByArea, limitGroups, matchesQuery, type DirectoryPlace } from '../../src/core/placeDirectory'
 
 const place = (id: string, over: Partial<DirectoryPlace> = {}): DirectoryPlace => ({
   id,
@@ -60,5 +60,19 @@ describe('categoryCounts', () => {
   it('counts each category after the text search', () => {
     expect(categoryCounts(PLACES, '')).toEqual({ cafe: 1, sight: 1, dessert: 1, bar: 1, restaurant: 2 })
     expect(categoryCounts(PLACES, 'hongdae')).toEqual({ bar: 1, restaurant: 1 })
+  })
+})
+
+describe('limitGroups', () => {
+  const g = (area: string, n: number) => ({ area, places: Array.from({ length: n }, (_, i) => ({ id: `${area}-${i}`, nameEn: 'x', nameKo: 'x', category: 'cafe' as const })) })
+
+  it('keeps places in group order up to the limit and counts the rest', () => {
+    const { groups, hidden } = limitGroups([g('a', 3), g('b', 4), g('c', 2)], 5)
+    expect(groups.map((x) => [x.area, x.places.length])).toEqual([['a', 3], ['b', 2]])
+    expect(hidden).toBe(4)
+  })
+
+  it('changes nothing under the limit', () => {
+    expect(limitGroups([g('a', 2)], 5)).toEqual({ groups: [g('a', 2)], hidden: 0 })
   })
 })

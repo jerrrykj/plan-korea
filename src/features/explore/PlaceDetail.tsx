@@ -9,6 +9,7 @@ import type { Place } from '../../data/placeSchema'
 import { HoursList } from './HoursList'
 import { placeNames, priceText } from './placeText'
 import { useCopyText } from '../../hooks/useCopyText'
+import { usePlacesStore } from '../../store/placesStore'
 
 interface PlaceDetailProps {
   place: Place
@@ -34,6 +35,7 @@ export function PlaceDetail({ place, distanceM, onBack, actions }: PlaceDetailPr
   const { t, i18n } = useTranslation()
   const names = placeNames(place, i18n.language)
   const { state: copyState, copy } = useCopyText()
+  const snapshot = usePlacesStore((s) => s.publicSnapshot)
   const note = i18n.language === 'ko' ? (place.noteKo ?? place.noteEn) : (place.noteEn ?? place.noteKo)
 
   return (
@@ -94,6 +96,12 @@ export function PlaceDetail({ place, distanceM, onBack, actions }: PlaceDetailPr
               </li>
             ))}
           </ul>
+        </Section>
+      )}
+
+      {place.source === 'public' && (
+        <Section title={t('place.source')}>
+          <p className="text-sm text-slate-800">{t('place.publicSource', { date: snapshot ?? '—' })}</p>
         </Section>
       )}
 

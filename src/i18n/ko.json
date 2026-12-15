@@ -74,7 +74,8 @@
     "locating": "위치 확인 중…",
     "locationError": "위치를 가져오지 못했어요.",
     "showList": "목록 펼치기",
-    "hideList": "목록 접기"
+    "hideList": "목록 접기",
+    "showMore_other": "더 보기 ({{count}}곳 남음)"
   },
   "category": {
     "restaurant": "식당",
@@ -112,7 +113,9 @@
     "unknown": "정보 없음",
     "busyHours": "붐비는 시간",
     "tags": "태그",
-    "address": "주소"
+    "address": "주소",
+    "source": "출처",
+    "publicSource": "한국관광공사 공공데이터 ({{date}} 기준). 영업시간과 가격 정보는 없어요."
   },
   "tags": {
     "quiet": "조용함",
@@ -745,7 +748,9 @@
     "shown_other": "{{count}}곳 표시",
     "none": "맞는 장소가 없어요. 다른 단어나 종류로 찾아보세요.",
     "noArea": "기타 지역",
-    "draft": "확인 전"
+    "draft": "확인 전",
+    "public": "공공 데이터",
+    "limited_other": "처음 {{count}}곳만 보여요. 검색하거나 분류를 골라 나머지를 찾으세요."
   },
   "areas": {
     "Seongsu": "성수",

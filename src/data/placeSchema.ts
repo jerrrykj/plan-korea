@@ -18,7 +18,7 @@ export const OpeningHoursSchema = z.partialRecord(WEEKDAY, z.array(TimeRangeSche
 
 export const PlaceSchema = z
   .object({
-    id: z.string().regex(/^[A-Z]{2,3}-\d{3}$/, 'id must look like SC-001'),
+    id: z.string().regex(/^[A-Z]{2,3}-\d{3,9}$/, 'id must look like SC-001 (public data: KT-1234567)'),
     source: z.enum(PLACE_SOURCES),
     nameKo: z.string().min(1),
     nameEn: z.string().min(1),

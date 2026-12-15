@@ -76,7 +76,9 @@
     "locating": "Locating…",
     "locationError": "Could not get your location.",
     "showList": "Show list",
-    "hideList": "Hide list"
+    "hideList": "Hide list",
+    "showMore_one": "Show more ({{count}} left)",
+    "showMore_other": "Show more ({{count}} left)"
   },
   "category": {
     "restaurant": "Restaurant",
@@ -114,7 +116,9 @@
     "unknown": "Unknown",
     "busyHours": "Usually busy",
     "tags": "Tags",
-    "address": "Address"
+    "address": "Address",
+    "source": "Source",
+    "publicSource": "Korea Tourism Organization open data (downloaded {{date}}). Opening hours and prices are not included."
   },
   "tags": {
     "quiet": "Quiet",
@@ -754,7 +758,10 @@
     "shown_other": "{{count}} places shown",
     "none": "No places match. Try another word or category.",
     "noArea": "Other areas",
-    "draft": "Not checked"
+    "draft": "Not checked",
+    "public": "Public data",
+    "limited_one": "Showing the first {{count}} place. Search or pick a category to find the rest.",
+    "limited_other": "Showing the first {{count}} places. Search or pick a category to find the rest."
   },
   "areas": {
     "Seongsu": "Seongsu",

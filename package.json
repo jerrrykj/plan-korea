@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "data:build": "node scripts/csv-to-json.ts",
     "data:geocode": "node scripts/geocode-candidates.ts",
+    "data:public": "node scripts/fetch-public-data.ts",
     "data:verify": "node scripts/verify-server.ts",
     "data:prefill-addresses": "node scripts/prefill-addresses.ts",
     "data:check-final": "node scripts/check-final-data.ts",

@@ -67,6 +67,12 @@ export default function ExplorePage() {
     return selectedPlace && !list.includes(selectedPlace) ? [...list, selectedPlace] : list
   },[result, selectedPlace, planB.result])
 
+  // The first map view fits the curated places (the demo areas), not the whole province of public data.
+  const viewPlaces = useMemo(() => {
+    const curated = places.filter((p) => p.source !== 'public')
+    return curated.length > 0 ? curated : places
+  }, [places])
+
   const update = (patch: Partial<FinderFilters>) => setFilters((f) => ({ ...f, ...patch }))
   const select = (id: string) => {
     setSelectedId(id)
@@ -99,7 +105,7 @@ export default function ExplorePage() {
         {status === 'ready' && places.length > 0 && (
           <MapView
             places={shownPlaces}
-            allPlaces={places}
+            allPlaces={viewPlaces}
             selectedId={selected ? selectedId : null}
             onSelect={select}
             userLocation={location}

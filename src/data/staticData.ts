@@ -22,3 +22,21 @@ export async function loadDataFile(file: DataFile, fetchFn: typeof fetch = fetch
   if (!response.ok) throw new Error(`Could not load ${file} (HTTP ${response.status})`)
   return response.json()
 }
+
+/**
+ * Public place file of one region (Tier B), or null when it does not exist yet
+ * (the developer has not run `npm run data:public`). The portable build bundles only Seoul.
+ */
+export async function loadRegionFile(region: string, fetchFn: typeof fetch = fetch): Promise<unknown> {
+  if (import.meta.env.MODE === 'portable') {
+    const bundled = import.meta.glob<{ default: unknown }>('../../public/data/regions/seoul.json')
+    const loader = bundled[`../../public/data/regions/${region}.json`]
+    return loader ? (await loader()).default : null
+  }
+  const response = await fetchFn(`${import.meta.env.BASE_URL}data/regions/${region}.json`)
+  if (response.status === 404) return null
+  if (!response.ok) throw new Error(`Could not load region ${region} (HTTP ${response.status})`)
+  // The dev server answers unknown paths with index.html instead of a 404.
+  if (!(response.headers.get('content-type') ?? '').includes('json')) return null
+  return response.json()
+}
