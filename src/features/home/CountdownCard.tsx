@@ -1,8 +1,11 @@
 // Hero card (proposal 6.2 item 2): "6 days to go" before the trip; during it, swipeable day cards
 // (Day 1 … N, opening on today) that follow the whole day.
 // Before the trip, a preparation progress bar from the checklist (F7.4) links to the checklist.
-// Behind the text: a photo of the trip's city from Wikipedia under a dark wash, so the white text stays readable.
+// Behind the text: a Wikipedia photo of the day's main place (follows the swipe; the city when none) under
+// a dark wash, so the white text stays readable.
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import type { Place } from '../../data/placeSchema'
 import { Link } from 'react-router-dom'
 import { checklistProgress } from '../../core/checklist'
 import { tripPhase } from '../../core/tripProgress'
@@ -14,7 +17,11 @@ import { usePlacePhoto } from '../explore/usePlacePhoto'
 export function CountdownCard({ trip, today }: { trip: Trip; today: string }) {
   const { t } = useTranslation()
   const p = tripPhase(trip, today)
-  const photo = useCityPhoto(trip.id)
+  const cityPhoto = useCityPhoto(trip.id)
+  const [dayPlace, setDayPlace] = useState<Place | undefined>(undefined)
+  const placePhoto = usePlacePhoto(dayPlace)
+  // The day's place when Wikipedia has a photo of it, else the city.
+  const photo = placePhoto ?? cityPhoto
 
   let headline: string
   let detail: string
@@ -33,7 +40,7 @@ export function CountdownCard({ trip, today }: { trip: Trip; today: string }) {
     <section className="relative animate-enter overflow-hidden rounded-[2rem] bg-ink p-6 text-white shadow-float">
       {photo && (
         <>
-          <img src={photo.src} alt="" aria-hidden="true" decoding="async" className="photo-in absolute inset-0 h-full w-full object-cover opacity-60" />
+          <img key={photo.src} src={photo.src} alt="" aria-hidden="true" decoding="async" className="photo-in absolute inset-0 h-full w-full object-cover opacity-60" />
           <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-tr from-ink via-ink/75 to-ink/25" />
         </>
       )}
@@ -44,7 +51,7 @@ export function CountdownCard({ trip, today }: { trip: Trip; today: string }) {
       <span aria-hidden="true" className="dancheong absolute inset-x-0 top-0 h-1.5 opacity-90" />
       {p.phase === 'during' ? (
         <div className="relative">
-          <DayCarousel trip={trip} phase={p} />
+          <DayCarousel trip={trip} phase={p} onDayPlace={setDayPlace} />
         </div>
       ) : (
         <div className="relative">

@@ -1,5 +1,6 @@
 // Swipeable day cards inside the Home hero: one card per trip day (date, done / today / coming,
 // stops done, next places, planned spend) with a link to that day in Plan. Opens on today.
+// The day on screen reports its main place, so the hero photo changes with the swipe.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -7,13 +8,27 @@ import { ArrowRightIcon } from '../../components/icons'
 import { daySummaries, type DaySummary } from '../../core/daySummary'
 import { formatKrw } from '../../core/money'
 import type { TripPhase } from '../../core/tripProgress'
+import type { Place } from '../../data/placeSchema'
 import type { Trip } from '../../data/tripSchema'
 import { usePlacesStore } from '../../store/placesStore'
 import { placeNames } from '../explore/placeText'
 
 const STATE_CLASS = { past: 'bg-surface/20 text-white', today: 'bg-sun text-ink', coming: 'bg-accent/80 text-white' } as const
 
-export function DayCarousel({ trip, phase }: { trip: Trip; phase: TripPhase }) {
+/** The place whose photo stands for a day: the first sight in visiting order, else the first place. */
+function dayPlace(d: DaySummary | undefined, byId: ReadonlyMap<string, Place>): Place | undefined {
+  const list = (d?.placeIds ?? []).map((id) => byId.get(id)).filter((p): p is Place => p !== undefined)
+  return list.find((p) => p.category === 'sight') ?? list[0]
+}
+
+interface DayCarouselProps {
+  trip: Trip
+  phase: TripPhase
+  /** Called with the place shown for the day on screen, so the card's photo follows the swipe. */
+  onDayPlace?: (place: Place | undefined) => void
+}
+
+export function DayCarousel({ trip, phase, onDayPlace }: DayCarouselProps) {
   const { t, i18n } = useTranslation()
   const locale = i18n.language === 'ko' ? 'ko-KR' : 'en-US'
   const { places, load } = usePlacesStore()
@@ -32,6 +47,11 @@ export function DayCarousel({ trip, phase }: { trip: Trip; phase: TripPhase }) {
     const el = track.current
     if (el) el.scrollLeft = start * el.clientWidth
   }, [start])
+
+  const shown = dayPlace(days[index], byId)
+  useEffect(() => {
+    onDayPlace?.(shown)
+  }, [shown, onDayPlace])
 
   const goTo = (i: number) => {
     const el = track.current
