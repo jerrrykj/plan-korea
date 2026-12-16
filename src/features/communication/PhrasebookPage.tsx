@@ -1,4 +1,4 @@
-// Phrasebook (F8.1, F8.2): topics, search, Korean + romanization + meaning, listen, show to staff.
+// Phrasebook (F8.1, F8.2): translator, topics, search, Korean + romanization + meaning, listen, show to staff.
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Chip } from '../../components/Chip'
@@ -9,6 +9,7 @@ import { findPhrases } from '../../core/phrases'
 import { loadPhrases, PHRASE_TOPICS, type Phrase, type PhraseTopic } from '../../data/phraseSchema'
 import { useLoaded } from '../../hooks/useLoaded'
 import { ShowToStaff } from './ShowToStaff'
+import { TranslatorCard } from './TranslatorCard'
 import { canSpeak, speakKorean } from './speech'
 
 const TOPIC_FILTERS = ['all', ...PHRASE_TOPICS] as const
@@ -21,6 +22,7 @@ export default function PhrasebookPage() {
   const [topic, setTopic] = useState<PhraseTopic | 'all'>('basics')
   const [query, setQuery] = useState('')
   const [shown, setShown] = useState<Phrase | null>(null)
+  const [typed, setTyped] = useState<{ korean: string; other: string } | null>(null)
   // While searching, look in every topic.
   const list = findPhrases(phrases, query.trim() ? 'all' : topic, query)
   const speech = canSpeak()
@@ -29,6 +31,7 @@ export default function PhrasebookPage() {
     <>
       <BackHeader title={t('phrases.title')} to="/" />
       <div className="space-y-3 px-4 pb-6">
+        <TranslatorCard onShow={(korean, other) => setTyped({ korean, other })} />
         <input className={INPUT_CLASS} type="search" value={query} placeholder={t('phrases.search')} aria-label={t('phrases.search')} onChange={(e) => setQuery(e.target.value)} />
         {!query.trim() && (
           <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]" role="group" aria-label={t('phrases.topics')}>
@@ -64,6 +67,11 @@ export default function PhrasebookPage() {
           ))}
         </ul>
       </div>
+      {typed && (
+        <ShowToStaff korean={[typed.korean]} onClose={() => setTyped(null)}>
+          <p>{typed.other}</p>
+        </ShowToStaff>
+      )}
       {shown && (
         <ShowToStaff korean={[shown.ko]} onClose={() => setShown(null)}>
           <p className="italic">{shown.romanization}</p>

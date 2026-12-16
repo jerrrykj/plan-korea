@@ -1103,5 +1103,22 @@
     "bannerCount_other": "{{count}} deals from official pages",
     "bannerSoon_one": "{{count}} ending soon",
     "bannerSoon_other": "{{count}} ending soon"
+  },
+  "translator": {
+    "title": "Translate English ↔ Korean",
+    "swap": "Swap languages",
+    "lang": {
+      "en": "English",
+      "ko": "Korean"
+    },
+    "placeholder": "Type a sentence in English or Korean",
+    "input": "Text to translate",
+    "translate": "Translate",
+    "working": "Translating…",
+    "unavailable": "This browser cannot translate on the device. Use Papago or Google Translate below.",
+    "openPapago": "Open in Papago",
+    "openGoogle": "Open in Google Translate",
+    "helpOnDevice": "Translated on your device by the browser; the first time it may download a language pack. The phrase list below is checked by hand.",
+    "helpLinks": "This browser has no built-in translator. The buttons open Papago or Google Translate with your text."
   }
 }

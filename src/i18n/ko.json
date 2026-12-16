@@ -1085,5 +1085,22 @@
     "bannerCount_other": "공식 페이지 할인 {{count}}개",
     "bannerSoon_one": "{{count}}개 곧 종료",
     "bannerSoon_other": "{{count}}개 곧 종료"
+  },
+  "translator": {
+    "title": "영어 ↔ 한국어 번역",
+    "swap": "언어 바꾸기",
+    "lang": {
+      "en": "영어",
+      "ko": "한국어"
+    },
+    "placeholder": "영어나 한국어로 문장을 입력하세요",
+    "input": "번역할 문장",
+    "translate": "번역하기",
+    "working": "번역 중…",
+    "unavailable": "이 브라우저는 기기에서 번역할 수 없어요. 아래 파파고나 구글 번역을 이용하세요.",
+    "openPapago": "파파고에서 열기",
+    "openGoogle": "구글 번역에서 열기",
+    "helpOnDevice": "브라우저가 기기 안에서 번역해요. 처음에는 언어 팩을 내려받을 수 있어요. 아래 문장 목록은 직접 확인한 표현이에요.",
+    "helpLinks": "이 브라우저에는 번역 기능이 없어요. 버튼을 누르면 파파고나 구글 번역에서 입력한 문장이 열려요."
   }
 }
