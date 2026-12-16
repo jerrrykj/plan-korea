@@ -476,6 +476,16 @@
     "visitedMapCount_other": "지금까지 {{count}}곳에 체크인했어요.",
     "visitedMapHelp": "점을 누르면 장소가 열려요. 진한 점은 숙소예요."
   },
+  "memoryStats": {
+    "title": "숫자로 보는 추억",
+    "total_one": "사진 {{count}}장",
+    "total_other": "사진 {{count}}장",
+    "shotPercent": "촬영 목록 {{pct}}% 완료",
+    "perDay": "날짜별 사진",
+    "withoutDay_one": "여행 날짜가 없는 사진 {{count}}장",
+    "withoutDay_other": "여행 날짜가 없는 사진 {{count}}장",
+    "topPlaces": "사진이 가장 많은 장소"
+  },
   "share": {
     "open": "여행 공유",
     "title": "여행 공유",

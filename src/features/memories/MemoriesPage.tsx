@@ -1,6 +1,6 @@
 // Memories tab (proposal M12, 6.2): import photos, Unassigned tray, places with photo count and
 // shot-list progress (each opens its board), and the album view.
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Card } from '../../components/Card'
@@ -16,6 +16,9 @@ import { useMemories } from './useMemories'
 import { ArrowRightIcon, PlayIcon } from '../../components/icons'
 
 type View = 'places' | 'album'
+
+// Recharts is downloaded only when the numbers card is shown.
+const MemoryStatsCard = lazy(() => import('../insights/MemoryStatsCard'))
 
 export default function MemoriesPage() {
   const { t } = useTranslation()
@@ -99,6 +102,9 @@ export default function MemoriesPage() {
             </ul>
           </>
         )}
+        <Suspense fallback={null}>
+          <MemoryStatsCard memories={memories} />
+        </Suspense>
       </div>
       {open && <PhotoViewer photoId={open} memories={memories} onClose={() => setOpen(null)} />}
     </>

@@ -9,7 +9,7 @@ The student writes the report. This outline lists the sections and where to find
    - **Not built:** M13 Deals (COULD). A Money exchange page (Visitor) takes its tile on Home.
    - **Scope change:** video export was out of scope in the proposal. It was added back on 2026-12-15 at the student's request (Memories slideshow, MP4/WebM saved on the device, nothing uploaded).
    - **Extras beyond the proposal:** tickets and season guide, hotel address search and route links, money exchange, "Plan from my wishes", Famous & MICHELIN list with crowd tips, memories video, the "Obangsaek glass" redesign with a light/dark theme.
-   - **Partly done:** F2.4 has no "open at a chosen time" filter and no tag filters. F2.8 sorts only by distance and price. F9.4 (visited-places map) and F9.6 (memories numbers) are not in Insights.
+   - **Done late (2026-12-16):** F2.4 "open at a chosen time" and tag filters, F2.8 "best match" and "my rating" sorts, F9.4 visited-places map, F9.6 memories numbers.
 3. **Data** — three tiers:
    - **Tier A:** curated Seoul places (schema, CSV → JSON pipeline, validation, Naver Map check with `npm run data:verify`). Source: `src/data/`, `scripts/csv-to-json.ts`.
    - **Tier B:** Korea Tourism Organization open API, downloaded once by `scripts/fetch-public-data.ts`, split into 16 region files (snapshot 2026-12-15). No hours or prices.

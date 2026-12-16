@@ -484,6 +484,16 @@
     "visitedMapCount_other": "{{count}} places checked in so far.",
     "visitedMapHelp": "Tap a dot to open the place. The dark dot is your hotel."
   },
+  "memoryStats": {
+    "title": "Memories in numbers",
+    "total_one": "{{count}} photo",
+    "total_other": "{{count}} photos",
+    "shotPercent": "{{pct}}% of the shot list done",
+    "perDay": "Photos per day",
+    "withoutDay_one": "{{count}} photo has no trip day.",
+    "withoutDay_other": "{{count}} photos have no trip day.",
+    "topPlaces": "Most photographed places"
+  },
   "share": {
     "open": "Share trip",
     "title": "Share trip",
