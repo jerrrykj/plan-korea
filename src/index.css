@@ -1,4 +1,8 @@
 @import "tailwindcss";
+@import "./night.css";
+
+/* Dark theme is a class on <html> (set from Settings: automatic by the clock, light or dark). */
+@custom-variant dark (&:where(.dark, .dark *));
 
 /*
  * Plan Korea design tokens: "Obangsaek glass" (see DESIGN.md).
@@ -17,6 +21,21 @@
   --color-jade-soft: #d6f5ee;
   --color-sun: #ffc53d;
   --color-sun-soft: #fff3cf;
+  --color-sun-ink: #7a4d00;
+  --color-red-ink: #a3173a;
+
+  /* Theme-aware surfaces: card fill and hairline edge (white in light, deep night blue in dark). */
+  --color-surface: #ffffff;
+  --color-edge: #ffffff;
+  /* Ink stays dark in both themes (hero card, logo tile). */
+  --color-ink: #151826;
+
+  /* Landmark drawing colours (day). */
+  --scene-blue: #2148c4;
+  --scene-red: #d0294d;
+  --scene-sun: #d99400;
+  --scene-jade: #087a67;
+  --scene-ink: #151826;
 
   --color-slate-50: #f4f5fa;
   --color-slate-100: #eceef6;
@@ -105,10 +124,10 @@
 
 /* Frosted glass: the one surface material. Text always sits on the glass, never on a colour field. */
 @utility glass {
-  background-color: rgb(255 255 255 / 0.5);
+  background-color: color-mix(in srgb, var(--color-surface) 50%, transparent);
   -webkit-backdrop-filter: blur(22px) saturate(1.6);
   backdrop-filter: blur(22px) saturate(1.6);
-  border: 1px solid rgb(255 255 255 / 0.85);
+  border: 1px solid color-mix(in srgb, var(--color-edge) 85%, transparent);
   box-shadow: var(--shadow-card);
 }
 

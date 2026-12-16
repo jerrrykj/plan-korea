@@ -11,6 +11,7 @@ import ModeChoiceScreen from "./features/onboarding/ModeChoiceScreen";
 import SettingsPage from "./features/settings/SettingsPage";
 import WalletPage from "./features/wallet/WalletPage";
 import { useSettingsStore } from "./store/settingsStore";
+import { useThemeClass } from "./features/layout/useThemeClass";
 
 // The map library is large, so screens with a map are downloaded only when they are opened.
 const ExplorePage = lazy(() => import("./features/explore/ExplorePage"));
@@ -54,6 +55,7 @@ const lazyPage = (page: ReactNode) => (
 
 export default function App() {
   const mode = useSettingsStore((s) => s.mode);
+  useThemeClass();
   useModeLanguage(mode);
 
   if (!mode)

@@ -15,8 +15,8 @@ export function Chip({ active, onClick, children }: ChipProps) {
       onClick={onClick}
       className={`min-h-10 shrink-0 whitespace-nowrap rounded-full border px-4 text-sm font-semibold ${
         active
-          ? 'border-slate-900 bg-slate-900 text-white'
-          : 'border-white/90 bg-white/65 text-slate-700 backdrop-blur-md hover:bg-white/90'
+          ? 'border-slate-900 bg-slate-900 text-slate-50'
+          : 'border-edge/90 bg-surface/65 text-slate-700 backdrop-blur-md hover:bg-surface/90'
       }`}
     >
       {children}

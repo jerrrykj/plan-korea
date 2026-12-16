@@ -21,7 +21,7 @@ import { useTasteProfile } from '../planB/useTasteProfile'
 import { WishPickList } from './WishPickList'
 
 const CHOICE = 'min-h-11 rounded-xl px-3 text-sm font-semibold'
-const on = (active: boolean) => (active ? 'bg-slate-900 text-white' : 'bg-white/70 text-slate-700 ring-1 ring-slate-200')
+const on = (active: boolean) => (active ? 'bg-slate-900 text-slate-50' : 'bg-surface/70 text-slate-700 ring-1 ring-slate-200')
 
 function Choices<T extends string>({ label, options, value, onChange, text }: { label: string; options: readonly T[]; value: T; onChange: (v: T) => void; text: (v: T) => string }) {
   return (
@@ -108,7 +108,7 @@ export default function WishesPage() {
             <Link to="/plan/edit" className="font-semibold underline">{t('trip.edit')}</Link>
           </p>
         ) : days === 0 ? (
-          <p className="rounded-xl bg-white/50 p-3 text-sm text-slate-700">{t('wishes.tripOver')}</p>
+          <p className="rounded-xl bg-surface/50 p-3 text-sm text-slate-700">{t('wishes.tripOver')}</p>
         ) : (
           <>
             <fieldset className="space-y-2">
@@ -131,13 +131,13 @@ export default function WishesPage() {
               {status !== 'ready' ? t('wishes.loading') : t('wishes.suggest', { count: days })}
             </button>
 
-            {picks && picks.length === 0 && <p className="rounded-xl bg-white/50 p-3 text-sm text-slate-700">{t('wishes.none')}</p>}
+            {picks && picks.length === 0 && <p className="rounded-xl bg-surface/50 p-3 text-sm text-slate-700">{t('wishes.none')}</p>}
             {picks && picks.length > 0 && (
               <section aria-labelledby="wish-picks" className="space-y-3">
                 <h2 id="wish-picks" className="font-bold text-slate-900">{t('wishes.picksTitle', { count: picks.length })}</h2>
                 <p className="text-xs text-slate-500">{t('wishes.picksHelp')}</p>
                 <WishPickList picks={picks} unticked={unticked} onToggle={(id) => setUnticked((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n })} />
-                <button type="button" disabled={chosen === 0} onClick={makePlan} className="sticky bottom-24 flex min-h-12 w-full items-center justify-center rounded-2xl bg-slate-900 px-4 font-semibold text-white shadow-card disabled:bg-slate-300">
+                <button type="button" disabled={chosen === 0} onClick={makePlan} className="sticky bottom-24 flex min-h-12 w-full items-center justify-center rounded-2xl bg-slate-900 px-4 font-semibold text-slate-50 shadow-card disabled:bg-slate-300">
                   {t('wishes.make', { count: chosen })}
                 </button>
               </section>

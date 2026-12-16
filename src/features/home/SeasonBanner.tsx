@@ -13,9 +13,9 @@ export function SeasonBanner() {
   return (
     <Link
       to="/explore/seasons"
-      className="flex min-h-16 items-center gap-3 rounded-3xl border border-white/90 bg-white/70 p-4 shadow-card hover:-translate-y-0.5 hover:bg-white/90"
+      className="flex min-h-16 items-center gap-3 rounded-3xl border border-edge/90 bg-surface/70 p-4 shadow-card hover:-translate-y-0.5 hover:bg-surface/90"
     >
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sun-soft text-[#a86b00]">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sun-soft text-sun-ink">
         {SEASON_ICONS[season]({ className: 'h-6 w-6' })}
       </span>
       <span className="min-w-0 flex-1">

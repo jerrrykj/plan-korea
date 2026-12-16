@@ -26,13 +26,6 @@ export function curve(f: Fn, x0 = 0, x1 = 400, dy = 0, step = 4): string {
   return d
 }
 
-/** Contour lines under a ridge, each one lower and a little shorter. */
-export function contours(f: Fn, count: number, gap: number, x0 = 0, x1 = 400): string {
-  let d = ''
-  for (let k = 1; k <= count; k++) d += curve(f, x0 + k * 6, x1 - k * 6, k * gap)
-  return d
-}
-
 export function circle(cx: number, cy: number, rad: number): string {
   return `M${r(cx + rad)} ${r(cy)}a${rad} ${rad} 0 1 1 ${r(-2 * rad)} 0a${rad} ${rad} 0 1 1 ${r(2 * rad)} 0`
 }
@@ -75,29 +68,6 @@ export function koreanCloud(x: number, y: number, s: number): string {
     spiral(x + 26 * s, y - 6 * s, 13 * s, 1.5, -1) +
     `M${r(x - 10 * s)} ${r(y + 8 * s)}C${r(x + 10 * s)} ${r(y + 16 * s)} ${r(x + 40 * s)} ${r(y + 14 * s)} ${r(x + 70 * s)} ${r(y + 4 * s)}`
   )
-}
-
-export function pine(x: number, y: number, h: number): string {
-  let d = `M${r(x)} ${r(y)}v${r(-h * 0.25)}`
-  for (let i = 0; i < 3; i++) {
-    const w = h * (0.42 - i * 0.1)
-    const yy = y - h * 0.25 - i * h * 0.22
-    d += `M${r(x - w)} ${r(yy)}L${r(x)} ${r(yy - h * 0.4)}L${r(x + w)} ${r(yy)}Z`
-  }
-  return d
-}
-
-/** Pines scattered on a slope below ridge f, skipping the x range in `avoid`. */
-export function forest(seed: number, f: Fn, x0: number, x1: number, count: number, depth = 60, avoid: readonly [number, number] = [0, 0], maxY = 520): string {
-  const rand = rng(seed)
-  let d = ''
-  for (let i = 0; i < count; i++) {
-    const x = x0 + rand() * (x1 - x0)
-    const y = f(x) + 8 + rand() * depth
-    if ((x > avoid[0] && x < avoid[1]) || y > maxY) continue
-    d += pine(x, y, 9 + rand() * 9)
-  }
-  return d
 }
 
 /** Rows of small wave strokes. */

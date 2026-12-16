@@ -119,7 +119,7 @@ export function ItineraryView({ trip }: { trip: Trip }) {
       {/* Wait for the places (or their failure): a map shown before would fit the hotel alone, load
           close-up tiles, then remount and load a second set (slow first view, Lighthouse). */}
       {(status === 'ready' || status === 'error') && (dayPlaces.length > 0 || hotel) && (
-        <div className="isolate h-48 overflow-hidden rounded-[1.25rem] border border-white/90 shadow-card">
+        <div className="isolate h-48 overflow-hidden rounded-[1.25rem] border border-edge/90 shadow-card">
           <MapView
             key={`${day}-${dayPlaces.length}`}
             places={dayPlaces}
@@ -138,7 +138,7 @@ export function ItineraryView({ trip }: { trip: Trip }) {
       {plan.active.length > 1 && <p className="text-xs text-slate-500">{t('itinerary.reorderHint')}</p>}
 
       {plan.active.length === 0 ? (
-        <p className="rounded-2xl bg-white/50 p-4 text-sm text-slate-600">{t('itinerary.empty')}</p>
+        <p className="rounded-2xl bg-surface/50 p-4 text-sm text-slate-600">{t('itinerary.empty')}</p>
       ) : (
         <ol className="stagger space-y-2">
           {hotel && (

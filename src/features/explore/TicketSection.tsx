@@ -28,7 +28,7 @@ export function TicketSection({ ticket, title, children }: TicketSectionProps) {
   const kind = ticketPriceKind(ticket)
 
   return (
-    <section aria-labelledby={titleId} className="space-y-2 rounded-2xl border border-white/90 bg-white/70 p-3.5 shadow-card">
+    <section aria-labelledby={titleId} className="space-y-2 rounded-2xl border border-edge/90 bg-surface/70 p-3.5 shadow-card">
       <h3 id={titleId} className="text-sm font-semibold text-slate-900">
         {title ?? t('tickets.title')}
       </h3>

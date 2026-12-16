@@ -23,7 +23,7 @@ export function ConfirmPanel({ message, confirmLabel, cancelLabel, onConfirm, on
         <button type="button" className={SECONDARY_BUTTON} onClick={onCancel}>
           {cancelLabel}
         </button>
-        <button type="button" className="min-h-12 rounded-2xl bg-red-600 px-4 font-semibold text-white hover:bg-red-700" onClick={onConfirm}>
+        <button type="button" className="min-h-12 rounded-2xl bg-red-600 px-4 font-semibold text-white hover:brightness-110" onClick={onConfirm}>
           {confirmLabel}
         </button>
       </div>

@@ -24,7 +24,7 @@ export function DayTabs({ startDate, totalDays, selected, today, onSelect }: Day
             aria-selected={active}
             onClick={() => onSelect(day)}
             className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold ${
-              active ? 'border-slate-900 bg-slate-900 text-white' : 'border-white/90 bg-white/65 text-slate-700 backdrop-blur-md hover:bg-white/90'
+              active ? 'border-slate-900 bg-slate-900 text-slate-50' : 'border-edge/90 bg-surface/65 text-slate-700 backdrop-blur-md hover:bg-surface/90'
             }`}
           >
             {t('itinerary.dayTab', { n: day, weekday: t(`days.${dayWeekday(startDate, day)}`) })}

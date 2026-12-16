@@ -18,7 +18,7 @@ interface SheetHeaderProps {
   onRetry: () => void
 }
 
-const SMALL_BUTTON = 'inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl border border-white/90 bg-white/60 px-3 text-sm font-semibold text-accent'
+const SMALL_BUTTON = 'inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl border border-edge/90 bg-surface/60 px-3 text-sm font-semibold text-accent'
 
 export function SheetHeader(props: SheetHeaderProps) {
   const { status, shown, total, sortBy, onSortBy, usingLocation, cityName, locationStatus, onRequestLocation, onRetry } = props

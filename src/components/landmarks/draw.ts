@@ -58,15 +58,6 @@ export function fullRoof(x0: number, x1: number, eaveY: number, ridgeY: number, 
   return d
 }
 
-/** Small open pavilion (like Namsan's Palgakjeong): posts, rail and a mini curved roof. */
-export function pavilion(x: number, y: number, w: number): string {
-  const h = w * 0.55
-  return (
-    `M${x} ${y}h${w}M${x + 3} ${y}v${-h}M${x + w / 2} ${y}v${-h}M${x + w - 3} ${y}v${-h}M${x} ${y - h * 0.35}h${w}` +
-    `M${x - 6} ${y - h - 3}q4 4 10 4h${w - 8}q6 0 10 -4M${x + 4} ${y - h + 1}q${w * 0.2} -${h * 0.5} ${w / 2 - 4} -${h * 0.62}q${w * 0.3} ${h * 0.12} ${w / 2 - 4} ${h * 0.62}M${x + w / 2} ${y - h * 1.62}v-5`
-  )
-}
-
 /** Columns between two heights. */
 export function columns(x0: number, x1: number, count: number, top: number, bottom: number): string {
   let d = ''
@@ -97,15 +88,6 @@ export function bricks(x: number, y: number, w: number, h: number, rowH = 14, br
     d += `M${x} ${yy}h${w}`
     for (let bx = x + (row % 2) * (brickW / 2) + brickW; bx < x + w; bx += brickW) d += `M${r(bx)} ${yy}v${Math.min(rowH, y + h - yy)}`
   }
-  return d
-}
-
-/** Fortress wall following a ridge, with merlons on top. */
-export function fortressWall(f: Fn, x0: number, x1: number, dy: number): string {
-  let d = ''
-  for (let x = x0; x < x1; x += 4) d += `${d ? 'L' : 'M'}${x} ${r(f(x) + dy)}`
-  for (let x = x0; x < x1; x += 4) d += `${x === x0 ? 'M' : 'L'}${x} ${r(f(x) + dy - 6)}`
-  for (let x = x0; x < x1 - 4; x += 8) d += `M${x} ${r(f(x) + dy - 6)}v-4h4v4`
   return d
 }
 

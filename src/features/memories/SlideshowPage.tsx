@@ -95,7 +95,7 @@ export default function SlideshowPage() {
         <label className="block space-y-1 text-sm font-semibold text-slate-800">
           {t('slideshow.scope')}
           <select
-            className="block min-h-11 w-full rounded-xl border border-slate-200 bg-white/70 px-3 font-normal"
+            className="block min-h-11 w-full rounded-xl border border-slate-200 bg-surface/70 px-3 font-normal"
             value={day ?? ''}
             disabled={busy}
             onChange={(e) => setDay(e.target.value ? Number(e.target.value) : undefined)}
@@ -108,7 +108,7 @@ export default function SlideshowPage() {
         </label>
 
         {slides.length === 0 ? (
-          <p className="rounded-2xl bg-white/50 p-4 text-sm text-slate-700">{t('slideshow.empty')}</p>
+          <p className="rounded-2xl bg-surface/50 p-4 text-sm text-slate-700">{t('slideshow.empty')}</p>
         ) : (
           <>
             <p className="text-sm text-slate-600">{t('slideshow.summary', { count: slides.length, seconds: Math.round(totalSeconds(slides)) })}</p>
@@ -118,7 +118,7 @@ export default function SlideshowPage() {
               height={FRAME.height}
               role="img"
               aria-label={t('slideshow.canvasLabel', { scope: scopeLabel })}
-              className="mx-auto block aspect-[9/16] max-h-[60vh] w-auto rounded-2xl bg-slate-900"
+              className="mx-auto block aspect-[9/16] max-h-[60vh] w-auto rounded-2xl bg-black"
             />
             {busy && (
               <div className="h-2 overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>

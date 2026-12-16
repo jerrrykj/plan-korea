@@ -33,7 +33,12 @@
     "open": "Open settings",
     "title": "Settings",
     "modeTitle": "Mode and language",
-    "modeHelp": "Switching mode changes the language and which tools you see. Your data is kept."
+    "modeHelp": "Switching mode changes the language and which tools you see. Your data is kept.",
+    "themeTitle": "Appearance",
+    "themeHelp": "Automatic is light from 6:00 and dark from 18:00, with a night sky.",
+    "themeAuto": "Automatic",
+    "themeLight": "Light",
+    "themeDark": "Dark"
   },
   "home": {
     "noTripText": "Start by creating your trip, or try the app with sample data.",

@@ -7,7 +7,7 @@ import { QUICK_ACTION_PATH } from '../../config/navigation'
 import { ACTION_ICONS } from '../../components/actionIcons'
 
 const TILE =
-  'flex min-h-[6.5rem] flex-col items-center justify-center gap-2 rounded-3xl border border-white/90 bg-white/70 p-2 text-center text-[13px] font-semibold leading-tight text-slate-800 shadow-card'
+  'flex min-h-[6.5rem] flex-col items-center justify-center gap-2 rounded-3xl border border-edge/90 bg-surface/70 p-2 text-center text-[13px] font-semibold leading-tight text-slate-800 shadow-card'
 
 export function QuickActionGrid({ mode }: { mode: AppMode }) {
   const { t } = useTranslation()

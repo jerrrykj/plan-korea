@@ -17,7 +17,7 @@ function GuideCard({ item, today }: { item: GuideItem; today: string }) {
   const text = i18n.language === 'ko' ? item.ko : item.en
   const check = sourceCheck(item, today)
   return (
-    <li className="space-y-2 rounded-2xl border border-slate-200 bg-white/70 p-4 shadow-sm">
+    <li className="space-y-2 rounded-2xl border border-slate-200 bg-surface/70 p-4 shadow-sm">
       <h3 className="font-semibold text-slate-900">{text.title}</h3>
       <p className="text-sm text-slate-700">{text.body}</p>
       <ul className="flex flex-wrap gap-2">

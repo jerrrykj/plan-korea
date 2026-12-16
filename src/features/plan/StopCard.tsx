@@ -71,7 +71,7 @@ export function StopCard(props: StopCardProps) {
             : t('itinerary.transitMinutes', { minutes: visit.travel.minutes })}
         </p>
       )}
-      <div className={`rounded-3xl border p-4 shadow-card ${visited ? 'border-jade-bright/50 bg-white/55' : closedAllDay || visit?.closed ? 'border-brand-red/50 bg-white/70' : 'border-white/90 bg-white/70'}`}>
+      <div className={`rounded-3xl border p-4 shadow-card ${visited ? 'border-jade-bright/50 bg-surface/55' : closedAllDay || visit?.closed ? 'border-brand-red/50 bg-surface/70' : 'border-edge/90 bg-surface/70'}`}>
         <div className="flex gap-3">
           <span className="w-12 shrink-0 pt-0.5 text-[15px] font-bold tabular-nums text-accent">
             {visit ? minutesToTime(visit.start) : ''}
@@ -119,7 +119,7 @@ export function StopCard(props: StopCardProps) {
 
         {!visited && (
           <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-0.5 [scrollbar-width:none]">
-            <button type="button" className={`${PILL} bg-jade text-white hover:brightness-110`} onClick={() => onAction('checkIn')}>
+            <button type="button" className={`${PILL} bg-jade text-slate-50 hover:brightness-110`} onClick={() => onAction('checkIn')}>
               {t('itinerary.checkIn')}
             </button>
             <button type="button" className={`${PILL} ${PILL_TONES.sun}`} onClick={() => onAction('skip')}>

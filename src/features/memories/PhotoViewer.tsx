@@ -29,7 +29,7 @@ export function PhotoViewer({ photoId, memories, onClose }: { photoId: string; m
   }
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={t('memories.viewerTitle')} className="fixed inset-0 z-[1000] flex flex-col overflow-y-auto bg-slate-950 text-white">
+    <div role="dialog" aria-modal="true" aria-label={t('memories.viewerTitle')} className="fixed inset-0 z-[1000] flex flex-col overflow-y-auto bg-black text-white">
       <div className="flex items-center justify-between p-3">
         <p className="min-w-0 truncate text-sm text-white/80">
           {placeName(photo.placeId)}
@@ -47,7 +47,7 @@ export function PhotoViewer({ photoId, memories, onClose }: { photoId: string; m
         {url && photo.kind !== 'video' && <img src={url} alt={t('memories.photoAlt', { place: placeName(photo.placeId) })} className="max-h-[60vh] max-w-full object-contain" />}
         {missing && <p className="text-white/70">{t('memories.notOnDevice')}</p>}
       </div>
-      <div className="space-y-3 rounded-t-[1.75rem] bg-white/90 p-4 backdrop-blur-xl text-slate-900">
+      <div className="space-y-3 rounded-t-[1.75rem] bg-surface/90 p-4 backdrop-blur-xl text-slate-900">
         <div className="grid grid-cols-2 gap-2">
           <button type="button" className={SECONDARY_BUTTON} aria-pressed={photo.favorite} onClick={() => update(photos.map((p) => (p.id === photo.id ? { ...p, favorite: !p.favorite } : p)))}>
             <StarIcon filled={photo.favorite} className="h-5 w-5 text-sun" />

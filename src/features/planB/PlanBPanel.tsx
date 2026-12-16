@@ -34,7 +34,7 @@ function CandidateCard({ candidate, onChoose, onSelect }: CandidateCardProps) {
   const { place } = candidate
   const names = placeNames(place, i18n.language)
   return (
-    <li className="rounded-2xl border border-white/90 bg-white/75 p-3 shadow-card">
+    <li className="rounded-2xl border border-edge/90 bg-surface/75 p-3 shadow-card">
       <p className="flex items-center gap-2 font-semibold text-slate-900">
         <CategoryDot category={place.category} />
         <span className="truncate">{names.primary}</span>
@@ -52,7 +52,7 @@ function CandidateCard({ candidate, onChoose, onSelect }: CandidateCardProps) {
           {t('planB.goHere')}
         </a>
         {onSelect && (
-          <button type="button" onClick={() => onSelect(place.id)} className={`${SMALL_BUTTON} border border-slate-200 bg-white/60 text-slate-800`}>
+          <button type="button" onClick={() => onSelect(place.id)} className={`${SMALL_BUTTON} border border-slate-200 bg-surface/60 text-slate-800`}>
             {t('planB.details')}
           </button>
         )}
@@ -98,7 +98,7 @@ export function PlanBPanel({ planB, onChoose, onSelect, onShowAll, compact = fal
           </div>
 
           {result?.status === 'none' && (
-            <div className="rounded-2xl bg-white/50 p-3 text-sm text-slate-700" role="status">
+            <div className="rounded-2xl bg-surface/50 p-3 text-sm text-slate-700" role="status">
               <p>{t('planB.none')}</p>
               {onShowAll && (
                 <button type="button" onClick={onShowAll} className="mt-2 min-h-10 font-semibold text-accent">

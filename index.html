@@ -10,6 +10,15 @@
     />
     <link rel="preconnect" href="https://tile.openstreetmap.org" />
     <title>Plan Korea</title>
+    <meta name="theme-color" content="#f4f5fa" />
+    <script>
+      // Pick light or dark before the app loads, so a night visit never flashes white.
+      try {
+        var t = (JSON.parse(localStorage.getItem('plan-korea-settings') || '{}').state || {}).theme || 'auto'
+        var h = new Date().getHours()
+        if (t === 'dark' || (t === 'auto' && (h < 6 || h >= 18))) document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -13,7 +13,7 @@ export function PlaceRow({ place }: { place: Place }) {
       <Link
         to="/explore"
         state={{ placeId: place.id }}
-        className="flex min-h-16 items-center gap-3 px-4 py-3 hover:bg-white/50"
+        className="flex min-h-16 items-center gap-3 px-4 py-3 hover:bg-surface/50"
       >
         <CategoryDot category={place.category} />
         <span className="min-w-0 flex-1">

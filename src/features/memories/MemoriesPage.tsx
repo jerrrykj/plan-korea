@@ -42,7 +42,7 @@ export default function MemoriesPage() {
   const { trip, trends, photos, tripPlaces, placeName } = memories
   const tray = unassignedPhotos(photos)
   const all = trendProgress(trends)
-  const tabClass = (active: boolean) => `flex-1 rounded-lg px-2 py-2 font-medium ${active ? 'bg-white/70 text-slate-900 shadow-sm' : 'text-slate-600'}`
+  const tabClass = (active: boolean) => `flex-1 rounded-lg px-2 py-2 font-medium ${active ? 'bg-surface/70 text-slate-900 shadow-sm' : 'text-slate-600'}`
 
   return (
     <>
@@ -50,7 +50,7 @@ export default function MemoriesPage() {
       <div className="space-y-4 px-4 pb-6">
         <ImportPhotosButton memories={memories} />
         <Link to="/memories/slideshow" className="flex min-h-14 items-center gap-3 rounded-[1.25rem] bg-spark px-4 font-semibold text-white shadow-[0_12px_26px_-14px_rgb(224_54_90/0.9)] hover:-translate-y-px hover:brightness-110">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20"><PlayIcon className="h-4 w-4" /></span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-surface/20"><PlayIcon className="h-4 w-4" /></span>
           <span className="flex-1">{t('slideshow.open')}</span>
           <ArrowRightIcon className="h-5 w-5" />
         </Link>
@@ -83,7 +83,7 @@ export default function MemoriesPage() {
                 const progress = trendProgress(trends, p.id)
                 return (
                   <li key={p.id}>
-                    <Link to={`/memories/place/${encodeURIComponent(p.id)}`} className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white/70 p-3 shadow-sm hover:border-accent">
+                    <Link to={`/memories/place/${encodeURIComponent(p.id)}`} className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-surface/70 p-3 shadow-sm hover:border-accent">
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-semibold text-slate-900">{placeName(p.id)}</span>
                         <span className="block text-sm text-slate-500">

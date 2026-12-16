@@ -11,7 +11,7 @@ export default function ModeChoiceScreen() {
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-4 py-10">
       <div className="text-center">
         <p className="mb-6 inline-flex items-center gap-3 text-lg font-extrabold tracking-tight text-slate-900">
-          <span aria-hidden="true" className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-[1.25rem] bg-slate-900 text-2xl font-extrabold text-white shadow-float">
+          <span aria-hidden="true" className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-[1.25rem] bg-ink text-2xl font-extrabold text-white shadow-float">
             <span aria-hidden="true" className="dancheong absolute inset-x-0 top-0 h-1.5" />
             <span className="text-jade-bright">P</span>
             <span className="-ml-0.5 text-[#ff6b86]">K</span>

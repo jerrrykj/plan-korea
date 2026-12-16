@@ -98,16 +98,16 @@ export default function ExplorePage() {
           </div>
           <Link
             to="/explore/places"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-800"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-slate-900 px-4 text-sm font-semibold text-slate-50 hover:bg-slate-800"
           >
             {t('places.open')} <ArrowRightIcon className="h-4 w-4" />
           </Link>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link to="/explore/seasons" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-sun-soft px-4 text-sm font-semibold text-[#7a4d00] hover:bg-sun/40">
+          <Link to="/explore/seasons" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-sun-soft px-4 text-sm font-semibold text-sun-ink hover:bg-sun/40">
             {t('seasons.title')} <ArrowRightIcon className="h-4 w-4" />
           </Link>
-          <Link to="/explore/famous" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-brand-red-soft px-4 text-sm font-semibold text-[#a3173a] hover:bg-brand-red/20">
+          <Link to="/explore/famous" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-brand-red-soft px-4 text-sm font-semibold text-red-ink hover:bg-brand-red/20">
             {t('highlights.open')} <ArrowRightIcon className="h-4 w-4" />
           </Link>
         </div>

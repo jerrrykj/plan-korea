@@ -19,7 +19,7 @@ export function HighlightSection({ category, highlight, hasBusyHours }: Highligh
   return (
     <>
       {highlight && (
-        <section className="space-y-1 rounded-2xl bg-white/70 p-4 shadow-card">
+        <section className="space-y-1 rounded-2xl bg-surface/70 p-4 shadow-card">
           <HighlightBadges highlight={highlight} />
           <p className="text-sm text-slate-800">{i18n.language === 'ko' ? highlight.ko : highlight.en}</p>
           {highlight.sources?.map((url) => (

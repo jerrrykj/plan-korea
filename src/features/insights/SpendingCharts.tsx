@@ -39,7 +39,7 @@ export function SpendingCharts({ insights, money }: Props) {
             role="tab"
             aria-selected={view === v}
             onClick={() => setView(v)}
-            className={`flex-1 rounded-lg px-2 py-1.5 font-medium ${view === v ? 'bg-white/70 text-slate-900 shadow-sm' : 'text-slate-600'}`}
+            className={`flex-1 rounded-lg px-2 py-1.5 font-medium ${view === v ? 'bg-surface/70 text-slate-900 shadow-sm' : 'text-slate-600'}`}
           >
             {t(`insights.by.${v}`)}
           </button>

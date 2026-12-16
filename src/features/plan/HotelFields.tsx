@@ -49,7 +49,7 @@ export function HotelFields({ draft, error, onChange }: HotelFieldsProps) {
           type="button"
           disabled={!canSearch}
           onClick={() => void geocode.find(draft.hotelAddressKo, draft.hotelName)}
-          className="flex min-h-11 w-full items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white disabled:bg-slate-300"
+          className="flex min-h-11 w-full items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-semibold text-slate-50 disabled:bg-slate-300"
         >
           {geocode.state.status === 'searching' ? t('trip.findingAddress') : t('trip.findAddress')}
         </button>

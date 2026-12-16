@@ -34,7 +34,7 @@ export default function PlaceBoardPage() {
   const progress = trendProgress(trends, placeId)
   const toVisit = stopsToMarkVisited(trip.stops ?? [], photos, placeId)
   const markVisited = () => setStops(trip.id, toVisit.reduce((stops, id) => setStopStatus(stops, id, 'VISITED'), trip.stops ?? []))
-  const tabClass = (active: boolean) => `flex-1 rounded-lg px-2 py-2 font-medium ${active ? 'bg-white/70 text-slate-900 shadow-sm' : 'text-slate-600'}`
+  const tabClass = (active: boolean) => `flex-1 rounded-lg px-2 py-2 font-medium ${active ? 'bg-surface/70 text-slate-900 shadow-sm' : 'text-slate-600'}`
 
   return (
     <>

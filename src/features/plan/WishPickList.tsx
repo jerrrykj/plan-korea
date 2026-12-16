@@ -23,7 +23,7 @@ export function WishPickList({ picks, unticked, onToggle }: WishPickListProps) {
         const checked = !unticked.has(place.id)
         return (
           <li key={place.id}>
-            <label className={`flex gap-3 rounded-2xl border bg-white/70 p-3.5 shadow-card ${checked ? 'border-white/90' : 'border-slate-100 opacity-60'}`}>
+            <label className={`flex gap-3 rounded-2xl border bg-surface/70 p-3.5 shadow-card ${checked ? 'border-edge/90' : 'border-slate-100 opacity-60'}`}>
               <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-accent)]" checked={checked} onChange={() => onToggle(place.id)} />
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2 font-semibold text-slate-900">

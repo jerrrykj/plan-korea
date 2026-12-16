@@ -36,7 +36,7 @@ export function SettleUpCard({ trip }: { trip: Trip }) {
       ) : (
         <ul className="space-y-2">
           {transfers.map((tr) => (
-            <li key={`${tr.from}-${tr.to}`} className="rounded-xl bg-white/50 p-3 text-sm">
+            <li key={`${tr.from}-${tr.to}`} className="rounded-xl bg-surface/50 p-3 text-sm">
               <span className="inline-flex items-center gap-1.5 font-semibold text-slate-900">
                 {name(tr.from)} <ArrowRightIcon className="h-4 w-4 text-slate-400" /> {name(tr.to)}
               </span>

@@ -63,7 +63,7 @@ export default function VisitedPage() {
         ) : (
           <ul className="space-y-2">
             {rows.map((r) => (
-              <li key={r.stopId} className="flex items-center gap-3 rounded-2xl border border-white/90 bg-white/70 p-3 shadow-card">
+              <li key={r.stopId} className="flex items-center gap-3 rounded-2xl border border-edge/90 bg-surface/70 p-3 shadow-card">
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-semibold text-slate-900">{nameOf(r.placeId)}</p>
                   <p className="text-sm text-slate-500">

@@ -1,7 +1,8 @@
 // Scenes outside Seoul: Explore (Gwangan Bridge, Busan) and Memories (Bulguksa, Gyeongju).
 // Detailed pen-and-ink line art in a 400 x 560 box; keep key shapes inside x 70–330 (phones crop the sides).
 import { bricks, cablePoints, columns, fullRoof, hangers, lattice, skyline, stairs, truss, windows } from './draw'
-import { birds, blossom, bump, circle, contours, curve, forest, moon, petals, reflection, stars, waves, type Fn } from './nature'
+import { birds, blossom, bump, circle, curve, moon, petals, reflection, stars, sun, waves, type Fn } from './nature'
+import { canopy } from './solids'
 import { BLUE, INK, JADE, RED, SUN, type ScenePart } from './palette'
 
 const jangsan: Fn = (x) => 300 - 60 * bump(x, 80, 60) - 45 * bump(x, 320, 50)
@@ -20,10 +21,11 @@ function bridge(): string {
 const lights = cablePoints(P0, C0, P1, 12).map(([x, y]) => circle(x, y, 1.4)).join('')
 
 export const gwangan: ScenePart[] = [
-  { color: SUN, d: moon(300, 92, 20) + lights, w: 1.1 },
-  { color: SUN, d: stars([[90, 70], [140, 112], [240, 60], [76, 150], [206, 128], [326, 168], [170, 40]]), w: 1 },
-  { color: JADE, d: curve(jangsan), w: 1.3, o: 0.8 },
-  { color: JADE, d: contours(jangsan, 2, 10), w: 0.8, dash: true, o: 0.6 },
+  { color: SUN, d: sun(300, 92, 18), w: 1.1, sky: 'day' },
+  { color: SUN, d: moon(300, 92, 20), w: 1.1, sky: 'night' },
+  { color: SUN, d: lights, w: 1.1 },
+  { color: SUN, d: stars([[90, 70], [140, 112], [240, 60], [76, 150], [206, 128], [326, 168], [170, 40]]), w: 1, sky: 'night' },
+  { color: JADE, d: canopy(12, -10, 410, jangsan, 7, 14), w: 1, o: 0.8 },
   {
     color: BLUE,
     d: skyline(31, 0, 400, 380, 20, 86) + 'M292 380V250l6-10 6 10V380M308 380V236l6-12 6 12V380M324 380V262l5-8 5 8V380' + windows(294, 256, 8, 120, 1, 20) + windows(310, 244, 8, 132, 1, 22),
@@ -35,7 +37,7 @@ export const gwangan: ScenePart[] = [
   { color: BLUE, d: waves(0, 400, 446, 11, 9, 22), w: 0.9 },
   { color: BLUE, d: reflection([130, 270], 418, 520), w: 1, o: 0.7 },
   { color: RED, d: 'M86 500h58l-9 12H95ZM114 500V466l18 26H114ZM114 474l-14 20h14M262 522h30l-5 7h-20ZM277 522v-16l10 13', w: 1.1 },
-  { color: INK, d: birds([[96, 190], [112, 180], [84, 206]]), w: 1 },
+  { color: INK, d: birds([[96, 190], [112, 180], [84, 206]]), w: 1, sky: 'day' },
 ]
 
 const toham: Fn = (x) => 300 - 60 * bump(x, 120, 80) - 40 * bump(x, 300, 70)
@@ -60,9 +62,9 @@ const BLOSSOMS: [number, number, number][] = [
 ]
 
 export const bulguksa: ScenePart[] = [
-  { color: JADE, d: curve(toham), w: 1.4 },
-  { color: JADE, d: contours(toham, 3, 11, 20, 380), w: 0.8, dash: true, o: 0.7 },
-  { color: JADE, d: forest(9, toham, 20, 380, 34, 40, [0, 0], 300), w: 0.9 },
+  { color: SUN, d: moon(320, 190, 14) + stars([[250, 140], [290, 240], [60, 230], [350, 120]]), w: 1, sky: 'night' },
+  { color: JADE, d: canopy(9, -10, 410, toham, 7, 13), w: 1.2 },
+  { color: JADE, d: canopy(10, 30, 370, (x) => toham(x) + 26, 6, 11), w: 1 },
   { color: INK, d: curve(lanternLine, 40, 360), w: 0.8, o: 0.8 },
   { color: RED, d: lanterns(0), w: 1 },
   { color: SUN, d: lanterns(1), w: 1 },

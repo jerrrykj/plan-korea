@@ -18,7 +18,7 @@ export function ExchangeCalculator({ currency, startRate }: { currency: string; 
   const diff = otherRate ? boothDifference(num(amount), num(rate), num(otherRate)) : 0
 
   return (
-    <section aria-labelledby="exchange-calc" className="space-y-3 rounded-3xl border border-white/90 bg-white/70 p-4 shadow-card">
+    <section aria-labelledby="exchange-calc" className="space-y-3 rounded-3xl border border-edge/90 bg-surface/70 p-4 shadow-card">
       <h2 id="exchange-calc" className="font-bold text-slate-900">{t('exchange.calcTitle')}</h2>
       <div className="grid grid-cols-2 gap-2">
         <FormField id="exchange-amount" label={t('exchange.amount', { currency })}>
@@ -28,7 +28,7 @@ export function ExchangeCalculator({ currency, startRate }: { currency: string; 
           <input id="exchange-rate" inputMode="decimal" className={INPUT_CLASS} value={rate} placeholder="1380" onChange={(e) => setRate(e.target.value)} />
         </FormField>
       </div>
-      <p aria-live="polite" className="rounded-2xl bg-white/50 p-3 text-lg font-bold text-slate-900">
+      <p aria-live="polite" className="rounded-2xl bg-surface/50 p-3 text-lg font-bold text-slate-900">
         {krw > 0 ? t('exchange.youGet', { krw: formatKrw(krw, locale) }) : t('exchange.enterRate')}
       </p>
       <FormField id="exchange-other" label={t('exchange.otherRate', { currency })}>

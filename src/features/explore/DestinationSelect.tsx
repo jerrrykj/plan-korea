@@ -16,7 +16,7 @@ export function DestinationSelect({ value, onChange }: DestinationSelectProps) {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="min-h-11 appearance-none rounded-full border border-white/90 bg-white/75 py-2 pl-4 pr-9 text-sm font-semibold text-slate-900 shadow-card hover:bg-white"
+        className="min-h-11 appearance-none rounded-full border border-edge/90 bg-surface/75 py-2 pl-4 pr-9 text-sm font-semibold text-slate-900 shadow-card hover:bg-surface"
       >
         {DESTINATIONS.map((d) => (
           <option key={d.slug} value={d.slug}>

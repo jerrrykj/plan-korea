@@ -24,7 +24,7 @@ export function CountdownCard({ trip, today }: { trip: Trip; today: string }) {
   }
 
   return (
-    <section className="relative animate-enter overflow-hidden rounded-[2rem] bg-slate-900 p-6 text-white shadow-float">
+    <section className="relative animate-enter overflow-hidden rounded-[2rem] bg-ink p-6 text-white shadow-float">
       {/* Obangsaek glows (blue, jade, red, yellow) behind the ink, decorative only. */}
       <span aria-hidden="true" className="pointer-events-none absolute -right-14 -top-20 h-56 w-56 animate-aurora rounded-full bg-accent/60 blur-3xl" />
       <span aria-hidden="true" className="pointer-events-none absolute -bottom-24 right-10 h-44 w-44 animate-aurora rounded-full bg-jade-bright/45 blur-3xl [animation-delay:-4s]" />
@@ -47,7 +47,7 @@ function DayDots({ day, total }: { day: number; total: number }) {
       {Array.from({ length: total }, (_, i) => (
         <span
           key={i}
-          className={`h-1.5 rounded-full ${i + 1 === day ? 'w-8 bg-sun' : i + 1 < day ? 'w-4 bg-white/70' : 'w-4 bg-white/25'}`}
+          className={`h-1.5 rounded-full ${i + 1 === day ? 'w-8 bg-sun' : i + 1 < day ? 'w-4 bg-surface/70' : 'w-4 bg-surface/25'}`}
         />
       ))}
     </div>
@@ -58,12 +58,12 @@ function PrepProgress({ trip }: { trip: Trip }) {
   const { t } = useTranslation()
   const { done, total, ratio } = checklistProgress(trip.checklist ?? [])
   return (
-    <Link to="/plan/checklist" className="relative mt-4 block space-y-2 rounded-2xl bg-white/10 p-3.5 text-sm ring-1 ring-white/15 hover:bg-white/15">
+    <Link to="/plan/checklist" className="relative mt-4 block space-y-2 rounded-2xl bg-surface/10 p-3.5 text-sm ring-1 ring-white/15 hover:bg-surface/15">
       {total > 0 ? (
         <>
           <span className="block font-semibold">{t('home.prepProgress', { done, total })}</span>
-          <span className="block h-1.5 overflow-hidden rounded-full bg-white/20">
-            <span className="block h-full rounded-full bg-white/70" style={{ width: `${ratio * 100}%` }} />
+          <span className="block h-1.5 overflow-hidden rounded-full bg-surface/20">
+            <span className="block h-full rounded-full bg-surface/70" style={{ width: `${ratio * 100}%` }} />
           </span>
         </>
       ) : (

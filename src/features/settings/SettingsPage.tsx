@@ -9,6 +9,7 @@ import { PageHeader } from '../../components/PageHeader'
 import { APP_MODES } from '../../config/modeFeatures'
 import { useSettingsStore } from '../../store/settingsStore'
 import { DataSection } from './DataSection'
+import { ThemeSection } from './ThemeSection'
 
 export default function SettingsPage() {
   const { t } = useTranslation()
@@ -35,6 +36,7 @@ export default function SettingsPage() {
             ))}
           </div>
         </Card>
+        <ThemeSection />
         <DataSection />
       </div>
     </div>

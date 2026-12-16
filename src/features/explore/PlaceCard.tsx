@@ -28,7 +28,7 @@ export function PlaceCard({ item, partySize, onSelect }: PlaceCardProps) {
     <button
       type="button"
       onClick={() => onSelect(place.id)}
-      className="flex w-full items-start gap-3 rounded-2xl border border-white/90 bg-white/70 p-3.5 text-left shadow-card hover:-translate-y-0.5 hover:border-slate-300"
+      className="flex w-full items-start gap-3 rounded-2xl border border-edge/90 bg-surface/70 p-3.5 text-left shadow-card hover:-translate-y-0.5 hover:border-slate-300"
     >
       <span className="pt-1.5">
         <CategoryDot category={place.category} />
