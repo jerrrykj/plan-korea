@@ -40,3 +40,14 @@ Làm hết A–F mất khoảng 15–20 giờ code. Theo luật dự án (mỗi 
 nên làm theo thứ tự ưu tiên và dừng khi hết thời gian.
 
 Thứ tự đề xuất: **A (vé) → C (địa chỉ khách sạn + chỉ đường) → F (đổi tiền) → B (nguyện vọng → lịch trình) → E (trình chiếu kỷ niệm) → D (Michelin / quán đông)**.
+
+## 4. Làm thêm ngày 16/12
+
+| Tính năng | Đã làm gì |
+|---|---|
+| Giao diện mới + sáng/tối | "Obangsaek glass", tự chuyển sáng/tối theo giờ (6:00–18:00 sáng), có trời sao ban đêm, hình vẽ địa danh sau mỗi tab. Xem `DESIGN.md` |
+| Sửa phần sắp lịch | Nhịp đi (3/4/6 chỗ/ngày) là giới hạn thật, tính cả chỗ có sẵn; thiếu quán đã kiểm tra giờ thì dùng quán trong dữ liệu công khai; chợ ăn uống đúng giờ ăn được tính là bữa ăn; ngày nào kéo quá 21:00 thì app chuyển/đổi chỗ sang ngày khác, không được thì hiện cảnh báo |
+| F2.3 Tự thêm địa điểm | Explore → "+ Add a place": chạm bản đồ / gõ toạ độ / vị trí hiện tại; tên, loại, giá, thẻ, giờ mở cửa, ghi chú |
+| F2.13 Gói địa điểm | Cùng trang: xuất địa điểm của mình theo thành phố thành file JSON, nhập file của bạn bè (bỏ qua chỗ trùng) |
+
+Vẫn còn thiếu so với đề án: lọc "mở cửa vào giờ đã chọn" và lọc theo thẻ (F2.4), sắp xếp "phù hợp nhất" / theo đánh giá (F2.8), bản đồ nơi đã đi và số liệu kỷ niệm trong Insights (F9.4, F9.6), Deals (M13, COULD).

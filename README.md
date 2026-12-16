@@ -52,9 +52,9 @@ The build uses relative paths (`base: './'`) and HashRouter, so it works under a
 | Module | Priority | Status | What works |
 |---|---|---|---|
 | M1 Trip Setup | MUST | Done | Dates, travelers, hotel on a map, daily budget, home currency; countdown or "Day N of M" in Korea time |
-| M2 Places, Map, Restaurant Finder | MUST | Done (Tier A + Tier B pipeline) | Leaflet + OpenStreetMap, list by distance, place detail (hours, open now, price, Naver Map links). Finder filters: open now, open late, price, walking time, cuisine, dietary, party size, English menu, reservable. Places with missing data are hidden and counted, never guessed |
+| M2 Places, Map, Restaurant Finder | MUST | Done (Tier A, B and C) | Leaflet + OpenStreetMap, list by distance, place detail (hours, open now, price, Naver Map links). Finder filters: open now, open late, price, walking time, cuisine, dietary, party size, English menu, reservable. Places with missing data are hidden and counted, never guessed. **Add a place** (F2.3, `#/explore/add`): tap the map, type coordinates or use your location, then name (EN/KO), category, price level, tags, opening hours and a personal note. **Place packs** (F2.13): export one city's own places as a JSON file and import a friend's pack (checked like a backup; duplicates skipped) |
 | M3 Plan B Recommender | MUST | Done | 5 reasons → top 3 open places nearby, ranked by cosine similarity, distance, budget, reason and taste, each with a one-line explanation; history saved |
-| M4 Itinerary Optimizer | MUST | Done | Split places into days (k-means), order each day from the hotel (exact search up to 8 stops, else nearest neighbor + 2-opt), lunch/dinner suggestions, locked stops, time saved shown Manual override (F4.7): ↑ ↓ or drag to reorder, "Set time" fixes a start time and locks the stop; Auto-plan orders the rest around it and warns when a fixed time cannot be reached. |
+| M4 Itinerary Optimizer | MUST | Done | Split places into days (k-means), order each day from the hotel (exact search up to 8 stops, else nearest neighbor + 2-opt), lunch/dinner suggestions, locked stops, time saved shown Manual override (F4.7): ↑ ↓ or drag to reorder, "Set time" fixes a start time and locks the stop; Auto-plan orders the rest around it and warns when a fixed time cannot be reached. Days should end by 21:00: Auto-plan moves or swaps stops between days to keep to it, and a day that still runs late shows a warning. When no restaurant with checked hours is near the route, a public-data restaurant is used (marked "hours unverified"); a food market in the meal window counts as the meal |
 | M5 Ratings and Taste | SHOULD | Done | Check in → 1–5 stars; taste profile per category/tag used by Plan B and meal suggestions |
 | M6 Group Wallet | MUST | Done | Equal or custom split, balances, Settle up with the fewest transfers, budget warnings at 80 % / 100 %, home-currency amounts. Expense sharing between phones without a server: Join trip code, "I am …", Send my expenses code, merge on the treasurer's phone without duplicates |
 | M7 Prep and Arrival Guide | SHOULD | Done | Checklist in both modes; Arrival Guide (Visitor) by stage with official source links |
@@ -66,17 +66,18 @@ The build uses relative paths (`base: './'`) and HashRouter, so it works under a
 | Extra: Tickets and seasons | — | Done | 28 popular places in the 10 cities with adult price, how to book (free / at the gate / book online / reservation required), tips, official link, sources and the date checked (`public/data/tickets.json`). Shown in the place detail with a "Ticket info" label in the list. "What to do this season" (`#/explore/seasons`, Home card): spring blossoms, summer beaches and water parks, autumn leaves, winter ski resorts and snow; opens on the current season in Korea. Links out only, no ticket sales in the app |
 | Extra: Hotel address and routes | — | Done | "Find on the map from the address" in the trip form (OpenStreetMap Nominatim, free, no key; one request per button press, full address → street → hotel name; the map moves to the pin). Every stop shows "Route from …" links to Kakao Map and Google Maps (public transport) from the hotel or the previous stop, plus the way back to the hotel (`src/core/geocode.ts`, `src/core/directions.ts`) |
 | Extra: Money exchange (Visitor) | — | Done | `#/exchange` (Home tile "Money exchange", in place of the unbuilt Deals tile): calculator with the booth-board rate (pre-filled from the trip rate) and a second booth to compare (`src/core/exchange.ts`), "exchange office near me" in Naver Map / Kakao Map, Myeongdong offices, six tips (airport, Myeongdong, banks, WOWPASS, cash, which currency) with sources and the date checked. No live rates (no free keyless API) |
-| Extra: Plan from my wishes | — | Done | `#/plan/wishes` (button on Plan): choose interests (10: history, museums, nature, views, shopping, food markets, cafés, nightlife, kids, experiences), pace (3/4/6 places a day) and distance from the hotel. `src/core/wishes.ts` scores every place near the hotel (interest match, famous = has ticket info, best in the trip's season, curated, distance; branch shops lower), takes turns between interests and skips duplicates; each pick shows why. Ticked places are added (`src/core/wishPlan.ts`) and Auto-plan splits them into days with meals |
+| Extra: Plan from my wishes | — | Done | `#/plan/wishes` (button on Plan): choose interests (10: history, museums, nature, views, shopping, food markets, cafés, nightlife, kids, experiences), pace (3/4/6 places a day) and distance from the hotel. `src/core/wishes.ts` scores every place near the hotel (interest match, famous = has ticket info, best in the trip's season, curated, distance; branch shops lower), takes turns between interests and skips duplicates; each pick shows why. Ticked places are added (`src/core/wishPlan.ts`) and Auto-plan splits them into days with meals. The pace is a limit per day that counts the places already in the plan |
 | Extra: Famous & MICHELIN | — | Done | `#/explore/famous` (link in Explore): MICHELIN Guide Seoul 2026 restaurants found in the app's data (7 starred, 21 Bib Gourmand, copied from the official lists on guide.michelin.com, never guessed), plus famous and unusual places in Seoul and Busan (author's picks, `public/data/highlights.json`). Badges on place cards and details, and an "If it is crowded" box (book ahead, remote queue with Tabling/CatchTable, off-peak times, takeout, Plan B) from `src/core/highlights.ts`. Wishes planner counts these as famous |
 | Extra: Memories video (scope change) | — | Done | `#/memories/slideshow` (button in Memories): one photo or clip per visited place in itinerary order (favourite first), place name in the middle, slow zoom, for one day or the whole trip (`src/core/slideshow.ts`). "Save as video" records the canvas with MediaRecorder into an MP4 (or WebM) file on the device, 720×1280, nothing uploaded. Memories now also imports short videos (≤ 60 MB; day from the file date, place chosen in the Unassigned tray). **The proposal listed video export as out of scope; it was added at the end on request** |
-| M13 Deals for Visitors | COULD | Not built | Left out to keep time for testing and data quality |
+| Extra: Redesign and light/dark theme | — | Done | "Obangsaek glass" design (frosted glass over the five Korean colours, coloured buttons, short page and list motion, phone first with a left rail on desktop). Settings → Appearance: Automatic by the clock (light 6:00–18:00, dark with a starry sky after), Light or Dark. A pen drawing of a Korean landmark behind each tab. See `DESIGN.md` |
+| M13 Deals for Visitors | COULD | Not built | Left out to keep time for testing and data quality; the Money exchange page takes its place on Home |
 
 ## Data loop (input → processing → storage → visualization)
 
-1. **Input:** trip form, places added from Explore, check-ins and star ratings, expenses, photos (EXIF), trend links.
+1. **Input:** trip form, places added to the plan from Explore, your own places (map tap or coordinates) and friends' place packs, check-ins and star ratings, expenses, photos (EXIF), trend links.
 2. **Processing:** pure functions in `src/core/`, for example Plan B ranking, route optimization,
    taste learning, settlement and photo matching.
-3. **Storage:** Zustand stores saved to `localStorage`; photo bytes in IndexedDB; JSON backup file.
+3. **Storage:** Zustand stores saved to `localStorage`; photo bytes in IndexedDB; JSON backup file; place-pack files.
 4. **Visualization:** route map, day timeline, Plan B cards, Insights charts, Wallet balances, Memories album.
 
 A new rating changes the taste profile, which changes the next Plan B ranking, so the loop closes.
@@ -85,7 +86,7 @@ A new rating changes the taste profile, which changes the next Plan B ranking, s
 
 - `src/core/` holds every algorithm as a pure function with no React import. Each has unit tests.
 - `src/data/` holds zod schemas, loaders and the backup/share formats. Data is validated before it is used.
-- `src/store/` holds the Zustand stores (settings, places, trips), persisted to `localStorage`.
+- `src/store/` holds the Zustand stores (settings, places, user places, trips); settings, user places and trips are persisted to `localStorage`.
 - `src/features/` has one folder per screen. Components only display data and call `src/core`.
 - `src/config/modeFeatures.ts` decides which modules each mode shows. `FeatureGate` blocks Visitor-only routes in Local mode.
 - Routes are lazy-loaded, and no source file is longer than 300 lines.
@@ -95,32 +96,36 @@ A new rating changes the taste profile, which changes the next Plan B ranking, s
 | Algorithm | File | Idea |
 |---|---|---|
 | Plan B ranking | `src/core/recommender.ts` | Feature vector per place → cosine similarity to the original + distance, budget, reason and taste terms; only places open now |
-| Day split | `src/core/kmeans.ts` | k-means on coordinates, k = number of days |
-| Day order | `src/core/optimizer.ts` | Exact permutation search (≤ 8 stops), otherwise nearest neighbor + 2-opt; walking/transit time from distance |
+| Day split | `src/core/kmeans.ts` | k-means on coordinates, k = number of days, with a cap on places per day (the chosen pace) |
+| Day order | `src/core/route.ts`, `optimizer.ts` | Exact permutation search (≤ 8 stops), otherwise nearest neighbor + 2-opt; walking/transit time from distance |
+| Meals | `src/core/meals.ts` | Lunch (11:30–13:30) and dinner (18:00–20:00) where the window falls; best restaurant by taste, detour and budget; unknown hours only as a fallback |
+| Day balancing | `src/core/balanceDays.ts` | While a day would end after 21:00, move a stop to a day with room or swap two stops; moves that fix the late day win, then the cheapest |
+| Wishes planner | `src/core/wishes.ts` | Score = interest match + famous + in season + curated − distance; round-robin between interests, skip near-duplicates |
 | Taste profile | `src/core/taste.ts` | Ratings → weights per category and tag (centered on 3 stars) |
 | Settle up | `src/core/settlement.ts` | Greedy: biggest debtor pays biggest creditor; integer won, remainder to the payer |
 | Expense merge | `src/core/mergeExpenses.ts` | Dedupe by expense id; an edited expense (same id) keeps the newer `updatedAt`; people matched by list position + name, unknown people rejected |
 | Photo matching | `src/core/photos.ts` | EXIF GPS → nearest trip place within 150 m on the matching trip day |
+| Place-pack merge | `src/core/placePack.ts` | Same name within 100 m = duplicate; every new place gets a fresh US- id; city = nearest destination within 40 km |
 | Opening hours | `src/core/hours.ts`, `weeklyHours.ts` | Parse "Mon-Fri 10:00-22:00" style text, handle past-midnight hours |
 
 ## Testing and measured indicators
 
-- **Tests:** 53 test files / 380 tests, all passing (`npm test`).
-- **Coverage of `src/core`:** 98 % statements, 92 % branches, 99 % lines (`npm run coverage`).
-- **Measured on 2026-12-03** with `npm run metrics` (proposal section 9):
+- **Tests:** 76 test files / 517 tests, all passing (`npm test`).
+- **Coverage of `src/core`:** 98 % statements, 93 % branches, 99 % lines (`npm run coverage`).
+- **Measured on 2026-12-16** with `npm run metrics` (proposal section 9; first measured on 2026-12-03):
 
 | Indicator | Target | Measured | Note |
 |---|---|---|---|
-| Plan B speed | < 300 ms | 0.4 ms with 500 places | Met |
-| Plan B gives 3 candidates | ≥ 90 % of triggers | 17 % (2 of 12) | Not met yet: only 10 seed places, so few open places of a similar kind are nearby. Expected to rise with 80–100 places |
+| Plan B speed | < 300 ms | 0.3 ms with 500 places | Met |
+| Plan B gives 3 candidates | ≥ 90 % of triggers | 94 % (162 of 172) | Met with 99 seed places (17 % with 10 places on 2026-12-03). The seed places are not all verified yet |
 | Optimizer speed (8 stops) | < 1 s | 15 ms (exact search) | Met |
-| Optimizer travel saved vs. random order | ≥ 15 % | 4 % on the sample trip | Not met yet: sample days have only 2–3 stops, so few orders exist. To re-measure with fuller days |
-| Finder speed | < 100 ms | 0.2 ms with 100 places | Met |
+| Optimizer travel saved vs. random order | ≥ 15 % | 4 % on the sample trip | Not met: sample days have only 2–3 stops, so few orders exist and a random order is rarely bad |
+| Finder speed | < 100 ms | 0.3 ms with 100 places | Met |
 | No file over 300 lines | 0 files | 0 files | Met |
 | Lighthouse (mobile) | ≥ 90 | Accessibility 100, SEO 100, Best Practices 96–100 on all main pages; Performance 99–100 on Home, Wallet, Memories, about 88 on Explore and 83 on Plan (first visit, empty cache) | Partly met: the slow part on map pages is the OpenStreetMap tiles under Lighthouse's simulated slow 4G; Best Practices 96 is the tiles' resolution on high-density screens |
 | Zero-setup | Pages URL + double-click | Portable `index.html` checked from `file://` | Pages URL pending the first push |
 
-Lighthouse 12 was run on the production build (`npm run build` + `vite preview`) with the sample trip loaded, three first-visit runs per map page.
+Lighthouse 12 was run (2026-12-03, before the redesign) on the production build (`npm run build` + `vite preview`) with the sample trip loaded, three first-visit runs per map page.
 
 Not measured yet: hallway usability test, photo matching accuracy on real photos, Tier B region load time.
 
@@ -135,7 +140,7 @@ Not measured yet: hallway usability test, photo matching accuracy on real photos
   within 50 m) are left out. The app covers 10 destinations, chosen in Explore: Seoul, Busan, Jeju, Incheon, Gyeongju, Gangneung, Sokcho, Daegu, Jeonju, Yeosu (the most visited places, combining foreign visitors from Agoda bookings and the Korea Tourism Data Lab with Korean travellers from the 2025 National Travel Survey). It starts on the trip's city (or the city nearest the hotel), loads only that region's file and never
   calls the API. Each public place shows the source and download date; it has no hours or prices.
   Setup: get a free service key on data.go.kr, copy `.env.example` to `.env`, paste the key, run `npm run data:public`.
-- **Tier C — user places:** places the user adds to a trip; shared trips carry only place ids.
+- **Tier C — user places:** places the user adds in Explore → Add a place, kept on the device (`localStorage`), with ids like US-001. Place packs share them as JSON files; shared trip links carry only place ids.
 - **Map tiles:** © OpenStreetMap contributors.
 - **Naver Map:** search links only; no review scraping.
 - **Trend references:** links only. Other creators' videos are never downloaded or embedded.
@@ -145,10 +150,12 @@ Not measured yet: hallway usability test, photo matching accuracy on real photos
 ## Known gaps and future work
 
 - Curated data: 100 places, verification on Naver Map in progress.
-- Place packs (Tier C import) are not built. Tier B places have no opening hours or prices (the list API does not include them).
+- Tier B places have no opening hours or prices (the list API does not include them), so the planner marks them "hours unverified".
 - M13 Deals is not built (COULD).
 - Expense sharing between phones sends new and edited expenses only: a deleted expense is not removed on the other phone.
-- Desktop sidebar layout, price range slider, "typical wait" filter, "best match" sort, backup import in merge mode.
+- Filters: "open at a chosen time" and tag filters (F2.4); "best match" and "user rating" sorts (F2.8); "typical wait" filter; backup import in merge mode.
+- Insights: no visited-places map (F9.4) and no memories numbers (F9.6).
+- The day starts at 10:00 for everyone (no start or end time setting).
 - `react-router` v6 has an `npm audit` advisory; the fix needs v7 (a major upgrade), left for after the course.
 - Electron desktop build: only after the web app is stable (proposal 7.3).
 
@@ -157,17 +164,18 @@ Not measured yet: hallway usability test, photo matching accuracy on real photos
 ```
 data/                 places-template.csv — curated places entered by hand (Tier A source)
 docs/                 proposal, project context, weekly steps, demo script, report outline, progress/
-public/data/          JSON loaded by the app (places.seoul.json, sample-trip.json, phrases.json, guide.json)
-scripts/              dev scripts (csv-to-json.ts)
+public/data/          JSON loaded by the app (places.seoul.json, regions/, sample-trip.json, phrases.json, guide.json, tickets.json, highlights.json)
+scripts/              dev scripts (csv-to-json, fetch-public-data, geocode, verify tool, final data check)
 src/
   core/               pure algorithms, no React (recommender, optimizer, kmeans, taste, settlement, photos …)
   data/               zod schemas, CSV parsing, loaders, backup and share formats
   config/             mode features, navigation, map, finder options, category colors, emergency numbers
-  store/              Zustand stores (settings, places, trips)
+  store/              Zustand stores (settings, places, user places, trips)
   hooks/              small React hooks (copy text, loading state)
   components/         reusable UI blocks (cards, chips, bottom sheet, map, form fields)
-  features/           home, plan, planB, explore, wallet, insights, memories, checklist,
-                      communication, guide, share, settings, onboarding, layout
+  features/           home, plan, planB, explore, places, highlights, seasons, wallet, insights,
+                      memories, checklist, communication, exchange, guide, share, settings,
+                      onboarding, layout
   i18n/               en.json, ko.json and i18next setup
 tests/                Vitest tests mirroring src/, plus tests/metrics (success indicators)
 .github/workflows/    GitHub Pages deploy
