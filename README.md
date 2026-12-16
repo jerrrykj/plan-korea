@@ -70,7 +70,7 @@ The build uses relative paths (`base: './'`) and HashRouter, so it works under a
 | Extra: Famous & MICHELIN | — | Done | `#/explore/famous` (link in Explore): MICHELIN Guide Seoul 2026 restaurants found in the app's data (7 starred, 21 Bib Gourmand, copied from the official lists on guide.michelin.com, never guessed), plus famous and unusual places in Seoul and Busan (author's picks, `public/data/highlights.json`). Badges on place cards and details, and an "If it is crowded" box (book ahead, remote queue with Tabling/CatchTable, off-peak times, takeout, Plan B) from `src/core/highlights.ts`. Wishes planner counts these as famous |
 | Extra: Memories video (scope change) | — | Done | `#/memories/slideshow` (button in Memories): one photo or clip per visited place in itinerary order (favourite first), place name in the middle, slow zoom, for one day or the whole trip (`src/core/slideshow.ts`). "Save as video" records the canvas with MediaRecorder into an MP4 (or WebM) file on the device, 720×1280, nothing uploaded. Memories now also imports short videos (≤ 60 MB; day from the file date, place chosen in the Unassigned tray). **The proposal listed video export as out of scope; it was added at the end on request** |
 | Extra: Redesign and light/dark theme | — | Done | "Obangsaek glass" design (frosted glass over the five Korean colours, coloured buttons, short page and list motion, phone first with a left rail on desktop). Settings → Appearance: Automatic by the clock (light 6:00–18:00, dark with a starry sky after), Light or Dark. A pen drawing of a Korean landmark behind each tab. See `DESIGN.md` |
-| M13 Deals for Visitors | COULD | Not built | Left out to keep time for testing and data quality; the Money exchange page takes its place on Home |
+| M13 Deals for Visitors | COULD | Done (Visitor only) | `#/deals` and a Home card: discounts and passes from `public/data/deals.json` (Climate Card short-term pass, Korea Grand Sale, Visit Busan Pass), each read on its official page (date shown). Expired deals are hidden, deals ending within 7 days and upcoming ones are labeled (`src/core/deals.ts`). Only 3 deals: KORAIL Pass, Discover Seoul Pass and tax refund pages could not be read, so they are left out (F13.3) |
 
 ## Data loop (input → processing → storage → visualization)
 
@@ -110,7 +110,7 @@ A new rating changes the taste profile, which changes the next Plan B ranking, s
 
 ## Testing and measured indicators
 
-- **Tests:** 78 test files / 534 tests, all passing (`npm test`).
+- **Tests:** 80 test files / 542 tests, all passing (`npm test`).
 - **Coverage of `src/core`:** 98 % statements, 93 % branches, 99 % lines (`npm run coverage`).
 - **Measured on 2026-12-16** with `npm run metrics` (proposal section 9; first measured on 2026-12-03):
 
@@ -151,7 +151,7 @@ Not measured yet: hallway usability test, photo matching accuracy on real photos
 
 - Curated data: 100 places, verification on Naver Map in progress.
 - Tier B places have no opening hours or prices (the list API does not include them), so the planner marks them "hours unverified".
-- M13 Deals is not built (COULD).
+- M13 Deals has 3 deals only; add more to `public/data/deals.json` after reading the official page.
 - Expense sharing between phones sends new and edited expenses only: a deleted expense is not removed on the other phone.
 - Filters: no "typical wait" filter; backup import has no merge mode. Tag filters only match curated and user places (public data has no tags; those are hidden and counted).
 - The day starts at 10:00 for everyone (no start or end time setting).

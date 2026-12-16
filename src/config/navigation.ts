@@ -31,6 +31,7 @@ export const QUICK_ACTION_PATH: Readonly<Partial<Record<QuickActionId, string>>>
   addPhotos: '/memories',
   arrivalGuide: '/guide',
   exchange: '/exchange',
+  deals: '/deals',
 }
 
 /** The tab a path belongs to (`/plan/visited` → plan); undefined for screens outside the tabs (settings). */

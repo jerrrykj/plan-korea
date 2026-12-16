@@ -1057,5 +1057,33 @@
     "packImported_other": "팩에서 장소 {{count}}곳을 추가했어요. {{skipped}}곳은 이미 목록에 있어요.",
     "packNothing_one": "새 장소가 없어요: 이미 목록에 있는 장소예요.",
     "packNothing_other": "새 장소가 없어요: {{count}}곳 모두 이미 목록에 있어요."
+  },
+  "deals": {
+    "title": "외국인 할인 정보",
+    "intro": "외국인 방문객을 위한 할인과 패스예요. 모두 공식 페이지에서 확인했어요. 기간이 끝난 할인은 자동으로 사라져요.",
+    "categoryLabel": "할인 종류",
+    "all": "전체",
+    "categories": {
+      "transport": "교통",
+      "attractions": "관광지",
+      "shopping": "쇼핑",
+      "food": "음식"
+    },
+    "nationwide": "전국",
+    "endsIn_one": "{{count}}일 후 종료",
+    "endsIn_other": "{{count}}일 후 종료",
+    "startsOn": "{{date}} 시작",
+    "until": "{{date}}까지",
+    "ongoing": "종료일 없음",
+    "checked": "{{date}} 확인",
+    "officialSource": "공식 페이지",
+    "disclaimer": "가격과 조건은 바뀔 수 있어요. 구매 전에 공식 페이지를 확인하세요.",
+    "none": "지금은 이 종류의 할인이 없어요.",
+    "loadError": "할인 정보를 불러오지 못했어요.",
+    "bannerTitle": "외국인 할인 정보",
+    "bannerCount_one": "공식 페이지 할인 {{count}}개",
+    "bannerCount_other": "공식 페이지 할인 {{count}}개",
+    "bannerSoon_one": "{{count}}개 곧 종료",
+    "bannerSoon_other": "{{count}}개 곧 종료"
   }
 }

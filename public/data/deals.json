@@ -1,0 +1,49 @@
+[
+  {
+    "id": "climate-card-tourist",
+    "category": "transport",
+    "city": "seoul",
+    "en": {
+      "title": "Climate Card short-term pass",
+      "body": "Unlimited rides on Seoul subway lines (not Sinbundang or GTX), Seoul buses and Ttareungi bikes for 1, 2, 3, 5 or 7 days: 5,000 to 20,000 won, plus 3,000 won for the physical card. Since 1 October 2026 it works only inside Seoul."
+    },
+    "ko": {
+      "title": "기후동행카드 단기권",
+      "body": "서울 지하철(신분당선·GTX 제외), 서울 버스, 따릉이를 1·2·3·5·7일 동안 무제한 이용. 5,000~20,000원, 실물 카드 3,000원 별도. 2026년 10월 1일부터 서울 안에서만 쓸 수 있어요."
+    },
+    "sourceUrl": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140663",
+    "lastChecked": "2026-12-16"
+  },
+  {
+    "id": "korea-grand-sale-2027",
+    "category": "shopping",
+    "city": null,
+    "en": {
+      "title": "Korea Grand Sale",
+      "body": "Nationwide festival for foreign visitors that brings together shopping, culture and tourism discounts. Check the official event pages for the stores and offers taking part."
+    },
+    "ko": {
+      "title": "코리아그랜드세일",
+      "body": "외국인 방문객을 위한 전국 쇼핑·문화·관광 할인 행사. 참여 매장과 혜택은 공식 행사 페이지에서 확인하세요."
+    },
+    "sourceUrl": "https://www.busan.go.kr/eng/bsevents/1765634",
+    "validFrom": "2026-12-23",
+    "validUntil": "2027-02-13",
+    "lastChecked": "2026-12-16"
+  },
+  {
+    "id": "visit-busan-pass",
+    "category": "attractions",
+    "city": "busan",
+    "en": {
+      "title": "Visit Busan Pass",
+      "body": "24 h or 48 h pass, or a Big 3 / Big 5 pick: free entry to major Busan attractions and discounts on shopping and restaurants. The physical card also works as a rechargeable subway and bus card."
+    },
+    "ko": {
+      "title": "비짓부산패스",
+      "body": "24시간·48시간권 또는 Big 3 / Big 5 선택권. 부산 주요 관광지 무료 입장, 쇼핑·식당 할인. 실물 카드는 충전식 교통카드로도 쓸 수 있어요."
+    },
+    "sourceUrl": "https://www.visitbusanpass.com/",
+    "lastChecked": "2026-12-16"
+  }
+]

@@ -50,4 +50,4 @@ Thứ tự đề xuất: **A (vé) → C (địa chỉ khách sạn + chỉ đư
 | F2.3 Tự thêm địa điểm | Explore → "+ Add a place": chạm bản đồ / gõ toạ độ / vị trí hiện tại; tên, loại, giá, thẻ, giờ mở cửa, ghi chú |
 | F2.13 Gói địa điểm | Cùng trang: xuất địa điểm của mình theo thành phố thành file JSON, nhập file của bạn bè (bỏ qua chỗ trùng) |
 
-Đã làm thêm cuối ngày 16/12: lọc "mở cửa lúc giờ đã chọn" và lọc theo thẻ (F2.4), sắp xếp "phù hợp nhất" / "sao của tôi" (F2.8), bản đồ nơi đã đi trong tab Plan (F9.4), thẻ "Số liệu kỷ niệm" trong tab Memories (F9.6). Còn thiếu so với đề án: Deals (M13, COULD).
+Đã làm thêm cuối ngày 16/12: lọc "mở cửa lúc giờ đã chọn" và lọc theo thẻ (F2.4), sắp xếp "phù hợp nhất" / "sao của tôi" (F2.8), bản đồ nơi đã đi trong tab Plan (F9.4), thẻ "Số liệu kỷ niệm" trong tab Memories (F9.6). Cũng đã làm Deals (M13): trang `#/deals` và thẻ trên Home (chỉ chế độ Visitor), 3 ưu đãi đã đọc trên trang chính thức. Bạn có thể thêm ưu đãi vào `public/data/deals.json` sau khi tự đọc trang chính thức. Giờ đã làm đủ mọi mục trong đề án.

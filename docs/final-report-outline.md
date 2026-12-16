@@ -6,7 +6,7 @@ The student writes the report. This outline lists the sections and where to find
 2. **Requirements and scope** — modules M1–M13 with MUST / SHOULD / COULD and final status. Source: README "Features".
    Explain what changed from the proposal:
    - **Built as planned:** M1–M12, including Tier B public data (44,215 places, 10 destinations) and Tier C user places with place packs (F2.3, F2.13).
-   - **Not built:** M13 Deals (COULD). A Money exchange page (Visitor) takes its tile on Home.
+   - **Built last (2026-12-16):** M13 Deals (COULD), 3 deals checked on official pages; pages that could not be read were left out (F13.3). Everything in the proposal is now built.
    - **Scope change:** video export was out of scope in the proposal. It was added back on 2026-12-15 at the student's request (Memories slideshow, MP4/WebM saved on the device, nothing uploaded).
    - **Extras beyond the proposal:** tickets and season guide, hotel address search and route links, money exchange, "Plan from my wishes", Famous & MICHELIN list with crowd tips, memories video, the "Obangsaek glass" redesign with a light/dark theme.
    - **Done late (2026-12-16):** F2.4 "open at a chosen time" and tag filters, F2.8 "best match" and "my rating" sorts, F9.4 visited-places map, F9.6 memories numbers.

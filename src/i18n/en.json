@@ -1075,5 +1075,33 @@
     "packImported_other": "Added {{count}} places from the pack. {{skipped}} already in your list.",
     "packNothing_one": "Nothing new: that place is already in your list.",
     "packNothing_other": "Nothing new: all {{count}} places are already in your list."
+  },
+  "deals": {
+    "title": "Deals for visitors",
+    "intro": "Discounts and passes for foreign visitors, each read on its official page. Expired deals disappear on their own.",
+    "categoryLabel": "Deal type",
+    "all": "All",
+    "categories": {
+      "transport": "Transport",
+      "attractions": "Attractions",
+      "shopping": "Shopping",
+      "food": "Food"
+    },
+    "nationwide": "Nationwide",
+    "endsIn_one": "Ends in {{count}} day",
+    "endsIn_other": "Ends in {{count}} days",
+    "startsOn": "Starts {{date}}",
+    "until": "Until {{date}}",
+    "ongoing": "No end date",
+    "checked": "Checked {{date}}",
+    "officialSource": "Official page",
+    "disclaimer": "Prices and rules can change. Check the official page before you buy.",
+    "none": "No deals of this type right now.",
+    "loadError": "Could not load the deals.",
+    "bannerTitle": "Deals for visitors",
+    "bannerCount_one": "{{count}} deal from official pages",
+    "bannerCount_other": "{{count}} deals from official pages",
+    "bannerSoon_one": "{{count}} ending soon",
+    "bannerSoon_other": "{{count}} ending soon"
   }
 }
