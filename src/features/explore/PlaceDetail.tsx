@@ -101,7 +101,7 @@ export function PlaceDetail({ place, distanceM, onBack, actions }: PlaceDetailPr
         <Section title={t('place.tags')}>
           <ul className="flex flex-wrap gap-1.5">
             {place.tags.map((tag) => (
-              <li key={tag} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">
+              <li key={tag} className="rounded-full bg-slate-900/[0.05] px-2.5 py-1 text-xs font-medium text-slate-700">
                 {t(`tags.${tag}`)}
               </li>
             ))}

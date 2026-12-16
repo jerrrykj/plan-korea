@@ -31,7 +31,7 @@ export function SpendingCharts({ insights, money }: Props) {
   return (
     <Card className="space-y-3">
       <h2 className="font-semibold text-slate-900">{t('insights.spendingTitle')}</h2>
-      <div role="tablist" className="flex gap-1 rounded-xl bg-slate-100 p-1 text-sm">
+      <div role="tablist" className="flex gap-1 rounded-xl bg-slate-900/[0.05] p-1 text-sm">
         {VIEWS.map((v) => (
           <button
             key={v}
@@ -39,7 +39,7 @@ export function SpendingCharts({ insights, money }: Props) {
             role="tab"
             aria-selected={view === v}
             onClick={() => setView(v)}
-            className={`flex-1 rounded-lg px-2 py-1.5 font-medium ${view === v ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}`}
+            className={`flex-1 rounded-lg px-2 py-1.5 font-medium ${view === v ? 'bg-white/70 text-slate-900 shadow-sm' : 'text-slate-600'}`}
           >
             {t(`insights.by.${v}`)}
           </button>

@@ -1,43 +1,50 @@
 @import "tailwindcss";
 
 /*
- * Plan Korea design tokens (one system for every screen).
- * Ground: warm hanji paper; ink: warm near-black; accent: celadon jade (primary actions and Plan B,
- * proposal 6.4); brand red: dancheong vermilion, used only for small highlights (today, the logo mark).
- * The slate scale is replaced by warm ink tones, so every screen built with slate-* follows the system.
+ * Plan Korea design tokens: "Obangsaek glass" (see DESIGN.md).
+ * Frosted glass surfaces float over soft fields of the five traditional Korean colours (오방색):
+ * blue (accent, links, selected states), red (alerts, today), yellow (sun), jade (Plan B, done) and ink.
+ * The slate scale is replaced by cool blue-grey ink tones, so every screen built with slate-* follows it.
  */
 @theme {
-  --color-accent: #1f6f66;
-  --color-accent-strong: #175a53;
-  --color-accent-soft: #e2efec;
-  --color-brand-red: #c8432f;
-  --color-brand-red-soft: #fbe9e4;
+  --color-accent: #2d5be3;
+  --color-accent-strong: #2148c4;
+  --color-accent-soft: #e4eaff;
+  --color-brand-red: #e0365a;
+  --color-brand-red-soft: #ffe3e9;
+  --color-jade: #087a67;
+  --color-jade-bright: #17c3a5;
+  --color-jade-soft: #d6f5ee;
+  --color-sun: #ffc53d;
+  --color-sun-soft: #fff3cf;
 
-  --color-slate-50: #f7f5f0;
-  --color-slate-100: #efebe3;
-  --color-slate-200: #e3ddd2;
-  --color-slate-300: #cdc5b7;
-  --color-slate-400: #a1998b;
-  --color-slate-500: #6f695d;
-  --color-slate-600: #575247;
-  --color-slate-700: #423e36;
-  --color-slate-800: #2d2a25;
-  --color-slate-900: #1d1b18;
-  --color-slate-950: #12110f;
+  --color-slate-50: #f4f5fa;
+  --color-slate-100: #eceef6;
+  --color-slate-200: #dfe2ee;
+  --color-slate-300: #c6cadb;
+  --color-slate-400: #8f95b0;
+  --color-slate-500: #5f6584;
+  --color-slate-600: #4a4f6e;
+  --color-slate-700: #373b56;
+  --color-slate-800: #252940;
+  --color-slate-900: #151826;
+  --color-slate-950: #0c0e1a;
 
   --font-sans: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR",
     "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
 
-  --shadow-card: 0 1px 2px rgb(29 27 24 / 0.04), 0 6px 20px -8px rgb(29 27 24 / 0.12);
-  --shadow-float: 0 8px 28px -10px rgb(29 27 24 / 0.28);
+  --shadow-card: 0 1px 1px rgb(21 24 38 / 0.04), 0 12px 32px -14px rgb(38 52 130 / 0.22),
+    inset 0 1px 0 rgb(255 255 255 / 0.75);
+  --shadow-float: 0 18px 40px -16px rgb(30 40 110 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.8);
 
-  --animate-enter: enter 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-enter: enter 0.28s cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 
 @keyframes enter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -45,17 +52,79 @@
   }
 }
 
+/* Frosted glass: the one surface material. Text always sits on the glass, never on a colour field. */
+@utility glass {
+  background-color: rgb(255 255 255 / 0.62);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid rgb(255 255 255 / 0.85);
+  box-shadow: var(--shadow-card);
+}
+
+/* Dancheong band: the five colours in the rhythm of painted eaves. Used only at the top of headers. */
+@utility dancheong {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #2d5be3 0 14px,
+    #e0365a 14px 20px,
+    #ffc53d 20px 30px,
+    #ffffff 30px 33px,
+    #17c3a5 33px 45px,
+    #151826 45px 48px
+  );
+}
+
+/* Plan B: jade into blue, the one gradient in the system, reserved for the alternative. */
+@utility bg-planb {
+  background-image: linear-gradient(115deg, #0b8f79, #2d5be3);
+}
+
+/* Large outlined Hangul word, a quiet watermark in page headers. */
+@utility hangul-mark {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(45 91 227 / 0.28);
+  letter-spacing: -0.06em;
+  font-weight: 900;
+}
+
 @layer base {
+  html {
+    background-color: var(--color-slate-50);
+  }
   body {
-    @apply bg-slate-50 text-base text-slate-900 antialiased;
+    @apply text-base text-slate-900 antialiased;
+    min-height: 100dvh;
     font-feature-settings: "tnum" 0;
     letter-spacing: -0.01em;
+  }
+
+  /* The five colour fields behind every screen (fixed, so they do not move while scrolling). */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(42rem 30rem at -10% -6%, rgb(59 108 255 / 0.42), transparent 62%),
+      radial-gradient(34rem 26rem at 112% 28%, rgb(255 79 109 / 0.3), transparent 62%),
+      radial-gradient(36rem 28rem at -8% 78%, rgb(255 197 61 / 0.36), transparent 62%),
+      radial-gradient(34rem 28rem at 108% 104%, rgb(23 195 165 / 0.36), transparent 62%);
   }
 
   h1,
   h2,
   h3 {
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background: rgb(45 91 227 / 0.22);
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-accent);
   }
 
   :focus-visible {
@@ -72,11 +141,11 @@
   button:not(:disabled),
   a[href] {
     transition:
-      transform 0.12s ease,
-      background-color 0.15s ease,
-      border-color 0.15s ease,
-      box-shadow 0.15s ease,
-      color 0.15s ease;
+      transform 0.16s var(--ease-out-strong),
+      background-color 0.18s ease-out,
+      border-color 0.18s ease-out,
+      box-shadow 0.18s ease-out,
+      color 0.18s ease-out;
   }
   button:not(:disabled):active,
   a[href]:active {

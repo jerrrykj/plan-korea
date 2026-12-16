@@ -48,7 +48,7 @@ export default function HighlightsPage() {
               type="button"
               aria-pressed={slug === shown}
               onClick={() => setCity(slug)}
-              className={`min-h-11 rounded-full px-4 text-sm font-semibold ${slug === shown ? 'bg-slate-900 text-white' : 'bg-white text-slate-700 shadow-card'}`}
+              className={`min-h-11 rounded-full px-4 text-sm font-semibold ${slug === shown ? 'bg-slate-900 text-white' : 'bg-white/70 text-slate-700 shadow-card'}`}
             >
               {t(`destinations.${slug}`)}
             </button>
@@ -67,7 +67,7 @@ export default function HighlightsPage() {
                     <button
                       type="button"
                       onClick={() => void open(h)}
-                      className="block w-full rounded-2xl bg-white p-3.5 text-left shadow-card hover:-translate-y-0.5"
+                      className="block w-full rounded-2xl bg-white/70 p-3.5 text-left shadow-card hover:-translate-y-0.5"
                     >
                       <span className="block font-semibold text-slate-900">{i18n.language === 'ko' ? h.nameKo : h.nameEn}</span>
                       <span className="block text-sm text-slate-500">{i18n.language === 'ko' ? h.nameEn : h.nameKo}</span>

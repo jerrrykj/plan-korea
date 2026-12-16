@@ -23,7 +23,7 @@ export function WishPickList({ picks, unticked, onToggle }: WishPickListProps) {
         const checked = !unticked.has(place.id)
         return (
           <li key={place.id}>
-            <label className={`flex gap-3 rounded-2xl border bg-white p-3.5 shadow-card ${checked ? 'border-slate-200/70' : 'border-slate-100 opacity-60'}`}>
+            <label className={`flex gap-3 rounded-2xl border bg-white/70 p-3.5 shadow-card ${checked ? 'border-white/90' : 'border-slate-100 opacity-60'}`}>
               <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-accent)]" checked={checked} onChange={() => onToggle(place.id)} />
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2 font-semibold text-slate-900">
@@ -33,7 +33,7 @@ export function WishPickList({ picks, unticked, onToggle }: WishPickListProps) {
                 {names.secondary && <span className="block truncate text-sm text-slate-500">{names.secondary}</span>}
                 <span className="mt-1.5 flex flex-wrap gap-1">
                   {matched.map((i) => (
-                    <span key={i} className={`${CHIP} bg-slate-100 text-slate-700`}>{t(`wishes.interest.${i}`)}</span>
+                    <span key={i} className={`${CHIP} bg-slate-900/[0.05] text-slate-700`}>{t(`wishes.interest.${i}`)}</span>
                   ))}
                   {famous && <span className={`${CHIP} bg-amber-50 text-amber-800`}>{t('wishes.famous')}</span>}
                   {inSeason && <span className={`${CHIP} bg-emerald-50 text-emerald-800`}>{t('wishes.inSeason')}</span>}

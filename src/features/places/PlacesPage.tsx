@@ -87,7 +87,7 @@ export default function PlacesPage() {
               {group.area ? t(`areas.${group.area}`, { defaultValue: group.area }) : t('places.noArea')}
               <span className="text-sm font-semibold text-slate-400">{group.places.length}</span>
             </h2>
-            <ul className="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-card">
+            <ul className="overflow-hidden rounded-3xl border border-white/90 bg-white/70 shadow-card">
               {group.places.map((place) => (
                 <PlaceRow key={place.id} place={place} />
               ))}

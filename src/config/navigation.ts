@@ -6,14 +6,16 @@ export type TabId = 'home' | 'plan' | 'explore' | 'wallet' | 'memories'
 export interface TabConfig {
   id: TabId
   path: string
+  /** Decorative outlined Hangul word in page headers (same in both languages, hidden from screen readers). */
+  mark: string
 }
 
 export const TABS: readonly TabConfig[] = [
-  { id: 'home', path: '/' },
-  { id: 'plan', path: '/plan' },
-  { id: 'explore', path: '/explore' },
-  { id: 'wallet', path: '/wallet' },
-  { id: 'memories', path: '/memories' },
+  { id: 'home', path: '/', mark: '오늘' },
+  { id: 'plan', path: '/plan', mark: '일정' },
+  { id: 'explore', path: '/explore', mark: '탐방' },
+  { id: 'wallet', path: '/wallet', mark: '지갑' },
+  { id: 'memories', path: '/memories', mark: '추억' },
 ]
 
 export const SETTINGS_PATH = '/settings'
@@ -29,4 +31,10 @@ export const QUICK_ACTION_PATH: Readonly<Partial<Record<QuickActionId, string>>>
   addPhotos: '/memories',
   arrivalGuide: '/guide',
   exchange: '/exchange',
+}
+
+/** The tab a path belongs to (`/plan/visited` → plan); undefined for screens outside the tabs (settings). */
+export function tabForPath(pathname: string): TabConfig | undefined {
+  const first = pathname.split('/').filter(Boolean)[0] ?? ''
+  return TABS.find((t) => t.path === `/${first}`)
 }

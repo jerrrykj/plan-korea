@@ -7,7 +7,7 @@ import type { Ticket } from '../../data/ticketSchema'
 
 const BOOKING_STYLE: Record<Ticket['booking'], string> = {
   free: 'bg-emerald-50 text-emerald-800',
-  onsite: 'bg-slate-100 text-slate-700',
+  onsite: 'bg-slate-900/[0.05] text-slate-700',
   online: 'bg-amber-50 text-amber-800',
   reservation: 'bg-rose-50 text-rose-800',
 }
@@ -28,7 +28,7 @@ export function TicketSection({ ticket, title, children }: TicketSectionProps) {
   const kind = ticketPriceKind(ticket)
 
   return (
-    <section aria-labelledby={titleId} className="space-y-2 rounded-2xl border border-slate-200/70 bg-white p-3.5 shadow-card">
+    <section aria-labelledby={titleId} className="space-y-2 rounded-2xl border border-white/90 bg-white/70 p-3.5 shadow-card">
       <h3 id={titleId} className="text-sm font-semibold text-slate-900">
         {title ?? t('tickets.title')}
       </h3>

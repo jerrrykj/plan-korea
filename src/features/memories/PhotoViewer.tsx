@@ -10,6 +10,7 @@ import type { PhotoMeta } from '../../data/tripSchema'
 import { downloadPhotos, fileBaseName } from './downloadPhotos'
 import type { Memories } from './useMemories'
 import { usePhotoUrl } from './usePhotoUrl'
+import { StarIcon } from '../../components/icons'
 
 export function PhotoViewer({ photoId, memories, onClose }: { photoId: string; memories: Memories; onClose: () => void }) {
   const { t } = useTranslation()
@@ -46,10 +47,11 @@ export function PhotoViewer({ photoId, memories, onClose }: { photoId: string; m
         {url && photo.kind !== 'video' && <img src={url} alt={t('memories.photoAlt', { place: placeName(photo.placeId) })} className="max-h-[60vh] max-w-full object-contain" />}
         {missing && <p className="text-white/70">{t('memories.notOnDevice')}</p>}
       </div>
-      <div className="space-y-3 rounded-t-2xl bg-white p-4 text-slate-900">
+      <div className="space-y-3 rounded-t-[1.75rem] bg-white/90 p-4 backdrop-blur-xl text-slate-900">
         <div className="grid grid-cols-2 gap-2">
           <button type="button" className={SECONDARY_BUTTON} aria-pressed={photo.favorite} onClick={() => update(photos.map((p) => (p.id === photo.id ? { ...p, favorite: !p.favorite } : p)))}>
-            {photo.favorite ? `★ ${t('memories.favorite')}` : `☆ ${t('memories.favorite')}`}
+            <StarIcon filled={photo.favorite} className="h-5 w-5 text-sun" />
+            {t('memories.favorite')}
           </button>
           <button type="button" className={SECONDARY_BUTTON} disabled={!url} onClick={() => void downloadPhotos([photo.id], fileBaseName(placeName(photo.placeId)))}>
             {t('memories.download')}

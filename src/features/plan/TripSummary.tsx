@@ -18,7 +18,7 @@ interface TripSummaryProps {
 
 /** Compact tool links inside the trip card (smaller than page-level buttons). */
 const TOOL =
-  'inline-flex min-h-11 items-center justify-center rounded-2xl bg-slate-100 px-3 text-center text-sm font-semibold leading-tight text-slate-800 hover:bg-slate-200'
+  'inline-flex min-h-11 items-center justify-center rounded-2xl bg-slate-900/[0.05] px-3 text-center text-sm font-semibold leading-tight text-slate-800 hover:bg-slate-200'
 export function TripSummary({ trip, onDelete }: TripSummaryProps) {
   const { t, i18n } = useTranslation()
   const [confirming, setConfirming] = useState(false)

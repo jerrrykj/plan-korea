@@ -10,7 +10,7 @@ interface IconButtonProps {
 }
 
 const CLASSES =
-  'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-700 shadow-card hover:-translate-y-px hover:text-slate-900'
+  'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/90 bg-white/70 text-slate-700 shadow-card backdrop-blur-md hover:-translate-y-px hover:bg-white hover:text-slate-900'
 
 export function IconButton({ label, children, to, onClick }: IconButtonProps) {
   if (to) {

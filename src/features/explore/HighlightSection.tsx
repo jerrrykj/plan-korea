@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { busyTips } from '../../core/highlights'
 import type { HighlightEntry } from '../../data/highlightSchema'
 import { HighlightBadges } from './HighlightBadges'
+import { ExternalIcon } from '../../components/icons'
 
 interface HighlightSectionProps {
   category: string
@@ -18,12 +19,13 @@ export function HighlightSection({ category, highlight, hasBusyHours }: Highligh
   return (
     <>
       {highlight && (
-        <section className="space-y-1 rounded-2xl bg-white p-4 shadow-card">
+        <section className="space-y-1 rounded-2xl bg-white/70 p-4 shadow-card">
           <HighlightBadges highlight={highlight} />
           <p className="text-sm text-slate-800">{i18n.language === 'ko' ? highlight.ko : highlight.en}</p>
           {highlight.sources?.map((url) => (
-            <a key={url} href={url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent">
-              {t('highlights.michelinSource')} ↗
+            <a key={url} href={url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent">
+              {t('highlights.michelinSource')}
+              <ExternalIcon className="h-4 w-4" />
             </a>
           ))}
         </section>

@@ -10,9 +10,10 @@ import { statusCounts, visitRows } from '../../core/visitLog'
 import { STOP_STATUSES, type StopStatus } from '../../data/tripSchema'
 import { usePlacesStore } from '../../store/placesStore'
 import { useActiveTrip } from '../../store/tripStore'
+import { CameraIcon, StarIcon } from '../../components/icons'
 
 const STATUS_CHIP: Record<StopStatus, string> = {
-  PLANNED: 'bg-slate-100 text-slate-700',
+  PLANNED: 'bg-slate-900/[0.05] text-slate-700',
   VISITED: 'bg-emerald-50 text-emerald-800',
   SKIPPED: 'bg-amber-50 text-amber-800',
   REPLACED: 'bg-rose-50 text-rose-800',
@@ -62,18 +63,24 @@ export default function VisitedPage() {
         ) : (
           <ul className="space-y-2">
             {rows.map((r) => (
-              <li key={r.stopId} className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+              <li key={r.stopId} className="flex items-center gap-3 rounded-2xl border border-white/90 bg-white/70 p-3 shadow-card">
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-semibold text-slate-900">{nameOf(r.placeId)}</p>
                   <p className="text-sm text-slate-500">
                     {t('visited.dayDate', { day: r.day, date: r.date })}
                     {r.stars !== undefined && (
-                      <span className="ml-2 text-amber-500" aria-label={t('visited.stars', { count: r.stars })}>
-                        {'★'.repeat(r.stars)}
-                        <span className="text-slate-300">{'★'.repeat(5 - r.stars)}</span>
+                      <span className="ml-2 inline-flex align-[-2px]" role="img" aria-label={t('visited.stars', { count: r.stars })}>
+                        {[1, 2, 3, 4, 5].map((n) => (
+                          <StarIcon key={n} filled={n <= (r.stars ?? 0)} className={`h-3.5 w-3.5 ${n <= (r.stars ?? 0) ? 'text-sun' : 'text-slate-300'}`} />
+                        ))}
                       </span>
                     )}
-                    {r.photoCount > 0 && <span className="ml-2">📷 {r.photoCount}</span>}
+                    {r.photoCount > 0 && (
+                      <span className="ml-2 inline-flex items-center gap-1 align-[-2px]">
+                        <CameraIcon className="h-3.5 w-3.5" />
+                        {r.photoCount}
+                      </span>
+                    )}
                   </p>
                 </div>
                 <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS_CHIP[r.status]}`}>

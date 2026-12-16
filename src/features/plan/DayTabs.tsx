@@ -24,11 +24,11 @@ export function DayTabs({ startDate, totalDays, selected, today, onSelect }: Day
             aria-selected={active}
             onClick={() => onSelect(day)}
             className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold ${
-              active ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-400'
+              active ? 'border-slate-900 bg-slate-900 text-white' : 'border-white/90 bg-white/65 text-slate-700 backdrop-blur-md hover:bg-white/90'
             }`}
           >
             {t('itinerary.dayTab', { n: day, weekday: t(`days.${dayWeekday(startDate, day)}`) })}
-            {day === today && <span className={`ml-1.5 font-medium ${active ? 'text-[#ff9b87]' : 'text-brand-red'}`}>● {t('itinerary.today')}</span>}
+            {day === today && <span className={`ml-1.5 inline-flex items-center gap-1 font-medium ${active ? 'text-[#ff8fa6]' : 'text-brand-red'}`}><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />{t('itinerary.today')}</span>}
           </button>
         )
       })}

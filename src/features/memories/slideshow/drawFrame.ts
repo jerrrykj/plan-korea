@@ -75,8 +75,8 @@ export function drawFrame(ctx: CanvasRenderingContext2D, media: FrameMedia | nul
     ctx.drawImage(media.source, c.sx, c.sy, c.sw, c.sh, 0, 0, w, h)
   } else {
     const bg = ctx.createLinearGradient(0, 0, w, h)
-    bg.addColorStop(0, '#1f5f57')
-    bg.addColorStop(1, '#0f172a')
+    bg.addColorStop(0, '#2d5be3')
+    bg.addColorStop(1, '#151826')
     ctx.fillStyle = bg
     ctx.fillRect(0, 0, w, h)
   }

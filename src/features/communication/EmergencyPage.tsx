@@ -17,7 +17,7 @@ export default function EmergencyPage() {
           <a
             key={id}
             href={`tel:${number}`}
-            className={`flex items-center gap-4 rounded-2xl p-4 shadow-sm ${id === 'travel' ? 'bg-white ring-1 ring-slate-200' : 'bg-red-600 text-white'}`}
+            className={`flex items-center gap-4 rounded-2xl p-4 shadow-sm ${id === 'travel' ? 'bg-white/70 ring-1 ring-slate-200' : 'bg-red-600 text-white'}`}
           >
             <span className="text-4xl font-bold tabular-nums">{number}</span>
             <span className="min-w-0">

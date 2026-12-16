@@ -35,7 +35,7 @@ export function TravelersInput({ travelers, invalid, lockedIds = [], onChange }:
               type="button"
               onClick={() => remove(i)}
               aria-label={t('trip.removeTraveler', { name: traveler.name || i + 1 })}
-              className="h-11 w-11 shrink-0 rounded-xl border border-slate-300 text-xl text-slate-500 hover:bg-slate-50"
+              className="h-11 w-11 shrink-0 rounded-xl border border-slate-300 text-xl text-slate-500 hover:bg-white/50"
             >
               ×
             </button>

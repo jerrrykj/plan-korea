@@ -1,6 +1,7 @@
 // 1–5 star rating for a visited stop (proposal F5.1). Skippable with "Not now"; tapping again changes it.
 import { useTranslation } from 'react-i18next'
 import type { Stars } from '../../core/taste'
+import { StarIcon } from '../../components/icons'
 
 const STARS: Stars[] = [1, 2, 3, 4, 5]
 
@@ -26,9 +27,9 @@ export function RatingPrompt({ value, onRate, onSkip }: RatingPromptProps) {
               aria-checked={value === n}
               aria-label={t('rating.stars', { count: n })}
               onClick={() => onRate(n)}
-              className={`flex h-10 w-9 items-center justify-center text-2xl leading-none ${filled ? 'text-amber-500' : 'text-slate-300'}`}
+              className={`flex h-10 w-9 items-center justify-center ${filled ? 'text-sun' : 'text-slate-300'}`}
             >
-              ★
+              <StarIcon filled={filled} className="h-7 w-7" />
             </button>
           )
         })}

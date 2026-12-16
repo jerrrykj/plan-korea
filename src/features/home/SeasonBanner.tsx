@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { seasonOfMonth } from '../../core/tickets'
 import { useSeoulToday } from './useSeoulToday'
+import { ArrowRightIcon } from '../../components/icons'
+import { SEASON_ICONS } from '../../components/seasonIcons'
 
-const EMOJI = { spring: '🌸', summer: '🏖️', autumn: '🍁', winter: '⛷️' } as const
 
 export function SeasonBanner() {
   const { t } = useTranslation()
@@ -12,14 +13,16 @@ export function SeasonBanner() {
   return (
     <Link
       to="/explore/seasons"
-      className="flex min-h-16 items-center gap-3 rounded-3xl border border-slate-200/70 bg-white p-4 shadow-card hover:-translate-y-0.5 hover:border-slate-300"
+      className="flex min-h-16 items-center gap-3 rounded-3xl border border-white/90 bg-white/70 p-4 shadow-card hover:-translate-y-0.5 hover:bg-white/90"
     >
-      <span aria-hidden="true" className="text-3xl">{EMOJI[season]}</span>
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sun-soft text-[#a86b00]">
+        {SEASON_ICONS[season]({ className: 'h-6 w-6' })}
+      </span>
       <span className="min-w-0 flex-1">
         <span className="block font-semibold text-slate-900">{t('seasons.bannerTitle', { season: t(`seasons.${season}`) })}</span>
         <span className="block text-sm text-slate-600">{t(`seasons.bannerText.${season}`)}</span>
       </span>
-      <span aria-hidden="true" className="text-slate-400">→</span>
+      <ArrowRightIcon className="h-5 w-5 text-slate-400" />
     </Link>
   )
 }

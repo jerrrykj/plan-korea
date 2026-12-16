@@ -47,7 +47,7 @@ export function TripStatsCard({ insights }: { insights: Pick<TripInsights, 'trav
           </p>
           <ul className="flex flex-wrap gap-1.5">
             {PLAN_B_REASONS.filter((r) => planB.byReason[r]).map((r) => (
-              <li key={r} className="rounded-full bg-slate-100 px-2.5 py-1 text-slate-700">
+              <li key={r} className="rounded-full bg-slate-900/[0.05] px-2.5 py-1 text-slate-700">
                 {t(`planB.reasons.${r}`)} · {planB.byReason[r]}
               </li>
             ))}

@@ -2,11 +2,11 @@
 import type { Category } from '../data/vocabulary'
 
 export const CATEGORY_COLORS: Readonly<Record<Category, string>> = {
-  restaurant: '#d9480f',
+  restaurant: '#e0365a',
   cafe: '#9c6644',
   dessert: '#d6336c',
-  bar: '#1f3a5f',
-  sight: '#2b8a3e',
-  shopping: '#f08c00',
-  activity: '#1098ad',
+  bar: '#151826',
+  sight: '#0b8f79',
+  shopping: '#e5a100',
+  activity: '#2d5be3',
 }

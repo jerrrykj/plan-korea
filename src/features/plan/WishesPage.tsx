@@ -21,7 +21,7 @@ import { useTasteProfile } from '../planB/useTasteProfile'
 import { WishPickList } from './WishPickList'
 
 const CHOICE = 'min-h-11 rounded-xl px-3 text-sm font-semibold'
-const on = (active: boolean) => (active ? 'bg-slate-900 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200')
+const on = (active: boolean) => (active ? 'bg-slate-900 text-white' : 'bg-white/70 text-slate-700 ring-1 ring-slate-200')
 
 function Choices<T extends string>({ label, options, value, onChange, text }: { label: string; options: readonly T[]; value: T; onChange: (v: T) => void; text: (v: T) => string }) {
   return (
@@ -108,7 +108,7 @@ export default function WishesPage() {
             <Link to="/plan/edit" className="font-semibold underline">{t('trip.edit')}</Link>
           </p>
         ) : days === 0 ? (
-          <p className="rounded-xl bg-slate-50 p-3 text-sm text-slate-700">{t('wishes.tripOver')}</p>
+          <p className="rounded-xl bg-white/50 p-3 text-sm text-slate-700">{t('wishes.tripOver')}</p>
         ) : (
           <>
             <fieldset className="space-y-2">
@@ -131,7 +131,7 @@ export default function WishesPage() {
               {status !== 'ready' ? t('wishes.loading') : t('wishes.suggest', { count: days })}
             </button>
 
-            {picks && picks.length === 0 && <p className="rounded-xl bg-slate-50 p-3 text-sm text-slate-700">{t('wishes.none')}</p>}
+            {picks && picks.length === 0 && <p className="rounded-xl bg-white/50 p-3 text-sm text-slate-700">{t('wishes.none')}</p>}
             {picks && picks.length > 0 && (
               <section aria-labelledby="wish-picks" className="space-y-3">
                 <h2 id="wish-picks" className="font-bold text-slate-900">{t('wishes.picksTitle', { count: picks.length })}</h2>

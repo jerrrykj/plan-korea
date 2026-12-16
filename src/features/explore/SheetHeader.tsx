@@ -2,6 +2,7 @@
 import { useTranslation } from 'react-i18next'
 import type { SortBy } from '../../core/filters'
 import type { LocationStatus } from './useDeviceLocation'
+import { SortIcon } from '../../components/icons'
 
 interface SheetHeaderProps {
   status: 'idle' | 'loading' | 'ready' | 'error'
@@ -17,7 +18,7 @@ interface SheetHeaderProps {
   onRetry: () => void
 }
 
-const SMALL_BUTTON = 'min-h-9 shrink-0 rounded-xl border border-slate-200 px-3 text-sm font-semibold text-accent'
+const SMALL_BUTTON = 'inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl border border-white/90 bg-white/60 px-3 text-sm font-semibold text-accent'
 
 export function SheetHeader(props: SheetHeaderProps) {
   const { status, shown, total, sortBy, onSortBy, usingLocation, cityName, locationStatus, onRequestLocation, onRetry } = props
@@ -47,7 +48,8 @@ export function SheetHeader(props: SheetHeaderProps) {
           className={SMALL_BUTTON}
           aria-label={t('finder.sortLabel', { sort: t(`finder.sort.${sortBy}`) })}
         >
-          ↕ {t(`finder.sort.${sortBy}`)}
+          <SortIcon className="h-4 w-4" />
+          {t(`finder.sort.${sortBy}`)}
         </button>
       </div>
       <div className="flex items-center gap-2 text-xs">

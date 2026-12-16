@@ -74,7 +74,7 @@ export default function SeasonsPage() {
             role="tab"
             aria-selected={s === season}
             onClick={() => setSeason(s)}
-            className={`min-h-11 rounded-xl text-sm font-semibold ${s === season ? 'bg-white text-slate-900 shadow-card' : 'text-slate-600'}`}
+            className={`min-h-11 rounded-xl text-sm font-semibold ${s === season ? 'bg-white/70 text-slate-900 shadow-card' : 'text-slate-600'}`}
           >
             {t(`seasons.${s}`)}
           </button>

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router-dom'
 import { BottomSheet } from '../../components/BottomSheet'
+import { ArrowRightIcon } from '../../components/icons'
 import { MapView } from '../../components/MapView'
 import { haversineMeters } from '../../core/geo'
 import { activeFilterCount, DEFAULT_FILTERS, findPlaces, type FinderFilters } from '../../core/filters'
@@ -87,8 +88,9 @@ export default function ExplorePage() {
 
   return (
     // Fills the screen above the floating bottom navigation bar (70px bar + its bottom gap / safe area).
-    <div className="fixed inset-x-0 top-0 bottom-[calc(70px+max(0.75rem,env(safe-area-inset-bottom)))] mx-auto flex max-w-md flex-col bg-slate-100">
-      <div className="z-[1001] space-y-3 rounded-b-3xl bg-white px-4 pb-3 pt-4 shadow-card">
+    <div className="fixed inset-x-0 top-0 bottom-[calc(70px+max(0.75rem,env(safe-area-inset-bottom)))] mx-auto flex max-w-md flex-col lg:left-64 lg:bottom-0 lg:max-w-none lg:p-4">
+      <div className="glass relative z-[1001] space-y-3 overflow-hidden rounded-b-[1.75rem] px-4 pb-3 pt-5 lg:rounded-[1.75rem]">
+        <span aria-hidden="true" className="dancheong absolute inset-x-0 top-0 h-1.5" />
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             <h1 className="text-xl font-extrabold text-slate-900">{t('nav.explore')}</h1>
@@ -98,15 +100,15 @@ export default function ExplorePage() {
             to="/explore/places"
             className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-800"
           >
-            {t('places.open')} <span aria-hidden="true">→</span>
+            {t('places.open')} <ArrowRightIcon className="h-4 w-4" />
           </Link>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link to="/explore/seasons" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-amber-50 px-4 text-sm font-semibold text-amber-900 hover:bg-amber-100">
-            {t('seasons.title')} <span aria-hidden="true">→</span>
+          <Link to="/explore/seasons" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-sun-soft px-4 text-sm font-semibold text-[#7a4d00] hover:bg-sun/40">
+            {t('seasons.title')} <ArrowRightIcon className="h-4 w-4" />
           </Link>
-          <Link to="/explore/famous" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-red-50 px-4 text-sm font-semibold text-red-900 hover:bg-red-100">
-            {t('highlights.open')} <span aria-hidden="true">→</span>
+          <Link to="/explore/famous" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-brand-red-soft px-4 text-sm font-semibold text-[#a3173a] hover:bg-brand-red/20">
+            {t('highlights.open')} <ArrowRightIcon className="h-4 w-4" />
           </Link>
         </div>
         <FinderBar
@@ -118,7 +120,7 @@ export default function ExplorePage() {
         <FilterChips filters={filters} onChange={update} />
       </div>
 
-      <div className="relative min-h-0 flex-1 overflow-hidden">
+      <div className="relative min-h-0 flex-1 overflow-hidden lg:mt-4 lg:rounded-[1.75rem]">
         {status === 'ready' && places.length > 0 && (
           <MapView
             key={destination}

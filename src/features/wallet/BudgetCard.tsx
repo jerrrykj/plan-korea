@@ -26,7 +26,7 @@ function BudgetBar({ label, spent, budget, money }: { label: string; spent: numb
         aria-valuemin={0}
         aria-valuemax={budget}
         aria-valuenow={spent}
-        className="h-2.5 overflow-hidden rounded-full bg-slate-100"
+        className="h-2.5 overflow-hidden rounded-full bg-slate-900/[0.05]"
       >
         <div className={`h-full ${BAR_COLOR[level]}`} style={{ width: `${Math.min(100, ratio * 100)}%` }} />
       </div>

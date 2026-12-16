@@ -12,6 +12,7 @@ import type { Trip } from '../../data/tripSchema'
 import { usePlacesStore } from '../../store/placesStore'
 import { placeNames } from '../explore/placeText'
 import { useDayPlan } from '../plan/useDayPlan'
+import { CameraIcon } from '../../components/icons'
 
 export function NextStopCard({ trip, today }: { trip: Trip; today: string }) {
   const { t, i18n } = useTranslation()
@@ -38,8 +39,9 @@ export function NextStopCard({ trip, today }: { trip: Trip; today: string }) {
         </Link>
       ) : null}
       {next && toShoot > 0 && (
-        <Link to={`/memories/place/${encodeURIComponent(next.place.id)}`} className="mt-1 block text-sm font-semibold text-accent">
-          📸 {t('memories.toShootHere', { count: toShoot })}
+        <Link to={`/memories/place/${encodeURIComponent(next.place.id)}`} className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+          <CameraIcon className="h-4 w-4" />
+          {t('memories.toShootHere', { count: toShoot })}
         </Link>
       )}
       {!next && (

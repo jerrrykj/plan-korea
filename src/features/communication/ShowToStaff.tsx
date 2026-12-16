@@ -21,7 +21,7 @@ export function ShowToStaff({ korean, children, onClose }: Props) {
   }, [onClose])
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={t('phrases.showTitle')} className="fixed inset-0 z-[1000] flex flex-col bg-white p-6">
+    <div role="dialog" aria-modal="true" aria-label={t('phrases.showTitle')} className="fixed inset-0 z-[1000] flex flex-col bg-white/70 p-6">
       <div lang="ko" className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
         {korean.map((line) => (
           <p key={line} className="break-keep text-4xl font-bold leading-tight text-slate-900">

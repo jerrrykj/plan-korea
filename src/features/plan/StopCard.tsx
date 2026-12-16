@@ -17,6 +17,7 @@ import { FixedTimeEditor } from './FixedTimeEditor'
 import { RatingPrompt } from './RatingPrompt'
 import { RouteLinks } from './RouteLinks'
 import type { StopItem } from './useDayPlan'
+import { ArrowDownIcon, ArrowUpIcon, ClockIcon } from '../../components/icons'
 
 export type StopAction = 'checkIn' | 'skip' | 'lock' | 'remove' | 'up' | 'down'
 
@@ -47,7 +48,7 @@ interface StopCardProps {
 }
 
 const MENU_BUTTON =
-  'inline-flex min-h-10 shrink-0 items-center rounded-full bg-slate-100 px-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-200'
+  'inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-slate-900/[0.05] px-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-900/10 disabled:opacity-40'
 
 export function StopCard(props: StopCardProps) {
   const { item, visit, closedAllDay, from, fromLabel, places, planBTime, excludeIds, taste, rating, onRate, onAction, onReplace } = props
@@ -70,7 +71,7 @@ export function StopCard(props: StopCardProps) {
             : t('itinerary.transitMinutes', { minutes: visit.travel.minutes })}
         </p>
       )}
-      <div className={`rounded-3xl border bg-white p-4 shadow-card ${visited ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200/70'}`}>
+      <div className={`rounded-3xl border p-4 shadow-card ${visited ? 'border-jade-bright/50 bg-white/55' : closedAllDay || visit?.closed ? 'border-brand-red/50 bg-white/70' : 'border-white/90 bg-white/70'}`}>
         <div className="flex gap-3">
           <span className="w-12 shrink-0 pt-0.5 text-[15px] font-bold tabular-nums text-accent">
             {visit ? minutesToTime(visit.start) : ''}
@@ -78,15 +79,15 @@ export function StopCard(props: StopCardProps) {
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-2 text-[17px] font-bold leading-snug text-slate-900">
               <CategoryDot category={place.category} />
-              <span className="truncate">{names.primary}</span>
+              <span className={`truncate ${visited ? 'text-slate-500 line-through decoration-jade-bright decoration-[2.5px]' : ''}`}>{names.primary}</span>
             </p>
             {names.secondary && <p className="truncate text-sm text-slate-500">{names.secondary}</p>}
             <p className="mt-1 flex flex-wrap gap-1 text-xs">
               {item.isMeal && <span className="rounded-full bg-orange-100 px-2 py-0.5 text-orange-800">{t('itinerary.meal')}</span>}
-              {stop.fixedTime && <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-indigo-800">⏰ {t('itinerary.fixedAt', { time: stop.fixedTime })}</span>}
-              {stop.locked && !stop.fixedTime && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-700">{t('itinerary.locked')}</span>}
-              {visited && <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-emerald-800">{t('itinerary.visited')}</span>}
-              {visit?.hoursUnknown && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-600">{t('itinerary.hoursUnknown')}</span>}
+              {stop.fixedTime && <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-accent-strong"><ClockIcon className="h-3.5 w-3.5" />{t('itinerary.fixedAt', { time: stop.fixedTime })}</span>}
+              {stop.locked && !stop.fixedTime && <span className="rounded-full bg-slate-900/[0.05] px-2 py-0.5 text-slate-700">{t('itinerary.locked')}</span>}
+              {visited && <span className="rounded-full bg-jade-soft px-2 py-0.5 text-jade">{t('itinerary.visited')}</span>}
+              {visit?.hoursUnknown && <span className="rounded-full bg-slate-900/[0.05] px-2 py-0.5 text-slate-600">{t('itinerary.hoursUnknown')}</span>}
             </p>
             {visit && visit.waitMinutes > 0 && (
               <p className="mt-1 text-xs text-amber-800">
@@ -118,7 +119,7 @@ export function StopCard(props: StopCardProps) {
 
         {!visited && (
           <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-0.5 [scrollbar-width:none]">
-            <button type="button" className={`${MENU_BUTTON} bg-slate-900 text-white hover:bg-slate-800`} onClick={() => onAction('checkIn')}>
+            <button type="button" className={`${MENU_BUTTON} !bg-slate-900 !text-white hover:!bg-slate-800`} onClick={() => onAction('checkIn')}>
               {t('itinerary.checkIn')}
             </button>
             <button type="button" className={MENU_BUTTON} onClick={() => onAction('skip')}>
@@ -128,15 +129,16 @@ export function StopCard(props: StopCardProps) {
               {stop.locked ? t('itinerary.unlock') : t('itinerary.lock')}
             </button>
             <button type="button" className={MENU_BUTTON} aria-expanded={editTime} onClick={() => setEditTime(!editTime)}>
-              {stop.fixedTime ? `⏰ ${stop.fixedTime}` : t('itinerary.fixedTime')}
+              <ClockIcon className="h-4 w-4" />
+              {stop.fixedTime ?? t('itinerary.fixedTime')}
             </button>
             <button type="button" className={MENU_BUTTON} disabled={!canMoveUp} aria-label={t('itinerary.moveUp')} onClick={() => onAction('up')}>
-              ↑
+              <ArrowUpIcon className="h-4 w-4" />
             </button>
             <button type="button" className={MENU_BUTTON} disabled={!canMoveDown} aria-label={t('itinerary.moveDown')} onClick={() => onAction('down')}>
-              ↓
+              <ArrowDownIcon className="h-4 w-4" />
             </button>
-            <button type="button" className={`${MENU_BUTTON} text-red-700 hover:bg-red-50`} onClick={() => onAction('remove')}>
+            <button type="button" className={`${MENU_BUTTON} !text-red-700 hover:!bg-red-50`} onClick={() => onAction('remove')}>
               {t('itinerary.remove')}
             </button>
             <a href={naverMapSearchUrl(place.nameKo)} target="_blank" rel="noreferrer" className={MENU_BUTTON}>

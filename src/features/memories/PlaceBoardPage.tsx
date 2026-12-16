@@ -34,7 +34,7 @@ export default function PlaceBoardPage() {
   const progress = trendProgress(trends, placeId)
   const toVisit = stopsToMarkVisited(trip.stops ?? [], photos, placeId)
   const markVisited = () => setStops(trip.id, toVisit.reduce((stops, id) => setStopStatus(stops, id, 'VISITED'), trip.stops ?? []))
-  const tabClass = (active: boolean) => `flex-1 rounded-lg px-2 py-2 font-medium ${active ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}`
+  const tabClass = (active: boolean) => `flex-1 rounded-lg px-2 py-2 font-medium ${active ? 'bg-white/70 text-slate-900 shadow-sm' : 'text-slate-600'}`
 
   return (
     <>
@@ -53,7 +53,7 @@ export default function PlaceBoardPage() {
             </div>
           </Card>
         )}
-        <div role="tablist" className="flex gap-1 rounded-xl bg-slate-100 p-1 text-sm">
+        <div role="tablist" className="flex gap-1 rounded-xl bg-slate-900/[0.05] p-1 text-sm">
           <button type="button" role="tab" aria-selected={tab === 'trends'} className={tabClass(tab === 'trends')} onClick={() => setTab('trends')}>
             {t('memories.trendsTab', { count: placeTrends.length })}
           </button>

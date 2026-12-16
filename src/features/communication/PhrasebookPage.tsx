@@ -51,7 +51,7 @@ export default function PhrasebookPage() {
                 <p className="text-slate-700">{p.en}</p>
                 <div className="flex gap-2 pt-1">
                   {speech && (
-                    <button type="button" className="min-h-11 rounded-xl bg-slate-100 px-3 text-sm font-semibold text-slate-800" onClick={() => speakKorean(p.ko)}>
+                    <button type="button" className="min-h-11 rounded-xl bg-slate-900/[0.05] px-3 text-sm font-semibold text-slate-800" onClick={() => speakKorean(p.ko)}>
                       {t('phrases.listen')}
                     </button>
                   )}

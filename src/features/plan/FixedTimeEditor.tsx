@@ -14,14 +14,14 @@ export function FixedTimeEditor({ value, suggested, onSave, onClose }: FixedTime
   const { t } = useTranslation()
   const [time, setTime] = useState(value ?? suggested)
   return (
-    <div className="mt-3 flex flex-wrap items-end gap-2 rounded-2xl bg-slate-50 p-3">
+    <div className="mt-3 flex flex-wrap items-end gap-2 rounded-2xl bg-white/50 p-3">
       <label className="flex flex-col gap-1 text-sm font-semibold text-slate-800">
         {t('itinerary.fixedTimeLabel')}
         <input
           type="time"
           value={time}
           onChange={(e) => setTime(e.target.value)}
-          className="min-h-11 rounded-xl border border-slate-200 bg-white px-3 font-normal"
+          className="min-h-11 rounded-xl border border-slate-200 bg-white/70 px-3 font-normal"
         />
       </label>
       <button type="button" disabled={!time} className="min-h-11 rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white disabled:opacity-40" onClick={() => { onSave(time); onClose() }}>

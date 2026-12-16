@@ -8,6 +8,7 @@ import { loadGuide, type GuideItem } from '../../data/guideSchema'
 import { useLoaded } from '../../hooks/useLoaded'
 import { useActiveTrip } from '../../store/tripStore'
 import { useSeoulToday } from '../home/useSeoulToday'
+import { ExternalIcon } from '../../components/icons'
 
 const CHECK_STYLE = { ok: 'text-emerald-700', stale: 'text-amber-800', unchecked: 'text-amber-800' } as const
 
@@ -16,14 +17,15 @@ function GuideCard({ item, today }: { item: GuideItem; today: string }) {
   const text = i18n.language === 'ko' ? item.ko : item.en
   const check = sourceCheck(item, today)
   return (
-    <li className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <li className="space-y-2 rounded-2xl border border-slate-200 bg-white/70 p-4 shadow-sm">
       <h3 className="font-semibold text-slate-900">{text.title}</h3>
       <p className="text-sm text-slate-700">{text.body}</p>
       <ul className="flex flex-wrap gap-2">
         {item.sources.map((s) => (
           <li key={s.url}>
-            <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-xl bg-slate-100 px-3 text-sm font-semibold text-accent">
-              {s.label} ↗
+            <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-slate-900/[0.05] px-3 text-sm font-semibold text-accent">
+              {s.label}
+              <ExternalIcon className="h-4 w-4" />
             </a>
           </li>
         ))}

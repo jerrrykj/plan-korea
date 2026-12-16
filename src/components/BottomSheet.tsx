@@ -13,7 +13,7 @@ interface BottomSheetProps {
 export function BottomSheet({ expanded, onToggle, toggleLabel, header, children }: BottomSheetProps) {
   return (
     <div
-      className={`absolute inset-x-0 bottom-0 z-[1000] flex flex-col rounded-3xl border border-slate-200/70 bg-white shadow-float transition-[height] duration-300 ${
+      className={`absolute inset-x-0 bottom-0 z-[1000] glass flex flex-col rounded-[1.75rem] !bg-white/80 shadow-float transition-[height] duration-[260ms] ease-[var(--ease-out-strong)] ${
         expanded ? 'h-[62%]' : 'h-32'
       }`}
     >
@@ -24,7 +24,7 @@ export function BottomSheet({ expanded, onToggle, toggleLabel, header, children 
         aria-label={toggleLabel}
         className="flex h-6 w-full shrink-0 items-center justify-center"
       >
-        <span className="h-1.5 w-10 rounded-full bg-slate-300" />
+        <span className="h-1.5 w-10 rounded-full bg-slate-400/60" />
       </button>
       <div className="shrink-0 px-4 pb-2">{header}</div>
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">{children}</div>

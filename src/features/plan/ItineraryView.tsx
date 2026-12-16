@@ -26,6 +26,7 @@ import { placeNames } from '../explore/placeText'
 import { RouteLinks } from './RouteLinks'
 import { StopCard, type StopAction } from './StopCard'
 import { useDayPlan } from './useDayPlan'
+import { ArrowRightIcon, SparkIcon } from '../../components/icons'
 
 const STATUS_FOR: Partial<Record<StopAction, StopStatus>> = { checkIn: 'VISITED', skip: 'SKIPPED' }
 
@@ -103,14 +104,14 @@ export function ItineraryView({ trip }: { trip: Trip }) {
       <h2 className="text-lg font-bold text-slate-900">{t('itinerary.title')}</h2>
       <Link
         to="/plan/wishes"
-        className="flex min-h-12 items-center gap-3 rounded-2xl bg-accent px-4 text-white shadow-card hover:opacity-95"
+        className="flex min-h-14 items-center gap-3 rounded-[1.25rem] bg-slate-900 px-4 text-white shadow-[0_12px_26px_-14px_rgb(21_24_38/0.7)] hover:-translate-y-px hover:bg-slate-800"
       >
-        <span aria-hidden="true" className="text-xl">✨</span>
+        <SparkIcon className="h-6 w-6 shrink-0 text-sun" />
         <span className="min-w-0 flex-1">
           <span className="block font-semibold">{t('wishes.title')}</span>
-          <span className="block text-xs text-white/85">{t('wishes.entry')}</span>
+          <span className="block text-xs text-white/75">{t('wishes.entry')}</span>
         </span>
-        <span aria-hidden="true">→</span>
+        <ArrowRightIcon className="h-5 w-5 shrink-0" />
       </Link>
       <AutoPlanBar hasHotel={hotel !== undefined} hasStops={stops.length > 0} result={result} onRun={runAutoPlan} />
       <DayTabs startDate={trip.startDate} totalDays={totalDays} selected={day} today={todayDay} onSelect={setSelected} />
@@ -118,7 +119,7 @@ export function ItineraryView({ trip }: { trip: Trip }) {
       {/* Wait for the places (or their failure): a map shown before would fit the hotel alone, load
           close-up tiles, then remount and load a second set (slow first view, Lighthouse). */}
       {(status === 'ready' || status === 'error') && (dayPlaces.length > 0 || hotel) && (
-        <div className="isolate h-48 overflow-hidden rounded-2xl border border-slate-200">
+        <div className="isolate h-48 overflow-hidden rounded-[1.25rem] border border-white/90 shadow-card">
           <MapView
             key={`${day}-${dayPlaces.length}`}
             places={dayPlaces}
@@ -137,7 +138,7 @@ export function ItineraryView({ trip }: { trip: Trip }) {
       {plan.active.length > 1 && <p className="text-xs text-slate-500">{t('itinerary.reorderHint')}</p>}
 
       {plan.active.length === 0 ? (
-        <p className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-600">{t('itinerary.empty')}</p>
+        <p className="rounded-2xl bg-white/50 p-4 text-sm text-slate-600">{t('itinerary.empty')}</p>
       ) : (
         <ol className="space-y-2">
           {hotel && (

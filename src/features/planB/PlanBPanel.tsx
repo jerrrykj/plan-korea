@@ -34,7 +34,7 @@ function CandidateCard({ candidate, onChoose, onSelect }: CandidateCardProps) {
   const { place } = candidate
   const names = placeNames(place, i18n.language)
   return (
-    <li className="rounded-2xl border border-slate-200 bg-white p-3">
+    <li className="rounded-2xl border border-white/90 bg-white/75 p-3 shadow-card">
       <p className="flex items-center gap-2 font-semibold text-slate-900">
         <CategoryDot category={place.category} />
         <span className="truncate">{names.primary}</span>
@@ -47,12 +47,12 @@ function CandidateCard({ candidate, onChoose, onSelect }: CandidateCardProps) {
           target="_blank"
           rel="noreferrer"
           onClick={() => onChoose?.(candidate)}
-          className={`${SMALL_BUTTON} bg-accent text-white`}
+          className={`${SMALL_BUTTON} bg-planb text-white`}
         >
           {t('planB.goHere')}
         </a>
         {onSelect && (
-          <button type="button" onClick={() => onSelect(place.id)} className={`${SMALL_BUTTON} border border-slate-200 text-slate-800`}>
+          <button type="button" onClick={() => onSelect(place.id)} className={`${SMALL_BUTTON} border border-slate-200 bg-white/60 text-slate-800`}>
             {t('planB.details')}
           </button>
         )}
@@ -72,7 +72,10 @@ export function PlanBPanel({ planB, onChoose, onSelect, onShowAll, compact = fal
         aria-expanded={open}
         onClick={planB.toggle}
         className={`flex w-full items-center justify-center gap-2 rounded-full font-bold ${
-          open ? 'bg-slate-100 text-slate-800 hover:bg-slate-200' : 'bg-accent-soft text-accent hover:bg-accent hover:text-white'
+          open ? 'bg-slate-900/[0.05] text-slate-800 hover:bg-slate-900/10'
+            : compact
+              ? 'border border-jade-bright/40 bg-jade-soft/80 text-jade hover:bg-planb hover:text-white'
+              : 'bg-planb text-white shadow-[0_10px_22px_-12px_rgb(11_143_121/0.8)] hover:brightness-110'
         } ${compact ? 'min-h-11 text-sm' : 'min-h-12 text-base'}`}
       >
         {!open && (
@@ -97,7 +100,7 @@ export function PlanBPanel({ planB, onChoose, onSelect, onShowAll, compact = fal
           </div>
 
           {result?.status === 'none' && (
-            <div className="rounded-2xl bg-slate-50 p-3 text-sm text-slate-700" role="status">
+            <div className="rounded-2xl bg-white/50 p-3 text-sm text-slate-700" role="status">
               <p>{t('planB.none')}</p>
               {onShowAll && (
                 <button type="button" onClick={onShowAll} className="mt-2 min-h-10 font-semibold text-accent">

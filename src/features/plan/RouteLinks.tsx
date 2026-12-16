@@ -3,7 +3,7 @@
 import { useTranslation } from 'react-i18next'
 import { googleDirectionsUrl, kakaoDirectionsUrl, type MapPoint } from '../../core/directions'
 
-const LINK = 'inline-flex min-h-10 items-center rounded-full border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-slate-300'
+const LINK = 'inline-flex min-h-10 items-center rounded-full border border-slate-200 bg-white/70 px-3 text-xs font-semibold text-slate-700 hover:border-slate-300'
 
 /** `from.name` goes to the map app (Korean name works best); `fromLabel` is what the user reads. */
 export function RouteLinks({ from, to, fromLabel }: { from: MapPoint; to: MapPoint; fromLabel: string }) {

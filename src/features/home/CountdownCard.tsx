@@ -25,9 +25,11 @@ export function CountdownCard({ trip, today }: { trip: Trip; today: string }) {
 
   return (
     <section className="relative animate-enter overflow-hidden rounded-[2rem] bg-slate-900 p-6 text-white shadow-float">
-      {/* Jade and vermilion glows: the two brand colours, decorative only. */}
-      <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#2fa395]/70 blur-3xl" />
-      <span aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-10 h-44 w-44 rounded-full bg-brand-red/25 blur-3xl" />
+      {/* Obangsaek glows (blue, jade, red, yellow) behind the ink, decorative only. */}
+      <span aria-hidden="true" className="pointer-events-none absolute -right-14 -top-20 h-56 w-56 rounded-full bg-accent/60 blur-3xl" />
+      <span aria-hidden="true" className="pointer-events-none absolute -bottom-24 right-10 h-44 w-44 rounded-full bg-jade-bright/45 blur-3xl" />
+      <span aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-10 h-40 w-40 rounded-full bg-sun/25 blur-3xl" />
+      <span aria-hidden="true" className="dancheong absolute inset-x-0 top-0 h-1.5 opacity-90" />
       <div className="relative">
         <p className="text-[2.5rem] font-extrabold leading-none tracking-tight">{headline}</p>
         <p className="mt-2 text-sm font-medium text-white/75">{detail}</p>
@@ -45,7 +47,7 @@ function DayDots({ day, total }: { day: number; total: number }) {
       {Array.from({ length: total }, (_, i) => (
         <span
           key={i}
-          className={`h-1.5 rounded-full ${i + 1 === day ? 'w-8 bg-white' : i + 1 < day ? 'w-4 bg-white/70' : 'w-4 bg-white/25'}`}
+          className={`h-1.5 rounded-full ${i + 1 === day ? 'w-8 bg-sun' : i + 1 < day ? 'w-4 bg-white/70' : 'w-4 bg-white/25'}`}
         />
       ))}
     </div>
@@ -61,7 +63,7 @@ function PrepProgress({ trip }: { trip: Trip }) {
         <>
           <span className="block font-semibold">{t('home.prepProgress', { done, total })}</span>
           <span className="block h-1.5 overflow-hidden rounded-full bg-white/20">
-            <span className="block h-full rounded-full bg-white" style={{ width: `${ratio * 100}%` }} />
+            <span className="block h-full rounded-full bg-white/70" style={{ width: `${ratio * 100}%` }} />
           </span>
         </>
       ) : (

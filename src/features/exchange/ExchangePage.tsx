@@ -28,10 +28,10 @@ export default function ExchangePage() {
             <a href={naverMapSearchUrl(EXCHANGE_SEARCHES.nearby)} target="_blank" rel="noreferrer" className={`${LINK} bg-accent text-white`}>
               {t('exchange.nearNaver')}
             </a>
-            <a href={kakaoSearchUrl(EXCHANGE_SEARCHES.nearby)} target="_blank" rel="noreferrer" className={`${LINK} border border-slate-200 bg-white text-slate-800`}>
+            <a href={kakaoSearchUrl(EXCHANGE_SEARCHES.nearby)} target="_blank" rel="noreferrer" className={`${LINK} border border-slate-200 bg-white/70 text-slate-800`}>
               {t('exchange.nearKakao')}
             </a>
-            <a href={naverMapSearchUrl(EXCHANGE_SEARCHES.myeongdong)} target="_blank" rel="noreferrer" className={`${LINK} col-span-2 border border-slate-200 bg-white text-slate-800`}>
+            <a href={naverMapSearchUrl(EXCHANGE_SEARCHES.myeongdong)} target="_blank" rel="noreferrer" className={`${LINK} col-span-2 border border-slate-200 bg-white/70 text-slate-800`}>
               {t('exchange.myeongdong')}
             </a>
           </div>
@@ -41,7 +41,7 @@ export default function ExchangePage() {
           <h2 id="exchange-tips" className="text-[13px] font-bold uppercase tracking-[0.08em] text-slate-500">{t('exchange.tipsTitle')}</h2>
           <ul className="space-y-2">
             {EXCHANGE_TIPS.map((id) => (
-              <li key={id} className="rounded-2xl border border-slate-200/70 bg-white p-3.5 shadow-card">
+              <li key={id} className="rounded-2xl border border-white/90 bg-white/70 p-3.5 shadow-card">
                 <h3 className="font-semibold text-slate-900">{t(`exchange.tips.${id}.title`)}</h3>
                 <p className="mt-0.5 text-sm text-slate-700">{t(`exchange.tips.${id}.body`)}</p>
               </li>
