@@ -15,6 +15,7 @@ import { PlanBPanel } from '../planB/PlanBPanel'
 import { usePlanB } from '../planB/usePlanB'
 import { FixedTimeEditor } from './FixedTimeEditor'
 import { StopNotesEditor } from './StopNotesEditor'
+import { PlacePhotoBanner } from '../../components/PlacePhotoBanner'
 import { formatKrw } from '../../core/money'
 import type { StopNotes } from '../../data/tripSchema'
 import { RatingPrompt } from './RatingPrompt'
@@ -79,6 +80,7 @@ export function StopCard(props: StopCardProps) {
         </p>
       )}
       <div className={`rounded-3xl border p-4 shadow-card ${visited ? 'border-jade-bright/50 bg-surface/55' : closedAllDay || visit?.closed ? 'border-brand-red/50 bg-surface/70' : 'border-edge/90 bg-surface/70'}`}>
+        {!visited && <PlacePhotoBanner place={place} className="mb-3 h-32" />}
         <div className="flex gap-3">
           <span className="w-12 shrink-0 pt-0.5 text-[15px] font-bold tabular-nums text-accent">
             {visit ? minutesToTime(visit.start) : ''}

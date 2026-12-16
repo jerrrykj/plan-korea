@@ -1190,5 +1190,9 @@
     "budgetShort": "Plan to spend {{amount}}",
     "openLink": "Open link",
     "dayTotal": "Planned spend today: {{amount}}"
+  },
+  "placePhoto": {
+    "alt": "Photo of {{name}}",
+    "credit": "Photo: Wikipedia"
   }
 }

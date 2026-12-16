@@ -10,6 +10,7 @@ import { shotList } from '../../core/trends'
 import { tripPhase } from '../../core/tripProgress'
 import type { Trip } from '../../data/tripSchema'
 import { usePlacesStore } from '../../store/placesStore'
+import { PlacePhotoBanner } from '../../components/PlacePhotoBanner'
 import { placeNames } from '../explore/placeText'
 import { useDayPlan } from '../plan/useDayPlan'
 import { CameraIcon } from '../../components/icons'
@@ -33,6 +34,7 @@ export function NextStopCard({ trip, today }: { trip: Trip; today: string }) {
   return (
     <Card>
       <h2 className="text-sm font-semibold text-accent">{t('home.nextStop')}</h2>
+      {next && <PlacePhotoBanner place={next.place} className="mt-2 h-40" />}
       {next ? (
         <Link to="/plan" className="mt-1.5 block text-xl font-bold leading-snug text-slate-900 hover:text-accent">
           {visit ? t('itinerary.nextStopAt', { time: minutesToTime(visit.start), name }) : name}

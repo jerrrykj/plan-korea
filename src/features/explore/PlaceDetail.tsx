@@ -1,5 +1,6 @@
 // Place detail (F2.5, F2.6, F2.9): names, category, price, hours, busy hours, tags, note, Naver buttons.
 import type { ReactNode } from 'react'
+import { PlacePhotoBanner } from '../../components/PlacePhotoBanner'
 import { useTranslation } from 'react-i18next'
 import { CategoryDot } from '../../components/CategoryDot'
 import { BackIcon } from '../../components/icons'
@@ -51,6 +52,7 @@ export function PlaceDetail({ place, distanceM, onBack, actions }: PlaceDetailPr
         {t('place.back')}
       </button>
 
+      <PlacePhotoBanner place={place} className="h-44" />
       <header>
         <h2 className="text-xl font-bold text-slate-900">{names.primary}</h2>
         {names.secondary && <p className="text-slate-500">{names.secondary}</p>}

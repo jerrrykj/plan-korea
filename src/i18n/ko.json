@@ -1172,5 +1172,9 @@
     "budgetShort": "예상 지출 {{amount}}",
     "openLink": "링크 열기",
     "dayTotal": "오늘 예상 지출: {{amount}}"
+  },
+  "placePhoto": {
+    "alt": "{{name}} 사진",
+    "credit": "사진: 위키백과"
   }
 }
