@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { travelEstimate } from '../../src/core/geo'
 import { nextOpening, isClosedAllDay } from '../../src/core/hours'
-import { DAY_START_MINUTES, INFEASIBLE_PENALTY, MEAL_PENALTY, scheduleDay } from '../../src/core/schedule'
+import { DAY_START_MINUTES, FIXED_LATE_PENALTY, INFEASIBLE_PENALTY, MEAL_PENALTY, scheduleDay } from '../../src/core/schedule'
 import { HOTEL, placeAt } from './planFixtures'
 
 const item = (p: ReturnType<typeof placeAt>, isMeal = false) => ({ place: p, isMeal })
@@ -65,5 +65,15 @@ describe('scheduleDay', () => {
 
   it('flags unknown hours without failing', () => {
     expect(scheduleDay([item(placeAt('A', 0, 0, { hours: {} }))], HOTEL, 1).visits[0]!.hoursUnknown).toBe(true)
+  })
+})
+
+describe('fixed times (F4.7)', () => {
+  it('waits for a fixed time and reports a late arrival', () => {
+    const early = scheduleDay([{ place: placeAt('A', 750), isMeal: false, fixedStart: 13 * 60 }], HOTEL, 1)
+    expect(early.visits[0]).toMatchObject({ start: 13 * 60, lateMinutes: 0 })
+    const late = scheduleDay([{ place: placeAt('A', 750), isMeal: false, fixedStart: 10 * 60 }], HOTEL, 1)
+    expect(late.visits[0]!.lateMinutes).toBe(13)
+    expect(late.cost).toBeGreaterThan(FIXED_LATE_PENALTY)
   })
 })

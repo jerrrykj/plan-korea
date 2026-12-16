@@ -8,7 +8,7 @@ import type { ItineraryStop } from '../data/tripSchema'
 import { addDays, weekdayOf } from './dates'
 import type { LatLng } from './geo'
 import { isClosedAllDay } from './hours'
-import { activeStopsOfDay } from './itinerary'
+import { activeStopsOfDay, toPlanItem } from './itinerary'
 import { DEFAULT_MAX_PER_DAY, kMeans } from './kmeans'
 import { insertMeals } from './meals'
 import { optimizeOrder } from './route'
@@ -52,11 +52,8 @@ interface Item extends PlanItem {
 
 export const dayWeekday = (startDate: string, day: number) => weekdayOf(addDays(startDate, day - 1))
 
-const toItem = (stop: ItineraryStop | null, place: Place): Item => ({
-  stop,
-  place,
-  isMeal: (stop?.isMeal ?? true) || place.category === 'restaurant',
-})
+const toItem = (stop: ItineraryStop | null, place: Place): Item =>
+  stop ? toPlanItem(stop, place) : { stop, place, isMeal: true }
 
 const permutations = (n: number): number[][] =>
   n <= 1 ? [[0].slice(0, n)] : permutations(n - 1).flatMap((p) => Array.from({ length: n }, (_, i) => [...p.slice(0, i), n - 1, ...p.slice(i)]))

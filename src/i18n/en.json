@@ -352,7 +352,17 @@
     "mapLabel": "Map of this day’s route",
     "addToPlan": "Add to plan · Day {{day}}",
     "inPlan": "In your plan · Day {{day}}",
-    "nextStopAt": "{{time}} · {{name}}"
+    "nextStopAt": "{{time}} · {{name}}",
+    "fixedTime": "Set time",
+    "fixedTimeLabel": "Start at",
+    "fixedTimeSave": "Fix this time",
+    "fixedTimeClear": "Remove time",
+    "fixedTimeHelp": "The stop starts at this time and stays on this day. Auto-plan moves the other stops around it.",
+    "fixedAt": "Fixed {{time}}",
+    "fixedLate": "Arrives at {{time}}, {{minutes}} min after the fixed time {{fixed}}. Move it earlier or remove a stop before it.",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "reorderHint": "Use ↑ ↓ (or drag a card on a computer) to change the order."
   },
   "rating": {
     "ask": "How was it?",

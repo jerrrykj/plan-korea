@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
-  activeStopsOfDay, addStop, clampToDays, isPlanned, planBExclusions, removeStop, replaceStop, setStopStatus, stopsOfDay, toggleLock,
+  activeStopsOfDay, addStop, clampToDays, isPlanned, moveStopTo, planBExclusions, removeStop, replaceStop, setFixedTime, setStopStatus, stopsOfDay,
+  toggleLock, toPlanItem,
 } from '../../src/core/itinerary'
 import type { ItineraryStop } from '../../src/data/tripSchema'
 
@@ -55,5 +56,36 @@ describe('itinerary stop operations', () => {
   it('also excludes places planned on other days, but not ones skipped there', () => {
     const skippedElsewhere = setStopStatus(base, 'c', 'SKIPPED')
     expect(planBExclusions(skippedElsewhere, 1).sort()).toEqual(['P1', 'P2'])
+  })
+})
+
+describe('F4.7 manual override', () => {
+  const mk = (id: string, order: number, extra: Partial<ItineraryStop> = {}): ItineraryStop => ({
+    id, placeId: `P-${id}`, day: 1, order, locked: false, isMeal: false, status: 'PLANNED', ...extra,
+  })
+  const day = [mk('a', 0), mk('x', 1, { status: 'SKIPPED' }), mk('b', 2), mk('c', 3), mk('d', 0, { day: 2 })]
+  const ids = (list: ItineraryStop[], d = 1) => activeStopsOfDay(list, d).map((s) => s.id)
+
+  it('moves a stop among the active stops of its day', () => {
+    expect(ids(moveStopTo(day, 'c', 0))).toEqual(['c', 'a', 'b'])
+    expect(ids(moveStopTo(day, 'a', 9))).toEqual(['b', 'c', 'a'])
+    expect(ids(moveStopTo(day, 'b', 1))).toEqual(['a', 'b', 'c'])
+    expect(moveStopTo(day, 'c', 0).find((s) => s.id === 'x')?.order).toBe(1)
+    expect(ids(moveStopTo(day, 'c', 0), 2)).toEqual(['d'])
+  })
+
+  it('sets a fixed time with a lock and clears it', () => {
+    const fixed = setFixedTime(day, 'b', '14:00').find((s) => s.id === 'b')!
+    expect(fixed).toMatchObject({ fixedTime: '14:00', locked: true })
+    const cleared = setFixedTime([fixed], 'b', null)[0]!
+    expect(cleared.fixedTime).toBeUndefined()
+    expect(cleared.locked).toBe(true)
+  })
+
+  it('turns a fixed time into minutes for scheduling', () => {
+    expect(toPlanItem(mk('a', 0, { fixedTime: '09:30' }), { category: 'sight' }).fixedStart).toBe(570)
+    const meal = toPlanItem(mk('a', 0), { category: 'restaurant' })
+    expect(meal.isMeal).toBe(true)
+    expect(meal.fixedStart).toBeUndefined()
   })
 })

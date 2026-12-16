@@ -12,11 +12,15 @@ export const DINNER_WINDOW = { start: 18 * 60, end: 20 * 60 } as const
 /** F4.4 penalties: a meal outside its window costs 30 points; a closed place makes the plan infeasible. */
 export const MEAL_PENALTY = 30
 export const INFEASIBLE_PENALTY = 1000
+/** Arriving after a fixed time costs this much plus the minutes late (8.1: keep the lock, warn). */
+export const FIXED_LATE_PENALTY = 200
 
 export interface PlanItem {
   place: Place
   /** Meal stops (restaurants) should start inside the lunch or dinner window. */
   isMeal: boolean
+  /** F4.7: the stop is fixed to start at this minute of the day (the user's lock). */
+  fixedStart?: number
 }
 
 export interface Visit<T extends PlanItem = PlanItem> {
@@ -30,6 +34,8 @@ export interface Visit<T extends PlanItem = PlanItem> {
   closed: boolean
   hoursUnknown: boolean
   mealOutsideWindow: boolean
+  /** Minutes after the fixed time we arrive (0 when on time or not fixed). */
+  lateMinutes: number
 }
 
 export interface DaySchedule<T extends PlanItem = PlanItem> {
@@ -49,11 +55,13 @@ export function inMealWindow(minutes: number): boolean {
 
 /** One step of the simulation: arrive at `item` at `arrive` after `travel`, on `weekday`. */
 export function visitAt<T extends PlanItem>(item: T, arrive: number, travel: TravelEstimate, weekday: number): Visit<T> {
-  const open = isOpenAt(item.place.hours, weekday, arrive)
-  let start = arrive
+  // A fixed stop waits for its time; arriving late keeps the lock and is reported.
+  const ready = item.fixedStart === undefined ? arrive : Math.max(arrive, item.fixedStart)
+  const open = isOpenAt(item.place.hours, weekday, ready)
+  let start = ready
   let closed = false
   if (open === false) {
-    const next = nextOpening(item.place.hours, weekday, arrive)
+    const next = nextOpening(item.place.hours, weekday, ready)
     if (next === null) closed = true
     else start = next
   }
@@ -66,7 +74,8 @@ export function visitAt<T extends PlanItem>(item: T, arrive: number, travel: Tra
     waitMinutes: start - arrive,
     closed,
     hoursUnknown: open === null,
-    mealOutsideWindow: item.isMeal && !inMealWindow(start),
+    mealOutsideWindow: item.isMeal && item.fixedStart === undefined && !inMealWindow(start),
+    lateMinutes: item.fixedStart === undefined ? 0 : Math.max(0, arrive - item.fixedStart),
   }
 }
 
@@ -76,7 +85,8 @@ export function visitCost(v: Visit): number {
     v.travel.minutes +
     v.waitMinutes +
     (v.mealOutsideWindow ? MEAL_PENALTY : 0) +
-    (v.closed ? INFEASIBLE_PENALTY : 0)
+    (v.closed ? INFEASIBLE_PENALTY : 0) +
+    (v.lateMinutes > 0 ? FIXED_LATE_PENALTY + v.lateMinutes : 0)
   )
 }
 

@@ -1,6 +1,7 @@
 // Itinerary stop operations (proposal 4.1 ItineraryStop, 4.3 stop states). Pure, no React:
 // every function returns a new list and never changes the one it gets.
 import type { ItineraryStop, StopStatus } from '../data/tripSchema'
+import { timeToMinutes } from './hours'
 
 /** Stops of one day in visiting order. */
 export function stopsOfDay(stops: readonly ItineraryStop[], day: number): ItineraryStop[] {
@@ -36,6 +37,35 @@ export function removeStop(stops: readonly ItineraryStop[], stopId: string): Iti
 
 export function setStopStatus(stops: readonly ItineraryStop[], stopId: string, status: StopStatus): ItineraryStop[] {
   return stops.map((s) => (s.id === stopId ? { ...s, status } : s))
+}
+
+/**
+ * F4.7 manual reorder: moves a planned or visited stop to position `toIndex` among the day's
+ * active stops (as the Plan screen shows them). Skipped and replaced stops keep their places.
+ */
+export function moveStopTo(stops: readonly ItineraryStop[], stopId: string, toIndex: number): ItineraryStop[] {
+  const stop = stops.find((s) => s.id === stopId)
+  if (!stop) return [...stops]
+  const active = activeStopsOfDay(stops, stop.day)
+  const from = active.findIndex((s) => s.id === stopId)
+  const to = Math.max(0, Math.min(active.length - 1, toIndex))
+  if (from < 0 || from === to) return [...stops]
+  const slots = active.map((s) => s.order)
+  const moved = [...active]
+  moved.splice(to, 0, ...moved.splice(from, 1))
+  const newOrder = new Map(moved.map((s, i) => [s.id, slots[i]!]))
+  return stops.map((s) => (newOrder.has(s.id) ? { ...s, order: newOrder.get(s.id)! } : s))
+}
+
+/** F4.7: fixes a stop to start at `time` ("HH:mm") and locks it to its day; null clears the time. */
+export function setFixedTime(stops: readonly ItineraryStop[], stopId: string, time: string | null): ItineraryStop[] {
+  return stops.map((s) => {
+    if (s.id !== stopId) return s
+    if (time) return { ...s, fixedTime: time, locked: true }
+    const rest = { ...s }
+    delete rest.fixedTime
+    return rest
+  })
 }
 
 export function toggleLock(stops: readonly ItineraryStop[], stopId: string): ItineraryStop[] {
@@ -94,6 +124,13 @@ export interface StopPlanItem<P extends { category: string }> {
   stop: ItineraryStop
   place: P
   isMeal: boolean
+  fixedStart?: number
+}
+
+/** A stop as a plan item for scheduling: restaurants count as meals, a fixed time becomes minutes. */
+export function toPlanItem<P extends { category: string }>(stop: ItineraryStop, place: P): StopPlanItem<P> {
+  const item: StopPlanItem<P> = { stop, place, isMeal: stop.isMeal || place.category === 'restaurant' }
+  return stop.fixedTime ? { ...item, fixedStart: timeToMinutes(stop.fixedTime) } : item
 }
 
 /** Turns stops into plan items, dropping stops whose place is unknown (e.g. a removed place pack). */
@@ -103,6 +140,6 @@ export function toPlanItems<P extends { category: string }>(
 ): StopPlanItem<P>[] {
   return stops.flatMap((stop) => {
     const place = places.get(stop.placeId)
-    return place ? [{ stop, place, isMeal: stop.isMeal || place.category === 'restaurant' }] : []
+    return place ? [toPlanItem(stop, place)] : []
   })
 }

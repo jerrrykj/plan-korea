@@ -23,6 +23,8 @@ export const ItineraryStopSchema = z.object({
   order: z.number().int().min(0),
   /** Locked stops stay on their day when Auto-plan runs. */
   locked: z.boolean(),
+  /** F4.7: start at this time ("HH:mm"); setting it also locks the stop to its day. */
+  fixedTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).optional(),
   /** True for a meal stop inserted by Auto-plan (removed and re-chosen on the next run). */
   isMeal: z.boolean(),
   status: z.enum(STOP_STATUSES),

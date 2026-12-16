@@ -38,3 +38,11 @@ describe('optimizeOrder', () => {
     expect(r.cost).toBeLessThanOrEqual(scheduleDay(many, HOTEL, 1).cost)
   })
 })
+
+describe('fixed times in ordering (F4.7)', () => {
+  it('puts the other stops before a stop fixed in the afternoon', () => {
+    const fixed = { place: placeAt('fixed', 300), isMeal: false, fixedStart: 15 * 60 }
+    const r = optimizeOrder([fixed, { place: placeAt('B', 600), isMeal: false }, { place: placeAt('C', 900), isMeal: false }], HOTEL, 1)
+    expect(r.items[2]!.place.id).toBe('fixed')
+  })
+})

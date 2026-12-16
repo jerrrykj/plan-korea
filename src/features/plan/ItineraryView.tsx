@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { MapView } from '../../components/MapView'
 import { minutesToTime, isClosedAllDay } from '../../core/hours'
-import { planBExclusions, removeStop, replaceStop, setStopStatus, toggleLock } from '../../core/itinerary'
+import { moveStopTo, planBExclusions, removeStop, replaceStop, setFixedTime, setStopStatus, toggleLock } from '../../core/itinerary'
 import { autoPlan, type AutoPlanResult } from '../../core/optimizer'
 import type { PlanBCandidate, PlanBReason } from '../../core/recommender'
 import type { Stars } from '../../core/taste'
@@ -40,6 +40,7 @@ export function ItineraryView({ trip }: { trip: Trip }) {
   const todayDay = phase.phase === 'during' ? phase.day : null
   const [selected, setSelected] = useState(todayDay ?? 1)
   const [result, setResult] = useState<AutoPlanResult | null>(null)
+  const [dragId, setDragId] = useState<string | null>(null)
   const day = Math.min(selected, totalDays)
   const plan = useDayPlan(trip, places, day)
   const stops = trip.stops ?? []
@@ -62,7 +63,13 @@ export function ItineraryView({ trip }: { trip: Trip }) {
     setResult(r)
   }
 
-  const act = (stop: ItineraryStop, action: StopAction) => {
+  const move = (stopId: string, toIndex: number) => {
+    setStops(trip.id, moveStopTo(stops, stopId, toIndex))
+    setResult(null)
+  }
+
+  const act = (stop: ItineraryStop, action: StopAction, index: number) => {
+    if (action === 'up' || action === 'down') return move(stop.id, index + (action === 'up' ? -1 : 1))
     const status = STATUS_FOR[action]
     if (status) setStops(trip.id, setStopStatus(stops, stop.id, status))
     if (action === 'lock') setStops(trip.id, toggleLock(stops, stop.id))
@@ -127,6 +134,7 @@ export function ItineraryView({ trip }: { trip: Trip }) {
       {plan.schedule && plan.active.length > 0 && (
         <p className="text-sm text-slate-600">{t('itinerary.totalTravel', { minutes: plan.schedule.travelMinutes })}</p>
       )}
+      {plan.active.length > 1 && <p className="text-xs text-slate-500">{t('itinerary.reorderHint')}</p>}
 
       {plan.active.length === 0 ? (
         <p className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-600">{t('itinerary.empty')}</p>
@@ -156,7 +164,19 @@ export function ItineraryView({ trip }: { trip: Trip }) {
                 taste={taste}
                 rating={ratingOf.get(item.place.id)?.stars}
                 onRate={(stars) => rate(item.place.id, stars)}
-                onAction={(action) => act(item.stop, action)}
+                onAction={(action) => act(item.stop, action, i)}
+                onFixTime={(time) => setStops(trip.id, setFixedTime(stops, item.stop.id, time))}
+                canMoveUp={i > 0}
+                canMoveDown={i < plan.active.length - 1}
+                drag={{
+                  draggable: true,
+                  onDragStart: () => setDragId(item.stop.id),
+                  onDragOver: (e) => e.preventDefault(),
+                  onDrop: () => {
+                    if (dragId) move(dragId, i)
+                    setDragId(null)
+                  },
+                }}
                 onReplace={(c, reason, shown) => replace(item.stop, c, reason, shown)}
               />
             )
