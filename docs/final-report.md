@@ -160,6 +160,9 @@ Plan Korea does what the proposal promised: it keeps a Korea trip going when a p
 1. Unzip `plan-korea-final.zip`, open `plan-korea/app/index.html` in Chrome (works offline; map tiles need internet).
 2. Choose **Visitor** (English) or **Local** (한국어), then gear icon → **Load sample trip**.
 3. From source: `npm install`, then `npm run dev` (http://localhost:5173), `npm test`, `npm run build`.
+4. **On a phone:** open https://jerrrykj.github.io/plan-korea/ or scan the QR code below with the camera. To use it like an app: in Safari tap Share → **Add to Home Screen** (iPhone), or in Chrome tap ⋮ → **Install app** (Android). It then opens full screen with the Plan Korea icon. (`localhost` addresses only work on the computer that runs the dev server.)
+
+![QR code to open Plan Korea](screenshots/qr-live-link.png)
 
 ## Appendix B. Screenshots
 
