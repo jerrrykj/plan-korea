@@ -51,3 +51,12 @@ Thứ tự đề xuất: **A (vé) → C (địa chỉ khách sạn + chỉ đư
 | F2.13 Gói địa điểm | Cùng trang: xuất địa điểm của mình theo thành phố thành file JSON, nhập file của bạn bè (bỏ qua chỗ trùng) |
 
 Đã làm thêm cuối ngày 16/12: lọc "mở cửa lúc giờ đã chọn" và lọc theo thẻ (F2.4), sắp xếp "phù hợp nhất" / "sao của tôi" (F2.8), bản đồ nơi đã đi trong tab Plan (F9.4), thẻ "Số liệu kỷ niệm" trong tab Memories (F9.6). Cũng đã làm Deals (M13): trang `#/deals` và thẻ trên Home (chỉ chế độ Visitor), 3 ưu đãi đã đọc trên trang chính thức. Bạn có thể thêm ưu đãi vào `public/data/deals.json` sau khi tự đọc trang chính thức. Giờ đã làm đủ mọi mục trong đề án.
+
+## 5. Làm thêm tối 16/12 (theo yêu cầu mới)
+- Phrases: ô dịch Anh ↔ Hàn (trình duyệt tự dịch nếu có; không thì mở Papago / Google Translate).
+- Emergency: thêm 1339 (bệnh truyền nhiễm), 1345 (xuất nhập cảnh), 120 (Seoul), số gọi từ nước ngoài, link tìm đại sứ quán, nguồn chính thức.
+- Arrival guide: 16 mục (thêm e-Arrival card, hải quan, Q-Code, ổ điện 220V, khi bị ốm; chi tiết hơn K-ETA, thẻ giao thông). Mỗi mục có nút "Thêm vào checklist".
+- Checklist: ô tự thêm mục đưa lên đầu; lịch tháng có ngày đi / ngày về / số điểm mỗi ngày; nút lưu vào lịch điện thoại (.ics).
+- Explore: ô gõ yêu cầu (VD "quiet cafe for 4 at 9pm under 15000" hoặc "조용한 카페 4명 21시 1만5천원"), nút Filters mở bảng có thanh trượt + ô nhập số, nút to hơn.
+- Plan: mỗi điểm có Ghi chú, Dress code, Link trend/đặt chỗ, Số tiền dự định; tổng dự định mỗi ngày. Ảnh địa điểm thật từ Wikipedia.
+- Nền: 5 hình địa danh tự đổi nhau mỗi 14 giây.
