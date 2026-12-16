@@ -159,7 +159,7 @@ The built primary action is an obangsaek-blue gradient pill, not the ink pill na
 **Key Characteristics:**
 - Frosted glass (white 50%, 22px blur, white hairline) as the one surface material.
 - Four blurred colour fields (blue, red, sun, jade) fixed behind every screen.
-- Dancheong band on top of page headers, the hero card and the active tab.
+- Dancheong band on top of page headers and the hero card; the active tab carries the same colours as one blended field.
 - Outlined Hangul watermark (오늘, 일정, 탐방, 지갑, 추억) per tab.
 - Pills everywhere, each in one of five tones.
 - Short ease-out motion on transform and opacity only.
@@ -168,7 +168,7 @@ The built primary action is an obangsaek-blue gradient pill, not the ink pill na
 Five saturated Korean colours, each with a soft tint, over a cool blue-grey ink scale that replaces Tailwind's slate.
 
 ### Primary
-- **Obangsaek Blue** (#2d5be3): primary action gradient (#4a76ff to #2d5be3 to #2148c4), active tab pill, links, focus ring, selection, caret, map accent.
+- **Obangsaek Blue** (#2d5be3): primary action gradient (#4a76ff to #2d5be3 to #2148c4), links, focus ring, selection, caret, map accent.
 - **Obangsaek Blue Deep** (#2148c4): secondary-button text, blue pill text, gradient end.
 - **Obangsaek Blue Soft** (#e4eaff): blue pill fill.
 
@@ -217,7 +217,7 @@ Depth comes from glass over colour, plus two soft, blue-tinted shadows with an i
 **The Glow Not Edge Rule.** Shadows are soft and tinted; no hard offset shadows.
 
 ## Shapes
-Rounded and soft throughout. Inputs 16px; action tiles 20px; cards 24px; page headers, tab bar and bottom sheet 28px; hero card 32px; every button, pill and chip fully round. Borders are 1px white hairlines (85 to 90% white) on glass; state borders switch to jade (visited) or red (closed, crowded). The dancheong band is 6px tall (4px inside the active tab pill) in a repeating rhythm: blue 14, red 6, sun 10, white 3, jade 12, ink 3.
+Rounded and soft throughout. Inputs 16px; action tiles 20px; cards 24px; page headers, tab bar and bottom sheet 28px; hero card 32px; every button, pill and chip fully round. Borders are 1px white hairlines (85 to 90% white) on glass; state borders switch to jade (visited) or red (closed, crowded). The dancheong band is 6px tall in a repeating rhythm: blue 14, red 6, sun 10, white 3, jade 12, ink 3.
 
 ## Components
 **Buttons.** Confident pills, 48px tall. Primary: blue gradient, white label, coloured glow, lifts 1px and brightens on hover. Secondary: glass pill with Blue Deep text. Plan B: 44px jade-to-blue gradient pill. Spark tiles (wishes, memories video): 56px, 20px radius, red-to-orange gradient. All presses scale to 0.97; disabled at 50% opacity without shadow.
@@ -230,7 +230,7 @@ Rounded and soft throughout. Inputs 16px; action tiles 20px; cards 24px; page he
 
 **Inputs.** 48px glass fields, 16px radius, inset hairline shadow; focus goes white with a blue border and a 4px blue ring at 15%; invalid turns the border red.
 
-**Navigation.** Floating glass bar (70% white, float shadow, 28px radius) with five tabs; the active tab is a blue gradient pill that settles in from scale 0.9, with a dancheong strip near its foot. On desktop it becomes the left rail.
+**Navigation.** Floating glass bar (70% white, float shadow, 28px radius) with five tabs; the active tab is an "obang" pill: red, sun, jade and blue blended left to right (interpolated in oklch so no violet or mud appears), with a soft white highlight on top; it settles in from scale 0.9. On desktop it becomes the left rail.
 
 **Page Header (signature).** Glass card, 28px radius, dancheong band along the top edge, optional back and settings icon buttons, the bilingual title, and the tab's outlined Hangul watermark at the right.
 
@@ -251,6 +251,6 @@ Rounded and soft throughout. Inputs 16px; action tiles 20px; cards 24px; page he
 - **Don't** use the Plan B gradient for anything except Plan B.
 - **Don't** place text directly on a colour field or glow.
 - **Don't** add raster imagery, emoji icons or violet.
-- **Don't** use the dancheong band anywhere but page header tops, the desktop rail title, the hero card and the active tab.
+- **Don't** use the dancheong band anywhere but page header tops, the desktop rail title and the hero card.
 - **Don't** start an entrance from scale 0 or animate layout properties such as height or width.
 - **Don't** use uppercase, letter-spaced eyebrow labels above or as section titles.

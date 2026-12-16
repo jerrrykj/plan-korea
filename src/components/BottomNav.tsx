@@ -27,7 +27,7 @@ export function BottomNav() {
                   end={tab.path === '/'}
                   className={({ isActive }) =>
                     `group relative isolate flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-[1.25rem] text-[11px] font-semibold lg:min-h-12 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:text-[15px] ${
-                      isActive ? 'text-white' : 'text-slate-600 hover:bg-white/70 hover:text-slate-900'
+                      isActive ? 'text-white [text-shadow:0_1px_2px_rgb(21_24_38/0.35)]' : 'text-slate-600 hover:bg-white/70 hover:text-slate-900'
                     }`
                   }
                 >
@@ -36,10 +36,8 @@ export function BottomNav() {
                       {isActive && (
                         <span
                           aria-hidden="true"
-                          className="absolute inset-0 -z-10 animate-pill-in overflow-hidden rounded-[1.25rem] bg-primary shadow-[0_10px_20px_-10px_rgb(45_91_227/0.9)]"
-                        >
-                          <span className="dancheong absolute inset-x-3 bottom-1 h-1 rounded-full opacity-90" />
-                        </span>
+                          className="absolute inset-0 -z-10 animate-pill-in rounded-[1.25rem] bg-obang shadow-[0_10px_22px_-10px_rgb(45_91_227/0.8)]"
+                        />
                       )}
                       <Icon className="h-[22px] w-[22px]" />
                       <span>{t(`nav.${tab.id}`)}</span>

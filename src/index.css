@@ -135,6 +135,19 @@
   background-image: linear-gradient(160deg, #4a76ff, #2d5be3 55%, #2148c4);
 }
 
+/* Active tab: red, sun, jade and blue melting into each other (they never cross, so no violet appears). */
+@utility bg-obang {
+  background-color: #2d5be3;
+  background-image:
+    radial-gradient(60% 70% at 50% 0%, rgb(255 255 255 / 0.3), transparent 70%),
+    linear-gradient(rgb(21 24 38 / 0.08), rgb(21 24 38 / 0.08)),
+    linear-gradient(110deg, #e0365a 0%, #f19a2a 30%, #12ad90 64%, #2d5be3 100%);
+  background-image:
+    radial-gradient(60% 70% at 50% 0%, rgb(255 255 255 / 0.3), transparent 70%),
+    linear-gradient(rgb(21 24 38 / 0.08), rgb(21 24 38 / 0.08)),
+    linear-gradient(in oklch 110deg, #e0365a 0%, #f19a2a 30%, #12ad90 64%, #2d5be3 100%);
+}
+
 /* Wishes and memories: red into deep orange (things made for you). */
 @utility bg-spark {
   background-image: linear-gradient(115deg, #e0365a, #c2410c);
