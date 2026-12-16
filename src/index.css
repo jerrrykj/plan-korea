@@ -125,7 +125,7 @@
   );
 }
 
-/* Plan B: jade into blue, the one gradient in the system, reserved for the alternative. */
+/* Plan B: jade into blue, reserved for the alternative (the three gradients: primary, Plan B, spark). */
 @utility bg-planb {
   background-image: linear-gradient(115deg, #0b8f79, #2d5be3);
 }

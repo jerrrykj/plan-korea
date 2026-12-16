@@ -29,7 +29,7 @@ const LINK_BUTTON =
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="border-t border-slate-100 pt-3">
-      <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">{title}</h3>
+      <h3 className="mb-1 text-sm font-semibold text-slate-700">{title}</h3>
       {children}
     </section>
   )

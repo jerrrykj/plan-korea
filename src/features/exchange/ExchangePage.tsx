@@ -23,7 +23,7 @@ export default function ExchangePage() {
         <ExchangeCalculator currency={currency} startRate={krwPerUnitFromTripRate(trip?.exchangeRate)} />
 
         <section aria-labelledby="exchange-find" className="space-y-2">
-          <h2 id="exchange-find" className="text-[13px] font-bold uppercase tracking-[0.08em] text-slate-500">{t('exchange.findTitle')}</h2>
+          <h2 id="exchange-find" className="text-lg font-bold text-slate-900">{t('exchange.findTitle')}</h2>
           <div className="grid grid-cols-2 gap-2">
             <a href={naverMapSearchUrl(EXCHANGE_SEARCHES.nearby)} target="_blank" rel="noreferrer" className={`${LINK} bg-accent text-white`}>
               {t('exchange.nearNaver')}
@@ -38,7 +38,7 @@ export default function ExchangePage() {
         </section>
 
         <section aria-labelledby="exchange-tips" className="space-y-2">
-          <h2 id="exchange-tips" className="text-[13px] font-bold uppercase tracking-[0.08em] text-slate-500">{t('exchange.tipsTitle')}</h2>
+          <h2 id="exchange-tips" className="text-lg font-bold text-slate-900">{t('exchange.tipsTitle')}</h2>
           <ul className="space-y-2">
             {EXCHANGE_TIPS.map((id) => (
               <li key={id} className="rounded-2xl border border-white/90 bg-white/70 p-3.5 shadow-card">

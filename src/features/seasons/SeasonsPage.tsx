@@ -40,7 +40,7 @@ function SeasonList({ title, tickets }: { title: string; tickets: Ticket[] }) {
   if (tickets.length === 0) return null
   return (
     <section className="space-y-3">
-      <h2 className="text-[13px] font-bold uppercase tracking-[0.08em] text-slate-500">{title}</h2>
+      <h2 className="text-lg font-bold text-slate-900">{title}</h2>
       {tickets.map((ticket) => (
         <SeasonCard key={ticket.id} ticket={ticket} />
       ))}
