@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { boundsOf, makeProjector, ringsToPath, smoothPath } from '../../src/core/mapProjection'
+import { boundsOf, makeProjector, ringsToPath, smoothPath, smoothSegments } from '../../src/core/mapProjection'
 
 const square = [
   [
@@ -68,5 +68,33 @@ describe('smoothPath', () => {
   })
   it('returns nothing for fewer than two points', () => {
     expect(smoothPath([{ x: 1, y: 1 }])).toBe('')
+  })
+})
+
+describe('smoothSegments', () => {
+  const pts = [
+    { x: 0, y: 0 },
+    { x: 10, y: 0 },
+    { x: 10, y: 10 },
+  ]
+  it('gives one leg per gap on an open route, each from one point to the next', () => {
+    const legs = smoothSegments(pts)
+    expect(legs).toHaveLength(2)
+    expect(legs[0]).toMatch(/^M0 0C.* 10 0$/)
+    expect(legs[1]).toMatch(/^M10 0C.* 10 10$/)
+  })
+  it('adds the leg back to the start on a loop', () => {
+    const legs = smoothSegments(pts, true)
+    expect(legs).toHaveLength(3)
+    expect(legs[2]).toMatch(/^M10 10C.* 0 0$/)
+  })
+  it('joins into the same curve as smoothPath', () => {
+    const joined = smoothSegments(pts, true)
+      .map((leg, i) => (i === 0 ? leg : leg.slice(leg.indexOf('C'))))
+      .join('')
+    expect(smoothPath(pts, true)).toBe(joined + 'Z')
+  })
+  it('has no legs for fewer than two points', () => {
+    expect(smoothSegments([{ x: 1, y: 1 }])).toEqual([])
   })
 })

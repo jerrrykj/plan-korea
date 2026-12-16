@@ -62,23 +62,35 @@ export function ringsToPath(rings: ReadonlyArray<ReadonlyArray<LatLngPair>>, pro
 }
 
 /**
- * A smooth curve through the points in order (Catmull-Rom turned into cubic Béziers),
- * closed back to the first point when `closed` is true. Used for the dashed trip route.
+ * The same smooth curve cut into one piece per leg: piece i runs from point i to point i + 1
+ * (the last piece of a closed loop runs back to point 0). Each piece is its own "M … C …" path,
+ * so a marker can travel one leg at a time and finished legs can be drawn differently.
  */
-export function smoothPath(points: readonly Point[], closed = false): string {
-  if (points.length < 2) return ''
+export function smoothSegments(points: readonly Point[], closed = false): string[] {
+  if (points.length < 2) return []
   const n = points.length
   const at = (i: number) => (closed ? points[(i + n) % n]! : points[Math.max(0, Math.min(n - 1, i))]!)
-  const segments = closed ? n : n - 1
-  let d = `M${r1(points[0]!.x)} ${r1(points[0]!.y)}`
-  for (let i = 0; i < segments; i++) {
+  const legs = closed ? n : n - 1
+  const out: string[] = []
+  for (let i = 0; i < legs; i++) {
     const p0 = at(i - 1)
     const p1 = at(i)
     const p2 = at(i + 1)
     const p3 = at(i + 2)
     const c1 = { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 }
     const c2 = { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 }
-    d += `C${r1(c1.x)} ${r1(c1.y)} ${r1(c2.x)} ${r1(c2.y)} ${r1(p2.x)} ${r1(p2.y)}`
+    out.push(`M${r1(p1.x)} ${r1(p1.y)}C${r1(c1.x)} ${r1(c1.y)} ${r1(c2.x)} ${r1(c2.y)} ${r1(p2.x)} ${r1(p2.y)}`)
   }
+  return out
+}
+
+/**
+ * A smooth curve through the points in order (Catmull-Rom turned into cubic Béziers),
+ * closed back to the first point when `closed` is true: all legs of smoothSegments as one path.
+ */
+export function smoothPath(points: readonly Point[], closed = false): string {
+  const legs = smoothSegments(points, closed)
+  if (legs.length === 0) return ''
+  const d = legs[0]! + legs.slice(1).map((leg) => leg.slice(leg.indexOf('C'))).join('')
   return closed ? d + 'Z' : d
 }

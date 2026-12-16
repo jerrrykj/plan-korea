@@ -1307,7 +1307,18 @@
       "jeju": "제주 · 성산일출봉",
       "jeonju": "전주 · 한옥마을"
     },
-    "mapLabel": "사진과 함께 표시한 한국 지도의 여덟 곳",
-    "credits": "사진: 위키미디어 공용 · 지도: Natural Earth"
+    "mapLabel": "한국 지도: 여덟 곳을 한 바퀴 도는 여행 경로",
+    "credits": "사진: 위키미디어 공용 · 지도: Natural Earth",
+    "showPlace": "{{place}} 보기",
+    "city": {
+      "seoul": "서울",
+      "sokcho": "속초",
+      "andong": "안동",
+      "gyeongju": "경주",
+      "busan": "부산",
+      "yeosu": "여수",
+      "jeju": "제주",
+      "jeonju": "전주"
+    }
   }
 }

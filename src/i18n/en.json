@@ -1325,7 +1325,18 @@
       "jeju": "Jeju · Seongsan Ilchulbong",
       "jeonju": "Jeonju · Hanok Village"
     },
-    "mapLabel": "Map of Korea with photos of eight places",
-    "credits": "Photos: Wikimedia Commons · Map: Natural Earth"
+    "mapLabel": "Map of Korea: a trip route looping through eight places",
+    "credits": "Photos: Wikimedia Commons · Map: Natural Earth",
+    "showPlace": "Show {{place}}",
+    "city": {
+      "seoul": "서울",
+      "sokcho": "속초",
+      "andong": "안동",
+      "gyeongju": "경주",
+      "busan": "부산",
+      "yeosu": "여수",
+      "jeju": "제주",
+      "jeonju": "전주"
+    }
   }
 }

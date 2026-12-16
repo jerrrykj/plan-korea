@@ -1,0 +1,42 @@
+/* First-launch slideshow. Reduced motion: the global rule in index.css stops these animations,
+   so photos simply cross-fade and the map marker jumps to the next city. */
+
+/* Slow push-in on the photo that is showing (one-time, restarted by remounting the slide). */
+@keyframes cinema-push {
+  from { transform: scale(1.03); }
+  to { transform: scale(1.14) translate(-1.5%, -1%); }
+}
+.cinema-push { animation: cinema-push 7.5s linear forwards; }
+
+/* City name and place line rise in when the slide changes. */
+@keyframes cinema-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.cinema-rise { animation: cinema-rise 0.7s var(--ease-out-strong) both; }
+.cinema-rise-late { animation: cinema-rise 0.7s var(--ease-out-strong) 0.12s both; }
+
+/* Progress bar of the current slide fills over the slide's time. */
+@keyframes cinema-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.cinema-fill { transform-origin: left; animation: cinema-fill var(--slide-ms) linear forwards; }
+
+/* Soft ring round the city being visited. */
+@keyframes cinema-ring {
+  from { opacity: 0.8; transform: scale(1); }
+  to { opacity: 0; transform: scale(3.2); }
+}
+.cinema-ring { transform-box: fill-box; transform-origin: center; animation: cinema-ring 1.8s ease-out infinite; }
+
+/* The travelled part of the route draws itself along the leg just finished. */
+@keyframes cinema-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.cinema-draw { stroke-dasharray: 1; animation: cinema-draw 1.6s cubic-bezier(0.77, 0, 0.175, 1) both; }
+
+/* The dashed full route keeps flowing. */
+@keyframes cinema-flow { to { stroke-dashoffset: -24; } }
+.cinema-flow { animation: cinema-flow 1.6s linear infinite; }

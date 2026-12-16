@@ -45,7 +45,7 @@ The proposal (submitted 2026-11-26) listed 13 modules with MUST / SHOULD / COULD
 **Changes from the proposal**
 
 - **Scope change: video export.** The proposal listed video export as out of scope. On 2026-12-15 I asked for it back: Memories now has a slideshow (one photo or clip per visited place, in itinerary order) that can be saved as an MP4/WebM file. It is recorded on the device with the browser's MediaRecorder; nothing is uploaded.
-- **Extras beyond the proposal:** tickets and season guide for 28 popular places, hotel address search and Kakao / Google route links per stop, money exchange calculator, "Plan from my wishes" (choose interests, the app picks places), Famous & MICHELIN list with crowd tips, weather per stop, Wikipedia place photos, "Apps to have" page, place tips shared by link or QR code, swipeable day cards on Home, an animated map of Korea with place photos on the first screen, an app logo, "Add to Home Screen", and a full redesign ("Obangsaek glass", light and dark theme).
+- **Extras beyond the proposal:** tickets and season guide for 28 popular places, hotel address search and Kakao / Google route links per stop, money exchange calculator, "Plan from my wishes" (choose interests, the app picks places), Famous & MICHELIN list with crowd tips, weather per stop, Wikipedia place photos, "Apps to have" page, place tips shared by link or QR code, swipeable day cards on Home, a full-screen slideshow of eight places on the first screen with a small map of Korea whose route travels to each place in turn, an app logo, "Add to Home Screen", and a full redesign ("Obangsaek glass", light and dark theme).
 - **Public data reach.** The proposal planned Seoul first. The final app covers 10 destinations (Seoul, Busan, Jeju, Incheon, Gyeongju, Gangneung, Sokcho, Daegu, Jeonju, Yeosu) with 48,759 public places.
 
 ## 3. Data
@@ -59,7 +59,7 @@ The app uses three tiers of place data, as planned.
 
 **Tier C: user places.** The user can add a place by tapping the map or typing coordinates, and share a city's places with friends as a "place pack" JSON file. Duplicates (same name within 100 m) are skipped on import.
 
-**First-screen map.** The coastline comes from Natural Earth (public domain); the eight place photos are Wikimedia Commons files, each credited with author and licence on the screen.
+**First-screen slideshow.** The coastline of the small map comes from Natural Earth (public domain); the route is drawn leg by leg (`smoothSegments` in `src/core/mapProjection.ts`). The eight photos are Wikimedia Commons files (1920 px for desktop, 1080 px for phones), credited with author and licence under "Photos: Wikimedia Commons" on the screen.
 
 **Other data files** (all with sources and check dates): sample trip, phrases, Arrival Guide, tickets and seasons, MICHELIN Guide Seoul 2026 entries, deals, emergency numbers, useful apps.
 
