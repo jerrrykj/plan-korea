@@ -1,7 +1,7 @@
 // Dev script (proposal 5.7): downloads public tourism places from the Korea Tourism Organization
 // APIs on data.go.kr and writes public/data/regions/<region>.json (Tier B):
 //   - English API (EngService2): sights, culture, leisure, shopping, food (English + Korean names)
-//   - Korean API (KorService2): restaurants only, many more but Korean names only; ones that repeat
+//   - Korean API (KorService2): restaurants, tourist spots, culture; many more but Korean names only; ones that repeat
 //     an English-API or curated place (same name within 50 m) are left out.
 // Run with: npm run data:public                  (all regions)
 //           npm run data:public -- seoul busan   (only these regions)
@@ -106,7 +106,7 @@ for (const region of regions) {
   grandTotal += places.length
   const dupes = en.places.length + ko.places.length - places.length
   console.log(
-    `✔ ${region.slug}: ${places.length} places (${english.length} English API + ${korean.length} Korean API restaurants; ` +
+    `✔ ${region.slug}: ${places.length} places (${english.length} English API + ${korean.length} Korean API; ` +
       `${en.rejected + ko.rejected} without usable data, ${dupes} duplicates left out)`,
   )
 }

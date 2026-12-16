@@ -1,6 +1,6 @@
 // Turns one record of the Korea Tourism Organization APIs (areaBasedList2) into a public place
 // (Tier B, proposal 5.7): the English API (EngService2) for sights, shopping and food, and the Korean
-// API (KorService2) for restaurants only (many more, but with Korean names only). Used by scripts/fetch-public-data.ts.
+// API (KorService2) for restaurants, tourist spots and cultural facilities (many more, Korean names only). Used by scripts/fetch-public-data.ts.
 // Imports use explicit .ts extensions so the Node script can run this file directly.
 import { DEFAULT_VISIT_MINUTES, KOREA_BOUNDS, type Category } from './vocabulary.ts'
 
@@ -27,8 +27,11 @@ export const KTO_CONTENT_TYPES: Readonly<Record<string, Category>> = {
   '82': 'restaurant', // food
 }
 
-/** Korean API content types the app uses: restaurants only (its sights repeat the English API). */
+/** Korean API content types the app uses: restaurants, tourist spots and cultural facilities (many more
+ * than the English API; places that repeat an English-API record are dropped by the download script). */
 export const KTO_KO_CONTENT_TYPES: Readonly<Record<string, Category>> = {
+  '12': 'sight', // 관광지
+  '14': 'sight', // 문화시설
   '39': 'restaurant',
 }
 
