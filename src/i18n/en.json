@@ -1041,6 +1041,19 @@
     "mineTitle_other": "My places ({{count}})",
     "mineEmpty": "No places added yet.",
     "delete": "Delete",
-    "deleteConfirm": "Delete \"{{name}}\"? Plan stops at this place will show as unknown."
+    "deleteConfirm": "Delete \"{{name}}\"? Plan stops at this place will show as unknown.",
+    "note": "Your note (optional)",
+    "noteHint": "Shared with friends when you export a place pack.",
+    "packTitle": "Place packs",
+    "packHelp": "Save your places as a file to send to friends, or add a pack a friend sent you.",
+    "packCity": "Places from",
+    "packAll": "All cities",
+    "packExport_one": "Export {{count}} place",
+    "packExport_other": "Export {{count}} places",
+    "packImport": "Import a pack",
+    "packImported_one": "Added {{count}} place from the pack. {{skipped}} already in your list.",
+    "packImported_other": "Added {{count}} places from the pack. {{skipped}} already in your list.",
+    "packNothing_one": "Nothing new: that place is already in your list.",
+    "packNothing_other": "Nothing new: all {{count}} places are already in your list."
   }
 }

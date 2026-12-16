@@ -48,6 +48,13 @@ describe('buildCustomPlace (F2.3)', () => {
     expect(r.place.hours['0']).toEqual([])
   })
 
+  it('keeps a personal note in both languages', () => {
+    const r = buildCustomPlace(draft({ note: '  Ask for the spicy one ' }), [])
+    expect(r.ok && [r.place.noteEn, r.place.noteKo]).toEqual(['Ask for the spicy one', 'Ask for the spicy one'])
+    const none = buildCustomPlace(draft({ note: ' ' }), [])
+    expect(none.ok && 'noteEn' in none.place).toBe(false)
+  })
+
   it('copies one name into the other when only one is given', () => {
     const r = buildCustomPlace(draft({ nameEn: '' }), [])
     expect(r.ok && r.place.nameEn).toBe('할머니김밥')

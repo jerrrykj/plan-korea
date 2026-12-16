@@ -8,6 +8,8 @@ export const CUSTOM_PLACES_STORAGE_KEY = 'plan-korea-custom-places'
 interface CustomPlacesState {
   places: Place[]
   add: (place: Place) => void
+  /** Adds places from a pack (ids already made unique by mergePack). */
+  addMany: (places: readonly Place[]) => void
   remove: (id: string) => void
 }
 
@@ -16,6 +18,7 @@ export const useCustomPlacesStore = create<CustomPlacesState>()(
     (set) => ({
       places: [],
       add: (place) => set((s) => ({ places: [...s.places.filter((p) => p.id !== place.id), place] })),
+      addMany: (list) => set((s) => ({ places: [...s.places, ...list] })),
       remove: (id) => set((s) => ({ places: s.places.filter((p) => p.id !== id) })),
     }),
     {

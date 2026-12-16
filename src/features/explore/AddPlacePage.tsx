@@ -15,6 +15,7 @@ import { CATEGORIES, TAGS, type Category } from '../../data/vocabulary'
 import { useCustomPlacesStore } from '../../store/customPlacesStore'
 import { usePlacesStore } from '../../store/placesStore'
 import { MyPlacesList } from './MyPlacesList'
+import { PlacePackSection } from './PlacePackSection'
 import { useDeviceLocation } from './useDeviceLocation'
 
 const PRICE_LEVELS = [1, 2, 3, 4] as const
@@ -42,6 +43,7 @@ export default function AddPlacePage() {
   const [open, setOpen] = useState('10:00')
   const [close, setClose] = useState('21:00')
   const [closedDays, setClosedDays] = useState<number[]>([])
+  const [note, setNote] = useState('')
   const [problems, setProblems] = useState<DraftProblem[]>([])
 
   useEffect(() => {
@@ -68,7 +70,7 @@ export default function AddPlacePage() {
   const save = () => {
     const ids = [...allPlaces.map((p) => p.id), ...mine.map((p) => p.id)]
     const result = buildCustomPlace(
-      { nameEn, nameKo, category, point, priceLevel, tags, hours: knowHours ? { open, close, closedDays } : null },
+      { nameEn, nameKo, category, point, priceLevel, tags, note, hours: knowHours ? { open, close, closedDays } : null },
       ids,
     )
     if (!result.ok) return setProblems(result.problems)
@@ -135,6 +137,9 @@ export default function AddPlacePage() {
             </Chip>
           ))}
         </ChipGroup>
+        <FormField id="cp-note" label={t('customPlace.note')} hint={t('customPlace.noteHint')}>
+          <textarea id="cp-note" rows={2} className={`${INPUT_CLASS} py-3`} value={note} onChange={(e) => setNote(e.target.value)} />
+        </FormField>
         <ChipGroup label={t('customPlace.tags')}>
           {TAGS.map((tag) => (
             <Chip key={tag} active={tags.includes(tag)} onClick={() => setTags(toggle(tags, tag))}>
@@ -178,6 +183,7 @@ export default function AddPlacePage() {
       </button>
 
       <MyPlacesList />
+      <PlacePackSection />
     </div>
   )
 }

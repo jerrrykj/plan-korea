@@ -24,6 +24,8 @@ export interface CustomPlaceDraft {
   /** null = hours unknown. */
   hours: CustomHours | null
   visitMinutes?: number
+  /** Personal note, shown in both languages (proposal F2.13 "personal notes"). */
+  note?: string
 }
 
 export type DraftProblem = 'name' | 'point' | 'outsideKorea' | 'hours'
@@ -92,6 +94,7 @@ export function buildCustomPlace(draft: CustomPlaceDraft, existingIds: Iterable<
     hours: hoursFromCustom(h),
     visitMinutes: draft.visitMinutes ?? DEFAULT_VISIT_MINUTES[draft.category],
     tags: [...new Set(draft.tags)],
+    ...(draft.note?.trim() ? { noteEn: draft.note.trim(), noteKo: draft.note.trim() } : {}),
   })
   return parsed.success ? { ok: true, place: parsed.data } : { ok: false, problems: ['name'] }
 }
