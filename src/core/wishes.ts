@@ -40,6 +40,8 @@ export interface WishContext {
   exclude: ReadonlySet<string>
   /** Planned stops that stay on the remaining days; they count towards the pace. */
   alreadyPlanned?: number
+  /** Places already in the plan: a pick may not be the same sight (same name, or within 150 m). */
+  kept?: readonly WishPlace[]
 }
 
 export interface WishPick<P> {
@@ -111,7 +113,8 @@ function tooClose(a: WishPlace, b: WishPlace): boolean {
 /**
  * Picks days x pace places. Takes turns between the chosen interests (so one interest cannot fill
  * the whole trip), best score first, and skips a place within 150 m of one already picked or with
- * the same name (the same sight listed twice, or a shop at its gate).
+ * the same name (the same sight listed twice, or a shop at its gate), and the same for places
+ * already kept in the plan (`ctx.kept`).
  */
 export function pickForWishes<P extends WishPlace>(places: readonly P[], wishes: Wishes, ctx: WishContext): WishPick<P>[] {
   const target = Math.max(0, Math.max(0, ctx.days) * PACES[wishes.pace] - (ctx.alreadyPlanned ?? 0))
@@ -130,6 +133,7 @@ export function pickForWishes<P extends WishPlace>(places: readonly P[], wishes:
         const candidate = queue[pointers[q]!++]!
         if (taken.has(candidate.place.id)) continue
         if (picked.some((p) => tooClose(p.place, candidate.place))) continue
+        if (ctx.kept?.some((k) => tooClose(k, candidate.place))) continue
         picked.push(candidate)
         taken.add(candidate.place.id)
         progress = true

@@ -9,6 +9,9 @@ export const deletePhotoBlob = (id: string): Promise<void> => del(id, store)
 export const deletePhotoBlobs = (ids: readonly string[]): Promise<void> => delMany([...ids], store)
 export const clearPhotoBlobs = (): Promise<void> => clear(store)
 
+/** Key of a trend's reference screenshot (F12.1) in the same store; it never leaves the device. */
+export const trendShotKey = (trendId: string): string => `trend-shot:${trendId}`
+
 /** Asks the browser to keep the photos when storage runs low (proposal 5.6). Fine if it says no. */
 export async function requestPersistentStorage(): Promise<void> {
   try {

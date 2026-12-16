@@ -15,13 +15,31 @@ function sameName(a: Named, b: Named): boolean {
   return as.some((x) => bs.some((y) => x.includes(y) || y.includes(x)))
 }
 
+/** Exactly the same name in either language ("Gyeongbokgung Palace" = "Gyeongbokgung Palace"). */
+function exactName(a: Named, b: Named): boolean {
+  const as = [normalizeName(a.nameEn), normalizeName(a.nameKo)].filter(Boolean)
+  const bs = new Set([normalizeName(b.nameEn), normalizeName(b.nameKo)].filter(Boolean))
+  return as.some((x) => bs.has(x))
+}
+
 /**
- * Public places without the ones that duplicate a curated place (proposal 5.7: same name within `radiusM`).
+ * Public places without the ones that duplicate a curated place (proposal 5.7): a similar name within
+ * `radiusM`, or exactly the same name within `sameNameM`. The second rule catches big sights such as
+ * palaces and markets, whose two sources put the pin at different gates (Gyeongbokgung: about 400 m apart).
  * The curated place wins because it has more attributes.
  */
-export function dropDuplicates<T extends Named>(publicPlaces: readonly T[], curated: readonly Named[], radiusM = 50): T[] {
+export function dropDuplicates<T extends Named>(
+  publicPlaces: readonly T[],
+  curated: readonly Named[],
+  radiusM = 50,
+  sameNameM = 1000,
+): T[] {
   return publicPlaces.filter(
-    (p) => !curated.some((c) => haversineMeters(p, c) <= radiusM && sameName(p, c)),
+    (p) =>
+      !curated.some((c) => {
+        const d = haversineMeters(p, c)
+        return (d <= radiusM && sameName(p, c)) || (d <= sameNameM && exactName(p, c))
+      }),
   )
 }
 

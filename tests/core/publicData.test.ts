@@ -23,6 +23,13 @@ describe('dropDuplicates', () => {
     const other = at(37.5501, 126.92, 'Cafe Layered', '카페 레이어드')
     expect(dropDuplicates([far, other], curated)).toEqual([far, other])
   })
+
+  it('drops a big sight with exactly the same name even when its pin is a few hundred metres away', () => {
+    const palace = [at(37.5796, 126.977, 'Gyeongbokgung Palace', '경복궁')]
+    const copy = at(37.576031, 126.976722, 'Gyeongbokgung Palace', '경복궁') // about 400 m
+    const farCopy = at(37.6, 127.0, 'Gyeongbokgung Palace', '경복궁') // several km: kept
+    expect(dropDuplicates([copy, farCopy], palace)).toEqual([farCopy])
+  })
 })
 
 describe('pickDestination', () => {

@@ -38,7 +38,7 @@ async function readClues(file: File): Promise<{ lat?: number; lng?: number; take
   return clues
 }
 
-async function resize(file: File): Promise<{ blob: Blob; width: number; height: number }> {
+export async function resizeImage(file: File): Promise<{ blob: Blob; width: number; height: number }> {
   const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' })
   const size = fitWithin(bitmap.width, bitmap.height)
   const canvas = document.createElement('canvas')
@@ -117,7 +117,7 @@ export async function importPhotos(files: readonly File[], ctx: ImportContext): 
         photos.push(await importVideo(file, ctx))
         continue
       }
-      const [clues, image] = await Promise.all([readClues(file), resize(file)])
+      const [clues, image] = await Promise.all([readClues(file), resizeImage(file)])
       const id = ctx.newId()
       await savePhotoBlob(id, image.blob)
       photos.push({

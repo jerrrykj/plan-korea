@@ -79,7 +79,8 @@ export default function WishesPage() {
     if (!hotel) return
     const exclude = new Set((trip.stops ?? []).filter((s) => keep || s.day < fromDay || s.status !== 'PLANNED' || s.locked).map((s) => s.placeId))
     const alreadyPlanned = keep ? (trip.stops ?? []).filter((s) => s.day >= fromDay && s.status === 'PLANNED' && !s.isMeal).length : 0
-    setPicks(pickForWishes(places, { interests, pace, distance }, { hotel, days, famous, inSeason, exclude, alreadyPlanned }))
+    const kept = places.filter((p) => exclude.has(p.id))
+    setPicks(pickForWishes(places, { interests, pace, distance }, { hotel, days, famous, inSeason, exclude, alreadyPlanned, kept }))
     setUnticked(new Set())
   }
 

@@ -1,7 +1,9 @@
-// One saved trend (F12.1): platform, type, note, hashtags, Open link (new tab), status toggle, delete.
+// One saved trend (F12.1): platform, type, note, hashtags, optional reference screenshot, Open link
+// (new tab), status toggle, delete.
 import { useTranslation } from 'react-i18next'
 import type { TrendRef } from '../../data/tripSchema'
 import { ExternalIcon } from '../../components/icons'
+import { TrendScreenshot } from './TrendScreenshot'
 
 export function TrendCard({ trend, photoCount, onToggle, onDelete }: { trend: TrendRef; photoCount: number; onToggle: () => void; onDelete: () => void }) {
   const { t } = useTranslation()
@@ -21,6 +23,7 @@ export function TrendCard({ trend, photoCount, onToggle, onDelete }: { trend: Tr
           {t(`memories.status.${trend.status}`)}
         </span>
       </div>
+      <TrendScreenshot trendId={trend.id} />
       <div className="flex flex-wrap gap-2">
         <a href={trend.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-slate-900/[0.05] px-3 text-sm font-semibold text-slate-800">
           {t('memories.openLink')}

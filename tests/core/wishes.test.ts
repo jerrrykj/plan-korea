@@ -71,6 +71,14 @@ describe('pickForWishes', () => {
     expect(pickForWishes([a, b], wishes(), ctx())).toHaveLength(1)
   })
 
+  it('never picks a sight that is already in the plan under another id', () => {
+    const kept = place('Gyeongbokgung Palace', 'sight', 0.001, { id: 'GB-001', source: 'curated' })
+    const copy = place('Gyeongbokgung Palace', 'sight', 0.005) // public copy, pin about 450 m away
+    const other = place('Changdeokgung Palace', 'sight', 0.02)
+    const picks = pickForWishes([kept, copy, other], wishes(), ctx({ days: 2, exclude: new Set(['GB-001']), kept: [kept] }))
+    expect(picks.map((p) => p.place.id)).toEqual([other.id])
+  })
+
   it('does not read a city name ending in 산 (Busan) as a mountain', () => {
     expect(interestsOf(place('롯데월드 어드벤처 부산', 'activity', 0, { nameEn: 'Lotte World Adventure Busan' }))).not.toContain('nature')
   })

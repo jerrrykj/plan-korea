@@ -747,7 +747,12 @@
     "markVisited": "방문함으로 표시",
     "notNow": "나중에",
     "toShootHere_one": "여기서 찍을 트렌드 {{count}}개",
-    "toShootHere_other": "여기서 찍을 트렌드 {{count}}개"
+    "toShootHere_other": "여기서 찍을 트렌드 {{count}}개",
+    "screenshotAdd": "참고 스크린샷 추가",
+    "screenshotReplace": "스크린샷 바꾸기",
+    "screenshotRemove": "스크린샷 삭제",
+    "screenshotAlt": "이 트렌드의 참고 스크린샷",
+    "screenshotFailed": "이 이미지를 읽을 수 없어요. JPEG나 PNG로 해 보세요."
   },
   "guide": {
     "title": "입국 가이드",

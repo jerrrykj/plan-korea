@@ -755,7 +755,12 @@
     "markVisited": "Mark visited",
     "notNow": "Not now",
     "toShootHere_one": "{{count}} trend to shoot here",
-    "toShootHere_other": "{{count}} trends to shoot here"
+    "toShootHere_other": "{{count}} trends to shoot here",
+    "screenshotAdd": "Add reference screenshot",
+    "screenshotReplace": "Replace screenshot",
+    "screenshotRemove": "Remove screenshot",
+    "screenshotAlt": "Reference screenshot for this trend",
+    "screenshotFailed": "Could not read this image. Try a JPEG or PNG."
   },
   "guide": {
     "title": "Arrival Guide",

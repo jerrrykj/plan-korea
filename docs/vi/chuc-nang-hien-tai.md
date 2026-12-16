@@ -93,7 +93,7 @@ Ký hiệu: **[V]** = chỉ có ở chế độ Visitor (tiếng Anh). **[AI]** 
 - **Nhập ảnh**: ảnh tự gắn vào đúng địa điểm nhờ vị trí GPS và giờ chụp trong ảnh (EXIF) **[AI]**. Ảnh không gắn được thì nằm trong khay để tự chọn nơi.
 - Ảnh được thu nhỏ (1080px) và chỉ lưu trên máy.
 - Xem theo **địa điểm** hoặc theo **album từng ngày**. Mở ảnh: đánh dấu yêu thích, đổi nơi, xoá, tải về.
-- **Trend board**: lưu link trend (TikTok, Reels, YouTube) cho từng nơi (chỉ lưu link, không tải video người khác). Đánh dấu ảnh nào chụp theo trend, đếm đã chụp bao nhiêu trend.
+- **Trend board**: lưu link trend (TikTok, Reels, YouTube) cho từng nơi, kiểu (pose, góc máy, trang phục, chuyển cảnh, chụp món ăn), ghi chú, hashtag, và **ảnh chụp màn hình mẫu** (tuỳ chọn, chỉ lưu trên máy). Chỉ lưu link, không tải video người khác. Gắn ảnh vào trend thì trend tự chuyển sang "Shot"; đếm đã chụp bao nhiêu trend. Có ảnh ở một nơi thì app hỏi "đánh dấu đã đến?".
 - **Memories video** (`#/memories/slideshow`): trình chiếu mỗi nơi 1 ảnh hoặc 1 clip theo thứ tự đã đi, tên nơi ở giữa màn hình. Chọn cả chuyến hoặc từng ngày. **Lưu thành file video** (MP4 hoặc WebM), làm ngay trên máy. (Đề án ban đầu bỏ phần xuất video, ngày 15/12 thêm lại theo yêu cầu, nhớ ghi trong báo cáo.)
 - **Số liệu kỷ niệm**: tổng số ảnh, % trend đã chụp, số ảnh mỗi ngày, những nơi chụp nhiều nhất.
 
