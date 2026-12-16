@@ -54,6 +54,7 @@ export default function HomePage() {
       <PageHeader
         title={trip.name}
         subtitle={`${cityLine(trip.city)} · ${formatDateRange(trip.startDate, trip.endDate, locale)}`}
+        left={<AppLogo className="h-11 w-11 shrink-0" title={t('app.name')} />}
         right={settingsButton}
       />
       <div className="stagger space-y-5 px-4">

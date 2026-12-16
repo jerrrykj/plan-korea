@@ -344,7 +344,9 @@
     "showMore": "Show more",
     "widened": "Few options within 800 m, so the search was widened to 1.5 km.",
     "none": "No similar place within 1.5 km stays open for the next 45 minutes.",
-    "showAll": "Browse all places"
+    "showAll": "Browse all places",
+    "hoursUnknown": "hours unknown, check before going",
+    "unknownNote": "Places with known hours are few here, so {{count}} public place(s) without opening hours were added. Check that they are open before going."
   },
   "itinerary": {
     "title": "Itinerary",

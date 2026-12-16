@@ -10,7 +10,7 @@ export function planBExplanation(c: PlanBCandidate, t: TFunction, language: stri
     t('finder.walkMinutes', { minutes: c.walkMinutes }),
   ]
   if (c.price) parts.push(t(`planB.price.${c.price}`))
-  parts.push(t('planB.openUntil', { time: minutesToTime(c.closesAt) }))
+  parts.push(c.closesAt === null ? t('planB.hoursUnknown') : t('planB.openUntil', { time: minutesToTime(c.closesAt) }))
   if (c.overBudgetBy !== null) {
     parts.push(t('planB.overBudget', { amount: formatKrw(c.overBudgetBy, language === 'ko' ? 'ko-KR' : 'en-US') }))
   }

@@ -43,8 +43,18 @@ describe('recommendPlanB: hard constraints', () => {
     expect(ids([closingSoon, closed, place('ok', 100)])).toEqual(['ok'])
   })
 
-  it('excludes places with unknown hours', () => {
-    expect(ids([place('unknown', 100, { hours: {} })])).toEqual([])
+  it('keeps places with unknown hours out of the main search, then uses them only to fill the list', () => {
+    const unknown = place('unknown', 100, { hours: {} })
+    const known = [place('k1', 300), place('k2', 400)]
+    const r = recommendPlanB(original, [original, unknown, ...known], 'LONG_QUEUE', ctx)
+    // Known places first even though the unknown one is closer; the filler is labelled.
+    expect(r.candidates.map((c) => c.place.id)).toEqual(['k1', 'k2', 'unknown'])
+    expect(r.candidates[2]).toMatchObject({ hoursUnknown: true, closesAt: null })
+    expect(r.unknownHours).toBe(1)
+    expect(recommendPlanB(original, [original, unknown], 'LONG_QUEUE', ctx, { fillUnknownHours: false }).status).toBe('none')
+  })
+  it('does not use a place known to be closed as a filler', () => {
+    expect(ids([place('closed', 100, { hours: { 3: [] } })])).toEqual([])
   })
 
   it('handles a place open past midnight when arriving after midnight', () => {

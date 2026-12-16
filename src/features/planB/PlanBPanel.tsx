@@ -111,6 +111,7 @@ export function PlanBPanel({ planB, onChoose, onSelect, onShowAll, compact = fal
           {result?.status === 'ok' && (
             <div className="space-y-2">
               {result.widened && <p className="text-xs text-slate-500">{t('planB.widened')}</p>}
+              {result.unknownHours > 0 && <p className="text-xs text-amber-800">{t('planB.unknownNote', { count: result.unknownHours })}</p>}
               <ul aria-label={t('planB.candidatesLabel')} className="stagger space-y-2">
                 {result.candidates.map((c) => (
                   <CandidateCard key={c.place.id} candidate={c} onChoose={onChoose} onSelect={onSelect} />

@@ -6,7 +6,7 @@ import type { Place } from '../data/placeSchema'
 import type { Category } from '../data/vocabulary'
 import { cosineSimilarity, featureVector, priceLevelOf } from './features'
 import { haversineMeters, walkingMinutes, type LatLng } from './geo'
-import { minutesUntilClose } from './hours'
+import { isOpenAt, minutesUntilClose } from './hours'
 import { tasteScore, type TasteWeights } from './taste'
 
 export const PLAN_B_REASONS = ['FULL', 'LONG_QUEUE', 'CLOSED', 'NOT_MY_TASTE', 'TOO_EXPENSIVE'] as const
@@ -25,6 +25,8 @@ export const DEFAULT_WEIGHTS: PlanBWeights = { similarity: 0.45, taste: 0.2, dis
 
 export const DEFAULT_RADIUS_M = 800
 export const WIDE_RADIUS_M = 1500
+/** Score penalty for places whose opening hours are unknown. */
+export const UNKNOWN_HOURS_PENALTY = 0.5
 export const MIN_OPEN_MINUTES = 45
 export const DEFAULT_LIMIT = 3
 
@@ -58,6 +60,8 @@ export interface PlanBContext {
 export interface PlanBOptions {
   weights: PlanBWeights
   limit: number
+  /** Fill a short list with places whose hours are unknown (default true). */
+  fillUnknownHours: boolean
 }
 
 export type PriceCompare = 'cheaper' | 'same' | 'pricier'
@@ -68,8 +72,10 @@ export interface PlanBCandidate {
   similarity: number // 0..1
   distanceM: number
   walkMinutes: number
-  /** Closing time as minutes since midnight (may be past 24:00 for late-night places). */
-  closesAt: number
+  /** Closing time as minutes since midnight (may be past 24:00 for late-night places); null when hours are unknown. */
+  closesAt: number | null
+  /** Public-data place without opening hours, offered only to fill the list: check before going. */
+  hoursUnknown: boolean
   price: PriceCompare | null // null when either price is unknown
   /** KRW per person above the budget, null when within budget or unknown. */
   overBudgetBy: number | null
@@ -81,6 +87,8 @@ export interface PlanBResult {
   radiusM: number
   /** True when fewer than 3 places fitted in 800 m and the search widened to 1,500 m. */
   widened: boolean
+  /** How many candidates have unknown hours (added because too few places with known hours fitted). */
+  unknownHours: number
 }
 
 const DAY = 24 * 60
@@ -132,6 +140,7 @@ function scoreCandidates(
   ctx: PlanBContext,
   weights: PlanBWeights,
   radiusM: number,
+  unknownHours = false,
 ): PlanBCandidate[] {
   const originalVector = featureVector(original)
   const result: PlanBCandidate[] = []
@@ -143,9 +152,12 @@ function scoreCandidates(
     if (distanceM > radiusM) continue
     const walk = walkingMinutes(distanceM)
     const arrival = arrivalTime(ctx, walk)
-    // Unknown hours -> null -> excluded by default (8.1 "Hours unknown").
-    const left = minutesUntilClose(place.hours, arrival.weekday, arrival.minutes)
-    if (left === null || left < MIN_OPEN_MINUTES) continue
+    // Unknown hours are excluded from the main search (8.1 "Hours unknown"); the second pass takes
+    // only them, to fill the list when too few places with known hours fit.
+    const known = isOpenAt(place.hours, arrival.weekday, arrival.minutes) !== null
+    if (unknownHours ? known : !known) continue
+    const left = unknownHours ? null : minutesUntilClose(place.hours, arrival.weekday, arrival.minutes)
+    if (!unknownHours && (left === null || left < MIN_OPEN_MINUTES)) continue
 
     const similarity = cosineSimilarity(featureVector(place), originalVector)
     const minPrice = place.pricePerPerson?.min
@@ -158,7 +170,8 @@ function scoreCandidates(
       weights.taste * tasteScore(place, ctx.taste) -
       weights.distance * (distanceM / radiusM) -
       weights.overBudget * (overBudgetBy === null ? 0 : 1) +
-      weights.reason * reasonBonus(reason, place, original, similarity, arrival.minutes)
+      weights.reason * reasonBonus(reason, place, original, similarity, arrival.minutes) -
+      (unknownHours ? UNKNOWN_HOURS_PENALTY : 0)
 
     result.push({
       place,
@@ -166,7 +179,8 @@ function scoreCandidates(
       similarity,
       distanceM,
       walkMinutes: walk,
-      closesAt: ctx.minutes + walk + left,
+      closesAt: left === null ? null : ctx.minutes + walk + left,
+      hoursUnknown: unknownHours,
       price: comparePrice(place, original),
       overBudgetBy,
     })
@@ -197,6 +211,15 @@ export function recommendPlanB(
     found = scoreCandidates(original, places, reason, ctx, weights, radiusM)
   }
 
-  const candidates = found.sort((a, b) => b.score - a.score || a.distanceM - b.distanceM).slice(0, limit)
-  return { status: candidates.length > 0 ? 'ok' : 'none', candidates, radiusM, widened }
+  const byScore = (a: PlanBCandidate, b: PlanBCandidate) => b.score - a.score || a.distanceM - b.distanceM
+  const candidates = found.sort(byScore).slice(0, limit)
+  // Too few places with known hours (most public data has none): fill the list with places whose
+  // hours are unknown, ranked after the others and labelled so the user checks before going.
+  let unknownHours = 0
+  if (candidates.length < limit && options.fillUnknownHours !== false) {
+    const extra = scoreCandidates(original, places, reason, ctx, weights, WIDE_RADIUS_M, true).sort(byScore).slice(0, limit - candidates.length)
+    candidates.push(...extra)
+    unknownHours = extra.length
+  }
+  return { status: candidates.length > 0 ? 'ok' : 'none', candidates, radiusM, widened, unknownHours }
 }
