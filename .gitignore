@@ -23,3 +23,6 @@ coverage
 
 # Local checking tool backup
 data/places-template.backup.csv
+
+# Files prepared for upload to Cyber Campus (copies of docs/final-report.* and the final zip)
+submission/
