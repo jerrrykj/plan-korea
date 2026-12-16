@@ -3,6 +3,7 @@ import {
   activeFilterCount,
   clampPartySize,
   DEFAULT_FILTERS,
+  defaultOpenAt,
   findPlaces,
   type FinderContext,
   type FinderFilters,
@@ -165,5 +166,38 @@ describe('helpers', () => {
     expect(activeFilterCount(DEFAULT_FILTERS)).toBe(0)
     expect(activeFilterCount({ ...DEFAULT_FILTERS, partySize: 5, sortBy: 'price' })).toBe(0)
     expect(activeFilterCount({ ...DEFAULT_FILTERS, openNow: true, cuisines: ['bbq'] })).toBe(2)
+  })
+})
+
+describe('findPlaces: open at a chosen time and tags (F2.4)', () => {
+  const lunch = place('lunch', { hours: Object.fromEntries(['0', '1', '2', '3', '4', '5', '6'].map((d) => [d, [{ open: '11:00', close: '15:00' }]])) })
+  const allDay = place('allDay')
+  const noHours = place('noHours', { hours: {} })
+
+  it('keeps only places open at the chosen time today', () => {
+    expect(ids([lunch, allDay], { openAt: 20 * 60 })).toEqual(['allDay'])
+    expect(ids([lunch, allDay], { openAt: 12 * 60 }).sort()).toEqual(['allDay', 'lunch'])
+  })
+
+  it('counts places with unknown hours as hidden, not as closed', () => {
+    expect(run([allDay, noHours], { openAt: 20 * 60 }).hiddenByMissing).toEqual({ hours: 1 })
+  })
+
+  it('needs every chosen tag; places without any tags are hidden for missing info', () => {
+    const quietView = place('quietView', { tags: ['quiet', 'view'] })
+    const quiet = place('quiet', { tags: ['quiet'] })
+    const untagged = place('untagged')
+    const result = run([quietView, quiet, untagged], { tags: ['quiet', 'view'] })
+    expect(result.items.map((i) => i.place.id)).toEqual(['quietView'])
+    expect(result.hiddenByMissing).toEqual({ tags: 1 })
+  })
+
+  it('counts both as active filters', () => {
+    expect(activeFilterCount({ ...DEFAULT_FILTERS, openAt: 600, tags: ['quiet'] })).toBe(2)
+  })
+
+  it('starts "open at" on the next full hour, at most 23:00', () => {
+    expect(defaultOpenAt(13 * 60 + 20)).toBe(14 * 60)
+    expect(defaultOpenAt(23 * 60 + 30)).toBe(23 * 60)
   })
 })

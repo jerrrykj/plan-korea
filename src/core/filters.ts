@@ -3,12 +3,15 @@
 // A place with an "unknown" answer (missing data) is hidden too, but counted so the UI can say
 // "3 places hidden: no price info" instead of pretending the data exists.
 import type { Place } from '../data/placeSchema'
-import type { Category } from '../data/vocabulary'
+import type { Category, TAGS } from '../data/vocabulary'
+import { compareItems, type SortBy } from './finderSort'
 import { haversineMeters, walkingMinutes, type LatLng } from './geo'
 import { isOpenAt, isOpenLate } from './hours'
+import type { TasteWeights } from './taste'
 
 export type Dietary = 'vegetarian' | 'halal' | 'mild'
-export type SortBy = 'distance' | 'price'
+export type { SortBy } from './finderSort'
+export type Tag = (typeof TAGS)[number]
 
 export interface FinderFilters {
   partySize: number // 1..8
@@ -16,6 +19,10 @@ export interface FinderFilters {
   cuisines: string[] // empty = any
   openNow: boolean
   openLate: boolean
+  /** F2.4 "open at a chosen time": minutes since midnight today (Korea time), null = off. */
+  openAt: number | null
+  /** F2.4 tags: the place must have all of them. */
+  tags: Tag[]
   maxWalkMinutes: number | null
   dietary: Dietary[] // place must support all of them
   englishMenu: boolean
@@ -29,6 +36,8 @@ export const DEFAULT_FILTERS: FinderFilters = {
   cuisines: [],
   openNow: false,
   openLate: false,
+  openAt: null,
+  tags: [],
   maxWalkMinutes: null,
   dietary: [],
   englishMenu: false,
@@ -45,12 +54,15 @@ export const ASSUMED_MIN_SEATS = 2
 /** Places you walk around in rather than sit at a table: no group limit. */
 const NO_TABLE_CATEGORIES: readonly Category[] = ['sight', 'shopping', 'activity']
 
-export type MissingInfo = 'price' | 'groupSize' | 'hours' | 'dietary' | 'englishMenu' | 'reservable'
+export type MissingInfo = 'price' | 'groupSize' | 'hours' | 'dietary' | 'englishMenu' | 'reservable' | 'tags'
 
 export interface FinderContext {
   origin: LatLng
   weekday: number // 0 = Sunday, Korea time
   minutes: number // minutes since midnight, Korea time
+  /** For "best match" and "rating" sorts; both optional. */
+  taste?: TasteWeights
+  ratings?: ReadonlyMap<string, number>
 }
 
 export interface FinderItem {
@@ -71,6 +83,11 @@ export interface FinderResult {
 
 type Check = 'pass' | 'fail' | MissingInfo
 
+/** F2.4 "open at" starts at the next full hour after now, at most 23:00 (minutes since midnight). */
+export function defaultOpenAt(nowMinutes: number): number {
+  return Math.min(23 * 60, (Math.floor(nowMinutes / 60) + 1) * 60)
+}
+
 export function clampPartySize(n: number): number {
   return Math.min(MAX_PARTY, Math.max(MIN_PARTY, Math.round(n)))
 }
@@ -86,6 +103,8 @@ export function activeFilterCount(f: FinderFilters): number {
     f.cuisines.length > 0,
     f.openNow,
     f.openLate,
+    f.openAt !== null,
+    f.tags.length > 0,
     f.maxWalkMinutes !== null,
     f.dietary.length > 0,
     f.englishMenu,
@@ -111,6 +130,14 @@ function checks(item: FinderItem, f: FinderFilters, ctx: FinderContext, party: n
   if (f.cuisines.length > 0) list.push(p.cuisine && f.cuisines.includes(p.cuisine) ? 'pass' : 'fail')
   if (f.openNow) list.push(item.openNow === null ? 'hours' : item.openNow ? 'pass' : 'fail')
   if (f.openLate) list.push(checkFlag(isOpenLate(p.hours, ctx.weekday) ?? undefined, 'hours'))
+  if (f.openAt !== null) {
+    const open = isOpenAt(p.hours, ctx.weekday, f.openAt)
+    list.push(open === null ? 'hours' : open ? 'pass' : 'fail')
+  }
+  if (f.tags.length > 0) {
+    // Public data has no tags: that is missing info, not a "no".
+    list.push(p.tags.length === 0 ? 'tags' : f.tags.every((tag) => p.tags.includes(tag)) ? 'pass' : 'fail')
+  }
   if (f.maxWalkMinutes !== null) list.push(item.walkMinutes <= f.maxWalkMinutes ? 'pass' : 'fail')
   if (f.dietary.length > 0) {
     list.push(p.dietary === undefined ? 'dietary' : f.dietary.every((d) => p.dietary!.includes(d)) ? 'pass' : 'fail')
@@ -126,20 +153,6 @@ function effectiveParty(places: readonly Place[], partySize: number): { party: n
   const largest = Math.max(...sizes)
   if (sizes.length > 0 && largest < partySize) return { party: largest, relaxed: largest }
   return { party: partySize, relaxed: null }
-}
-
-function compare(a: FinderItem, b: FinderItem, f: FinderFilters): number {
-  // Party of one: solo-friendly places (혼밥) first (F2.7).
-  if (f.partySize === 1) {
-    const solo = Number(b.place.soloFriendly === true) - Number(a.place.soloFriendly === true)
-    if (solo !== 0) return solo
-  }
-  if (f.sortBy === 'price') {
-    const pa = a.place.pricePerPerson?.min ?? Infinity
-    const pb = b.place.pricePerPerson?.min ?? Infinity
-    if (pa !== pb) return pa - pb
-  }
-  return a.distanceM - b.distanceM
 }
 
 export function findPlaces(places: readonly Place[], filters: FinderFilters, ctx: FinderContext): FinderResult {
@@ -167,6 +180,13 @@ export function findPlaces(places: readonly Place[], filters: FinderFilters, ctx
     items.push(item)
   }
 
-  items.sort((a, b) => compare(a, b, { ...filters, partySize }))
+  const sortCtx = {
+    sortBy: filters.sortBy,
+    partySize,
+    taste: ctx.taste ?? {},
+    ratings: ctx.ratings ?? new Map<string, number>(),
+    budgetPerPerson: filters.maxPricePerPerson,
+  }
+  items.sort((a, b) => compareItems(a, b, sortCtx))
   return { items, hiddenByMissing, partyRelaxedTo: relaxed }
 }

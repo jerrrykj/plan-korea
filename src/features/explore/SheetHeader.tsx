@@ -1,6 +1,6 @@
 // Top of the Explore sheet: result count, sort order, where distances come from, and the location button.
 import { useTranslation } from 'react-i18next'
-import type { SortBy } from '../../core/filters'
+import { nextSort, type SortBy } from '../../core/finderSort'
 import type { LocationStatus } from './useDeviceLocation'
 import { SortIcon } from '../../components/icons'
 
@@ -44,7 +44,7 @@ export function SheetHeader(props: SheetHeaderProps) {
         </p>
         <button
           type="button"
-          onClick={() => onSortBy(sortBy === 'distance' ? 'price' : 'distance')}
+          onClick={() => onSortBy(nextSort(sortBy))}
           className={SMALL_BUTTON}
           aria-label={t('finder.sortLabel', { sort: t(`finder.sort.${sortBy}`) })}
         >

@@ -154,6 +154,9 @@
     "filters": "필터",
     "openNow": "영업 중",
     "openLate": "22시 이후 영업",
+    "openAtOff": "시간 지정 영업",
+    "openAt": "{{time}}에 영업",
+    "openAtTime": "영업 중이어야 하는 시간",
     "anyDistance": "거리 제한 없음",
     "walkWithin": "도보 {{minutes}}분 이내",
     "englishMenu": "영어 메뉴",
@@ -161,8 +164,10 @@
     "resultCount": "장소 {{total}}곳 중 {{shown}}곳",
     "sortLabel": "{{sort}} 순 정렬. 눌러서 변경.",
     "sort": {
+      "match": "추천순",
       "distance": "거리",
-      "price": "가격"
+      "price": "가격",
+      "rating": "내 별점순"
     },
     "openNowBadge": "영업 중",
     "closedNowBadge": "영업 종료",
@@ -176,7 +181,8 @@
       "hours": "영업시간 정보 없음",
       "dietary": "식단 정보 없음",
       "englishMenu": "메뉴 언어 정보 없음",
-      "reservable": "예약 정보 없음"
+      "reservable": "예약 정보 없음",
+      "tags": "태그 정보 없음"
     },
     "noResults": "조건에 맞는 장소가 없어요.",
     "clearFilters": "필터 초기화"

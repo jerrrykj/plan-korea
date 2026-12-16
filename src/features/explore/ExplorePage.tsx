@@ -47,14 +47,17 @@ export default function ExplorePage() {
   }, [load])
 
   const origin = location ?? city.center
+  const trip = useActiveTrip()
+  const taste = useTasteProfile(trip, places)
+  const tripRatings = trip?.ratings
+  const ratings = useMemo(() => new Map((tripRatings ?? []).map((r) => [r.placeId, r.stars])), [tripRatings])
   const result = useMemo(
-    () => findPlaces(places, filters, { origin, weekday: clock.weekday, minutes: clock.minutes }),
-    [places, filters, origin, clock.weekday, clock.minutes],
+    () => findPlaces(places, filters, { origin, weekday: clock.weekday, minutes: clock.minutes, taste, ratings }),
+    [places, filters, origin, clock.weekday, clock.minutes, taste, ratings],
   )
   // Look in all places, not only filtered ones: a Plan B suggestion may be outside the current filters.
   const selectedPlace = allLoaded.find((p) => p.id === selectedId)
   const selected = selectedPlace && { place: selectedPlace, distanceM: haversineMeters(origin, selectedPlace) }
-  const taste = useTasteProfile(useActiveTrip(), places)
   const planB = usePlanB({
     place: selectedPlace,
     places,
@@ -120,7 +123,7 @@ export default function ExplorePage() {
           onPartySize={(partySize) => update({ partySize })}
           onMaxPrice={(maxPricePerPerson) => update({ maxPricePerPerson })}
         />
-        <FilterChips filters={filters} onChange={update} />
+        <FilterChips filters={filters} onChange={update} nowMinutes={clock.minutes} />
       </div>
 
       <div className="relative min-h-0 flex-1 overflow-hidden lg:mt-4 lg:rounded-[1.75rem]">

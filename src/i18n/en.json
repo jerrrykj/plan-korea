@@ -158,6 +158,9 @@
     "filters": "Filters",
     "openNow": "Open now",
     "openLate": "Open after 22:00",
+    "openAtOff": "Open at a time…",
+    "openAt": "Open at {{time}}",
+    "openAtTime": "Time the place must be open",
     "anyDistance": "Any distance",
     "walkWithin": "≤ {{minutes}} min walk",
     "englishMenu": "English menu",
@@ -165,8 +168,10 @@
     "resultCount": "{{shown}} of {{total}} places",
     "sortLabel": "Sort by {{sort}}. Tap to change.",
     "sort": {
+      "match": "Best match",
       "distance": "Distance",
-      "price": "Price"
+      "price": "Price",
+      "rating": "My rating"
     },
     "openNowBadge": "Open now",
     "closedNowBadge": "Closed now",
@@ -182,7 +187,8 @@
       "hours": "no opening hours",
       "dietary": "no dietary info",
       "englishMenu": "no menu language info",
-      "reservable": "no reservation info"
+      "reservable": "no reservation info",
+      "tags": "no tags"
     },
     "noResults": "No places match these filters.",
     "clearFilters": "Clear filters"
