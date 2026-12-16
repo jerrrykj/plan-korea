@@ -139,8 +139,8 @@ Not measured yet: hallway usability test, photo matching accuracy on real photos
   Naver Map.** The app labels each one "Not checked" in the list and explains it on the place page; a place
   checked with `npm run data:verify` gets a `verifiedAt` date and the label goes away.
 - **Tier B — public data:** Korea Tourism Organization tourism APIs on data.go.kr (no usage restrictions):
-  the English API (EngService2) for all categories, plus the Korean API (KorService2) for restaurants, tourist spots and cultural facilities
-  (Korean names; ones repeating an English-API place are left out). 45,952 places: the 9 regions of the 10 destinations re-downloaded on 2026-12-16 with the Korean tourist spots, the other 7 regions from 2026-12-15. `npm run data:public` downloads attractions, cultural sites, leisure, shopping and food for the
+  the English API (EngService2) for all categories, plus the Korean API (KorService2) for restaurants, tourist spots, culture, leisure and shopping
+  (Korean names; ones repeating an English-API place are left out). 48,759 places, snapshot 2026-12-16. `npm run data:public` downloads attractions, cultural sites, leisure, shopping and food for the
   whole country once (16 files in `public/data/regions/`; the API groups Gwangju and Jeonnam together); duplicates of curated places (same name
   within 50 m) are left out. The app covers 10 destinations, chosen in Explore: Seoul, Busan, Jeju, Incheon, Gyeongju, Gangneung, Sokcho, Daegu, Jeonju, Yeosu (the most visited places, combining foreign visitors from Agoda bookings and the Korea Tourism Data Lab with Korean travellers from the 2025 National Travel Survey). It starts on the trip's city (or the city nearest the hotel), loads only that region's file and never
   calls the API. Each public place shows the source and download date; it has no hours or prices.

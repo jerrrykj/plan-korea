@@ -44,6 +44,8 @@ describe('ktoItemToPlace', () => {
     // Korean tourist spots and culture become sights; other Korean types (e.g. lodging 32) are not used.
     expect(ktoItemToPlace({ ...ko, contenttypeid: '12' }, 'ko')).toMatchObject({ category: 'sight', nameKo: '가나돈까스의집' })
     expect(ktoItemToPlace({ ...ko, contenttypeid: '12' }, 'ko')).not.toHaveProperty('cuisine')
+    expect(ktoItemToPlace({ ...ko, contenttypeid: '28' }, 'ko')).toMatchObject({ category: 'activity' })
+    expect(ktoItemToPlace({ ...ko, contenttypeid: '38' }, 'ko')).toMatchObject({ category: 'shopping' })
     expect(ktoItemToPlace({ ...ko, contenttypeid: '32' }, 'ko')).toBeNull()
   })
 })
