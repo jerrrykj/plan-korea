@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { compatibleCategory, recommendPlanB, type PlanBContext } from '../../src/core/recommender'
+import { brandKey, compatibleCategory, recommendPlanB, type PlanBContext } from '../../src/core/recommender'
 import type { Place } from '../../src/data/placeSchema'
 
 const ORIGIN = { lat: 37.5563, lng: 126.9236 }
@@ -52,6 +52,20 @@ describe('recommendPlanB: hard constraints', () => {
     expect(r.candidates[2]).toMatchObject({ hoursUnknown: true, closesAt: null })
     expect(r.unknownHours).toBe(1)
     expect(recommendPlanB(original, [original, unknown], 'LONG_QUEUE', ctx, { fillUnknownHours: false }).status).toBe('none')
+  })
+  it('never suggests another branch of the same shop', () => {
+    const main = place('main', 0, { nameKo: '명동교자 본점' })
+    const branch = place('branch', 150, { nameKo: '명동교자' })
+    const other = place('other', 200, { nameKo: '윤슬 숯불구이 명동본점' })
+    const r = recommendPlanB(main, [main, branch, other], 'LONG_QUEUE', ctx)
+    expect(r.candidates.map((c) => c.place.id)).toEqual(['other'])
+  })
+  it('reads the shop name without a branch word', () => {
+    expect(brandKey('명동교자 본점')).toBe('명동교자')
+    expect(brandKey('카페공명 홍대점')).toBe('카페공명')
+    expect(brandKey('파이홀')).toBe('파이홀')
+    // A one-word name that ends in 점 is a name, not a branch.
+    expect(brandKey('본점')).toBe('본점')
   })
   it('does not use a place known to be closed as a filler', () => {
     expect(ids([place('closed', 100, { hours: { 3: [] } })])).toEqual([])

@@ -45,6 +45,16 @@ export function compatibleCategory(a: Category, b: Category): boolean {
   return CATEGORY_GROUP[a] === CATEGORY_GROUP[b]
 }
 
+/**
+ * Korean name without a branch word ("명동교자 본점" -> "명동교자", "카페공명 홍대점" -> "카페공명"), so
+ * another branch of the same shop is recognised. Only a last word ending in 점 after a space counts.
+ */
+export function brandKey(nameKo: string): string {
+  const words = nameKo.trim().split(/\s+/)
+  if (words.length > 1 && /점$/.test(words.at(-1) ?? '')) words.pop()
+  return words.join('').toLowerCase()
+}
+
 export interface PlanBContext {
   /** Where the user is now; usually the original place. */
   origin: LatLng
@@ -143,10 +153,13 @@ function scoreCandidates(
   unknownHours = false,
 ): PlanBCandidate[] {
   const originalVector = featureVector(original)
+  const originalBrand = brandKey(original.nameKo)
   const result: PlanBCandidate[] = []
 
   for (const place of places) {
     if (place.id === original.id || ctx.excludeIds.includes(place.id)) continue
+    // Another branch of the same shop is not a Plan B (same queue, same menu, often same hours).
+    if (brandKey(place.nameKo) === originalBrand) continue
     if (!compatibleCategory(place.category, original.category)) continue
     const distanceM = haversineMeters(ctx.origin, place)
     if (distanceM > radiusM) continue
