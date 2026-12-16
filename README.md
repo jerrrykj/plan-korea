@@ -8,7 +8,7 @@ It also orders each day of the trip starting from the hotel, finds restaurants w
 splits group costs and keeps a memory board for each place (trend links and photos).
 Everything runs in the browser. There is no backend, no paid API key and no model training.
 
-- **Live demo:** https://jerrrykj.github.io/plan-korea/
+- **Live demo:** https://jerrrykj.github.io/plan-korea/ (on a phone: Share → **Add to Home Screen** in Safari, or ⋮ → **Install app** in Chrome; it then opens full screen with the Plan Korea icon)
 - **Specification:** [`docs/proposal.txt`](docs/proposal.txt)
 - **Demo video script:** [`docs/demo-script.md`](docs/demo-script.md)
 - **Final report:** [`docs/final-report.md`](docs/final-report.md) (also `final-report.docx` and `final-report.pdf`); screenshots in [`docs/screenshots/`](docs/screenshots/)

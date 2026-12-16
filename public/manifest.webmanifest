@@ -1,0 +1,15 @@
+{
+  "name": "Plan Korea",
+  "short_name": "Plan Korea",
+  "description": "Keeps a Korea trip on track: Plan B alternatives, day routes from your hotel, restaurant finder, group wallet and memories. English / 한국어.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5fa",
+  "theme_color": "#f4f5fa",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
