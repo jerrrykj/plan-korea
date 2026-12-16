@@ -1,8 +1,11 @@
 // A large pen drawing of a famous Korean place behind every screen, one place per main tab,
 // seen softly through the glass cards. At night (dark theme) the lines turn pale, the moon replaces
 // the sun and a field of stars appears. Decorative only (hidden from screen readers).
-// Switching tabs crossfades between scenes; reduced motion makes it instant (global rule).
+// Each tab starts on its own scene, then the five scenes take turns every SCENE_SECONDS with a slow
+// crossfade. With reduced motion, or while the page is hidden, the scene stays put.
+import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
+import { rotatingScene, SCENE_SECONDS } from '../core/backdrop'
 import { tabForPath, type TabId } from '../config/navigation'
 import { rng } from './landmarks/nature'
 import { SCENES, SCENE_VIEWBOX } from './landmarks/scenes'
@@ -23,9 +26,29 @@ const STARS = (() => {
   }))
 })()
 
+/** Counts up every SCENE_SECONDS while the page is visible; restarts at 0 when the tab changes. */
+function useSceneTick(resetKey: string): number {
+  const [tick, setTick] = useState(0)
+  const [key, setKey] = useState(resetKey)
+  // A new tab starts again on its own scene (state reset during render, the React-documented pattern).
+  if (key !== resetKey) {
+    setKey(resetKey)
+    setTick(0)
+  }
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    const id = window.setInterval(() => {
+      if (document.visibilityState === 'visible') setTick((t) => t + 1)
+    }, SCENE_SECONDS * 1000)
+    return () => window.clearInterval(id)
+  }, [])
+  return key === resetKey ? tick : 0
+}
+
 export function LandmarkBackdrop() {
   const { pathname } = useLocation()
-  const active = tabForPath(pathname)?.id ?? 'home'
+  const tab = tabForPath(pathname)?.id ?? 'home'
+  const active = rotatingScene(ORDER, tab, useSceneTick(tab))
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-[1] overflow-hidden">
@@ -53,7 +76,7 @@ export function LandmarkBackdrop() {
           fill="none"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className={`absolute bottom-0 left-1/2 h-full w-[155vw] -translate-x-1/2 transition-opacity duration-500 ease-out lg:left-auto lg:right-0 lg:w-[62%] lg:translate-x-0 ${
+          className={`absolute bottom-0 left-1/2 h-full w-[155vw] -translate-x-1/2 transition-opacity duration-[1200ms] ease-in-out lg:left-auto lg:right-0 lg:w-[62%] lg:translate-x-0 ${
             id === active ? 'opacity-[0.36] dark:opacity-[0.42]' : 'opacity-0'
           }`}
         >
