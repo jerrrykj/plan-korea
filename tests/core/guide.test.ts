@@ -30,6 +30,8 @@ describe('arrival guide (F7.1, F7.3)', () => {
 
 describe('guide.json', () => {
   const items = GuideListSchema.parse(JSON.parse(readFileSync('public/data/guide.json', 'utf8')))
+  const en = JSON.parse(readFileSync('src/i18n/en.json', 'utf8')) as { checklist: { items: object } }
+  const ko = JSON.parse(readFileSync('src/i18n/ko.json', 'utf8')) as { checklist: { items: object } }
   it('is valid and every item has an https source', () => {
     expect(items.length).toBeGreaterThan(0)
     expect(items.every((i) => i.sources.every((s) => s.url.startsWith('https://')))).toBe(true)
@@ -39,7 +41,15 @@ describe('guide.json', () => {
       expect(items.some((i) => i.id === id), id).toBe(true)
     }
   })
-  it('states no prices (F7.3)', () => {
-    expect(items.some((i) => /₩|\bwon\b|\$|원\b/i.test(`${i.en.body} ${i.ko.body}`))).toBe(false)
+  it('states prices and limits only when the source was read (F7.3)', () => {
+    const priced = items.filter((i) => /₩|\bwon\b|\$|원\b|USD|달러/i.test(`${i.en.body} ${i.ko.body}`))
+    for (const i of priced) expect(i.lastChecked, i.id).toBeDefined()
+  })
+
+  it('links steps to checklist items that exist in both languages', () => {
+    for (const i of items.filter((x) => x.checklist)) {
+      expect(en.checklist.items, i.id).toHaveProperty(i.checklist!.textKey)
+      expect(ko.checklist.items, i.id).toHaveProperty(i.checklist!.textKey)
+    }
   })
 })

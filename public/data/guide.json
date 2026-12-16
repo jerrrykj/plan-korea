@@ -1,212 +1,370 @@
 [
- {
-  "id": "entry",
-  "stage": "BEFORE_FLIGHT",
-  "en": {
-   "title": "Entry rules: visa or K-ETA",
-   "body": "Rules depend on your nationality and can change. Check whether you need a visa or a K-ETA (electronic travel authorization) and apply well before your flight if you do."
+  {
+    "id": "entry",
+    "stage": "BEFORE_FLIGHT",
+    "en": {
+      "title": "Entry rules: visa or K-ETA",
+      "body": "Rules depend on your nationality. Visa-free visitors need a K-ETA (electronic travel authorization) before boarding the plane or ship. A K-ETA is valid for three years, or until your passport expires if that is sooner. Some nationalities are temporarily exempt; the exemption end date was recently extended, so check the official page for your country."
+    },
+    "ko": {
+      "title": "입국 조건: 비자 또는 K-ETA",
+      "body": "국적에 따라 달라요. 무비자 입국자는 비행기나 배에 타기 전에 K-ETA(전자여행허가)를 받아야 해요. K-ETA는 3년 동안, 여권이 그 전에 끝나면 여권 만료일까지 유효해요. 일부 국가는 한시적으로 면제되는데 면제 기간이 최근 연장됐으니 공식 페이지에서 내 나라를 확인하세요."
+    },
+    "sources": [
+      {
+        "label": "Visa and K-ETA (VisitKorea)",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140769&menuSn=450"
+      },
+      {
+        "label": "K-ETA (official)",
+        "url": "https://www.k-eta.go.kr/"
+      },
+      {
+        "label": "Korea Visa Portal",
+        "url": "https://www.visa.go.kr/"
+      }
+    ],
+    "lastChecked": "2026-12-16",
+    "checklist": {
+      "group": "BEFORE_FLIGHT",
+      "textKey": "entryRules"
+    }
   },
-  "ko": {
-   "title": "입국 조건: 비자 또는 K-ETA",
-   "body": "국적에 따라 다르고 바뀔 수 있어요. 비자나 K-ETA(전자여행허가)가 필요한지 확인하고, 필요하면 출발 전에 미리 신청하세요."
+  {
+    "id": "eArrival",
+    "stage": "BEFORE_FLIGHT",
+    "en": {
+      "title": "e-Arrival card",
+      "body": "You can submit the arrival card online at the official e-Arrival card site within three days before you land (Korea time, GMT+9). K-ETA holders do not need an arrival card."
+    },
+    "ko": {
+      "title": "전자입국신고서",
+      "body": "입국 3일 전부터(한국 시간 기준) 공식 전자입국신고 사이트에서 입국신고서를 낼 수 있어요. K-ETA를 받은 사람은 입국신고서가 필요 없어요."
+    },
+    "sources": [
+      {
+        "label": "Immigration and customs (VisitKorea)",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140627&menuSn=451"
+      },
+      {
+        "label": "e-Arrival card (official)",
+        "url": "https://www.e-arrivalcard.go.kr/"
+      }
+    ],
+    "lastChecked": "2026-12-16",
+    "checklist": {
+      "group": "BEFORE_FLIGHT",
+      "textKey": "eArrivalCard"
+    }
   },
-  "sources": [
-   {
-    "label": "K-ETA (official)",
-    "url": "https://www.k-eta.go.kr/"
-   },
-   {
-    "label": "Korea Visa Portal",
-    "url": "https://www.visa.go.kr/"
-   }
-  ]
- },
- {
-  "id": "apps",
-  "stage": "BEFORE_FLIGHT",
-  "en": {
-   "title": "Essential apps",
-   "body": "Install a map app that works well in Korea, such as Naver Map, and a translator app. Download what you can before you leave."
+  {
+    "id": "qcode",
+    "stage": "BEFORE_FLIGHT",
+    "en": {
+      "title": "Q-Code (only some departure areas)",
+      "body": "Travellers coming from an area that needs quarantine inspection must get a Q-Code in advance on the official KDCA site. Most visitors do not need it; check the list on the page."
+    },
+    "ko": {
+      "title": "Q-CODE (일부 출발 지역만)",
+      "body": "검역관리지역에서 오는 사람은 질병관리청 사이트에서 Q-CODE를 미리 받아야 해요. 대부분의 방문객은 필요 없으니 페이지의 지역 목록을 확인하세요."
+    },
+    "sources": [
+      {
+        "label": "Immigration and customs (VisitKorea)",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140627&menuSn=451"
+      },
+      {
+        "label": "Q-CODE (KDCA)",
+        "url": "https://qcode.kdca.go.kr/"
+      }
+    ],
+    "lastChecked": "2026-12-16"
   },
-  "ko": {
-   "title": "필수 앱",
-   "body": "네이버 지도처럼 한국에서 잘 되는 지도 앱과 번역 앱을 설치하세요. 출발 전에 미리 내려받아 두세요."
+  {
+    "id": "electricity",
+    "stage": "BEFORE_FLIGHT",
+    "en": {
+      "title": "Plugs and voltage",
+      "body": "Korea uses 220 volts at 60 Hz, and sockets have two round holes. Bring an adapter if your plugs are different, and check that your chargers accept 220 V."
+    },
+    "ko": {
+      "title": "전기와 콘센트",
+      "body": "한국은 220볼트, 60Hz이고 콘센트는 둥근 구멍 두 개예요. 플러그 모양이 다르면 어댑터를 챙기고, 충전기가 220V를 지원하는지 확인하세요."
+    },
+    "sources": [
+      {
+        "label": "Electricity (VisitKorea)",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140041&menuSn=375"
+      }
+    ],
+    "lastChecked": "2026-12-16",
+    "checklist": {
+      "group": "PACKING",
+      "textKey": "plugAdapter"
+    }
   },
-  "sources": [
-   {
-    "label": "VisitKorea (Korea Tourism Organization)",
-    "url": "https://english.visitkorea.or.kr/"
-   }
-  ]
- },
- {
-  "id": "money",
-  "stage": "BEFORE_FLIGHT",
-  "en": {
-   "title": "Money and cards",
-   "body": "Ask your bank whether your card works in Korea, and keep a little cash as a backup."
+  {
+    "id": "apps",
+    "stage": "BEFORE_FLIGHT",
+    "en": {
+      "title": "Essential apps",
+      "body": "Install a map app that works well in Korea, such as Naver Map, and a translator app. Download what you can before you leave."
+    },
+    "ko": {
+      "title": "필수 앱",
+      "body": "네이버 지도처럼 한국에서 잘 되는 지도 앱과 번역 앱을 설치하세요. 출발 전에 미리 내려받아 두세요."
+    },
+    "sources": [
+      {
+        "label": "VisitKorea (Korea Tourism Organization)",
+        "url": "https://english.visitkorea.or.kr/"
+      }
+    ],
+    "checklist": {
+      "group": "BEFORE_FLIGHT",
+      "textKey": "installApps"
+    }
   },
-  "ko": {
-   "title": "돈과 카드",
-   "body": "가진 카드가 한국에서 되는지 은행에 확인하고, 비상용으로 현금을 조금 준비하세요."
+  {
+    "id": "money",
+    "stage": "BEFORE_FLIGHT",
+    "en": {
+      "title": "Money and cards",
+      "body": "Ask your bank whether your card works in Korea, and keep a little cash as a backup."
+    },
+    "ko": {
+      "title": "돈과 카드",
+      "body": "가진 카드가 한국에서 되는지 은행에 확인하고, 비상용으로 현금을 조금 준비하세요."
+    },
+    "sources": [
+      {
+        "label": "VisitKorea (Korea Tourism Organization)",
+        "url": "https://english.visitkorea.or.kr/"
+      }
+    ],
+    "checklist": {
+      "group": "AIRPORT",
+      "textKey": "cashOrCard"
+    }
   },
-  "sources": [
-   {
-    "label": "VisitKorea (Korea Tourism Organization)",
-    "url": "https://english.visitkorea.or.kr/"
-   }
-  ]
- },
- {
-  "id": "sim",
-  "stage": "AIRPORT",
-  "en": {
-   "title": "SIM, eSIM or pocket Wi-Fi",
-   "body": "If you pre-ordered a SIM, eSIM or pocket Wi-Fi, pick it up or activate it at the airport. You can also compare options there."
+  {
+    "id": "sim",
+    "stage": "AIRPORT",
+    "en": {
+      "title": "SIM, eSIM or pocket Wi-Fi",
+      "body": "If you pre-ordered a SIM, eSIM or pocket Wi-Fi, pick it up or activate it at the airport. You can also compare options there."
+    },
+    "ko": {
+      "title": "유심, eSIM, 포켓 와이파이",
+      "body": "미리 예약한 유심, eSIM, 포켓 와이파이는 공항에서 받거나 개통하세요. 공항에서 직접 비교해 고를 수도 있어요."
+    },
+    "sources": [
+      {
+        "label": "Incheon Airport",
+        "url": "https://www.airport.kr/"
+      }
+    ],
+    "checklist": {
+      "group": "AIRPORT",
+      "textKey": "simCard"
+    }
   },
-  "ko": {
-   "title": "유심, eSIM, 포켓 와이파이",
-   "body": "미리 예약한 유심, eSIM, 포켓 와이파이는 공항에서 받거나 개통하세요. 공항에서 직접 비교해 고를 수도 있어요."
+  {
+    "id": "customs",
+    "stage": "AIRPORT",
+    "en": {
+      "title": "Customs: what to declare",
+      "body": "Each traveller may bring purchases worth up to USD 800 duty-free in total; alcohol up to USD 400, 2 bottles and 2 litres. If you have nothing to declare you do not need a form. If you do, use the \"Korea Customs Declaration for Travelers\" app or the online form."
+    },
+    "ko": {
+      "title": "세관 신고",
+      "body": "여행자 1인당 면세 한도는 구매 물품 합계 미화 800달러, 술은 400달러·2병·2리터까지예요. 신고할 물건이 없으면 신고서를 안 써도 돼요. 있으면 \"여행자 세관신고\" 앱이나 온라인 신고서를 쓰세요."
+    },
+    "sources": [
+      {
+        "label": "Immigration and customs (VisitKorea)",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140627&menuSn=451"
+      },
+      {
+        "label": "Online declaration (Korea Customs)",
+        "url": "https://m.customs.go.kr/tms"
+      }
+    ],
+    "lastChecked": "2026-12-16",
+    "checklist": {
+      "group": "AIRPORT",
+      "textKey": "customsForm"
+    }
   },
-  "sources": [
-   {
-    "label": "Incheon Airport",
-    "url": "https://www.airport.kr/"
-   }
-  ]
- },
- {
-  "id": "transitCard",
-  "stage": "AIRPORT",
-  "en": {
-   "title": "Transit card",
-   "body": "Get a rechargeable transit card (such as T-money) for the subway and buses, and top it up at stations or convenience stores."
+  {
+    "id": "transitCard",
+    "stage": "AIRPORT",
+    "en": {
+      "title": "Transit card or Climate Card pass",
+      "body": "A rechargeable transit card such as T-money works on subways and buses. In Seoul, visitors can also buy the Climate Card short-term pass for unlimited rides: 1, 2, 3, 5 or 7 days for 5,000–20,000 won, plus 3,000 won for the physical card. It works only inside Seoul (not Sinbundang Line or GTX). Buy it at tourist information centres, Seoul Metro information centres or some convenience stores."
+    },
+    "ko": {
+      "title": "교통카드 또는 기후동행카드",
+      "body": "티머니 같은 충전식 교통카드로 지하철과 버스를 탈 수 있어요. 서울에서는 기후동행카드 단기권도 살 수 있어요: 1·2·3·5·7일 무제한, 5,000~20,000원, 실물 카드 3,000원 별도. 서울 안에서만 쓸 수 있고 신분당선·GTX는 안 돼요. 관광안내소, 서울교통공사 고객안내센터, 일부 편의점에서 팔아요."
+    },
+    "sources": [
+      {
+        "label": "Transportation cards (VisitKorea)",
+        "url": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140663"
+      },
+      {
+        "label": "T-money",
+        "url": "https://www.t-money.co.kr/"
+      }
+    ],
+    "lastChecked": "2026-12-16",
+    "checklist": {
+      "group": "AIRPORT",
+      "textKey": "transitCard"
+    }
   },
-  "ko": {
-   "title": "교통카드",
-   "body": "지하철과 버스에 쓰는 충전식 교통카드(예: 티머니)를 사고, 역이나 편의점에서 충전하세요."
+  {
+    "id": "airportToCity",
+    "stage": "AIRPORT",
+    "en": {
+      "title": "From the airport to the city",
+      "body": "Choose between the airport railroad, airport buses and taxis. Check times and routes to your hotel on the official sites."
+    },
+    "ko": {
+      "title": "공항에서 시내로",
+      "body": "공항철도, 공항버스, 택시 중에서 고르세요. 숙소까지의 시간과 노선은 공식 사이트에서 확인하세요."
+    },
+    "sources": [
+      {
+        "label": "AREX airport railroad",
+        "url": "https://www.arex.or.kr/"
+      },
+      {
+        "label": "Incheon Airport",
+        "url": "https://www.airport.kr/"
+      }
+    ]
   },
-  "sources": [
-   {
-    "label": "T-money",
-    "url": "https://www.t-money.co.kr/"
-   }
-  ]
- },
- {
-  "id": "airportToCity",
-  "stage": "AIRPORT",
-  "en": {
-   "title": "From the airport to the city",
-   "body": "Choose between the airport railroad, airport buses and taxis. Check times and routes to your hotel on the official sites."
+  {
+    "id": "etiquette",
+    "stage": "DAY_1",
+    "en": {
+      "title": "Everyday etiquette",
+      "body": "Keep your voice down on public transport and leave priority seats for people who need them."
+    },
+    "ko": {
+      "title": "기본 예절",
+      "body": "대중교통에서는 조용히 하고, 노약자석은 필요한 사람에게 양보하세요."
+    },
+    "sources": [
+      {
+        "label": "VisitKorea (Korea Tourism Organization)",
+        "url": "https://english.visitkorea.or.kr/"
+      }
+    ]
   },
-  "ko": {
-   "title": "공항에서 시내로",
-   "body": "공항철도, 공항버스, 택시 중에서 고르세요. 숙소까지의 시간과 노선은 공식 사이트에서 확인하세요."
+  {
+    "id": "waste",
+    "stage": "DAY_1",
+    "en": {
+      "title": "Waste sorting",
+      "body": "Rubbish is sorted: general waste, recyclables and food waste go in separate bins. Follow the signs at your hotel."
+    },
+    "ko": {
+      "title": "분리배출",
+      "body": "쓰레기는 일반 쓰레기, 재활용, 음식물로 나눠 버려요. 숙소 안내를 따라 주세요."
+    },
+    "sources": [
+      {
+        "label": "Seoul Metropolitan Government",
+        "url": "https://english.seoul.go.kr/"
+      }
+    ]
   },
-  "sources": [
-   {
-    "label": "AREX airport railroad",
-    "url": "https://www.arex.or.kr/"
-   },
-   {
-    "label": "Incheon Airport",
-    "url": "https://www.airport.kr/"
-   }
-  ]
- },
- {
-  "id": "etiquette",
-  "stage": "DAY_1",
-  "en": {
-   "title": "Everyday etiquette",
-   "body": "Keep your voice down on public transport and leave priority seats for people who need them."
+  {
+    "id": "hotline",
+    "stage": "DURING",
+    "en": {
+      "title": "Help in your language",
+      "body": "Call 1330 (from abroad +82-2-1330) for tourist information, interpretation and complaints, 24 hours, also by chat. Languages: English, Japanese, Chinese, Russian, Vietnamese, Thai and Malay. All numbers are on the Emergency screen."
+    },
+    "ko": {
+      "title": "내 언어로 도움 받기",
+      "body": "관광 안내, 통역, 불편 신고는 1330(해외에서는 +82-2-1330). 24시간, 채팅도 돼요. 영어, 일본어, 중국어, 러시아어, 베트남어, 태국어, 말레이어. 모든 번호는 긴급 연락처 화면에 있어요."
+    },
+    "sources": [
+      {
+        "label": "1330 Korea Travel Helpline (VisitKorea)",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140632&menuSn=454"
+      }
+    ],
+    "lastChecked": "2026-12-16"
   },
-  "ko": {
-   "title": "기본 예절",
-   "body": "대중교통에서는 조용히 하고, 노약자석은 필요한 사람에게 양보하세요."
+  {
+    "id": "medical",
+    "stage": "DURING",
+    "en": {
+      "title": "If you get sick",
+      "body": "Call 119 for an ambulance. For fever or symptoms after travel call 1339 (KDCA). Large hospitals have international clinics with English help on weekdays; the list with phone numbers and hours is on the official emergency page."
+    },
+    "ko": {
+      "title": "아플 때",
+      "body": "구급차는 119. 여행 후 발열이나 증상이 있으면 1339(질병관리청). 큰 병원에는 평일에 영어로 도와주는 국제진료센터가 있어요. 전화번호와 시간은 공식 긴급 상황 페이지에 있어요."
+    },
+    "sources": [
+      {
+        "label": "Emergency situations (VisitKorea)",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140042&menuSn=376"
+      }
+    ],
+    "lastChecked": "2026-12-16",
+    "checklist": {
+      "group": "PACKING",
+      "textKey": "medicine"
+    }
   },
-  "sources": [
-   {
-    "label": "VisitKorea (Korea Tourism Organization)",
-    "url": "https://english.visitkorea.or.kr/"
-   }
-  ]
- },
- {
-  "id": "waste",
-  "stage": "DAY_1",
-  "en": {
-   "title": "Waste sorting",
-   "body": "Rubbish is sorted: general waste, recyclables and food waste go in separate bins. Follow the signs at your hotel."
+  {
+    "id": "taxRefund",
+    "stage": "DURING",
+    "en": {
+      "title": "Tax-free shopping",
+      "body": "Ask shops about tax-free or tax refund shopping and keep the receipts and forms. The rules and minimum amounts are on the official sites."
+    },
+    "ko": {
+      "title": "택스 리펀드 쇼핑",
+      "body": "매장에 면세나 택스 리펀드가 되는지 물어보고 영수증과 서류를 챙기세요. 조건과 최소 금액은 공식 사이트에서 확인하세요."
+    },
+    "sources": [
+      {
+        "label": "Korea Customs Service",
+        "url": "https://www.customs.go.kr/"
+      },
+      {
+        "label": "VisitKorea (Korea Tourism Organization)",
+        "url": "https://english.visitkorea.or.kr/"
+      }
+    ],
+    "checklist": {
+      "group": "BEFORE_RETURN",
+      "textKey": "taxRefund"
+    }
   },
-  "ko": {
-   "title": "분리배출",
-   "body": "쓰레기는 일반 쓰레기, 재활용, 음식물로 나눠 버려요. 숙소 안내를 따라 주세요."
-  },
-  "sources": [
-   {
-    "label": "Seoul Metropolitan Government",
-    "url": "https://english.seoul.go.kr/"
-   }
-  ]
- },
- {
-  "id": "hotline",
-  "stage": "DURING",
-  "en": {
-   "title": "Help in your language",
-   "body": "For tourist information or interpretation, call the Korea travel hotline 1330 (see the Emergency screen)."
-  },
-  "ko": {
-   "title": "통역·관광 안내",
-   "body": "관광 안내나 통역이 필요하면 관광통역안내전화 1330으로 전화하세요 (긴급 연락처 화면 참고)."
-  },
-  "sources": [
-   {
-    "label": "VisitKorea (Korea Tourism Organization)",
-    "url": "https://english.visitkorea.or.kr/"
-   }
-  ]
- },
- {
-  "id": "taxRefund",
-  "stage": "DURING",
-  "en": {
-   "title": "Tax-free shopping",
-   "body": "Ask shops about tax-free or tax refund shopping and keep the receipts and forms. The rules and minimum amounts are on the official sites."
-  },
-  "ko": {
-   "title": "택스 리펀드 쇼핑",
-   "body": "매장에 면세나 택스 리펀드가 되는지 물어보고 영수증과 서류를 챙기세요. 조건과 최소 금액은 공식 사이트에서 확인하세요."
-  },
-  "sources": [
-   {
-    "label": "Korea Customs Service",
-    "url": "https://www.customs.go.kr/"
-   },
-   {
-    "label": "VisitKorea (Korea Tourism Organization)",
-    "url": "https://english.visitkorea.or.kr/"
-   }
-  ]
- },
- {
-  "id": "refundAtAirport",
-  "stage": "BEFORE_RETURN",
-  "en": {
-   "title": "Tax refund at the airport",
-   "body": "Leave extra time at the airport to finish tax refunds. Check where and when to do it before you go."
-  },
-  "ko": {
-   "title": "공항 택스 리펀드",
-   "body": "공항에서 택스 리펀드를 마칠 시간을 넉넉히 잡으세요. 어디서 언제 하는지 미리 확인하세요."
-  },
-  "sources": [
-   {
-    "label": "Incheon Airport",
-    "url": "https://www.airport.kr/"
-   }
-  ]
- }
+  {
+    "id": "refundAtAirport",
+    "stage": "BEFORE_RETURN",
+    "en": {
+      "title": "Tax refund at the airport",
+      "body": "Leave extra time at the airport to finish tax refunds. Check where and when to do it before you go."
+    },
+    "ko": {
+      "title": "공항 택스 리펀드",
+      "body": "공항에서 택스 리펀드를 마칠 시간을 넉넉히 잡으세요. 어디서 언제 하는지 미리 확인하세요."
+    },
+    "sources": [
+      {
+        "label": "Incheon Airport",
+        "url": "https://www.airport.kr/"
+      }
+    ]
+  }
 ]

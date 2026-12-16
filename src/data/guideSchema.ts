@@ -3,6 +3,7 @@
 // reading the source; items without it are shown as "not checked yet".
 import { z } from 'zod'
 import { loadDataFile } from './staticData'
+import { CHECKLIST_GROUPS } from './tripSchema'
 
 export const GUIDE_STAGES = ['BEFORE_FLIGHT', 'AIRPORT', 'DAY_1', 'DURING', 'BEFORE_RETURN'] as const
 
@@ -15,6 +16,8 @@ export const GuideItemSchema = z.object({
   ko: Text,
   sources: z.array(z.object({ label: z.string().min(1), url: z.url({ protocol: /^https$/ }) })).min(1),
   lastChecked: z.iso.date().optional(),
+  /** Checklist item this step belongs to (built-in key under checklist.items). */
+  checklist: z.object({ group: z.enum(CHECKLIST_GROUPS), textKey: z.string().min(1) }).optional(),
 })
 
 export const GuideListSchema = z

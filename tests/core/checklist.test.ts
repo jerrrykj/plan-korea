@@ -69,3 +69,13 @@ describe('checklist texts', () => {
     }
   })
 })
+
+describe('Arrival Guide link', () => {
+  it('adds a built-in item once and knows it is there', async () => {
+    const { addBuiltInItem, hasTextKey } = await import('../../src/core/checklist')
+    const once = addBuiltInItem([], 'PACKING', 'plugAdapter', 'a')
+    expect(once).toEqual([{ id: 'a', group: 'PACKING', textKey: 'plugAdapter', done: false }])
+    expect(hasTextKey(once, 'plugAdapter')).toBe(true)
+    expect(addBuiltInItem(once, 'PACKING', 'plugAdapter', 'b')).toHaveLength(1)
+  })
+})

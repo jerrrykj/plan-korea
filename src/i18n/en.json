@@ -590,7 +590,9 @@
       "weatherClothes": "Clothes for the weather",
       "idCard": "ID card",
       "bookTransport": "Book train or bus tickets",
-      "checkWeather": "Check the weather forecast"
+      "checkWeather": "Check the weather forecast",
+      "eArrivalCard": "Submit the e-Arrival card (within 3 days before landing)",
+      "customsForm": "Check the duty-free limit; declare goods over it"
     }
   },
   "phrases": {
@@ -749,7 +751,12 @@
       "DAY_1": "First day",
       "DURING": "During the trip",
       "BEFORE_RETURN": "Before going home"
-    }
+    },
+    "inChecklist": "In your checklist ✓",
+    "addToChecklist": "+ Add to checklist",
+    "checklistLink": "Checklist: {{done}} of {{total}} done",
+    "openChecklist": "Open checklist",
+    "noTrip": "Create a trip to keep a checklist."
   },
   "sync": {
     "open": "Share expenses between phones",

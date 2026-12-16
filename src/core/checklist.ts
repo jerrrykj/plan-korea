@@ -8,8 +8,8 @@ import { CHECKLIST_GROUPS, MAX_CHECKLIST_TEXT, type ChecklistGroup, type Checkli
  */
 export const DEFAULT_ITEMS: Readonly<Record<AppMode, Partial<Record<ChecklistGroup, readonly string[]>>>> = {
   visitor: {
-    BEFORE_FLIGHT: ['entryRules', 'insurance', 'bookStay', 'installApps', 'offlineCopies'],
-    AIRPORT: ['simCard', 'transitCard', 'cashOrCard'],
+    BEFORE_FLIGHT: ['entryRules', 'eArrivalCard', 'insurance', 'bookStay', 'installApps', 'offlineCopies'],
+    AIRPORT: ['simCard', 'transitCard', 'cashOrCard', 'customsForm'],
     DURING: ['topUpCard', 'logExpenses'],
     BEFORE_RETURN: ['taxRefund', 'settleUp'],
     PACKING: ['passport', 'plugAdapter', 'charger', 'shoes', 'medicine', 'weatherClothes'],
@@ -68,4 +68,14 @@ export function groupItems(items: readonly ChecklistItem[]): { group: ChecklistG
 export function checklistProgress(items: readonly ChecklistItem[]): { done: number; total: number; ratio: number } {
   const done = items.filter((i) => i.done).length
   return { done, total: items.length, ratio: items.length > 0 ? done / items.length : 0 }
+}
+
+/** Arrival Guide link (F7.1 + F7.4): is this built-in item already in the list? */
+export function hasTextKey(items: readonly ChecklistItem[], textKey: string): boolean {
+  return items.some((i) => i.textKey === textKey)
+}
+
+/** Adds a built-in item from the Arrival Guide once; an item already in the list is left alone. */
+export function addBuiltInItem(items: readonly ChecklistItem[], group: ChecklistGroup, textKey: string, id: string): ChecklistItem[] {
+  return hasTextKey(items, textKey) ? [...items] : [...items, { id, group, textKey, done: false }]
 }

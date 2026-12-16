@@ -582,7 +582,9 @@
       "weatherClothes": "날씨에 맞는 옷",
       "idCard": "신분증",
       "bookTransport": "기차·버스 표 예매",
-      "checkWeather": "일기예보 확인"
+      "checkWeather": "일기예보 확인",
+      "eArrivalCard": "전자입국신고서 제출 (입국 3일 전부터)",
+      "customsForm": "면세 한도 확인, 넘으면 세관 신고"
     }
   },
   "phrases": {
@@ -741,7 +743,12 @@
       "DAY_1": "첫날",
       "DURING": "여행 중",
       "BEFORE_RETURN": "돌아가기 전"
-    }
+    },
+    "inChecklist": "체크리스트에 있어요 ✓",
+    "addToChecklist": "+ 체크리스트에 추가",
+    "checklistLink": "체크리스트: {{total}}개 중 {{done}}개 완료",
+    "openChecklist": "체크리스트 열기",
+    "noTrip": "여행을 만들면 체크리스트를 쓸 수 있어요."
   },
   "sync": {
     "open": "여러 휴대폰에서 지출 공유",
