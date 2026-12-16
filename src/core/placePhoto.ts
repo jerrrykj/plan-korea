@@ -42,13 +42,13 @@ interface WikiPage {
   coordinates?: { lat: number; lon: number }[]
 }
 
-/** The best search hit that has a photo and lies within PHOTO_MATCH_RADIUS_M of the place, or null. */
-export function pickWikiPhoto(response: unknown, place: LatLng): PlacePhoto | null {
+/** The best search hit that has a photo and lies within `radiusM` of the place (a city needs a wider radius), or null. */
+export function pickWikiPhoto(response: unknown, place: LatLng, radiusM = PHOTO_MATCH_RADIUS_M): PlacePhoto | null {
   const pages = (response as { query?: { pages?: Record<string, WikiPage> } } | null)?.query?.pages
   if (!pages) return null
   const hits = Object.values(pages)
     .filter((p) => p.thumbnail && p.fullurl && p.coordinates?.[0])
-    .filter((p) => haversineMeters(place, { lat: p.coordinates![0]!.lat, lng: p.coordinates![0]!.lon }) <= PHOTO_MATCH_RADIUS_M)
+    .filter((p) => haversineMeters(place, { lat: p.coordinates![0]!.lat, lng: p.coordinates![0]!.lon }) <= radiusM)
     .sort((a, b) => (a.index ?? 99) - (b.index ?? 99))
   const best = hits[0]
   if (!best) return null
