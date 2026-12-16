@@ -12,6 +12,7 @@ import { NextStopCard } from './NextStopCard'
 import { NoTripActions } from './NoTripActions'
 import { AvailableIn } from './AvailableIn'
 import { DealsBanner } from './DealsBanner'
+import { AppsBanner } from './AppsBanner'
 import { isFeatureEnabled } from '../../config/modeFeatures'
 import { QuickActionGrid } from './QuickActionGrid'
 import { SeasonBanner } from './SeasonBanner'
@@ -37,8 +38,9 @@ export default function HomePage() {
         <PageHeader title={t('app.name')} subtitle={t('app.tagline')} right={settingsButton} />
         <div className="px-4">
           <NoTripActions />
-          <div className="mt-5">
+          <div className="mt-5 space-y-5">
             <SeasonBanner />
+            <AppsBanner />
           </div>
           <AvailableIn />
         </div>
@@ -59,6 +61,7 @@ export default function HomePage() {
         <SeasonBanner />
         {mode && <QuickActionGrid mode={mode} />}
         {mode && isFeatureEnabled(mode, 'deals') && <DealsBanner />}
+        <AppsBanner />
         <AvailableIn />
       </div>
     </>

@@ -1210,5 +1210,30 @@
     "alertTip": "Bring an umbrella, or tap Plan B on that stop for an indoor place.",
     "credit": "Weather: Open-Meteo",
     "allDay": "Rain likely at every stop today"
+  },
+  "apps": {
+    "title": "Apps to have",
+    "subtitle": "Directions, taxi, subway, bookings",
+    "banner": "Maps, taxi, subway map, restaurant booking",
+    "note": "Links to each service's own site, opened on {{date}}. Plan Korea does not log in or book for you.",
+    "group": {
+      "maps": "Maps and directions",
+      "taxi": "Taxi",
+      "transit": "Subway, train and transit card",
+      "booking": "Restaurant booking and waitlists",
+      "language": "Translation and travel info"
+    },
+    "what": {
+      "naverMap": "Directions by subway, bus, walking and car; reviews in Korean",
+      "kakaoMap": "Directions and live bus arrival times",
+      "kakaoT": "Call a taxi from your phone",
+      "seoulMetro": "Official Seoul subway map and station finder",
+      "korail": "KTX and other train tickets",
+      "tmoney": "Transit card for subway, bus and taxis",
+      "catchTable": "Book tables and join waitlists at popular restaurants",
+      "naverBooking": "Book restaurants, cafés and activities listed on Naver",
+      "papago": "Translate text, voice and photos (Korean ↔ English)",
+      "visitKorea": "Official Korea tourism site"
+    }
   }
 }

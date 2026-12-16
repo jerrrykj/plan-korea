@@ -60,3 +60,6 @@ Thứ tự đề xuất: **A (vé) → C (địa chỉ khách sạn + chỉ đư
 - Explore: ô gõ yêu cầu (VD "quiet cafe for 4 at 9pm under 15000" hoặc "조용한 카페 4명 21시 1만5천원"), nút Filters mở bảng có thanh trượt + ô nhập số, nút to hơn.
 - Plan: mỗi điểm có Ghi chú, Dress code, Link trend/đặt chỗ, Số tiền dự định; tổng dự định mỗi ngày. Ảnh địa điểm thật từ Wikipedia.
 - Nền: 5 hình địa danh tự đổi nhau mỗi 14 giây.
+- Ảnh địa điểm mờ dần vào thẻ; thẻ "Day 3 of 4" có ảnh thành phố phía sau.
+- Thời tiết ở từng điểm dừng (giờ mình đến nơi) + cảnh báo khi dự báo có mưa (Open-Meteo, miễn phí, chỉ có dự báo trong 16 ngày tới).
+- Trang "Apps to have" (thẻ trên Home): Naver Map, KakaoMap, Kakao T (taxi), Seoul Metro (bản đồ tàu điện), Korail, T-money, CatchTable, Naver Booking, Papago, VisitKorea. Chỉ là link tới trang chính thức.

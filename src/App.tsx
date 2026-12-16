@@ -19,6 +19,7 @@ const SlideshowPage = lazy(() => import("./features/memories/SlideshowPage"));
 const WishesPage = lazy(() => import("./features/plan/WishesPage"));
 const ExchangePage = lazy(() => import("./features/exchange/ExchangePage"));
 const DealsPage = lazy(() => import("./features/deals/DealsPage"));
+const UsefulAppsPage = lazy(() => import("./features/apps/UsefulAppsPage"));
 const HighlightsPage = lazy(
   () => import("./features/highlights/HighlightsPage"),
 );
@@ -128,6 +129,7 @@ export default function App() {
               </FeatureGate>
             }
           />
+          <Route path="apps" element={lazyPage(<UsefulAppsPage />)} />
           <Route
             path="deals"
             element={
