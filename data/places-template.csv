@@ -1,7 +1,7 @@
 id,nameKo,nameEn,category,cuisine,area,lat,lng,addressKo,priceMin,priceMax,maxGroupSize,soloFriendly,dietary,englishMenu,reservable,hours,busyHours,visitMinutes,tags,naverUrl,sourceUrl,noteEn,noteKo,verifiedAt
 EXAMPLE-001,예시식당,Example Restaurant,restaurant,korean,Sinchon,37.5559,126.9368,서울 서대문구 예시로 1,9000,13000,6,true,mild,false,true,Mon-Sun 11:00-22:00; Tue closed,12;13;19,60,group-friendly;quiet,https://map.naver.com/...,,Order the set menu; expect a 20-min queue on Friday nights,세트 메뉴 추천; 금요일 저녁 20분 대기,2026-11-27
-SC-001,그레인 서울,Grain Seoul,cafe,cafe,Sinchon,37.5656,126.9298,서울 서대문구 연희로11가길 53,12000,18000,,,,true,,Mon-Sun 09:00-16:00,,45,brunch;quiet;photo-spot,,,,,
-SC-002,파이홀,The Pie Hole,dessert,dessert,Sinchon,37.5567,126.9355,서울 서대문구 연세로5나길 20,7000,12000,,true,,,,Mon-Sun 11:00-22:00,,45,cozy,,,,,
+SC-001,그레인 서울,Grain Seoul,cafe,cafe,Sinchon,37.5656,126.9298,서울 서대문구 연희로11가길 53,12000,18000,,,,true,,Mon-Sun 09:00-16:00,,45,brunch;quiet;photo-spot,,,,,2026-12-16
+SC-002,파이홀,The Pie Hole,dessert,dessert,Sinchon,37.5567,126.9355,서울 서대문구 연세로5나길 20,7000,12000,,true,,,,Mon-Sun 11:00-22:00,,45,cozy,,,,,2026-12-16
 HD-001,땡스네이처카페,Thanks Nature Cafe,cafe,cafe,Hongdae,37.5535,126.9234,서울 마포구 홍익로 10,10000,15000,,,,true,,Mon-Sat 11:00-20:00; Sun 12:00-20:00,,45,dessert;photo-spot,,,,,
 HD-002,카페공명 홍대점,Cafe Gong Myoung Hongdae,cafe,cafe,Hongdae,37.5501,126.9225,서울 마포구 와우산로17길 11-8,10000,16000,,,,,,Mon-Sun 10:00-22:00,,45,bakery;quiet;photo-spot,,,,,
 MD-001,명동교자 본점,Myeongdong Kyoja Main Store,restaurant,noodles,Myeongdong,37.5625,126.9856,서울 중구 명동10길 29,11000,13000,,true,,true,,Mon-Sun 10:30-21:00,,60,long-queue,,,,,
