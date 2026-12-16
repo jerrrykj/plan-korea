@@ -633,9 +633,24 @@
       "help": "Fire, injury, sudden illness"
     },
     "travel": {
-      "name": "Korea travel hotline",
-      "help": "Tourist help and interpretation"
+      "name": "Korea Travel Helpline",
+      "help": "24/7 tourist help and interpretation: English, Japanese, Chinese, Russian, Vietnamese, Thai, Malay"
     },
+    "disease": {
+      "name": "Infectious disease (KDCA)",
+      "help": "Fever or symptoms after travel, infectious disease questions"
+    },
+    "immigration": {
+      "name": "Immigration Contact Center",
+      "help": "Visa, stay and entry questions. Weekdays 09:00–22:00; about 20 languages until 18:00"
+    },
+    "seoulDasan": {
+      "name": "Seoul Dasan Call Center",
+      "help": "Seoul city information and complaints (from a mobile phone dial 02-120)"
+    },
+    "fromAbroad": "From abroad: {{number}}",
+    "embassy": "Find your embassy (Ministry of Foreign Affairs) ↗",
+    "checked": "Numbers read on official pages on {{date}}:",
     "whereStaying": "Where you are staying"
   },
   "memories": {
