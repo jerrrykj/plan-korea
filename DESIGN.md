@@ -230,7 +230,7 @@ Rounded and soft throughout. Inputs 16px; action tiles 20px; cards 24px; page he
 
 **Inputs.** 48px glass fields, 16px radius, inset hairline shadow; focus goes white with a blue border and a 4px blue ring at 15%; invalid turns the border red.
 
-**Landmark backdrop.** `src/components/LandmarkBackdrop.tsx` draws seven Korean landmarks as thin authored line art (N Seoul Tower, Gwanghwamun, Lotte World Tower, Cheomseongdae, Gwangan Bridge, Hallasan, Seokgatap), one obangsaek colour each at 32% opacity, fixed behind every screen above the colour fields. They show softly through the glass and crisply in the gaps; decorative only (aria-hidden, no pointer events).
+**Landmark backdrop.** Each main tab has its own large line-art scene of a famous Korean place, authored as SVG paths in `src/components/landmarks/` (helpers in `draw.ts`, scenes in `scenes.ts`): Home = Namsan with N Seoul Tower, cable car and city; Plan = Gwanghwamun with Bugaksan; Explore = Gwangan Bridge and the Haeundae skyline over waves; Wallet = Lotte World Tower, the Lotte World castle and Seokchon Lake; Memories = Bulguksa terrace and stairways under cherry blossoms. Strokes are 1.5px (non-scaling) in the obangsaek colours at 34% opacity, fixed behind every screen (phone: the bottom 88%; desktop: the right 62%). Switching tabs crossfades the scenes over 500ms ease-out; decorative only (aria-hidden, no pointer events).
 
 **Navigation.** Floating glass bar (70% white, float shadow, 28px radius) with five tabs; the active tab is an "obang" pill: red, sun, jade and blue blended left to right (interpolated in oklch so no violet or mud appears), with a soft white highlight on top; it settles in from scale 0.9. On desktop it becomes the left rail.
 
