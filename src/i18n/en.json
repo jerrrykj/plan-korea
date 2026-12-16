@@ -1215,7 +1215,7 @@
     "title": "Apps to have",
     "subtitle": "Directions, taxi, subway, bookings",
     "banner": "Maps, taxi, subway map, restaurant booking",
-    "note": "Links to each service's own site, opened on {{date}}. Plan Korea does not log in or book for you.",
+    "note": "Links to each service's own site, opened on {{date}}. Logos belong to their owners and are shown only so you can recognise the app. Tips are Plan Korea's own advice and may change. Plan Korea does not log in or book for you.",
     "group": {
       "maps": "Maps and directions",
       "taxi": "Taxi",
@@ -1234,6 +1234,18 @@
       "naverBooking": "Book restaurants, cafés and activities listed on Naver",
       "papago": "Translate text, voice and photos (Korean ↔ English)",
       "visitKorea": "Official Korea tourism site"
+    },
+    "tip": {
+      "naverMap": "Often more detailed than Google Maps for walking and transit routes in Korea. Search with the Korean name.",
+      "kakaoMap": "Search with the Korean name shown in Plan Korea for the best match.",
+      "kakaoT": "If the driver cannot read the address, show the Taxi card from Plan Korea.",
+      "seoulMetro": "Lines have a number and a colour; follow the colour signs when you change lines.",
+      "korail": "Book KTX early for weekends and holidays; seats can sell out.",
+      "tmoney": "Top up with cash at convenience stores or station machines. Tap in and out on the bus too.",
+      "catchTable": "Popular places open bookings at a set time; set a reminder.",
+      "naverBooking": "Pages are mostly in Korean; use Papago camera translation.",
+      "papago": "Use the camera mode for menus and signs.",
+      "visitKorea": "For live help, call 1330 (Travel Helpline)."
     }
   }
 }
