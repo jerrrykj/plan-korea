@@ -16,6 +16,8 @@ import { usePlanB } from '../planB/usePlanB'
 import { FixedTimeEditor } from './FixedTimeEditor'
 import { StopNotesEditor } from './StopNotesEditor'
 import { PlacePhotoBanner } from '../../components/PlacePhotoBanner'
+import { WeatherChip } from './WeatherBits'
+import type { HourWeather } from '../../core/weather'
 import { formatKrw } from '../../core/money'
 import type { StopNotes } from '../../data/tripSchema'
 import { RatingPrompt } from './RatingPrompt'
@@ -30,6 +32,8 @@ interface StopCardProps {
   item: StopItem
   /** Times and travel; null when the trip has no hotel. */
   visit: Visit<StopItem> | null
+  /** Forecast at the arrival hour (Open-Meteo), when known. */
+  weather?: HourWeather | null
   closedAllDay: boolean
   /** Where the user comes from (hotel or previous stop), for the route links; null without one. */
   from: MapPoint | null
@@ -56,7 +60,7 @@ interface StopCardProps {
 const MENU_BUTTON = `${PILL} ${PILL_TONES.ink}`
 
 export function StopCard(props: StopCardProps) {
-  const { item, visit, closedAllDay, from, fromLabel, places, planBTime, excludeIds, taste, rating, onRate, onAction, onReplace } = props
+  const { item, visit, weather, closedAllDay, from, fromLabel, places, planBTime, excludeIds, taste, rating, onRate, onAction, onReplace } = props
   const { onFixTime, onNotes, canMoveUp, canMoveDown, drag } = props
   const { t, i18n } = useTranslation()
   const { stop, place } = item
@@ -96,6 +100,7 @@ export function StopCard(props: StopCardProps) {
               {stop.fixedTime && <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-accent-strong"><ClockIcon className="h-3.5 w-3.5" />{t('itinerary.fixedAt', { time: stop.fixedTime })}</span>}
               {stop.locked && !stop.fixedTime && <span className="rounded-full bg-slate-900/[0.05] px-2 py-0.5 text-slate-700">{t('itinerary.locked')}</span>}
               {visited && <span className="rounded-full bg-jade-soft px-2 py-0.5 text-jade">{t('itinerary.visited')}</span>}
+              {!visited && <WeatherChip weather={weather ?? null} />}
               {visit?.hoursUnknown && <span className="rounded-full bg-slate-900/[0.05] px-2 py-0.5 text-slate-600">{t('itinerary.hoursUnknown')}</span>}
             </p>
             {visit && visit.waitMinutes > 0 && (

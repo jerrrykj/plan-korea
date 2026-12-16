@@ -1194,5 +1194,21 @@
   "placePhoto": {
     "alt": "Photo of {{name}}",
     "credit": "Photo: Wikipedia"
+  },
+  "weather": {
+    "chip": "{{temp}}° · {{kind}} {{rain}}%",
+    "kind": {
+      "clear": "clear",
+      "cloudy": "cloudy",
+      "fog": "fog",
+      "rain": "rain",
+      "snow": "snow",
+      "storm": "storm"
+    },
+    "alertTitle": "Rain likely:",
+    "alertItem": "{{time}} {{name}} ({{rain}}%)",
+    "alertTip": "Bring an umbrella, or tap Plan B on that stop for an indoor place.",
+    "credit": "Weather: Open-Meteo",
+    "allDay": "Rain likely at every stop today"
   }
 }

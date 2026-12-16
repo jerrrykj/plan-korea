@@ -1176,5 +1176,21 @@
   "placePhoto": {
     "alt": "{{name}} 사진",
     "credit": "사진: 위키백과"
+  },
+  "weather": {
+    "chip": "{{temp}}° · {{kind}} {{rain}}%",
+    "kind": {
+      "clear": "맑음",
+      "cloudy": "흐림",
+      "fog": "안개",
+      "rain": "비",
+      "snow": "눈",
+      "storm": "뇌우"
+    },
+    "alertTitle": "비 예보:",
+    "alertItem": "{{time}} {{name}} ({{rain}}%)",
+    "alertTip": "우산을 챙기거나, 해당 장소에서 Plan B로 실내 장소를 찾아보세요.",
+    "credit": "날씨: Open-Meteo",
+    "allDay": "오늘 모든 장소에 비 예보"
   }
 }

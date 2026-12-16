@@ -1,6 +1,9 @@
 // Itinerary on the Plan tab (proposal 6.2, M4): Auto-plan, day tabs, the day's route map,
 // and a timeline of stops from the hotel and back. All planning logic lives in src/core.
 import { useEffect, useState } from 'react'
+import { useDayWeather } from './useDayWeather'
+import { RainWarning, WeatherCredit } from './WeatherBits'
+import { addDays } from '../../core/dates'
 import { plannedSpend, setStopNotes } from '../../core/stopNotes'
 import { formatKrw } from '../../core/money'
 import { useTranslation } from 'react-i18next'
@@ -101,6 +104,8 @@ export function ItineraryView({ trip }: { trip: Trip }) {
   const dayPlaces = plan.active.map((i) => i.place)
   const route = hotel ? [hotel, ...dayPlaces, hotel] : dayPlaces
 
+  const weatherStops = plan.active.map((item, i) => ({ point: item.place, minutes: plan.schedule?.visits[i]?.arrive ?? DAY_START_MINUTES }))
+  const dayWeather = useDayWeather(weatherStops, addDays(trip.startDate, day - 1), today)
   return (
     <section className="space-y-3">
       <h2 className="text-lg font-bold text-slate-900">{t('itinerary.title')}</h2>
@@ -142,12 +147,14 @@ export function ItineraryView({ trip }: { trip: Trip }) {
           {t('itinerary.lateDay', { time: minutesToTime(lastLeave(plan.schedule)!), end: minutesToTime(DAY_END_MINUTES) })}
         </p>
       )}
+      <RainWarning atStops={dayWeather} names={plan.active.map((item) => placeNames(item.place, i18n.language).primary)} />
       {plannedSpend(stops, day) > 0 && (
         <p className="text-sm font-semibold text-slate-700">
           {t('stopNotes.dayTotal', { amount: formatKrw(plannedSpend(stops, day), i18n.language === 'ko' ? 'ko-KR' : 'en-US') })}
         </p>
       )}
       {plan.active.length > 1 && <p className="text-xs text-slate-500">{t('itinerary.reorderHint')}</p>}
+      {dayWeather.some(Boolean) && <WeatherCredit />}
 
       {plan.active.length === 0 ? (
         <p className="rounded-2xl bg-surface/50 p-4 text-sm text-slate-600">{t('itinerary.empty')}</p>
@@ -168,6 +175,7 @@ export function ItineraryView({ trip }: { trip: Trip }) {
                 key={item.stop.id}
                 item={item}
                 visit={visit}
+                weather={dayWeather[i] ?? null}
                 closedAllDay={isClosedAllDay(item.place.hours, plan.weekday)}
                 from={from}
                 fromLabel={fromLabel}
