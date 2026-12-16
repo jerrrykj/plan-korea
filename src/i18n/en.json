@@ -1142,5 +1142,16 @@
     "openGoogle": "Open in Google Translate",
     "helpOnDevice": "Translated on your device by the browser; the first time it may download a language pack. The phrase list below is checked by hand.",
     "helpLinks": "This browser has no built-in translator. The buttons open Papago or Google Translate with your text."
+  },
+  "calendar": {
+    "title": "Trip calendar",
+    "dayTitle": "Day {{day}} · {{trip}}",
+    "cellLabel": "{{date}}, day {{day}}, {{count}} stops",
+    "stops_one": "{{count}} stop",
+    "stops_other": "{{count}} stops",
+    "arrive": "First day {{date}}",
+    "leave": "Last day {{date}}",
+    "export": "Add to my phone calendar (.ics)",
+    "exportHelp": "Saves a calendar file with the trip and each day's stops. Open it to add it to Google, Apple or Samsung Calendar."
   }
 }

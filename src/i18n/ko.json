@@ -1124,5 +1124,16 @@
     "openGoogle": "구글 번역에서 열기",
     "helpOnDevice": "브라우저가 기기 안에서 번역해요. 처음에는 언어 팩을 내려받을 수 있어요. 아래 문장 목록은 직접 확인한 표현이에요.",
     "helpLinks": "이 브라우저에는 번역 기능이 없어요. 버튼을 누르면 파파고나 구글 번역에서 입력한 문장이 열려요."
+  },
+  "calendar": {
+    "title": "여행 달력",
+    "dayTitle": "{{day}}일차 · {{trip}}",
+    "cellLabel": "{{date}}, {{day}}일차, 장소 {{count}}곳",
+    "stops_one": "{{count}}곳",
+    "stops_other": "{{count}}곳",
+    "arrive": "첫날 {{date}}",
+    "leave": "마지막 날 {{date}}",
+    "export": "휴대폰 달력에 추가 (.ics)",
+    "exportHelp": "여행 기간과 날짜별 장소가 담긴 달력 파일을 저장해요. 파일을 열면 구글, 애플, 삼성 캘린더에 추가돼요."
   }
 }
