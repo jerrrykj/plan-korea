@@ -367,6 +367,7 @@
     "fixedLate": "Arrives at {{time}}, {{minutes}} min after the fixed time {{fixed}}. Move it earlier or remove a stop before it.",
     "moveUp": "Move up",
     "moveDown": "Move down",
+    "lateDay": "This day runs until {{time}}, after {{end}}. Remove a stop or move one to another day (Plan B or Remove).",
     "reorderHint": "Use ↑ ↓ (or drag a card on a computer) to change the order."
   },
   "rating": {

@@ -50,4 +50,22 @@ describe('insertMeals (F4.5)', () => {
     const result = insertMeals([sight('A', 200), sight('B', 400)], ctx([pricey, fine], { budgetPerPerson: 20000 }), make)
     expect(ids(result)).toContain('fine')
   })
+
+  it('uses a restaurant with unknown hours only when no checked one fits', () => {
+    const unknown = restaurant('unknown', 300, { hours: {} })
+    const checked = restaurant('checked', 350)
+    const day = [sight('A', 200), sight('B', 400)]
+    expect(ids(insertMeals(day, ctx([unknown, checked]), make))).toContain('checked')
+    const fallback = insertMeals(day, ctx([unknown]), make)
+    expect(ids(fallback)).toContain('unknown')
+  })
+
+  it('counts a food market in the meal window as the meal', () => {
+    const market = { place: placeAt('M', 300, 0, { category: 'shopping', nameEn: 'Gwangjang Market', nameKo: '광장시장' }), isMeal: false }
+    const day = [sight('A', 200), market, sight('B', 400)]
+    const s = scheduleDay(day, HOTEL, 1)
+    expect(s.visits[1]!.leave).toBeGreaterThanOrEqual(11 * 60 + 30)
+    expect(ids(insertMeals(day, ctx([restaurant('R', 350)]), make))).toEqual(['A', 'M', 'B'])
+  })
 })
+

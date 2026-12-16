@@ -9,7 +9,7 @@ import { moveStopTo, planBExclusions, removeStop, replaceStop, setFixedTime, set
 import { autoPlan, type AutoPlanResult } from '../../core/optimizer'
 import type { PlanBCandidate, PlanBReason } from '../../core/recommender'
 import type { Stars } from '../../core/taste'
-import { DAY_START_MINUTES } from '../../core/schedule'
+import { DAY_END_MINUTES, DAY_START_MINUTES, endsLate, lastLeave } from '../../core/schedule'
 import { firstPlannableDay, tripLength, tripPhase } from '../../core/tripProgress'
 import type { ItineraryStop, StopStatus, Trip } from '../../data/tripSchema'
 import { usePlacesStore } from '../../store/placesStore'
@@ -134,6 +134,11 @@ export function ItineraryView({ trip }: { trip: Trip }) {
 
       {plan.schedule && plan.active.length > 0 && (
         <p className="text-sm text-slate-600">{t('itinerary.totalTravel', { minutes: plan.schedule.travelMinutes })}</p>
+      )}
+      {plan.schedule && endsLate(plan.schedule) && (
+        <p role="status" className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
+          {t('itinerary.lateDay', { time: minutesToTime(lastLeave(plan.schedule)!), end: minutesToTime(DAY_END_MINUTES) })}
+        </p>
       )}
       {plan.active.length > 1 && <p className="text-xs text-slate-500">{t('itinerary.reorderHint')}</p>}
 

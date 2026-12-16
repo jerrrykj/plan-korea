@@ -7,6 +7,8 @@ import { isOpenAt, nextOpening } from './hours'
 
 /** Days start at the hotel at 10:00. */
 export const DAY_START_MINUTES = 10 * 60
+/** A day should be over by 21:00 (last stop left); later days are moved or flagged. */
+export const DAY_END_MINUTES = 21 * 60
 export const LUNCH_WINDOW = { start: 11 * 60 + 30, end: 13 * 60 + 30 } as const
 export const DINNER_WINDOW = { start: 18 * 60, end: 20 * 60 } as const
 /** F4.4 penalties: a meal outside its window costs 30 points; a closed place makes the plan infeasible. */
@@ -117,4 +119,15 @@ export function scheduleDay<T extends PlanItem>(
     travelMinutes += back.minutes
   }
   return { visits, back, travelMinutes, end: clock + (back?.minutes ?? 0), cost }
+}
+
+/** Minute the last stop is left (the day's real end before going back), or null for an empty day. */
+export function lastLeave(day: DaySchedule): number | null {
+  return day.visits.length > 0 ? day.visits[day.visits.length - 1]!.leave : null
+}
+
+/** The day keeps going after DAY_END_MINUTES. */
+export function endsLate(day: DaySchedule): boolean {
+  const leave = lastLeave(day)
+  return leave !== null && leave > DAY_END_MINUTES
 }

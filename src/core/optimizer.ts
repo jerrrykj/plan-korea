@@ -5,6 +5,7 @@
 // 3. Order each day from the hotel, add missing meals, order again.
 import type { Place } from '../data/placeSchema'
 import type { ItineraryStop } from '../data/tripSchema'
+import { balanceDays } from './balanceDays'
 import { addDays, weekdayOf } from './dates'
 import type { LatLng } from './geo'
 import { isClosedAllDay } from './hours'
@@ -12,7 +13,7 @@ import { activeStopsOfDay, toPlanItem } from './itinerary'
 import { DEFAULT_MAX_PER_DAY, kMeans } from './kmeans'
 import { insertMeals } from './meals'
 import { optimizeOrder } from './route'
-import { scheduleDay, type PlanItem } from './schedule'
+import { endsLate, scheduleDay, type PlanItem } from './schedule'
 import type { TasteWeights } from './taste'
 
 export interface AutoPlanInput {
@@ -37,6 +38,8 @@ export interface DayPlanInfo {
   /** Places closed all day on this weekday (infeasible, 8.1 "Hours"). */
   closedPlaceIds: string[]
   mealsAdded: number
+  /** Still runs after 21:00 with meals (no other day had room). */
+  endsLate: boolean
 }
 
 export interface AutoPlanResult {
@@ -109,7 +112,13 @@ export function autoPlan(input: AutoPlanInput): AutoPlanResult {
   const totalCost = (routes: { cost: number }[]) => routes.reduce((sum, r) => sum + r.cost, 0)
   const clustered = orderGroups(byCluster)
   const userSplit = orderGroups(byUserDay)
-  const routes = totalCost(clustered) <= totalCost(userSplit) ? clustered : userSplit
+  // Then move stops off days that would run past 21:00, where another day has room.
+  const routes = balanceDays(totalCost(clustered) <= totalCost(userSplit) ? clustered : userSplit, {
+    hotel,
+    weekdays: days.map((day) => dayWeekday(startDate, day)),
+    maxPerDay: input.maxPerDay ?? DEFAULT_MAX_PER_DAY,
+    canMove: (item) => !item.stop?.locked && item.fixedStart === undefined,
+  })
 
   // Places already in the trip are not picked as meals (dropped auto meals may be picked again).
   const usedIds = new Set([...kept, ...movable, ...orphans].filter((s) => s.status !== 'REPLACED' && s.status !== 'SKIPPED').map((s) => s.placeId))
@@ -143,6 +152,7 @@ export function autoPlan(input: AutoPlanInput): AutoPlanResult {
       approximate: final.approximate,
       closedPlaceIds: final.items.filter((i) => isClosedAllDay(i.place.hours, weekday)).map((i) => i.place.id),
       mealsAdded: withMeals.length - first.items.length,
+      endsLate: endsLate(scheduleDay(final.items, hotel, weekday)),
     })
   })
 
