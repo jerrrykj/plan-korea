@@ -33,6 +33,15 @@
         "dist-portable"
       ],
       "port": 4174
+    },
+    {
+      "name": "verify",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "data:verify"
+      ],
+      "port": 5180
     }
   ]
 }
