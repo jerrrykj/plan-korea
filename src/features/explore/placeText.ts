@@ -10,10 +10,10 @@ export function placeNames(place: Place, language: string): { primary: string; s
   return { primary, secondary: other === primary ? '' : other }
 }
 
-/** "₩12,000–18,000 per person", "Free", or "No price info" (never estimated, F2.12). */
+/** "₩12,000–18,000 per person", "Free", a price level like "₩₩" (user places), or "No price info" (never estimated, F2.12). */
 export function priceText(place: Place, t: TFunction, language: string): string {
   const price = place.pricePerPerson
-  if (!price) return t('place.noPrice')
+  if (!price) return place.priceLevel ? '₩'.repeat(place.priceLevel) : t('place.noPrice')
   if (price.max === 0) return t('place.free')
   return t('place.perPerson', { price: formatKrwRange(price, language === 'ko' ? 'ko-KR' : 'en-US') })
 }

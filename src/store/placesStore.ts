@@ -1,5 +1,5 @@
-// Places in memory: curated seed places (Tier A) plus the public places (Tier B) of each region that
-// was opened. Not persisted: they are re-read from public/data on each visit.
+// Places in memory: curated seed places (Tier A), the user's own places (Tier C, customPlacesStore) and
+// the public places (Tier B) of each region that was opened. Tiers A and B are re-read on each visit.
 // `destination` = the city shown in Explore (one of DESTINATIONS); it starts at the active trip's city.
 import { useMemo } from 'react'
 import { create } from 'zustand'
@@ -9,12 +9,13 @@ import { loadPlaces, loadPublicPlaces } from '../data/loadPlaces'
 import type { Place } from '../data/placeSchema'
 import en from '../i18n/en.json'
 import ko from '../i18n/ko.json'
+import { useCustomPlacesStore } from './customPlacesStore'
 import { useTripStore } from './tripStore'
 
 type LoadStatus = 'idle' | 'loading' | 'ready' | 'error'
 
 interface PlacesState {
-  /** Curated places + every loaded region: used to look places up by id (plan stops, expenses). */
+  /** Curated + user places + every loaded region: used to look places up by id (plan stops, expenses). */
   places: Place[]
   curated: Place[]
   /** Public places per region slug, once loaded. */
@@ -49,6 +50,12 @@ export function tripDestination(): string {
   return pickDestination(trip ?? null, DESTINATIONS, DESTINATION_NAMES) ?? DEFAULT_DESTINATION
 }
 
+const combine = (curated: Place[], regionPlaces: Record<string, Place[]>): Place[] => [
+  ...curated,
+  ...useCustomPlacesStore.getState().places,
+  ...Object.values(regionPlaces).flat(),
+]
+
 export const usePlacesStore = create<PlacesState>()((set, get) => {
   async function addRegion(region: string) {
     if (get().regionPlaces[region]) return
@@ -56,7 +63,7 @@ export const usePlacesStore = create<PlacesState>()((set, get) => {
     const regionPlaces = { ...get().regionPlaces, [region]: extra?.places ?? [] }
     set({
       regionPlaces,
-      places: [...get().curated, ...Object.values(regionPlaces).flat()],
+      places: combine(get().curated, regionPlaces),
       publicSnapshot: extra?.snapshot ?? get().publicSnapshot,
     })
   }
@@ -75,7 +82,7 @@ export const usePlacesStore = create<PlacesState>()((set, get) => {
       set({ status: 'loading', destination })
       try {
         const curated = await loadPlaces()
-        set({ curated, places: curated })
+        set({ curated, places: combine(curated, get().regionPlaces) })
         await addRegion(destinationOf(destination).region)
         set({ status: 'ready' })
       } catch (error) {
@@ -95,14 +102,21 @@ const CURATED_REGION = 'seoul'
 
 /**
  * Places shown in Explore and the Places list: the public places of the destination's region,
- * plus the curated places when the destination is in Seoul.
+ * plus the curated places when the destination is in Seoul, plus the user's own places (any city).
  */
 export function useDestinationPlaces(): Place[] {
   const curated = usePlacesStore((s) => s.curated)
   const region = usePlacesStore((s) => destinationOf(s.destination).region)
   const regional = usePlacesStore((s) => s.regionPlaces[region])
+  const mine = useCustomPlacesStore((s) => s.places)
   return useMemo(() => {
     const own = region === CURATED_REGION ? curated : []
-    return regional ? [...own, ...regional] : own
-  }, [curated, regional, region])
+    return [...own, ...mine, ...(regional ?? [])]
+  }, [curated, mine, regional, region])
 }
+
+// Adding or removing a user place updates the combined list straight away.
+useCustomPlacesStore.subscribe(() => {
+  const { curated, regionPlaces } = usePlacesStore.getState()
+  usePlacesStore.setState({ places: combine(curated, regionPlaces) })
+})

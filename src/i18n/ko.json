@@ -121,7 +121,8 @@
     "tags": "태그",
     "address": "주소",
     "source": "출처",
-    "publicSource": "한국관광공사 공공데이터 ({{date}} 기준). 영업시간과 가격 정보는 없어요."
+    "publicSource": "한국관광공사 공공데이터 ({{date}} 기준). 영업시간과 가격 정보는 없어요.",
+    "userSource": "내가 추가한 장소예요 (탐색 → 장소 추가). 이 기기에만 저장됩니다."
   },
   "tags": {
     "quiet": "조용함",
@@ -985,5 +986,43 @@
       "planB": "그래도 줄이 길면 플랜 B를 눌러 근처 비슷한 곳을 찾아보세요(일정의 장소나 이 화면에서)."
     },
     "open": "유명 맛집 & 미쉐린"
+  },
+  "customPlace": {
+    "open": "장소 추가",
+    "title": "장소 추가",
+    "subtitle": "한국 어디든",
+    "whereTitle": "어디에 있나요?",
+    "whereHelp": "지도를 누르거나, 좌표를 입력하거나, 현재 위치를 사용하세요. 이 기기에만 저장됩니다.",
+    "mapLabel": "지도: 눌러서 위치 지정",
+    "coords": "좌표 (위도, 경도)",
+    "coordsHint": "구글 지도나 카카오맵에서 복사하세요. 예: 37.5563, 126.9236",
+    "useCoords": "적용",
+    "myLocation": "현재 위치 사용",
+    "locating": "위치 찾는 중…",
+    "locationError": "현재 위치를 쓸 수 없어요. 지도를 눌러 주세요.",
+    "aboutTitle": "장소 정보",
+    "nameEn": "영어 이름",
+    "nameKo": "한국어 이름",
+    "nameHint": "이름 하나만 써도 돼요. 둘 다에 사용됩니다.",
+    "category": "분류",
+    "price": "가격대 (선택)",
+    "tags": "태그 (선택)",
+    "knowHours": "영업시간을 알고 있어요",
+    "hoursUnknown": "영업시간은 \"알 수 없음\"으로 남고, 일정에는 그대로 쓸 수 있어요.",
+    "opens": "여는 시간",
+    "closes": "닫는 시간",
+    "closedDays": "휴무일",
+    "save": "장소 저장",
+    "fixProblems": "표시된 항목을 고쳐 주세요.",
+    "errorName": "이름을 입력하세요.",
+    "errorPoint": "지도에서 위치를 고르거나 좌표를 입력하세요.",
+    "errorOutside": "이 위치는 한국 밖이에요.",
+    "errorCoords": "숫자 두 개를 쓰세요: 위도, 경도.",
+    "errorHours": "닫는 시간은 여는 시간보다 늦어야 해요.",
+    "mineTitle_one": "내 장소 ({{count}})",
+    "mineTitle_other": "내 장소 ({{count}})",
+    "mineEmpty": "아직 추가한 장소가 없어요.",
+    "delete": "삭제",
+    "deleteConfirm": "\"{{name}}\"을(를) 삭제할까요? 이 장소가 들어 있는 일정은 알 수 없는 장소로 표시됩니다."
   }
 }

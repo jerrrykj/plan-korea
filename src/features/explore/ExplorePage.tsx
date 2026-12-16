@@ -73,7 +73,7 @@ export default function ExplorePage() {
   },[result, selectedPlace, planB.result])
 
   // Seoul starts on the curated places (the demo areas); other cities start on their centre.
-  const curatedHere = useMemo(() => places.filter((p) => p.source !== 'public'), [places])
+  const curatedHere = useMemo(() => places.filter((p) => p.source === 'curated'), [places])
   const startView = destination === 'seoul' && curatedHere.length > 0 ? undefined : { center: city.center, zoom: city.zoom }
   const changeDestination = (slug: string) => {
     setSelectedId(null)
@@ -109,6 +109,9 @@ export default function ExplorePage() {
           </Link>
           <Link to="/explore/famous" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-brand-red-soft px-4 text-sm font-semibold text-red-ink hover:bg-brand-red/20">
             {t('highlights.open')} <ArrowRightIcon className="h-4 w-4" />
+          </Link>
+          <Link to="/explore/add" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-accent-soft px-4 text-sm font-semibold text-accent-strong hover:bg-accent/20">
+            + {t('customPlace.open')}
           </Link>
         </div>
         <FinderBar

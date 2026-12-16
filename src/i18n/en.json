@@ -124,7 +124,8 @@
     "tags": "Tags",
     "address": "Address",
     "source": "Source",
-    "publicSource": "Korea Tourism Organization open data (downloaded {{date}}). Opening hours and prices are not included."
+    "publicSource": "Korea Tourism Organization open data (downloaded {{date}}). Opening hours and prices are not included.",
+    "userSource": "Added by you (Explore → Add a place). Saved only on this device."
   },
   "tags": {
     "quiet": "Quiet",
@@ -1003,5 +1004,43 @@
       "planB": "Still too long? Tap Plan B to see similar places nearby (on a plan stop or on this page)."
     },
     "open": "Famous & MICHELIN"
+  },
+  "customPlace": {
+    "open": "Add a place",
+    "title": "Add a place",
+    "subtitle": "Anywhere in Korea",
+    "whereTitle": "Where is it?",
+    "whereHelp": "Tap the map, type the coordinates, or use your location. Saved only on this device.",
+    "mapLabel": "Map: tap to place the pin",
+    "coords": "Coordinates (latitude, longitude)",
+    "coordsHint": "Copy them from Google Maps or Kakao Map, e.g. 37.5563, 126.9236",
+    "useCoords": "Use",
+    "myLocation": "Use my location",
+    "locating": "Finding you…",
+    "locationError": "Your location is not available. Tap the map instead.",
+    "aboutTitle": "About the place",
+    "nameEn": "Name in English",
+    "nameKo": "Name in Korean (한국어)",
+    "nameHint": "One name is enough; it is used for both.",
+    "category": "Category",
+    "price": "Price level (optional)",
+    "tags": "Tags (optional)",
+    "knowHours": "I know the opening hours",
+    "hoursUnknown": "Hours stay \"unknown\"; the planner will still use the place.",
+    "opens": "Opens",
+    "closes": "Closes",
+    "closedDays": "Closed on",
+    "save": "Save place",
+    "fixProblems": "Please fix the marked fields.",
+    "errorName": "Enter a name.",
+    "errorPoint": "Choose a point on the map or enter coordinates.",
+    "errorOutside": "This point is outside Korea.",
+    "errorCoords": "Write two numbers: latitude, longitude.",
+    "errorHours": "Closing time must be after opening time.",
+    "mineTitle_one": "My places ({{count}})",
+    "mineTitle_other": "My places ({{count}})",
+    "mineEmpty": "No places added yet.",
+    "delete": "Delete",
+    "deleteConfirm": "Delete \"{{name}}\"? Plan stops at this place will show as unknown."
   }
 }

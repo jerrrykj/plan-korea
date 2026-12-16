@@ -115,6 +115,12 @@ export function PlaceDetail({ place, distanceM, onBack, actions }: PlaceDetailPr
         </Section>
       )}
 
+      {place.source === 'user' && (
+        <Section title={t('place.source')}>
+          <p className="text-sm text-slate-800">{t('place.userSource')}</p>
+        </Section>
+      )}
+
       {place.addressKo && (
         <Section title={t('place.address')}>
           <p lang="ko" className="text-sm text-slate-800">{place.addressKo}</p>
