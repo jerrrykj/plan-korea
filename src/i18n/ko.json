@@ -470,7 +470,11 @@
       "planB_one": "플랜 B를 {{count}}번 사용했고, 추천을 {{accepted}}번 선택했어요.",
       "planB_other": "플랜 B를 {{count}}번 사용했고, 추천을 {{accepted}}번 선택했어요.",
       "travelSaving": "{{day}}일차: 순서를 바꾸면 이동 시간을 약 {{minutes}}분 줄일 수 있어요."
-    }
+    },
+    "visitedMapTitle": "방문한 장소",
+    "visitedMapCount_one": "지금까지 {{count}}곳에 체크인했어요.",
+    "visitedMapCount_other": "지금까지 {{count}}곳에 체크인했어요.",
+    "visitedMapHelp": "점을 누르면 장소가 열려요. 진한 점은 숙소예요."
   },
   "share": {
     "open": "여행 공유",

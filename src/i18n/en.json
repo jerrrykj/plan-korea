@@ -478,7 +478,11 @@
       "planB_one": "Plan B was used {{count}} time; you took a suggestion in {{accepted}} of them.",
       "planB_other": "Plan B was used {{count}} times; you took a suggestion in {{accepted}} of them.",
       "travelSaving": "Day {{day}}: reordering the stops could save about {{minutes}} min of travel."
-    }
+    },
+    "visitedMapTitle": "Places you visited",
+    "visitedMapCount_one": "{{count}} place checked in so far.",
+    "visitedMapCount_other": "{{count}} places checked in so far.",
+    "visitedMapHelp": "Tap a dot to open the place. The dark dot is your hotel."
   },
   "share": {
     "open": "Share trip",

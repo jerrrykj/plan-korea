@@ -49,3 +49,17 @@ export function statusCounts(rows: readonly VisitRow[]): Record<StopStatus, numb
   for (const r of rows) counts[r.status] += 1
   return counts
 }
+
+/** F9.4 visited-places map: each place the user checked in at, once, in visiting order. */
+export function visitedPlaces<P extends { id: string }>(stops: readonly ItineraryStop[], places: readonly P[]): P[] {
+  const byId = new Map(places.map((p) => [p.id, p]))
+  const seen = new Set<string>()
+  const result: P[] = []
+  for (const s of [...stops].sort((a, b) => a.day - b.day || a.order - b.order)) {
+    const place = byId.get(s.placeId)
+    if (s.status !== 'VISITED' || !place || seen.has(place.id)) continue
+    seen.add(place.id)
+    result.push(place)
+  }
+  return result
+}

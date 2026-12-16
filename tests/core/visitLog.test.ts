@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { statusCounts, visitRows } from '../../src/core/visitLog'
+import { statusCounts, visitedPlaces, visitRows } from '../../src/core/visitLog'
 import type { ItineraryStop } from '../../src/data/tripSchema'
 
 const stop = (id: string, day: number, order: number, status: ItineraryStop['status']): ItineraryStop => ({
@@ -25,5 +25,16 @@ describe('visited checklist (F10.5)', () => {
   })
   it('counts every status, also with 0', () => {
     expect(statusCounts(visitRows(stops, [], '2026-12-10', 1))).toEqual({ PLANNED: 0, VISITED: 1, SKIPPED: 1, REPLACED: 0 })
+  })
+})
+
+describe('visited places map (F9.4)', () => {
+  const places = ['a', 'b', 'c', 'd', 'e'].map((id) => ({ id: `P-${id}` }))
+  it('keeps only visited places, in visiting order, each once', () => {
+    const more = [...stops, stop('e', 1, 2, 'VISITED'), { ...stop('a2', 3, 0, 'VISITED'), placeId: 'P-a' }]
+    expect(visitedPlaces(more, places).map((p) => p.id)).toEqual(['P-a', 'P-e'])
+  })
+  it('skips places that are not loaded', () => {
+    expect(visitedPlaces(stops, [])).toEqual([])
   })
 })
