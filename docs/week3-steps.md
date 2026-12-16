@@ -30,4 +30,5 @@ Order follows the proposal priorities (section 3): MUST first, then SHOULD, then
 ## Step 19 — Packaging
 - [ ] GitHub Pages, final README, 5-minute demo video, final report.
   - [x] Code part: GitHub Pages workflow (`.github/workflows/deploy.yml`), single-file build (`npm run build:portable`), `npm run zip:final`, metrics (`npm run metrics`, `npm run coverage`), final README, video script (`docs/demo-script.md`), report outline (`docs/final-report-outline.md`).
-  - [ ] Student: `git push origin master`, enable Settings → Pages → Source: GitHub Actions, record the video, write the report, run `npm run zip:final` and submit.
+  - [x] Pushed, GitHub Pages live at https://jerrrykj.github.io/plan-korea/ (2026-12-16), final report written (`docs/final-report.md`, `.docx`, `.pdf`), `npm run zip:final` built; copies in `submission/`.
+  - [ ] Student: record the video (`docs/demo-script.md`), upload the report, the zip (or a Drive link .txt if too large) and the video on Cyber Campus. Checklist: `docs/vi/nop-bai.md`.
