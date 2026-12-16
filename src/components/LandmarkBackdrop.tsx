@@ -12,6 +12,9 @@ import { SCENES, SCENE_VIEWBOX } from './landmarks/scenes'
 
 const ORDER: TabId[] = ['home', 'plan', 'explore', 'wallet', 'memories']
 
+/** Lines drawn a little bolder than the scene data so the drawings read clearly through the glass. */
+const LINE_WEIGHT = 1.6
+
 const SKY_CLASS = { day: 'dark:hidden', night: 'hidden dark:inline' } as const
 
 /** Fixed star field: position in %, size in px, and whether it twinkles. */
@@ -77,7 +80,7 @@ export function LandmarkBackdrop() {
           strokeLinecap="round"
           strokeLinejoin="round"
           className={`absolute bottom-0 left-1/2 h-full w-[155vw] -translate-x-1/2 transition-opacity duration-[1200ms] ease-in-out lg:left-auto lg:right-0 lg:w-[62%] lg:translate-x-0 ${
-            id === active ? 'opacity-[0.36] dark:opacity-[0.42]' : 'opacity-0'
+            id === active ? 'opacity-[0.5] dark:opacity-[0.55]' : 'opacity-0'
           }`}
         >
           {SCENES[id].map((part, i) => (
@@ -85,7 +88,7 @@ export function LandmarkBackdrop() {
               key={i}
               d={part.d}
               stroke={part.color}
-              strokeWidth={part.w ?? 1.5}
+              strokeWidth={(part.w ?? 1.5) * LINE_WEIGHT}
               strokeDasharray={part.dash ? '5 6' : undefined}
               opacity={part.o}
               className={part.sky ? SKY_CLASS[part.sky] : undefined}
