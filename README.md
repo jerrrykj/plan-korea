@@ -119,7 +119,7 @@ A new rating changes the taste profile, which changes the next Plan B ranking, s
 | Indicator | Target | Measured | Note |
 |---|---|---|---|
 | Plan B speed | < 300 ms | 0.3 ms with 500 places | Met |
-| Plan B gives 3 candidates | ≥ 90 % of triggers | 94 % (162 of 172) | Met with 99 seed places (17 % with 10 places on 2026-12-03). The seed places are not all verified yet |
+| Plan B gives 3 candidates | ≥ 90 % of triggers | 94 % (162 of 172) | Met with 99 seed places (17 % with 10 places on 2026-12-03). The seed places are draft data, not checked on Naver Map yet |
 | Optimizer speed (8 stops) | < 1 s | 15 ms (exact search) | Met |
 | Optimizer travel saved vs. random order | ≥ 15 % | 4 % on the sample trip | Not met: sample days have only 2–3 stops, so few orders exist and a random order is rarely bad |
 | Finder speed | < 100 ms | 0.3 ms with 100 places | Met |
@@ -134,7 +134,10 @@ Not measured yet: hallway usability test, photo matching accuracy on real photos
 ## Data sources and ethics
 
 - **Tier A — curated Seoul places:** entered by the student in `data/places-template.csv`
-  (100 places: 10 hand-entered + 90 sourced candidates), each checked on Naver Map before the final build.
+  (99 places: 10 hand-entered + 89 sourced candidates; name, address, hours and prices from web lookups,
+  coordinates from OpenStreetMap/Nominatim). **They are submitted as draft data: not yet checked one by one on
+  Naver Map.** The app labels each one "Not checked" in the list and explains it on the place page; a place
+  checked with `npm run data:verify` gets a `verifiedAt` date and the label goes away.
 - **Tier B — public data:** Korea Tourism Organization tourism APIs on data.go.kr (no usage restrictions):
   the English API (EngService2) for all categories, plus the Korean API (KorService2) for restaurants, tourist spots and cultural facilities
   (Korean names; ones repeating an English-API place are left out). 45,952 places: the 9 regions of the 10 destinations re-downloaded on 2026-12-16 with the Korean tourist spots, the other 7 regions from 2026-12-15. `npm run data:public` downloads attractions, cultural sites, leisure, shopping and food for the
@@ -151,7 +154,7 @@ Not measured yet: hallway usability test, photo matching accuracy on real photos
 
 ## Known gaps and future work
 
-- Curated data: 100 places, verification on Naver Map in progress.
+- Curated data: the 99 Seoul places are draft data, not yet checked on Naver Map (labelled "Not checked" in the app). Opening hours and prices may be out of date; the Plan B and optimizer results depend on them.
 - Tier B places have no opening hours or prices (the list API does not include them), so the planner marks them "hours unverified".
 - M13 Deals has 3 deals only; add more to `public/data/deals.json` after reading the official page.
 - Expense sharing between phones sends new and edited expenses only: a deleted expense is not removed on the other phone.

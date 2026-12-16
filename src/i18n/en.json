@@ -125,7 +125,9 @@
     "address": "Address",
     "source": "Source",
     "publicSource": "Korea Tourism Organization open data (downloaded {{date}}). Opening hours and prices are not included.",
-    "userSource": "Added by you (Explore → Add a place). Saved only on this device."
+    "userSource": "Added by you (Explore → Add a place). Saved only on this device.",
+    "curatedChecked": "Checked on Naver Map on {{date}}.",
+    "curatedDraft": "Draft: name, address and hours come from web lookups and OpenStreetMap and were not checked on Naver Map yet. Check the hours before you go."
   },
   "tags": {
     "quiet": "Quiet",

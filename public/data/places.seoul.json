@@ -60,6 +60,7 @@
       "quiet",
       "photo-spot"
     ],
+    "verifiedAt": "2026-12-16",
     "cuisine": "cafe",
     "pricePerPerson": {
       "min": 12000,
@@ -126,6 +127,7 @@
     "tags": [
       "cozy"
     ],
+    "verifiedAt": "2026-12-16",
     "cuisine": "dessert",
     "pricePerPerson": {
       "min": 7000,

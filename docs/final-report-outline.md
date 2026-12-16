@@ -31,7 +31,7 @@ The student writes the report. This outline lists the sections and where to find
    - **Plan B:** the indicator is met now that the seed data has 99 places.
    - **Optimizer:** the "travel saved" indicator is still not met (4 %). Discuss why: short sample days, and the user's order is already close to the best.
    - Add Lighthouse and hallway test results if done.
-8. **Limitations and future work** — README "Known gaps".
+8. **Limitations and future work** — README "Known gaps". Say plainly that the 99 curated Seoul places are draft data (web lookups + OpenStreetMap), not checked one by one on Naver Map, and that the app labels them "Not checked". Checking them with `npm run data:verify` is the first item of future work.
 9. **Conclusion** — what was learned.
 
 Appendix: how to run (zip / Pages URL / source), link to the demo video.

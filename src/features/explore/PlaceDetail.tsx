@@ -120,6 +120,14 @@ export function PlaceDetail({ place, distanceM, onBack, actions }: PlaceDetailPr
         </Section>
       )}
 
+      {place.source === 'curated' && (
+        <Section title={t('place.source')}>
+          <p className={`text-sm ${place.verifiedAt ? 'text-slate-800' : 'text-amber-900'}`}>
+            {place.verifiedAt ? t('place.curatedChecked', { date: place.verifiedAt }) : t('place.curatedDraft')}
+          </p>
+        </Section>
+      )}
+
       {place.source === 'user' && (
         <Section title={t('place.source')}>
           <p className="text-sm text-slate-800">{t('place.userSource')}</p>

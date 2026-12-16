@@ -1,6 +1,6 @@
 // Dev script: data/places-template.csv -> public/data/places.seoul.json
 // Run with: npm run data:build                        (final data: only rows with verifiedAt)
-//           npm run data:build -- --include-unverified (also rows not checked yet, to try the app)
+//           npm run data:build -- --include-unverified (also rows not checked yet, labelled "Not checked"; used by zip:final)
 // Every row is checked against the Place schema; problems are listed by spreadsheet row number.
 // Unverified rows are drafts: their problems are listed as warnings and never fail the build.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
@@ -54,8 +54,7 @@ console.log(`✔ ${places.length} valid places written to public/data/places.seo
 if (skipped) console.log(`  (skipped ${skipped} EXAMPLE row)`)
 if (leftOut) console.log(`  ${leftOut} rows without verifiedAt left out (add --include-unverified to try them in the app)`)
 if (unverified) {
-  console.log(`⚠ ${unverified} unverified places included - draft data for testing only, NOT for the final submission.`)
-  console.log('  Run "npm run data:build" without the flag before submitting.')
+  console.log(`⚠ ${unverified} places not checked on Naver Map yet are included; the app labels them "Not checked".`)
 }
 if (draftProblems.length) {
   console.log(`\n⚠ ${draftProblems.length} problem(s) in unverified rows (left out, build not failed):`)
