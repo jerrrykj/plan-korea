@@ -22,3 +22,24 @@ Before recording:
 | 4:40–5:00 | Wrap-up | Settings → Export backup; README indicators table | Storage: localStorage + IndexedDB + JSON backup; tests and measured indicators; known gaps |
 
 Tips: keep each scene to one idea, cut waiting time, and show the numbers (time saved, Plan B explanation) on screen.
+
+---
+
+# Short version — about 2 minutes
+
+The professor asks for a 5-minute video, so use the table above if you need the full length.
+This short cut keeps one idea per scene. Record at phone size (390 × 844), sample trip loaded, light theme.
+Words to say are in English, about 130 words a minute.
+
+| Time | Screen | Do | Say |
+|---|---|---|---|
+| 0:00–0:12 | Home | Show the logo and the "Day 2 of 4" card | "This is Plan Korea, a travel app for Korea in English and Korean. It keeps your trip going when a plan breaks. It runs fully in the browser, with no server." |
+| 0:12–0:27 | Home | Swipe the day cards Day 1 → 4; the photo changes | "Home shows each day of the trip: what is done, what is next, and what you plan to spend. The photo follows the day." |
+| 0:27–0:50 | Plan | Open a day: route map, timeline, weather chips, rain warning; tap Auto-plan | "The optimizer splits places into days with k-means, then orders each day from the hotel with exact search or 2-opt. It adds lunch and dinner, ends days by nine p.m., and warns when rain is coming." |
+| 0:50–1:15 | Plan B | On a café stop: Plan B → "Full" → three cards → Go here | "When a place is full, Plan B finds three similar places nearby that are still open. It ranks them by cosine similarity, distance, budget and the group's taste, and explains each one." |
+| 1:15–1:30 | Explore | Map, type "quiet cafe for 4 at 9pm", filters, the "hidden: missing data" count | "Explore covers 48,759 public places in ten cities. Filters never guess: places with missing data are hidden and counted." |
+| 1:30–1:45 | Wallet | An expense → Settle up → a chart | "The group wallet splits costs and settles up with the fewest transfers." |
+| 1:45–1:55 | Memories | Album → Slideshow | "Memories matches photos to places by GPS and makes a video on the phone." |
+| 1:55–2:05 | Settings | Switch to Local (한국어) and Dark | "Every word is in English and Korean, with light and dark themes. Thank you." |
+
+Tips: cut all waiting time; zoom in on the Plan B explanation line; keep the cursor still while talking.

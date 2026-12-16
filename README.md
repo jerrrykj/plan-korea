@@ -11,7 +11,7 @@ Everything runs in the browser. There is no backend, no paid API key and no mode
 - **Live demo:** https://jerrrykj.github.io/plan-korea/
 - **Specification:** [`docs/proposal.txt`](docs/proposal.txt)
 - **Demo video script:** [`docs/demo-script.md`](docs/demo-script.md)
-- **Final report outline:** [`docs/final-report-outline.md`](docs/final-report-outline.md)
+- **Final report:** [`docs/final-report.md`](docs/final-report.md) (also `final-report.docx` and `final-report.pdf`); screenshots in [`docs/screenshots/`](docs/screenshots/)
 
 ## Run it with zero setup
 
@@ -53,7 +53,7 @@ The build uses relative paths (`base: './'`) and HashRouter, so it works under a
 |---|---|---|---|
 | M1 Trip Setup | MUST | Done | Dates, travelers, hotel on a map, daily budget, home currency; countdown or "Day N of M" in Korea time |
 | M2 Places, Map, Restaurant Finder | MUST | Done (Tier A, B and C) | Leaflet + OpenStreetMap, list by distance, place detail (hours, open now, price, Naver Map links). Finder filters: open now, open late, open at a chosen time, price, walking time, cuisine, dietary, tags, party size, English menu, reservable. Type a request in English or Korean ("quiet cafe for 4 at 9pm under 15000", `src/core/finderQuery.ts`, keyword rules, no AI service) or open one Filters panel with sliders and typed values. Sort by best match (Plan B score without an original place: taste, distance, budget), distance, price or your own rating. Places with missing data are hidden and counted, never guessed. **Add a place** (F2.3, `#/explore/add`): tap the map, type coordinates or use your location, then name (EN/KO), category, price level, tags, opening hours and a personal note. **Place packs** (F2.13): export one city's own places as a JSON file and import a friend's pack (checked like a backup; duplicates skipped) |
-| M3 Plan B Recommender | MUST | Done | 5 reasons → top 3 open places nearby, ranked by cosine similarity, distance, budget, reason and taste, each with a one-line explanation; history saved |
+| M3 Plan B Recommender | MUST | Done | 5 reasons → top 3 open places nearby, ranked by cosine similarity, distance, budget, reason and taste, each with a one-line explanation; history saved. When too few places with known hours fit, nearby public places of the same kind fill the list, ranked last and labelled "hours unknown" |
 | M4 Itinerary Optimizer | MUST | Done | Split places into days (k-means), order each day from the hotel (exact search up to 8 stops, else nearest neighbor + 2-opt), lunch/dinner suggestions, locked stops, time saved shown. Weather at each stop's arrival hour and a rain warning for the day (Open-Meteo, free, no key; within 16 days). Notes per stop (text, dress code, trend or booking link, planned spend) with a planned-spend total per day; place photos from Wikipedia (matched by coordinates, credited). Manual override (F4.7): ↑ ↓ or drag to reorder, "Set time" fixes a start time and locks the stop; Auto-plan orders the rest around it and warns when a fixed time cannot be reached. Days should end by 21:00: Auto-plan moves or swaps stops between days to keep to it, and a day that still runs late shows a warning. When no restaurant with checked hours is near the route, a public-data restaurant is used (marked "hours unverified"); a food market in the meal window counts as the meal |
 | M5 Ratings and Taste | SHOULD | Done | Check in → 1–5 stars; taste profile per category/tag used by Plan B and meal suggestions |
 | M6 Group Wallet | MUST | Done | Equal or custom split, balances, Settle up with the fewest transfers, budget warnings at 80 % / 100 %, home-currency amounts. Expense sharing between phones without a server: Join trip code, "I am …", Send my expenses code, merge on the treasurer's phone without duplicates |
@@ -112,7 +112,7 @@ A new rating changes the taste profile, which changes the next Plan B ranking, s
 
 ## Testing and measured indicators
 
-- **Tests:** 90 test files / 586 tests, all passing (`npm test`).
+- **Tests:** 91 test files / 589 tests, all passing (`npm test`).
 - **Coverage of `src/core`:** 98 % statements, 93 % branches, 99 % lines (`npm run coverage`).
 - **Measured on 2026-12-16** with `npm run metrics` (proposal section 9; first measured on 2026-12-03):
 
