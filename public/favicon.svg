@@ -1,26 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <title>Plan Korea</title>
   <defs>
-    <clipPath id="tile"><rect width="512" height="512" rx="116"/></clipPath>
-    <clipPath id="pin"><path d="M256 92c-74 0-134 60-134 134 0 98 134 214 134 214s134-116 134-214c0-74-60-134-134-134z"/></clipPath>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1ecff"/></linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c76bff"/><stop offset=".5" stop-color="#8a3cf7"/><stop offset="1" stop-color="#5a2fe6"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
   </defs>
-  <g clip-path="url(#tile)">
-    <rect width="512" height="512" fill="#151826"/>
-    <!-- Dancheong band: the five Obangsaek colours -->
-    <rect y="0" width="103" height="30" fill="#2d5be3"/>
-    <rect x="103" y="0" width="102" height="30" fill="#e0365a"/>
-    <rect x="205" y="0" width="102" height="30" fill="#ffc53d"/>
-    <rect x="307" y="0" width="102" height="30" fill="#f4f5fa"/>
-    <rect x="409" y="0" width="103" height="30" fill="#17c3a5"/>
-    <!-- Ground shadow in jade -->
-    <ellipse cx="256" cy="446" rx="78" ry="16" fill="#17c3a5" opacity="0.85"/>
+  <!-- White tile, lit from the top -->
+  <rect x="8" y="8" width="496" height="496" rx="110" fill="url(#tile)" stroke="#e7e2ff" stroke-width="16"/>
+  <g transform="translate(40 30) scale(.84)" stroke-linejoin="round">
+    <!-- Soft shadow on the tile -->
+    <path d="M180 56H352L300 210H366L240 468L262 296H160Z" transform="translate(30 34)" fill="#4b2bd6" opacity=".35" filter="url(#soft)"/>
+    <!-- Side of the bolt (depth) -->
+    <path d="M180 56H352L300 210H366L240 468L262 296H160Z" transform="translate(16 18)" fill="#3a1fa6" stroke="#3a1fa6" stroke-width="22"/>
+    <path d="M180 56H352L300 210H366L240 468L262 296H160Z" transform="translate(8 9)" fill="#4a26c4" stroke="#4a26c4" stroke-width="22"/>
+    <!-- Front face and its light -->
+    <path d="M180 56H352L300 210H366L240 468L262 296H160Z" fill="url(#face)" stroke="url(#face)" stroke-width="22"/>
+    <path d="M180 56H352L300 210H366L240 468L262 296H160Z" fill="url(#shine)"/>
   </g>
-  <!-- Map pin split like the taegeuk: red above, blue below -->
-  <g clip-path="url(#pin)">
-    <rect x="100" y="80" width="312" height="380" fill="#e0365a"/>
-    <path d="M122 226a67 67 0 0 0 134 0a67 67 0 0 1 134 0V460H122z" fill="#2d5be3"/>
-  </g>
-  <!-- Sun in the pin's eye -->
-  <circle cx="256" cy="226" r="44" fill="#f4f5fa"/>
-  <circle cx="256" cy="226" r="27" fill="#ffc53d"/>
 </svg>

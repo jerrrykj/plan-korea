@@ -1,35 +1,42 @@
-// The Plan Korea mark (same drawing as public/favicon.svg): a map pin split like the taegeuk
-// (red above, blue below) with a yellow sun in its eye, on an ink tile with the five-colour dancheong band.
+// The Plan Korea mark (same drawing as public/favicon.svg): a 3D purple bolt pointing down, wide at the top
+// and sharp at the bottom (a fast change of plan), on a white tile lit from the top.
 import { useId } from 'react'
+
+const BOLT = 'M180 56H352L300 210H366L240 468L262 296H160Z'
 
 export function AppLogo({ className = 'h-10 w-10', title }: { className?: string; title?: string }) {
   const id = useId()
+  const ref = (name: string) => `url(#${id}${name})`
   return (
     <svg viewBox="0 0 512 512" className={className} role={title ? 'img' : undefined} aria-hidden={title ? undefined : true}>
       {title && <title>{title}</title>}
       <defs>
-        <clipPath id={`${id}t`}>
-          <rect width="512" height="512" rx="116" />
-        </clipPath>
-        <clipPath id={`${id}p`}>
-          <path d="M256 92c-74 0-134 60-134 134 0 98 134 214 134 214s134-116 134-214c0-74-60-134-134-134z" />
-        </clipPath>
+        <linearGradient id={`${id}tile`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#f1ecff" />
+        </linearGradient>
+        <linearGradient id={`${id}face`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#c76bff" />
+          <stop offset=".5" stopColor="#8a3cf7" />
+          <stop offset="1" stopColor="#5a2fe6" />
+        </linearGradient>
+        <linearGradient id={`${id}shine`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#fff" stopOpacity=".4" />
+          <stop offset=".45" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <filter id={`${id}soft`} x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="14" />
+        </filter>
       </defs>
-      <g clipPath={`url(#${id}t)`}>
-        <rect width="512" height="512" fill="#151826" />
-        <rect width="103" height="30" fill="#2d5be3" />
-        <rect x="103" width="102" height="30" fill="#e0365a" />
-        <rect x="205" width="102" height="30" fill="#ffc53d" />
-        <rect x="307" width="102" height="30" fill="#f4f5fa" />
-        <rect x="409" width="103" height="30" fill="#17c3a5" />
-        <ellipse cx="256" cy="446" rx="78" ry="16" fill="#17c3a5" opacity="0.85" />
+      <rect x="8" y="8" width="496" height="496" rx="110" fill={ref('tile')} stroke="#e7e2ff" strokeWidth="16" />
+      <g transform="translate(40 30) scale(.84)" strokeLinejoin="round">
+        {/* Shadow on the tile, then two layers of depth, then the lit front face */}
+        <path d={BOLT} transform="translate(30 34)" fill="#4b2bd6" opacity=".35" filter={ref('soft')} />
+        <path d={BOLT} transform="translate(16 18)" fill="#3a1fa6" stroke="#3a1fa6" strokeWidth="22" />
+        <path d={BOLT} transform="translate(8 9)" fill="#4a26c4" stroke="#4a26c4" strokeWidth="22" />
+        <path d={BOLT} fill={ref('face')} stroke={ref('face')} strokeWidth="22" />
+        <path d={BOLT} fill={ref('shine')} />
       </g>
-      <g clipPath={`url(#${id}p)`}>
-        <rect x="100" y="80" width="312" height="380" fill="#e0365a" />
-        <path d="M122 226a67 67 0 0 0 134 0a67 67 0 0 1 134 0V460H122z" fill="#2d5be3" />
-      </g>
-      <circle cx="256" cy="226" r="44" fill="#f4f5fa" />
-      <circle cx="256" cy="226" r="27" fill="#ffc53d" />
     </svg>
   )
 }
