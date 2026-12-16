@@ -1295,5 +1295,21 @@
       "newerVersion": "This link comes from a newer version of Plan Korea.",
       "invalidData": "This link does not contain valid tips."
     }
+  },
+  "dayCards": {
+    "label": "Trip days",
+    "goTo": "Show day {{day}}",
+    "state": {
+      "past": "Done",
+      "today": "Today",
+      "coming": "Coming"
+    },
+    "empty": "Nothing planned yet",
+    "planned_one": "{{count}} stop planned",
+    "planned_other": "{{count}} stops planned",
+    "done_one": "{{visited}} of {{count}} stop done",
+    "done_other": "{{visited}} of {{count}} stops done",
+    "spend": "plan to spend {{amount}}",
+    "open": "Open day {{day}}"
   }
 }

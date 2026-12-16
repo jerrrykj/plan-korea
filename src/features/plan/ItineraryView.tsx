@@ -1,6 +1,7 @@
 // Itinerary on the Plan tab (proposal 6.2, M4): Auto-plan, day tabs, the day's route map,
 // and a timeline of stops from the hotel and back. All planning logic lives in src/core.
 import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useDayWeather } from './useDayWeather'
 import { RainWarning, WeatherCredit } from './WeatherBits'
 import { addDays } from '../../core/dates'
@@ -44,7 +45,9 @@ export function ItineraryView({ trip }: { trip: Trip }) {
   const totalDays = tripLength(trip.startDate, trip.endDate)
   const phase = tripPhase(trip, today)
   const todayDay = phase.phase === 'during' ? phase.day : null
-  const [selected, setSelected] = useState(todayDay ?? 1)
+  const [params] = useSearchParams()
+  // #/plan?day=3 (from the Home day cards) opens that day.
+  const [selected, setSelected] = useState(() => Number(params.get('day')) || todayDay || 1)
   const [result, setResult] = useState<AutoPlanResult | null>(null)
   const [dragId, setDragId] = useState<string | null>(null)
   const day = Math.min(selected, totalDays)

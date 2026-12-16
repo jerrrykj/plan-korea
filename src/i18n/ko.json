@@ -1277,5 +1277,21 @@
       "newerVersion": "더 새로운 버전의 Plan Korea에서 만든 링크예요.",
       "invalidData": "올바른 팁이 들어 있지 않은 링크예요."
     }
+  },
+  "dayCards": {
+    "label": "여행 날짜",
+    "goTo": "{{day}}일차 보기",
+    "state": {
+      "past": "지난 날",
+      "today": "오늘",
+      "coming": "예정"
+    },
+    "empty": "아직 일정이 없어요",
+    "planned_one": "{{count}}곳 예정",
+    "planned_other": "{{count}}곳 예정",
+    "done_one": "{{count}}곳 중 {{visited}}곳 방문",
+    "done_other": "{{count}}곳 중 {{visited}}곳 방문",
+    "spend": "예상 지출 {{amount}}",
+    "open": "{{day}}일차 열기"
   }
 }

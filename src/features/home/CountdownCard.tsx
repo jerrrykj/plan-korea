@@ -1,4 +1,5 @@
-// Hero card (proposal 6.2 item 2): "6 days to go" before the trip, "Day 2 of 4" during it.
+// Hero card (proposal 6.2 item 2): "6 days to go" before the trip; during it, swipeable day cards
+// (Day 1 … N, opening on today) that follow the whole day.
 // Before the trip, a preparation progress bar from the checklist (F7.4) links to the checklist.
 // Behind the text: a photo of the trip's city from Wikipedia under a dark wash, so the white text stays readable.
 import { useTranslation } from 'react-i18next'
@@ -6,6 +7,7 @@ import { Link } from 'react-router-dom'
 import { checklistProgress } from '../../core/checklist'
 import { tripPhase } from '../../core/tripProgress'
 import type { Trip } from '../../data/tripSchema'
+import { DayCarousel } from './DayCarousel'
 import { destinationOf, tripDestination } from '../../store/placesStore'
 import { usePlacePhoto } from '../explore/usePlacePhoto'
 
@@ -40,11 +42,16 @@ export function CountdownCard({ trip, today }: { trip: Trip; today: string }) {
       <span aria-hidden="true" className="pointer-events-none absolute -bottom-24 right-10 h-44 w-44 animate-aurora rounded-full bg-jade-bright/45 blur-3xl [animation-delay:-4s]" />
       <span aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-10 h-40 w-40 rounded-full bg-sun/25 blur-3xl" />
       <span aria-hidden="true" className="dancheong absolute inset-x-0 top-0 h-1.5 opacity-90" />
-      <div className="relative">
-        <p className="text-[2.5rem] font-extrabold leading-none tracking-tight">{headline}</p>
-        <p className="mt-2 text-sm font-medium text-white/75">{detail}</p>
-        {p.phase === 'during' && <DayDots day={p.day} total={p.totalDays} />}
-      </div>
+      {p.phase === 'during' ? (
+        <div className="relative">
+          <DayCarousel trip={trip} phase={p} />
+        </div>
+      ) : (
+        <div className="relative">
+          <p className="text-[2.5rem] font-extrabold leading-none tracking-tight">{headline}</p>
+          <p className="mt-2 text-sm font-medium text-white/75">{detail}</p>
+        </div>
+      )}
       {p.phase === 'before' && <PrepProgress trip={trip} />}
       {photo && (
         <a href={photo.pageUrl} target="_blank" rel="noopener noreferrer" className="absolute bottom-2 right-3 text-[10px] font-medium text-white/70 underline-offset-2 hover:underline">
@@ -52,20 +59,6 @@ export function CountdownCard({ trip, today }: { trip: Trip; today: string }) {
         </a>
       )}
     </section>
-  )
-}
-
-/** One dot per trip day: done days filled, today a longer bar. */
-function DayDots({ day, total }: { day: number; total: number }) {
-  return (
-    <div aria-hidden="true" className="mt-5 flex gap-1.5">
-      {Array.from({ length: total }, (_, i) => (
-        <span
-          key={i}
-          className={`h-1.5 rounded-full ${i + 1 === day ? 'w-8 bg-sun' : i + 1 < day ? 'w-4 bg-surface/70' : 'w-4 bg-surface/25'}`}
-        />
-      ))}
-    </div>
   )
 }
 
