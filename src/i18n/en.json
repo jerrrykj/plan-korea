@@ -1313,5 +1313,19 @@
     "done_other": "{{visited}} of {{count}} stops done",
     "spend": "plan to spend {{amount}}",
     "open": "Open day {{day}}"
+  },
+  "onboarding": {
+    "place": {
+      "seoul": "Seoul · Gyeongbokgung",
+      "sokcho": "Sokcho · Seoraksan",
+      "andong": "Andong · Hahoe Village",
+      "gyeongju": "Gyeongju · Bulguksa",
+      "busan": "Busan · Haeundae",
+      "yeosu": "Yeosu · Odongdo",
+      "jeju": "Jeju · Seongsan Ilchulbong",
+      "jeonju": "Jeonju · Hanok Village"
+    },
+    "mapLabel": "Map of Korea with photos of eight places",
+    "credits": "Photos: Wikimedia Commons · Map: Natural Earth"
   }
 }

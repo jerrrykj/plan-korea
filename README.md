@@ -133,6 +133,8 @@ Not measured yet: hallway usability test, photo matching accuracy on real photos
 
 ## Data sources and ethics
 
+- **First-launch map:** South Korea outline from Natural Earth 1:50m (public domain); 8 place photos from Wikimedia Commons, credited on the screen with author and licence (`src/config/mapPlaces.ts`).
+
 - **Tier A — curated Seoul places:** entered by the student in `data/places-template.csv`
   (99 places: 10 hand-entered + 89 sourced candidates; name, address, hours and prices from web lookups,
   coordinates from OpenStreetMap/Nominatim). **They are submitted as draft data: not yet checked one by one on

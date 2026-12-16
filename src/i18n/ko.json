@@ -1295,5 +1295,19 @@
     "done_other": "{{count}}곳 중 {{visited}}곳 방문",
     "spend": "예상 지출 {{amount}}",
     "open": "{{day}}일차 열기"
+  },
+  "onboarding": {
+    "place": {
+      "seoul": "서울 · 경복궁",
+      "sokcho": "속초 · 설악산",
+      "andong": "안동 · 하회마을",
+      "gyeongju": "경주 · 불국사",
+      "busan": "부산 · 해운대",
+      "yeosu": "여수 · 오동도",
+      "jeju": "제주 · 성산일출봉",
+      "jeonju": "전주 · 한옥마을"
+    },
+    "mapLabel": "사진과 함께 표시한 한국 지도의 여덟 곳",
+    "credits": "사진: 위키미디어 공용 · 지도: Natural Earth"
   }
 }

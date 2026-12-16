@@ -63,13 +63,8 @@ export default function App() {
   useThemeClass();
   useModeLanguage(mode);
 
-  if (!mode)
-    return (
-      <>
-        <LandmarkBackdrop />
-        <ModeChoiceScreen />
-      </>
-    );
+  // First launch: the mode screen draws its own backdrop (a map of Korea with photos).
+  if (!mode) return <ModeChoiceScreen />;
 
   return (
     <>
