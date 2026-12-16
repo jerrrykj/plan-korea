@@ -1222,14 +1222,16 @@
   },
   "apps": {
     "title": "Apps to have",
-    "subtitle": "Directions, taxi, subway, bookings",
+    "subtitle": "Directions, taxi, subway, trains, food, stays",
     "banner": "Maps, taxi, subway map, restaurant booking",
     "note": "Links to each service's own site, opened on {{date}}. Logos belong to their owners and are shown only so you can recognise the app. Tips are Plan Korea's own advice and may change. Plan Korea does not log in or book for you.",
     "group": {
       "maps": "Maps and directions",
       "taxi": "Taxi",
-      "transit": "Subway, train and transit card",
-      "booking": "Restaurant booking and waitlists",
+      "transit": "Subway, bus, bike and transit card",
+      "trains": "Trains between cities",
+      "food": "Restaurants: booking and delivery",
+      "stay": "Places to stay",
       "language": "Translation and travel info"
     },
     "what": {
@@ -1242,7 +1244,14 @@
       "catchTable": "Book tables and join waitlists at popular restaurants",
       "naverBooking": "Book restaurants, cafés and activities listed on Naver",
       "papago": "Translate text, voice and photos (Korean ↔ English)",
-      "visitKorea": "Official Korea tourism site"
+      "visitKorea": "Official Korea tourism site",
+      "wowpass": "Prepaid card for visitors: pay in shops and ride transit",
+      "seoulBike": "Seoul's public bike rental",
+      "srt": "SRT high-speed train tickets from Suseo Station",
+      "baemin": "Food delivery to your door",
+      "coupangEats": "Food delivery to your door",
+      "nol": "Hotels, guesthouses and leisure tickets",
+      "creatrip": "Korea travel guides and tips for visitors, in English"
     },
     "tip": {
       "naverMap": "Often more detailed than Google Maps for walking and transit routes in Korea. Search with the Korean name.",
@@ -1254,8 +1263,16 @@
       "catchTable": "Popular places open bookings at a set time; set a reminder.",
       "naverBooking": "Pages are mostly in Korean; use Papago camera translation.",
       "papago": "Use the camera mode for menus and signs.",
-      "visitKorea": "For live help, call 1330 (Travel Helpline)."
-    }
+      "visitKorea": "For live help, call 1330 (Travel Helpline).",
+      "wowpass": "Check the app for the nearest WOWPASS machine before you go.",
+      "seoulBike": "Buy a pass in the app, scan the QR code on a bike to unlock it, and return it at any Ttareungyi rack.",
+      "srt": "SRT leaves from Suseo Station, not Seoul Station. Check the station on your ticket.",
+      "baemin": "Write the address in Korean; ask your hotel to help if you get stuck.",
+      "coupangEats": "Add your hotel name and room number in the delivery note.",
+      "nol": "Compare the price with the hotel's own site before you book.",
+      "creatrip": "Read the latest guides on SIM cards, money and transport before you fly."
+    },
+    "photoCredit": "Photo: {{author}}, {{license}}"
   },
   "tips": {
     "title": "Tips",

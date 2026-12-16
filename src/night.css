@@ -60,6 +60,10 @@
   --scene-sun: #ffe08a;
   --scene-jade: #74e3cc;
   --scene-ink: #dfe4ff;
+  --scene-glow-blue: #5b7cff;
+  --scene-glow-red: #ff5c82;
+  --scene-glow-sun: #ffc53d;
+  --scene-glow-jade: #17c3a5;
 
   --shadow-card: 0 1px 1px rgb(0 0 0 / 0.2), 0 14px 34px -14px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.06);
   --shadow-float: 0 18px 40px -16px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.08);

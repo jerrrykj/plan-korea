@@ -18,6 +18,9 @@ export const TicketSchema = z.object({
   /** Best seasons; left out = good all year. */
   seasons: z.array(z.enum(SEASONS)).min(1).optional(),
   placeIds: z.array(z.string().min(1)).min(1),
+  /** Where the place is (from its first place id), used to match a Wikipedia photo. */
+  lat: z.number().min(-90).max(90).optional(),
+  lng: z.number().min(-180).max(180).optional(),
   /** Adult price in KRW; left out when it depends on the ride or route. */
   adultKrw: z
     .object({ min: z.number().int().min(0), max: z.number().int().min(0) })

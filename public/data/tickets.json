@@ -8,6 +8,8 @@
       "GB-001",
       "KT-264337"
     ],
+    "lat": 37.57603,
+    "lng": 126.97672,
     "adultKrw": {
       "min": 3000,
       "max": 3000
@@ -30,6 +32,8 @@
     "placeIds": [
       "KT-264348"
     ],
+    "lat": 37.57765,
+    "lng": 126.99023,
     "adultKrw": {
       "min": 3000,
       "max": 8000
@@ -55,6 +59,8 @@
     "placeIds": [
       "KT-264550"
     ],
+    "lat": 37.55105,
+    "lng": 126.98788,
     "adultKrw": {
       "min": 24000,
       "max": 29000
@@ -78,6 +84,8 @@
       "JS-001",
       "KT-2003918"
     ],
+    "lat": 37.51258,
+    "lng": 127.10258,
     "adultKrw": {
       "min": 29000,
       "max": 33000
@@ -99,6 +107,8 @@
     "placeIds": [
       "KT-268137"
     ],
+    "lat": 37.52112,
+    "lng": 126.97911,
     "adultKrw": {
       "min": 0,
       "max": 0
@@ -120,6 +130,8 @@
     "placeIds": [
       "KT-2815428"
     ],
+    "lat": 35.16134,
+    "lng": 129.16801,
     "adultKrw": {
       "min": 22000,
       "max": 27000
@@ -141,6 +153,8 @@
     "placeIds": [
       "KT-2812440"
     ],
+    "lat": 35.16125,
+    "lng": 129.1914,
     "booking": "online",
     "officialUrl": "https://www.bluelinepark.com",
     "en": "Book Sky Capsule time slots on the official site (in English, foreign cards accepted); weekends sell out. Beach Train tickets are also sold at machines in every station. Price depends on the ride and route.",
@@ -159,6 +173,8 @@
     "placeIds": [
       "KT-2657034"
     ],
+    "lat": 35.07664,
+    "lng": 129.0234,
     "booking": "onsite",
     "officialUrl": "https://www.busanaircruise.co.kr",
     "en": "Songdo sea cable car. Buy at the station; the crystal (glass-floor) cabin costs more and has a longer queue.",
@@ -176,6 +192,8 @@
     "placeIds": [
       "KT-264207"
     ],
+    "lat": 33.45808,
+    "lng": 126.9415,
     "adultKrw": {
       "min": 5000,
       "max": 5000
@@ -197,6 +215,8 @@
     "placeIds": [
       "KT-264172"
     ],
+    "lat": 33.3618,
+    "lng": 126.53,
     "adultKrw": {
       "min": 0,
       "max": 0
@@ -223,6 +243,8 @@
     "placeIds": [
       "KT-264261"
     ],
+    "lat": 35.78923,
+    "lng": 129.33182,
     "adultKrw": {
       "min": 0,
       "max": 0
@@ -244,6 +266,8 @@
     "placeIds": [
       "KT-264260"
     ],
+    "lat": 35.78934,
+    "lng": 129.35075,
     "adultKrw": {
       "min": 0,
       "max": 0
@@ -265,6 +289,8 @@
     "placeIds": [
       "KT-264367"
     ],
+    "lat": 35.83516,
+    "lng": 129.22834,
     "adultKrw": {
       "min": 3000,
       "max": 3000
@@ -290,6 +316,8 @@
     "placeIds": [
       "KT-2817223"
     ],
+    "lat": 37.79003,
+    "lng": 128.90787,
     "adultKrw": {
       "min": 12000,
       "max": 17000
@@ -312,6 +340,8 @@
       "KT-658343",
       "KT-264248"
     ],
+    "lat": 38.17305,
+    "lng": 128.48907,
     "adultKrw": {
       "min": 10000,
       "max": 15000
@@ -337,6 +367,8 @@
     "placeIds": [
       "KT-1997301"
     ],
+    "lat": 34.73076,
+    "lng": 127.73931,
     "adultKrw": {
       "min": 15000,
       "max": 20000
@@ -360,6 +392,8 @@
       "KT-1064767",
       "KT-264340"
     ],
+    "lat": 37.52633,
+    "lng": 126.9336,
     "seasons": [
       "spring"
     ],
@@ -384,6 +418,8 @@
     "placeIds": [
       "KT-1542646"
     ],
+    "lat": 37.50957,
+    "lng": 127.09797,
     "seasons": [
       "spring"
     ],
@@ -409,6 +445,8 @@
       "KT-994021",
       "KT-264264"
     ],
+    "lat": 35.84428,
+    "lng": 129.27665,
     "seasons": [
       "spring"
     ],
@@ -433,6 +471,8 @@
     "placeIds": [
       "KT-264155"
     ],
+    "lat": 35.15908,
+    "lng": 129.16028,
     "seasons": [
       "summer"
     ],
@@ -457,6 +497,8 @@
     "placeIds": [
       "KT-264170"
     ],
+    "lat": 33.39375,
+    "lng": 126.23943,
     "seasons": [
       "summer"
     ],
@@ -481,6 +523,8 @@
     "placeIds": [
       "KT-264253"
     ],
+    "lat": 37.80567,
+    "lng": 128.90742,
     "seasons": [
       "summer"
     ],
@@ -505,6 +549,8 @@
     "placeIds": [
       "KT-749176"
     ],
+    "lat": 37.64995,
+    "lng": 127.68691,
     "seasons": [
       "summer"
     ],
@@ -526,6 +572,8 @@
       "KT-264295",
       "KT-3468443"
     ],
+    "lat": 35.47105,
+    "lng": 126.86703,
     "seasons": [
       "autumn"
     ],
@@ -551,6 +599,8 @@
     "placeIds": [
       "KT-264211"
     ],
+    "lat": 38.17235,
+    "lng": 128.49441,
     "seasons": [
       "autumn",
       "winter"
@@ -576,6 +626,8 @@
     "placeIds": [
       "KT-266845"
     ],
+    "lat": 37.65239,
+    "lng": 127.68735,
     "seasons": [
       "winter"
     ],
@@ -601,6 +653,8 @@
     "placeIds": [
       "KT-266890"
     ],
+    "lat": 37.63027,
+    "lng": 128.67549,
     "seasons": [
       "winter"
     ],
@@ -622,6 +676,8 @@
     "placeIds": [
       "KT-266941"
     ],
+    "lat": 37.20399,
+    "lng": 128.8395,
     "seasons": [
       "winter"
     ],

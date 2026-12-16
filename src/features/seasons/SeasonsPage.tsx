@@ -11,6 +11,7 @@ import { useLoaded } from '../../hooks/useLoaded'
 import { usePlacesStore } from '../../store/placesStore'
 import { TicketSection } from '../explore/TicketSection'
 import { useSeoulToday } from '../home/useSeoulToday'
+import { TicketPhoto } from './TicketPhoto'
 
 function SeasonCard({ ticket }: { ticket: Ticket }) {
   const { t, i18n } = useTranslation()
@@ -18,6 +19,7 @@ function SeasonCard({ ticket }: { ticket: Ticket }) {
   return (
     <TicketSection
       ticket={ticket}
+      media={<TicketPhoto ticket={ticket} />}
       title={
         <>
           {name} <span className="font-normal text-slate-500">· {t('seasons.area', { city: t(`destinations.${ticket.destination}`) })}</span>

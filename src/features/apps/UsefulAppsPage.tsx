@@ -2,7 +2,8 @@
 import { useTranslation } from 'react-i18next'
 import { BackHeader } from '../../components/BackHeader'
 import { ExternalIcon } from '../../components/icons'
-import { APP_GROUPS, LINKS_CHECKED, USEFUL_APPS } from '../../config/usefulApps'
+import { APP_GROUP_PHOTOS } from '../../config/appGroupPhotos'
+import { APP_GROUPS, LINKS_CHECKED, USEFUL_APPS, type AppGroup } from '../../config/usefulApps'
 
 export default function UsefulAppsPage() {
   const { t } = useTranslation()
@@ -12,7 +13,7 @@ export default function UsefulAppsPage() {
       <div className="space-y-5 px-4 pb-6">
         {APP_GROUPS.map((group) => (
           <section key={group} aria-labelledby={`apps-${group}`}>
-            <h2 id={`apps-${group}`} className="mb-2 text-base font-bold text-slate-900">{t(`apps.group.${group}`)}</h2>
+            <GroupBanner group={group} />
             <ul className="grid gap-2 sm:grid-cols-2">
               {USEFUL_APPS.filter((a) => a.group === group).map((app) => (
                 <li key={app.id}>
@@ -46,5 +47,28 @@ export default function UsefulAppsPage() {
         <p className="text-xs text-slate-500">{t('apps.note', { date: LINKS_CHECKED })}</p>
       </div>
     </>
+  )
+}
+
+/** Photo of the activity with the group name over it, so the need is clear at a glance. */
+function GroupBanner({ group }: { group: AppGroup }) {
+  const { t } = useTranslation()
+  const photo = APP_GROUP_PHOTOS[group]
+  return (
+    <div className="relative mb-2 h-28 overflow-hidden rounded-3xl shadow-card sm:h-32">
+      <img src={photo.src} alt="" loading="lazy" style={{ objectPosition: photo.position }} className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
+      <h2 id={`apps-${group}`} className="absolute bottom-3 left-4 text-lg font-bold text-white drop-shadow">
+        {t(`apps.group.${group}`)}
+      </h2>
+      <a
+        href={photo.source}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="absolute right-3 top-2 rounded-full bg-black/35 px-2 py-0.5 text-[10px] font-medium text-white/90"
+      >
+        {t('apps.photoCredit', { author: photo.author, license: photo.license })}
+      </a>
+    </div>
   )
 }

@@ -73,7 +73,7 @@ Ký hiệu: **[V]** = chỉ có ở chế độ Visitor (tiếng Anh). **[AI]** 
 - **Trang địa điểm**: tên Anh và Hàn, ảnh, giờ mở cửa, giá, thẻ. Nút mở Naver Map, copy tên tiếng Hàn, xem review trên Naver (chỉ mở link, không lấy review về). Có thông tin **vé** (giá, cách đặt, link chính thức) cho 28 nơi nổi tiếng. Thêm vào lịch trình.
 - **All places** (`#/explore/places`): danh sách tất cả địa điểm, tìm theo tên.
 - **Famous & MICHELIN** (`#/explore/famous`): các nhà hàng MICHELIN Guide 2026 có trong app (chép từ guide.michelin.com), kèm mẹo khi quán đông (lấy số chờ qua app, đi lệch giờ, quán gần đó).
-- **Đi gì mùa này** (`#/explore/seasons`): nơi đẹp theo mùa (hoa anh đào, biển, lá đỏ, trượt tuyết), giá vé, cách đặt.
+- **Đi gì mùa này** (`#/explore/seasons`): nơi đẹp theo mùa (hoa anh đào, biển, lá đỏ, trượt tuyết), giá vé, cách đặt. Mỗi thẻ có ảnh thật của nơi đó lấy từ Wikipedia (ghi "Photo: Wikipedia"); nơi nào Wikipedia không có ảnh khớp thì không hiện ảnh.
 - **Tự thêm địa điểm** (`#/explore/add`): chạm bản đồ, gõ toạ độ hoặc dùng vị trí hiện tại. Nhập tên, loại, giá, thẻ, giờ mở cửa, ghi chú.
 - **Gói địa điểm**: xuất các nơi mình thêm thành file, nhập file của bạn bè (bỏ qua nơi trùng).
 - **Mẹo của tôi** (`#/explore/tips`): chấm sao và ghi mẹo cho từng nơi, chia sẻ bằng link hoặc QR. Bạn bè mở link thì thấy mẹo "From <tên>".
@@ -108,14 +108,14 @@ Ký hiệu: **[V]** = chỉ có ở chế độ Visitor (tiếng Anh). **[AI]** 
 
 ## 7. Dùng chung cả 2 chế độ
 
-- **Apps to have** (`#/apps`): Naver Map, KakaoMap, Kakao T, Seoul Metro, Korail, T-money, CatchTable, Naver Booking, Papago, VisitKorea. Có logo, mỗi app một mẹo, link tới trang chính thức.
+- **Apps to have** (`#/apps`): 17 app chia 7 nhóm, mỗi nhóm có một ảnh minh hoạ (taxi, tàu điện ngầm, KTX, mâm cơm Hàn, hanok, phố Myeongdong; ảnh Wikimedia Commons, có ghi tác giả và giấy phép trên ảnh). Bản đồ: Naver Map, KakaoMap. Taxi: Kakao T. Đi lại trong thành phố: Seoul Metro, T-money, WOWPASS, Seoul Bike (Ttareungyi). Tàu giữa các thành phố: Korail, SRT. Ăn uống: CatchTable, Naver Booking, Baemin, Coupang Eats. Chỗ ở: NOL (Yanolja). Dịch và thông tin du lịch: Papago, VisitKorea, Creatrip. Có logo, mỗi app một mẹo, link tới trang chính thức.
 - **Settings** (`#/settings`):
   - Đổi chế độ Visitor / Local (đổi luôn ngôn ngữ).
   - Giao diện: Tự động (sáng từ 6:00, tối từ 18:00, có trời sao ban đêm), Sáng, Tối.
   - Sao lưu toàn bộ dữ liệu ra file JSON, nhập lại từ file (có kiểm tra file, báo lỗi rõ nếu file sai).
   - Nạp chuyến đi mẫu "Seoul in 4 days". Xoá hết dữ liệu (có hỏi lại).
 - **Song ngữ**: toàn bộ chữ có tiếng Anh và tiếng Hàn (i18n), không có chữ viết cứng trong code.
-- **Giao diện**: "Obangsaek glass" (kính mờ trên 5 màu truyền thống Hàn), hình vẽ địa danh phía sau mỗi tab (tự đổi mỗi 14 giây), hiệu ứng chuyển trang nhẹ. Người bật "giảm chuyển động" trong máy thì hiệu ứng tắt.
+- **Giao diện**: "Obangsaek glass" (kính mờ trên 5 màu truyền thống Hàn), hình vẽ tay chỉ có đường viền 5 màu app, có vài vết loang màu, phía sau mỗi tab (Home: tháp Namsan, Plan: Gwanghwamun, Explore: tượng đá Jeju, Wallet: Cheomseongdae, Memories: Bulguksa; tự đổi mỗi 14 giây), hiệu ứng chuyển trang nhẹ. Người bật "giảm chuyển động" trong máy thì hiệu ứng tắt.
 - **Điện thoại và máy tính**: điện thoại có thanh tab dưới đáy (Home ở giữa). Máy tính có thanh tab bên trái, các trang chính chia 2 cột.
 - **Cài như app**: Add to Home Screen (iPhone) hoặc Install app (Android), có icon tia sét tím.
 - **Chạy không cần mạng**: bản "portable" một file `app/index.html` trong zip nộp bài (bản đồ và thời tiết vẫn cần mạng).

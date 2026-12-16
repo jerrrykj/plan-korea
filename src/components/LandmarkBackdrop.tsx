@@ -1,4 +1,4 @@
-// A large pen drawing of a famous Korean place behind every screen, one place per main tab,
+// A large outline drawing of a famous Korean place behind every screen, one place per main tab,
 // seen softly through the glass cards. At night (dark theme) the lines turn pale, the moon replaces
 // the sun and a field of stars appears. Decorative only (hidden from screen readers).
 // Each tab starts on its own scene, then the five scenes take turns every SCENE_SECONDS with a slow
@@ -7,15 +7,11 @@ import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { rotatingScene, SCENE_SECONDS } from '../core/backdrop'
 import { tabForPath, type TabId } from '../config/navigation'
-import { rng } from './landmarks/nature'
+import { rng } from './landmarks/primitives'
+import { SceneArt } from './landmarks/SceneArt'
 import { SCENES, SCENE_VIEWBOX } from './landmarks/scenes'
 
 const ORDER: TabId[] = ['home', 'plan', 'explore', 'wallet', 'memories']
-
-/** Lines drawn a little bolder than the scene data so the drawings read clearly through the glass. */
-const LINE_WEIGHT = 1.6
-
-const SKY_CLASS = { day: 'dark:hidden', night: 'hidden dark:inline' } as const
 
 /** Fixed star field: position in %, size in px, and whether it twinkles. */
 const STARS = (() => {
@@ -80,21 +76,10 @@ export function LandmarkBackdrop() {
           strokeLinecap="round"
           strokeLinejoin="round"
           className={`absolute bottom-0 left-1/2 h-full w-[155vw] -translate-x-1/2 transition-opacity duration-[1200ms] ease-in-out lg:left-auto lg:right-0 lg:w-[62%] lg:translate-x-0 ${
-            id === active ? 'opacity-[0.5] dark:opacity-[0.55]' : 'opacity-0'
+            id === active ? 'opacity-[0.62] dark:opacity-[0.6]' : 'opacity-0'
           }`}
         >
-          {SCENES[id].map((part, i) => (
-            <path
-              key={i}
-              d={part.d}
-              stroke={part.color}
-              strokeWidth={(part.w ?? 1.5) * LINE_WEIGHT}
-              strokeDasharray={part.dash ? '5 6' : undefined}
-              opacity={part.o}
-              className={part.sky ? SKY_CLASS[part.sky] : undefined}
-              vectorEffect="non-scaling-stroke"
-            />
-          ))}
+          <SceneArt scene={SCENES[id]} />
         </svg>
       ))}
     </div>

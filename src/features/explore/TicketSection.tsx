@@ -18,9 +18,11 @@ interface TicketSectionProps {
   title?: ReactNode
   /** Extra buttons under the booking link. */
   children?: ReactNode
+  /** Optional photo banner at the top of the card. */
+  media?: ReactNode
 }
 
-export function TicketSection({ ticket, title, children }: TicketSectionProps) {
+export function TicketSection({ ticket, title, children, media }: TicketSectionProps) {
   const { t, i18n } = useTranslation()
   const titleId = useId()
   const ko = i18n.language === 'ko'
@@ -29,6 +31,7 @@ export function TicketSection({ ticket, title, children }: TicketSectionProps) {
 
   return (
     <section aria-labelledby={titleId} className="space-y-2 rounded-2xl border border-edge/90 bg-surface/70 p-3.5 shadow-card">
+      {media}
       <h3 id={titleId} className="text-sm font-semibold text-slate-900">
         {title ?? t('tickets.title')}
       </h3>
