@@ -15,7 +15,7 @@ function TabMark({ shift }: { shift: boolean }) {
   const tab = tabForPath(useLocation().pathname)
   if (!tab) return null
   return (
-    <span aria-hidden="true" className={`hangul-mark pointer-events-none absolute bottom-0 select-none ${shift ? 'right-16' : 'right-4'} text-[3.75rem] leading-[1.1]`}>
+    <span aria-hidden="true" className={`hangul-mark pointer-events-none absolute bottom-0 select-none ${shift ? 'right-[4.75rem] hidden lg:block' : 'right-4'} text-[3.75rem] leading-[1.1]`}>
       {tab.mark}
     </span>
   )
@@ -25,7 +25,7 @@ export function PageHeader({ title, subtitle, left, right }: PageHeaderProps) {
   // Some tests render a header without a router; the watermark is decoration only.
   const inRouter = useInRouterContext()
   return (
-    <header className="glass relative mx-4 mb-4 mt-4 overflow-hidden rounded-[1.75rem] px-4 pb-4 pt-6 lg:mb-6 lg:mt-6">
+    <header className="glass relative mx-4 mb-4 mt-4 overflow-hidden rounded-[1.75rem] px-4 pb-4 pt-6 lg:mx-4 lg:mb-6 lg:mt-6">
       <span aria-hidden="true" className="dancheong absolute inset-x-0 top-0 h-1.5" />
       {inRouter && <TabMark shift={right !== undefined} />}
       <div className="relative flex items-center gap-2">

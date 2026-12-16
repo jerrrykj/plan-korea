@@ -32,7 +32,7 @@ export function NextStopCard({ trip, today }: { trip: Trip; today: string }) {
 
   return (
     <Card>
-      <h2 className="text-[13px] font-bold uppercase tracking-[0.08em] text-slate-500">{t('home.nextStop')}</h2>
+      <h2 className="text-sm font-semibold text-accent">{t('home.nextStop')}</h2>
       {next ? (
         <Link to="/plan" className="mt-1.5 block text-xl font-bold leading-snug text-slate-900 hover:text-accent">
           {visit ? t('itinerary.nextStopAt', { time: minutesToTime(visit.start), name }) : name}

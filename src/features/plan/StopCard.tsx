@@ -18,6 +18,7 @@ import { RatingPrompt } from './RatingPrompt'
 import { RouteLinks } from './RouteLinks'
 import type { StopItem } from './useDayPlan'
 import { ArrowDownIcon, ArrowUpIcon, ClockIcon } from '../../components/icons'
+import { PILL, PILL_TONES } from '../../components/formStyles'
 
 export type StopAction = 'checkIn' | 'skip' | 'lock' | 'remove' | 'up' | 'down'
 
@@ -47,8 +48,7 @@ interface StopCardProps {
   onReplace: (candidate: PlanBCandidate, reason: PlanBReason, shown: PlanBCandidate[]) => void
 }
 
-const MENU_BUTTON =
-  'inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-slate-900/[0.05] px-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-900/10 disabled:opacity-40'
+const MENU_BUTTON = `${PILL} ${PILL_TONES.ink}`
 
 export function StopCard(props: StopCardProps) {
   const { item, visit, closedAllDay, from, fromLabel, places, planBTime, excludeIds, taste, rating, onRate, onAction, onReplace } = props
@@ -119,16 +119,16 @@ export function StopCard(props: StopCardProps) {
 
         {!visited && (
           <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-0.5 [scrollbar-width:none]">
-            <button type="button" className={`${MENU_BUTTON} !bg-slate-900 !text-white hover:!bg-slate-800`} onClick={() => onAction('checkIn')}>
+            <button type="button" className={`${PILL} bg-jade text-white hover:brightness-110`} onClick={() => onAction('checkIn')}>
               {t('itinerary.checkIn')}
             </button>
-            <button type="button" className={MENU_BUTTON} onClick={() => onAction('skip')}>
+            <button type="button" className={`${PILL} ${PILL_TONES.sun}`} onClick={() => onAction('skip')}>
               {t('itinerary.skip')}
             </button>
-            <button type="button" className={MENU_BUTTON} aria-pressed={stop.locked} onClick={() => onAction('lock')}>
+            <button type="button" className={`${PILL} ${PILL_TONES.blue}`} aria-pressed={stop.locked} onClick={() => onAction('lock')}>
               {stop.locked ? t('itinerary.unlock') : t('itinerary.lock')}
             </button>
-            <button type="button" className={MENU_BUTTON} aria-expanded={editTime} onClick={() => setEditTime(!editTime)}>
+            <button type="button" className={`${PILL} ${PILL_TONES.blue}`} aria-expanded={editTime} onClick={() => setEditTime(!editTime)}>
               <ClockIcon className="h-4 w-4" />
               {stop.fixedTime ?? t('itinerary.fixedTime')}
             </button>
@@ -138,10 +138,10 @@ export function StopCard(props: StopCardProps) {
             <button type="button" className={MENU_BUTTON} disabled={!canMoveDown} aria-label={t('itinerary.moveDown')} onClick={() => onAction('down')}>
               <ArrowDownIcon className="h-4 w-4" />
             </button>
-            <button type="button" className={`${MENU_BUTTON} !text-red-700 hover:!bg-red-50`} onClick={() => onAction('remove')}>
+            <button type="button" className={`${PILL} ${PILL_TONES.red}`} onClick={() => onAction('remove')}>
               {t('itinerary.remove')}
             </button>
-            <a href={naverMapSearchUrl(place.nameKo)} target="_blank" rel="noreferrer" className={MENU_BUTTON}>
+            <a href={naverMapSearchUrl(place.nameKo)} target="_blank" rel="noreferrer" className={`${PILL} ${PILL_TONES.jade}`}>
               {t('itinerary.naver')}
             </a>
           </div>

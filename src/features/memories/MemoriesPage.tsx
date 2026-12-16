@@ -49,8 +49,8 @@ export default function MemoriesPage() {
       <PageHeader title={t('nav.memories')} subtitle={trip.name} />
       <div className="space-y-4 px-4 pb-6">
         <ImportPhotosButton memories={memories} />
-        <Link to="/memories/slideshow" className="flex min-h-14 items-center gap-3 rounded-[1.25rem] bg-slate-900 px-4 font-semibold text-white shadow-[0_12px_26px_-14px_rgb(21_24_38/0.7)] hover:-translate-y-px hover:bg-slate-800">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-planb"><PlayIcon className="h-4 w-4" /></span>
+        <Link to="/memories/slideshow" className="flex min-h-14 items-center gap-3 rounded-[1.25rem] bg-spark px-4 font-semibold text-white shadow-[0_12px_26px_-14px_rgb(224_54_90/0.9)] hover:-translate-y-px hover:brightness-110">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20"><PlayIcon className="h-4 w-4" /></span>
           <span className="flex-1">{t('slideshow.open')}</span>
           <ArrowRightIcon className="h-5 w-5" />
         </Link>

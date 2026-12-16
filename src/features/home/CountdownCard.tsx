@@ -26,8 +26,8 @@ export function CountdownCard({ trip, today }: { trip: Trip; today: string }) {
   return (
     <section className="relative animate-enter overflow-hidden rounded-[2rem] bg-slate-900 p-6 text-white shadow-float">
       {/* Obangsaek glows (blue, jade, red, yellow) behind the ink, decorative only. */}
-      <span aria-hidden="true" className="pointer-events-none absolute -right-14 -top-20 h-56 w-56 rounded-full bg-accent/60 blur-3xl" />
-      <span aria-hidden="true" className="pointer-events-none absolute -bottom-24 right-10 h-44 w-44 rounded-full bg-jade-bright/45 blur-3xl" />
+      <span aria-hidden="true" className="pointer-events-none absolute -right-14 -top-20 h-56 w-56 animate-aurora rounded-full bg-accent/60 blur-3xl" />
+      <span aria-hidden="true" className="pointer-events-none absolute -bottom-24 right-10 h-44 w-44 animate-aurora rounded-full bg-jade-bright/45 blur-3xl [animation-delay:-4s]" />
       <span aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-10 h-40 w-40 rounded-full bg-sun/25 blur-3xl" />
       <span aria-hidden="true" className="dancheong absolute inset-x-0 top-0 h-1.5 opacity-90" />
       <div className="relative">

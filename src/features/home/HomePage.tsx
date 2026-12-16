@@ -14,6 +14,7 @@ import { AvailableIn } from './AvailableIn'
 import { QuickActionGrid } from './QuickActionGrid'
 import { SeasonBanner } from './SeasonBanner'
 import { useSeoulToday } from './useSeoulToday'
+import { cityLine } from './cityLine'
 
 export default function HomePage() {
   const { t, i18n } = useTranslation()
@@ -47,10 +48,10 @@ export default function HomePage() {
     <>
       <PageHeader
         title={trip.name}
-        subtitle={`${trip.city} · ${formatDateRange(trip.startDate, trip.endDate, locale)}`}
+        subtitle={`${cityLine(trip.city)} · ${formatDateRange(trip.startDate, trip.endDate, locale)}`}
         right={settingsButton}
       />
-      <div className="space-y-5 px-4">
+      <div className="stagger space-y-5 px-4">
         <CountdownCard trip={trip} today={today} />
         <NextStopCard trip={trip} today={today} />
         <SeasonBanner />

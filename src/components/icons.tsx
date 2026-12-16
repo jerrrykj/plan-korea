@@ -151,3 +151,9 @@ export const StarIcon = ({ filled = false, ...p }: IconProps & { filled?: boolea
     />
   </Svg>
 )
+
+export const PlusIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M12 5v14M5 12h14" />
+  </Svg>
+)

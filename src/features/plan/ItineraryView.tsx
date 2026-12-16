@@ -104,12 +104,12 @@ export function ItineraryView({ trip }: { trip: Trip }) {
       <h2 className="text-lg font-bold text-slate-900">{t('itinerary.title')}</h2>
       <Link
         to="/plan/wishes"
-        className="flex min-h-14 items-center gap-3 rounded-[1.25rem] bg-slate-900 px-4 text-white shadow-[0_12px_26px_-14px_rgb(21_24_38/0.7)] hover:-translate-y-px hover:bg-slate-800"
+        className="flex min-h-14 items-center gap-3 rounded-[1.25rem] bg-spark px-4 text-white shadow-[0_12px_26px_-14px_rgb(224_54_90/0.9)] hover:-translate-y-px hover:brightness-110"
       >
-        <SparkIcon className="h-6 w-6 shrink-0 text-sun" />
+        <SparkIcon className="h-6 w-6 shrink-0 text-sun-soft" />
         <span className="min-w-0 flex-1">
           <span className="block font-semibold">{t('wishes.title')}</span>
-          <span className="block text-xs text-white/75">{t('wishes.entry')}</span>
+          <span className="block text-xs text-white/85">{t('wishes.entry')}</span>
         </span>
         <ArrowRightIcon className="h-5 w-5 shrink-0" />
       </Link>
@@ -140,7 +140,7 @@ export function ItineraryView({ trip }: { trip: Trip }) {
       {plan.active.length === 0 ? (
         <p className="rounded-2xl bg-white/50 p-4 text-sm text-slate-600">{t('itinerary.empty')}</p>
       ) : (
-        <ol className="space-y-2">
+        <ol className="stagger space-y-2">
           {hotel && (
             <li className="text-sm text-slate-600">
               {t('itinerary.leaveHotel', { time: minutesToTime(DAY_START_MINUTES), hotel: hotel.name })}

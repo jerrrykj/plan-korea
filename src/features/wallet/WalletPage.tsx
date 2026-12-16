@@ -15,6 +15,7 @@ import { BudgetCard } from './BudgetCard'
 import { ExpenseForm } from './ExpenseForm'
 import { ExpenseList } from './ExpenseList'
 import { SettleUpCard } from './SettleUpCard'
+import { PlusIcon } from '../../components/icons'
 
 // The chart library is large, so the charts are downloaded only when the Wallet list is shown.
 const WalletInsights = lazy(() => import('../insights/WalletInsights'))
@@ -94,7 +95,8 @@ export default function WalletPage() {
         ) : (
           <>
             <button type="button" className={`${PRIMARY_BUTTON} w-full`} onClick={() => setView({ kind: 'form', expense: null })}>
-              + {t('wallet.add')}
+              <PlusIcon className="h-5 w-5" />
+              {t('wallet.add')}
             </button>
             <Link to="/wallet/sync" className={`${SECONDARY_BUTTON} w-full`}>
               {t('sync.open')}

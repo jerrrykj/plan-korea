@@ -34,7 +34,7 @@ export function ExpenseList({ trip, placeName, onEdit }: ExpenseListProps) {
               <span>{dayLabel(date)}</span>
               <span>{money(total)}</span>
             </h3>
-            <ul className="space-y-2">
+            <ul className="stagger space-y-2">
               {list.map((e) => {
                 const place = e.placeId ? placeName(e.placeId) : null
                 return (

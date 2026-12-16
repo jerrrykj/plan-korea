@@ -16,10 +16,10 @@ export function QuickActionGrid({ mode }: { mode: AppMode }) {
   const columns = actions.length % 3 === 0 ? 'grid-cols-3' : 'grid-cols-2'
   return (
     <section aria-labelledby="quick-actions-title">
-      <h2 id="quick-actions-title" className="mb-3 text-[13px] font-bold uppercase tracking-[0.08em] text-slate-500">
+      <h2 id="quick-actions-title" className="mb-3 text-lg font-bold text-slate-900">
         {t('home.quickActions')}
       </h2>
-      <ul className={`grid gap-3 ${columns}`}>
+      <ul className={`stagger grid gap-3 ${columns}`}>
         {actions.map((id) => {
           const { Icon, tint } = ACTION_ICONS[id]
           const content = (

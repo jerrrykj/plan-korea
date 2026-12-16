@@ -39,6 +39,57 @@
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   --animate-enter: enter 0.28s cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-pill-in: pill-in 0.22s cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-aurora: aurora 9s ease-in-out infinite alternate;
+}
+
+/* ---------- Motion (Emil Kowalski rules: ease-out, under 300 ms, transform/opacity only) ---------- */
+
+/* A new screen rises in: header first, then the content (state indication, occasional). */
+@utility page-enter {
+  & > * {
+    animation: enter 0.28s var(--ease-out-strong) both;
+  }
+  & > :nth-child(2) {
+    animation-delay: 50ms;
+  }
+  & > :nth-child(n + 3) {
+    animation-delay: 90ms;
+  }
+}
+
+/* Cards in a list arrive one after another (40 ms apart, capped so long lists are not slow). */
+@utility stagger {
+  & > * {
+    animation: enter 0.26s var(--ease-out-strong) both;
+  }
+  & > :nth-child(2) { animation-delay: 40ms; }
+  & > :nth-child(3) { animation-delay: 80ms; }
+  & > :nth-child(4) { animation-delay: 120ms; }
+  & > :nth-child(5) { animation-delay: 160ms; }
+  & > :nth-child(n + 6) { animation-delay: 200ms; }
+}
+
+/* The active tab's pill settles in from slightly smaller (never from scale 0). */
+@keyframes pill-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Slow drift of the colour glows in the Home hero card (the one ambient moment). */
+@keyframes aurora {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-28px, 18px, 0) scale(1.12);
+  }
 }
 
 @keyframes enter {
@@ -54,9 +105,9 @@
 
 /* Frosted glass: the one surface material. Text always sits on the glass, never on a colour field. */
 @utility glass {
-  background-color: rgb(255 255 255 / 0.62);
-  -webkit-backdrop-filter: blur(20px) saturate(1.5);
-  backdrop-filter: blur(20px) saturate(1.5);
+  background-color: rgb(255 255 255 / 0.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
   border: 1px solid rgb(255 255 255 / 0.85);
   box-shadow: var(--shadow-card);
 }
@@ -77,6 +128,16 @@
 /* Plan B: jade into blue, the one gradient in the system, reserved for the alternative. */
 @utility bg-planb {
   background-image: linear-gradient(115deg, #0b8f79, #2d5be3);
+}
+
+/* Primary action: obangsaek blue, lit from the top. */
+@utility bg-primary {
+  background-image: linear-gradient(160deg, #4a76ff, #2d5be3 55%, #2148c4);
+}
+
+/* Wishes and memories: red into deep orange (things made for you). */
+@utility bg-spark {
+  background-image: linear-gradient(115deg, #e0365a, #c2410c);
 }
 
 /* Large outlined Hangul word, a quiet watermark in page headers. */
@@ -106,10 +167,10 @@
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(42rem 30rem at -10% -6%, rgb(59 108 255 / 0.42), transparent 62%),
-      radial-gradient(34rem 26rem at 112% 28%, rgb(255 79 109 / 0.3), transparent 62%),
-      radial-gradient(36rem 28rem at -8% 78%, rgb(255 197 61 / 0.36), transparent 62%),
-      radial-gradient(34rem 28rem at 108% 104%, rgb(23 195 165 / 0.36), transparent 62%);
+      radial-gradient(24rem 24rem at 8% 4%, rgb(59 108 255 / 0.6), transparent 70%),
+      radial-gradient(22rem 22rem at 98% 32%, rgb(255 79 109 / 0.48), transparent 70%),
+      radial-gradient(24rem 24rem at 2% 68%, rgb(255 197 61 / 0.55), transparent 70%),
+      radial-gradient(24rem 24rem at 94% 96%, rgb(23 195 165 / 0.55), transparent 70%);
   }
 
   h1,

@@ -73,9 +73,7 @@ export function PlanBPanel({ planB, onChoose, onSelect, onShowAll, compact = fal
         onClick={planB.toggle}
         className={`flex w-full items-center justify-center gap-2 rounded-full font-bold ${
           open ? 'bg-slate-900/[0.05] text-slate-800 hover:bg-slate-900/10'
-            : compact
-              ? 'border border-jade-bright/40 bg-jade-soft/80 text-jade hover:bg-planb hover:text-white'
-              : 'bg-planb text-white shadow-[0_10px_22px_-12px_rgb(11_143_121/0.8)] hover:brightness-110'
+            : 'bg-planb text-white shadow-[0_10px_22px_-12px_rgb(11_143_121/0.8)] hover:brightness-110'
         } ${compact ? 'min-h-11 text-sm' : 'min-h-12 text-base'}`}
       >
         {!open && (
@@ -113,7 +111,7 @@ export function PlanBPanel({ planB, onChoose, onSelect, onShowAll, compact = fal
           {result?.status === 'ok' && (
             <div className="space-y-2">
               {result.widened && <p className="text-xs text-slate-500">{t('planB.widened')}</p>}
-              <ul aria-label={t('planB.candidatesLabel')} className="space-y-2">
+              <ul aria-label={t('planB.candidatesLabel')} className="stagger space-y-2">
                 {result.candidates.map((c) => (
                   <CandidateCard key={c.place.id} candidate={c} onChoose={onChoose} onSelect={onSelect} />
                 ))}

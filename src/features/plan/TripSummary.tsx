@@ -9,16 +9,13 @@ import { formatDateRange } from '../../core/dates'
 import { formatKrw } from '../../core/money'
 import { tripLength } from '../../core/tripProgress'
 import type { Trip } from '../../data/tripSchema'
+import { PILL, PILL_TONES } from '../../components/formStyles'
 
 interface TripSummaryProps {
   trip: Trip
   onDelete: () => void
 }
 
-
-/** Compact tool links inside the trip card (smaller than page-level buttons). */
-const TOOL =
-  'inline-flex min-h-11 items-center justify-center rounded-2xl bg-slate-900/[0.05] px-3 text-center text-sm font-semibold leading-tight text-slate-800 hover:bg-slate-200'
 export function TripSummary({ trip, onDelete }: TripSummaryProps) {
   const { t, i18n } = useTranslation()
   const [confirming, setConfirming] = useState(false)
@@ -33,10 +30,10 @@ export function TripSummary({ trip, onDelete }: TripSummaryProps) {
         </p>
       </div>
 
-      <dl className="space-y-2 text-sm">
+      <dl className="space-y-1.5 text-sm">
         <div>
-          <dt className="font-semibold text-slate-500">{t('trip.travelers')}</dt>
-          <dd className="mt-1 flex flex-wrap gap-1.5">
+          <dt className="sr-only">{t('trip.travelers')}</dt>
+          <dd className="flex flex-wrap gap-1.5">
             {trip.travelers.map((tr) => (
               <span key={tr.id} className="rounded-full bg-accent-soft px-3 py-1 font-semibold text-accent">
                 {tr.name}
@@ -44,14 +41,14 @@ export function TripSummary({ trip, onDelete }: TripSummaryProps) {
             ))}
           </dd>
         </div>
-        <div>
-          <dt className="font-semibold text-slate-500">{t('trip.hotel')}</dt>
-          <dd className={trip.hotel ? 'text-slate-800' : 'text-amber-800'}>
+        <div className="flex gap-1.5">
+          <dt className="shrink-0 font-semibold text-slate-600">{t('trip.hotel')}</dt>
+          <dd className={`min-w-0 truncate ${trip.hotel ? 'text-slate-800' : 'text-amber-800'}`}>
             {trip.hotel ? `${trip.hotel.name}${trip.hotel.addressKo ? ` · ${trip.hotel.addressKo}` : ''}` : t('trip.noHotel')}
           </dd>
         </div>
-        <div>
-          <dt className="font-semibold text-slate-500">{t('trip.dailyBudget')}</dt>
+        <div className="flex gap-1.5">
+          <dt className="shrink-0 font-semibold text-slate-600">{t('trip.dailyBudget')}</dt>
           <dd className="text-slate-800">{t('trip.budgetValue', { amount: formatKrw(trip.dailyBudgetPerPerson, locale) })}</dd>
         </div>
       </dl>
@@ -65,24 +62,21 @@ export function TripSummary({ trip, onDelete }: TripSummaryProps) {
           onCancel={() => setConfirming(false)}
         />
       ) : (
-        <div className="grid grid-cols-2 gap-2">
-          <Link to="/plan/checklist" className={TOOL}>
+        <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-0.5 [scrollbar-width:none]">
+          <Link to="/plan/checklist" className={`${PILL} ${PILL_TONES.sun}`}>
             {t('checklist.title')}
           </Link>
-          <Link to="/plan/visited" className={TOOL}>
+          <Link to="/plan/visited" className={`${PILL} ${PILL_TONES.jade}`}>
             {t('visited.open')}
           </Link>
-          <Link to="/plan/share" className={TOOL}>
+          <Link to="/plan/share" className={`${PILL} ${PILL_TONES.blue}`}>
             {t('share.open')}
           </Link>
-          <Link to="/plan/edit" className={TOOL}>
+          <Link to="/plan/edit" className={`${PILL} ${PILL_TONES.ink}`}>
             {t('trip.edit')}
           </Link>
-          <button
-            type="button"
-            className="col-span-2 min-h-11 rounded-full text-sm font-semibold text-red-700 hover:bg-red-50"
-            onClick={() => setConfirming(true)}
-          >
+          {/* Kept apart at the end of the row: the one action that cannot be undone. */}
+          <button type="button" className={`${PILL} ${PILL_TONES.red} ml-4`} onClick={() => setConfirming(true)}>
             {t('trip.delete')}
           </button>
         </div>
