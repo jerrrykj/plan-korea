@@ -1,6 +1,8 @@
 // Itinerary on the Plan tab (proposal 6.2, M4): Auto-plan, day tabs, the day's route map,
 // and a timeline of stops from the hotel and back. All planning logic lives in src/core.
 import { useEffect, useState } from 'react'
+import { plannedSpend, setStopNotes } from '../../core/stopNotes'
+import { formatKrw } from '../../core/money'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { MapView } from '../../components/MapView'
@@ -140,6 +142,11 @@ export function ItineraryView({ trip }: { trip: Trip }) {
           {t('itinerary.lateDay', { time: minutesToTime(lastLeave(plan.schedule)!), end: minutesToTime(DAY_END_MINUTES) })}
         </p>
       )}
+      {plannedSpend(stops, day) > 0 && (
+        <p className="text-sm font-semibold text-slate-700">
+          {t('stopNotes.dayTotal', { amount: formatKrw(plannedSpend(stops, day), i18n.language === 'ko' ? 'ko-KR' : 'en-US') })}
+        </p>
+      )}
       {plan.active.length > 1 && <p className="text-xs text-slate-500">{t('itinerary.reorderHint')}</p>}
 
       {plan.active.length === 0 ? (
@@ -172,6 +179,7 @@ export function ItineraryView({ trip }: { trip: Trip }) {
                 onRate={(stars) => rate(item.place.id, stars)}
                 onAction={(action) => act(item.stop, action, i)}
                 onFixTime={(time) => setStops(trip.id, setFixedTime(stops, item.stop.id, time))}
+                onNotes={(notes) => setStops(trip.id, setStopNotes(stops, item.stop.id, notes))}
                 canMoveUp={i > 0}
                 canMoveDown={i < plan.active.length - 1}
                 drag={{

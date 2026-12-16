@@ -1,5 +1,5 @@
 // One itinerary stop (proposal 6.2): travel line, time, name, warnings, and the stop menu
-// (Check in, Skip, Lock, fixed time, move up/down, Remove, Plan B). Plan B runs inside the card for this stop only.
+// (Check in, Skip, Lock, fixed time, notes, move up/down, Remove, Plan B). Plan B runs inside the card for this stop only.
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CategoryDot } from '../../components/CategoryDot'
@@ -14,6 +14,9 @@ import { placeNames } from '../explore/placeText'
 import { PlanBPanel } from '../planB/PlanBPanel'
 import { usePlanB } from '../planB/usePlanB'
 import { FixedTimeEditor } from './FixedTimeEditor'
+import { StopNotesEditor } from './StopNotesEditor'
+import { formatKrw } from '../../core/money'
+import type { StopNotes } from '../../data/tripSchema'
 import { RatingPrompt } from './RatingPrompt'
 import { RouteLinks } from './RouteLinks'
 import type { StopItem } from './useDayPlan'
@@ -41,6 +44,7 @@ interface StopCardProps {
   onRate: (stars: Stars) => void
   onAction: (action: StopAction) => void
   onFixTime: (time: string | null) => void
+  onNotes: (notes: StopNotes | undefined) => void
   canMoveUp: boolean
   canMoveDown: boolean
   /** Desktop drag-and-drop on the card (phones use the arrow buttons). */
@@ -52,7 +56,7 @@ const MENU_BUTTON = `${PILL} ${PILL_TONES.ink}`
 
 export function StopCard(props: StopCardProps) {
   const { item, visit, closedAllDay, from, fromLabel, places, planBTime, excludeIds, taste, rating, onRate, onAction, onReplace } = props
-  const { onFixTime, canMoveUp, canMoveDown, drag } = props
+  const { onFixTime, onNotes, canMoveUp, canMoveDown, drag } = props
   const { t, i18n } = useTranslation()
   const { stop, place } = item
   const names = placeNames(place, i18n.language)
@@ -60,6 +64,9 @@ export function StopCard(props: StopCardProps) {
   const visited = stop.status === 'VISITED'
   const [ratingSkipped, setRatingSkipped] = useState(false)
   const [editTime, setEditTime] = useState(false)
+  const [editNotes, setEditNotes] = useState(false)
+  const notes = stop.notes
+  const locale = i18n.language === 'ko' ? 'ko-KR' : 'en-US'
 
   return (
     <li className="space-y-1" {...drag}>
@@ -107,6 +114,21 @@ export function StopCard(props: StopCardProps) {
           </div>
         </div>
 
+        {notes && !editNotes && (
+          <button type="button" onClick={() => setEditNotes(true)} className="mt-2 block w-full space-y-1 rounded-2xl bg-sun-soft/60 p-3 text-left text-sm text-slate-800">
+            {notes.text && <span className="block whitespace-pre-line">{notes.text}</span>}
+            <span className="flex flex-wrap gap-1.5 text-xs font-semibold">
+              {notes.dressCode && <span className="rounded-full bg-surface/80 px-2 py-0.5">{t('stopNotes.dressShort', { dress: notes.dressCode })}</span>}
+              {notes.budget !== undefined && <span className="rounded-full bg-surface/80 px-2 py-0.5">{t('stopNotes.budgetShort', { amount: formatKrw(notes.budget, locale) })}</span>}
+            </span>
+          </button>
+        )}
+        {notes?.link && !editNotes && (
+          <a href={notes.link} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline-offset-2 hover:underline">
+            {t('stopNotes.openLink')} ↗
+          </a>
+        )}
+
         {!visited && from && (
           <div className="mt-3">
             <RouteLinks from={from} fromLabel={fromLabel} to={{ name: place.nameKo, lat: place.lat, lng: place.lng }} />
@@ -118,7 +140,7 @@ export function StopCard(props: StopCardProps) {
         )}
 
         {!visited && (
-          <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-0.5 [scrollbar-width:none]">
+          <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" className={`${PILL} bg-jade text-slate-50 hover:brightness-110`} onClick={() => onAction('checkIn')}>
               {t('itinerary.checkIn')}
             </button>
@@ -131,6 +153,9 @@ export function StopCard(props: StopCardProps) {
             <button type="button" className={`${PILL} ${PILL_TONES.blue}`} aria-expanded={editTime} onClick={() => setEditTime(!editTime)}>
               <ClockIcon className="h-4 w-4" />
               {stop.fixedTime ?? t('itinerary.fixedTime')}
+            </button>
+            <button type="button" className={`${PILL} ${PILL_TONES.sun}`} aria-expanded={editNotes} onClick={() => setEditNotes(!editNotes)}>
+              {notes ? t('stopNotes.edit') : t('stopNotes.add')}
             </button>
             <button type="button" className={MENU_BUTTON} disabled={!canMoveUp} aria-label={t('itinerary.moveUp')} onClick={() => onAction('up')}>
               <ArrowUpIcon className="h-4 w-4" />
@@ -150,6 +175,8 @@ export function StopCard(props: StopCardProps) {
         {!visited && editTime && (
           <FixedTimeEditor value={stop.fixedTime} suggested={visit ? minutesToTime(visit.start) : '12:00'} onSave={onFixTime} onClose={() => setEditTime(false)} />
         )}
+
+        {editNotes && <StopNotesEditor value={notes} onSave={onNotes} onClose={() => setEditNotes(false)} />}
 
         {!visited && (
           <div className="mt-3">

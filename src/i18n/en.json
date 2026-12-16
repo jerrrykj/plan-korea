@@ -1169,5 +1169,26 @@
     "leave": "Last day {{date}}",
     "export": "Add to my phone calendar (.ics)",
     "exportHelp": "Saves a calendar file with the trip and each day's stops. Open it to add it to Google, Apple or Samsung Calendar."
+  },
+  "stopNotes": {
+    "add": "+ Notes",
+    "edit": "Edit notes",
+    "text": "Notes",
+    "textPlaceholder": "What to do, order or remember here",
+    "dressCode": "Dress code",
+    "dressPlaceholder": "e.g. Hanbok, warm coat",
+    "budget": "Planned spend (won)",
+    "link": "Trend, booking or video link",
+    "linkPlaceholder": "https://…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "problem": {
+      "budget": "Type the amount in numbers, e.g. 30000.",
+      "link": "This does not look like a web link."
+    },
+    "dressShort": "Wear: {{dress}}",
+    "budgetShort": "Plan to spend {{amount}}",
+    "openLink": "Open link",
+    "dayTotal": "Planned spend today: {{amount}}"
   }
 }

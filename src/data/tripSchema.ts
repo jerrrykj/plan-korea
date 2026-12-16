@@ -16,6 +16,15 @@ export const HotelSchema = z.object({
 export const STOP_STATUSES = ['PLANNED', 'VISITED', 'SKIPPED', 'REPLACED'] as const
 
 /** Proposal 4.1 ItineraryStop. ETA and travel are not stored: they are recomputed from the order. */
+/** Notes the user keeps on a stop (Plan): free text, dress code, a trend or booking link, planned spend. */
+export const StopNotesSchema = z.object({
+  text: z.string().min(1).max(500).optional(),
+  dressCode: z.string().min(1).max(80).optional(),
+  link: z.url({ protocol: /^https?$/ }).optional(),
+  /** Planned spend for the whole group at this stop, in KRW. */
+  budget: z.number().int().min(0).max(10_000_000).optional(),
+})
+
 export const ItineraryStopSchema = z.object({
   id: z.string().min(1),
   placeId: z.string().min(1),
@@ -29,6 +38,7 @@ export const ItineraryStopSchema = z.object({
   isMeal: z.boolean(),
   status: z.enum(STOP_STATUSES),
   replacedById: z.string().min(1).optional(),
+  notes: StopNotesSchema.optional(),
 })
 
 export const PlanBEventSchema = z.object({
@@ -170,6 +180,7 @@ export type ItineraryStop = z.infer<typeof ItineraryStopSchema>
 export type StopStatus = ItineraryStop['status']
 export type PlanBEvent = z.infer<typeof PlanBEventSchema>
 export type Rating = z.infer<typeof RatingSchema>
+export type StopNotes = z.infer<typeof StopNotesSchema>
 export type Expense = z.infer<typeof ExpenseSchema>
 export type ExpenseCategory = Expense['category']
 export type ChecklistItem = z.infer<typeof ChecklistItemSchema>

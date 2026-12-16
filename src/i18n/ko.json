@@ -1151,5 +1151,26 @@
     "leave": "마지막 날 {{date}}",
     "export": "휴대폰 달력에 추가 (.ics)",
     "exportHelp": "여행 기간과 날짜별 장소가 담긴 달력 파일을 저장해요. 파일을 열면 구글, 애플, 삼성 캘린더에 추가돼요."
+  },
+  "stopNotes": {
+    "add": "+ 메모",
+    "edit": "메모 수정",
+    "text": "메모",
+    "textPlaceholder": "여기서 할 일, 주문할 것, 기억할 것",
+    "dressCode": "드레스 코드",
+    "dressPlaceholder": "예: 한복, 두꺼운 코트",
+    "budget": "예상 지출(원)",
+    "link": "트렌드·예약·영상 링크",
+    "linkPlaceholder": "https://…",
+    "save": "저장",
+    "cancel": "취소",
+    "problem": {
+      "budget": "금액을 숫자로 입력하세요. 예: 30000",
+      "link": "웹 링크 형식이 아니에요."
+    },
+    "dressShort": "복장: {{dress}}",
+    "budgetShort": "예상 지출 {{amount}}",
+    "openLink": "링크 열기",
+    "dayTotal": "오늘 예상 지출: {{amount}}"
   }
 }
