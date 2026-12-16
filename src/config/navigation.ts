@@ -18,6 +18,9 @@ export const TABS: readonly TabConfig[] = [
   { id: 'memories', path: '/memories', mark: '추억' },
 ]
 
+/** Phone bar order: Home sits in the middle as a round button (the desktop rail keeps TABS order). */
+export const PHONE_TAB_ORDER: readonly TabId[] = ['plan', 'explore', 'home', 'wallet', 'memories']
+
 export const SETTINGS_PATH = '/settings'
 
 /** Where a Home quick action leads. Actions without a screen yet are not listed (shown as plain tiles). */

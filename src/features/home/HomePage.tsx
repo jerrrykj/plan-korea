@@ -1,5 +1,6 @@
 // Home (proposal 6.2): trip header, countdown, next stop, quick actions. Without a trip: two big buttons.
 import { useTranslation } from 'react-i18next'
+import { AppLogo } from '../../components/AppLogo'
 import { IconButton } from '../../components/IconButton'
 import { GearIcon } from '../../components/icons'
 import { PageHeader } from '../../components/PageHeader'
@@ -35,7 +36,7 @@ export default function HomePage() {
   if (!trip) {
     return (
       <>
-        <PageHeader title={t('app.name')} subtitle={t('app.tagline')} right={settingsButton} />
+        <PageHeader title={t('app.name')} subtitle={t('app.tagline')} left={<AppLogo className="h-11 w-11" />} right={settingsButton} />
         <div className="px-4">
           <NoTripActions />
           <div className="mt-5 space-y-5">
