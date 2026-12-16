@@ -10,6 +10,7 @@ import { formatKrw } from '../../core/money'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { MapView } from '../../components/MapView'
+import { TwoColumn } from '../../components/TwoColumn'
 import { minutesToTime, isClosedAllDay } from '../../core/hours'
 import { moveStopTo, planBExclusions, removeStop, replaceStop, setFixedTime, setStopStatus, toggleLock } from '../../core/itinerary'
 import { autoPlan, type AutoPlanResult } from '../../core/optimizer'
@@ -112,6 +113,14 @@ export function ItineraryView({ trip }: { trip: Trip }) {
   return (
     <section className="space-y-3">
       <h2 className="text-lg font-bold text-slate-900">{t('itinerary.title')}</h2>
+      {/* Phone: one column in this order. Desktop (layout A): the day's stops on the left, the map
+          and the day's facts on the right, staying in view while the list scrolls. */}
+      <TwoColumn
+        className="space-y-3"
+        stickySide
+        parts={[
+          { key: 'top', node: (
+            <>
       <Link
         to="/plan/wishes"
         className="flex min-h-14 items-center gap-3 rounded-[1.25rem] bg-spark px-4 text-white shadow-[0_12px_26px_-14px_rgb(224_54_90/0.9)] hover:-translate-y-px hover:brightness-110"
@@ -125,11 +134,14 @@ export function ItineraryView({ trip }: { trip: Trip }) {
       </Link>
       <AutoPlanBar hasHotel={hotel !== undefined} hasStops={stops.length > 0} result={result} onRun={runAutoPlan} />
       <DayTabs startDate={trip.startDate} totalDays={totalDays} selected={day} today={todayDay} onSelect={setSelected} />
-
+            </>
+          ) },
+          { key: 'map', side: true, node: (
+            <>
       {/* Wait for the places (or their failure): a map shown before would fit the hotel alone, load
           close-up tiles, then remount and load a second set (slow first view, Lighthouse). */}
       {(status === 'ready' || status === 'error') && (dayPlaces.length > 0 || hotel) && (
-        <div className="isolate h-48 overflow-hidden rounded-[1.25rem] border border-edge/90 shadow-card">
+        <div className="isolate h-48 overflow-hidden lg:h-[52vh] rounded-[1.25rem] border border-edge/90 shadow-card">
           <MapView
             key={`${day}-${dayPlaces.length}`}
             places={dayPlaces}
@@ -141,7 +153,10 @@ export function ItineraryView({ trip }: { trip: Trip }) {
           />
         </div>
       )}
-
+            </>
+          ) },
+          { key: 'facts', side: true, node: (
+            <>
       {plan.schedule && plan.active.length > 0 && (
         <p className="text-sm text-slate-600">{t('itinerary.totalTravel', { minutes: plan.schedule.travelMinutes })}</p>
       )}
@@ -156,9 +171,20 @@ export function ItineraryView({ trip }: { trip: Trip }) {
           {t('stopNotes.dayTotal', { amount: formatKrw(plannedSpend(stops, day), i18n.language === 'ko' ? 'ko-KR' : 'en-US') })}
         </p>
       )}
+            </>
+          ) },
+          { key: 'hint', node: (
+            <>
       {plan.active.length > 1 && <p className="text-xs text-slate-500">{t('itinerary.reorderHint')}</p>}
+            </>
+          ) },
+          { key: 'credit', side: true, node: (
+            <>
       {dayWeather.some(Boolean) && <WeatherCredit />}
-
+            </>
+          ) },
+          { key: 'list', node: (
+            <>
       {plan.active.length === 0 ? (
         <p className="rounded-2xl bg-surface/50 p-4 text-sm text-slate-600">{t('itinerary.empty')}</p>
       ) : (
@@ -228,6 +254,10 @@ export function ItineraryView({ trip }: { trip: Trip }) {
           </ul>
         </div>
       )}
+            </>
+          ) },
+        ]}
+      />
     </section>
   )
 }

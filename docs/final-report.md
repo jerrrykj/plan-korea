@@ -117,7 +117,7 @@ Locked stops and fixed start times are respected; the rest is ordered around the
 
 **Size:** 270 source files, about 17,200 lines of TypeScript, 75 commits from 2026-12-03 to 2026-12-17.
 
-**Design.** The "Obangsaek glass" design uses frosted glass over the five traditional Korean colours, coloured buttons, short page and list motion that respects "reduce motion", and a pen drawing of a Korean landmark behind each tab. Settings → Appearance switches light/dark automatically by the clock (dark after 18:00 with a starry sky). The design system is written down in `DESIGN.md`. The app is phone-first, with a left rail on desktop.
+**Design.** The "Obangsaek glass" design uses frosted glass over the five traditional Korean colours, coloured buttons, short page and list motion that respects "reduce motion", and a pen drawing of a Korean landmark behind each tab. Settings → Appearance switches light/dark automatically by the clock (dark after 18:00 with a starry sky). The design system is written down in `DESIGN.md`. The app is phone-first. On desktop the tabs become a left rail and the main tabs use two columns (for example the day's stops on the left and a map that stays in view on the right), built from one `TwoColumn` component so the phone order never changes.
 
 **Deployment.** A GitHub Actions workflow runs lint, tests and build on every push and publishes to GitHub Pages. A portable build packs the whole app into one `index.html` that opens from `file://` with no install.
 
@@ -163,7 +163,7 @@ Plan Korea does what the proposal promised: it keeps a Korea trip going when a p
 
 ## Appendix B. Screenshots
 
-All in `docs/screenshots/` (phone size 390 × 844): Home with day cards (01), Plan day view (02), Plan B (03), Explore map (04), all places (05), Famous & MICHELIN (06), Wallet (07, 08), Memories (09), translator (10), Arrival Guide (11), checklist and calendar (12), Apps to have (13), wishes planner (14), Settings (15), money exchange (16), dark theme (17), Local mode in Korean (18).
+All in `docs/screenshots/` (phone size 390 × 844): Home with day cards (01), Plan day view (02), Plan B (03), Explore map (04), all places (05), Famous & MICHELIN (06), Wallet (07, 08), Memories (09), translator (10), Arrival Guide (11), checklist and calendar (12), Apps to have (13), wishes planner (14), Settings (15), money exchange (16), dark theme (17), Local mode in Korean (18), desktop Home and Plan (19, 20).
 
 ## Appendix C. Demo video
 

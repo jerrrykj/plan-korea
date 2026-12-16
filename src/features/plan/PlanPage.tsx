@@ -30,10 +30,13 @@ export default function PlanPage() {
             <TripSwitcher />
             <TripSummary trip={trip} onDelete={() => deleteTrip(trip.id)} />
             <ItineraryView trip={trip} />
-            <TasteCard trip={trip} />
-            <Suspense fallback={null}>
-              <PlanInsights trip={trip} places={places} />
-            </Suspense>
+            {/* Desktop: taste and charts side by side under the itinerary. */}
+            <div className="space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6 lg:space-y-0">
+              <TasteCard trip={trip} />
+              <Suspense fallback={null}>
+                <PlanInsights trip={trip} places={places} />
+              </Suspense>
+            </div>
           </>
         ) : (
           <Card className="space-y-3 text-center">

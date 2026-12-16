@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Card } from '../../components/Card'
 import { PRIMARY_BUTTON } from '../../components/formStyles'
+import { TwoColumn } from '../../components/TwoColumn'
 import { PageHeader } from '../../components/PageHeader'
 import { unassignedPhotos } from '../../core/photos'
 import { trendProgress } from '../../core/trends'
@@ -51,6 +52,11 @@ export default function MemoriesPage() {
     <>
       <PageHeader title={t('nav.memories')} subtitle={trip.name} />
       <div className="space-y-4 px-4 pb-6">
+        <TwoColumn
+          className="space-y-4"
+          parts={[
+            { key: 'start', side: true, node: (
+              <>
         <ImportPhotosButton memories={memories} />
         <Link to="/memories/slideshow" className="flex min-h-14 items-center gap-3 rounded-[1.25rem] bg-spark px-4 font-semibold text-white shadow-[0_12px_26px_-14px_rgb(224_54_90/0.9)] hover:-translate-y-px hover:brightness-110">
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-surface/20"><PlayIcon className="h-4 w-4" /></span>
@@ -58,6 +64,10 @@ export default function MemoriesPage() {
           <ArrowRightIcon className="h-5 w-5" />
         </Link>
         <p className="text-xs text-slate-500">{t('memories.privacy')}</p>
+              </>
+            ) },
+            { key: 'tray', node: (
+              <>
         {tray.length > 0 && (
           <Card className="space-y-2">
             <h2 className="font-semibold text-slate-900">{t('memories.trayTitle', { count: tray.length })}</h2>
@@ -65,6 +75,10 @@ export default function MemoriesPage() {
             <PhotoGrid photos={tray} onOpen={(p) => setOpen(p.id)} />
           </Card>
         )}
+              </>
+            ) },
+            { key: 'places', node: (
+              <>
         <div role="tablist" className="flex gap-1 rounded-xl bg-slate-900/[0.05] p-1 text-sm">
           <button type="button" role="tab" aria-selected={view === 'places'} className={tabClass(view === 'places')} onClick={() => setView('places')}>
             {t('memories.placesTab')}
@@ -102,9 +116,17 @@ export default function MemoriesPage() {
             </ul>
           </>
         )}
+              </>
+            ) },
+            { key: 'stats', side: true, node: (
+              <>
         <Suspense fallback={null}>
           <MemoryStatsCard memories={memories} />
         </Suspense>
+              </>
+            ) },
+          ]}
+        />
       </div>
       {open && <PhotoViewer photoId={open} memories={memories} onClose={() => setOpen(null)} />}
     </>

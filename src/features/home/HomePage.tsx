@@ -18,6 +18,7 @@ import { isFeatureEnabled } from '../../config/modeFeatures'
 import { QuickActionGrid } from './QuickActionGrid'
 import { SeasonBanner } from './SeasonBanner'
 import { useSeoulToday } from './useSeoulToday'
+import { TwoColumn } from '../../components/TwoColumn'
 import { cityLine } from './cityLine'
 
 export default function HomePage() {
@@ -57,14 +58,19 @@ export default function HomePage() {
         left={<AppLogo className="h-11 w-11 shrink-0" title={t('app.name')} />}
         right={settingsButton}
       />
-      <div className="stagger space-y-5 px-4">
-        <CountdownCard trip={trip} today={today} />
-        <NextStopCard trip={trip} today={today} />
-        <SeasonBanner />
-        {mode && <QuickActionGrid mode={mode} />}
-        {mode && isFeatureEnabled(mode, 'deals') && <DealsBanner />}
-        <AppsBanner />
-        <AvailableIn />
+      <div className="px-4">
+        <TwoColumn
+          className="stagger space-y-5"
+          parts={[
+            { key: 'countdown', node: <CountdownCard trip={trip} today={today} /> },
+            { key: 'next', node: <NextStopCard trip={trip} today={today} /> },
+            { key: 'season', node: <SeasonBanner /> },
+            mode && { key: 'quick', node: <QuickActionGrid mode={mode} />, side: true },
+            mode && isFeatureEnabled(mode, 'deals') && { key: 'deals', node: <DealsBanner />, side: true },
+            { key: 'apps', node: <AppsBanner />, side: true },
+            { key: 'available', node: <AvailableIn />, side: true },
+          ]}
+        />
       </div>
     </>
   )

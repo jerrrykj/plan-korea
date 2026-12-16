@@ -42,3 +42,6 @@ export function tabForPath(pathname: string): TabConfig | undefined {
   const first = pathname.split('/').filter(Boolean)[0] ?? ''
   return TABS.find((t) => t.path === `/${first}`)
 }
+
+/** Tab home screens that use the wide two-column layout on desktop (A, chosen 2026-12-16). */
+export const WIDE_PATHS: ReadonlySet<string> = new Set(['/', '/plan', '/wallet', '/memories'])

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Card } from '../../components/Card'
 import { PRIMARY_BUTTON, SECONDARY_BUTTON } from '../../components/formStyles'
+import { TwoColumn } from '../../components/TwoColumn'
 import { PageHeader } from '../../components/PageHeader'
 import { isPlanned } from '../../core/itinerary'
 import type { Expense } from '../../data/tripSchema'
@@ -75,6 +76,7 @@ export default function WalletPage() {
       <PageHeader title={t('nav.wallet')} subtitle={trip.name} />
       <div className="space-y-4 px-4 pb-6">
         {view.kind === 'form' ? (
+          <div className="lg:mx-auto lg:max-w-2xl">
           <ExpenseForm
             key={view.expense?.id ?? 'new'}
             trip={trip}
@@ -92,25 +94,50 @@ export default function WalletPage() {
             }}
             onCancel={backToList}
           />
+          </div>
         ) : (
-          <>
-            <button type="button" className={`${PRIMARY_BUTTON} w-full`} onClick={() => setView({ kind: 'form', expense: null })}>
-              <PlusIcon className="h-5 w-5" />
-              {t('wallet.add')}
-            </button>
-            <Link to="/wallet/sync" className={`${SECONDARY_BUTTON} w-full`}>
-              {t('sync.open')}
-            </Link>
-            <BudgetCard trip={trip} today={today} />
-            <SettleUpCard trip={trip} />
-            <Suspense fallback={null}>
-              <WalletInsights trip={trip} places={places} />
-            </Suspense>
-            <section className="space-y-2">
-              <h2 className="text-lg font-bold text-slate-900">{t('wallet.expenses')}</h2>
-              <ExpenseList trip={trip} placeName={nameOf} onEdit={(expense) => setView({ kind: 'form', expense })} />
-            </section>
-          </>
+          <TwoColumn
+            className="space-y-4"
+            parts={[
+              {
+                key: 'add',
+                node: (
+                  <button type="button" className={`${PRIMARY_BUTTON} w-full`} onClick={() => setView({ kind: 'form', expense: null })}>
+                    <PlusIcon className="h-5 w-5" />
+                    {t('wallet.add')}
+                  </button>
+                ),
+              },
+              {
+                key: 'sync',
+                node: (
+                  <Link to="/wallet/sync" className={`${SECONDARY_BUTTON} w-full`}>
+                    {t('sync.open')}
+                  </Link>
+                ),
+              },
+              { key: 'budget', side: true, node: <BudgetCard trip={trip} today={today} /> },
+              { key: 'settle', side: true, node: <SettleUpCard trip={trip} /> },
+              {
+                key: 'insights',
+                side: true,
+                node: (
+                  <Suspense fallback={null}>
+                    <WalletInsights trip={trip} places={places} />
+                  </Suspense>
+                ),
+              },
+              {
+                key: 'list',
+                node: (
+                  <section className="space-y-2">
+                    <h2 className="text-lg font-bold text-slate-900">{t('wallet.expenses')}</h2>
+                    <ExpenseList trip={trip} placeName={nameOf} onEdit={(expense) => setView({ kind: 'form', expense })} />
+                  </section>
+                ),
+              },
+            ]}
+          />
         )}
       </div>
     </>
