@@ -191,7 +191,23 @@
       "tags": "no tags"
     },
     "noResults": "No places match these filters.",
-    "clearFilters": "Clear filters"
+    "clearFilters": "Clear filters",
+    "filtersCount": "Filters · {{count}}",
+    "queryPlaceholder": "e.g. quiet cafe for 4 at 9pm under 15000",
+    "queryLabel": "Type what you are looking for",
+    "queryApply": "Apply",
+    "queryApplied": "Filters set from your words. Tap Filters to check or change them.",
+    "queryUnknown": "Could not read that. Try a food type, a time (21:00), a price (15000) or minutes (10 min).",
+    "whenOpen": "Opening time",
+    "priceAndDistance": "Price and distance",
+    "maxPriceTyped": "Maximum price per person in won",
+    "maxWalk": "Maximum walking time (min)",
+    "maxWalkTyped": "Maximum walking minutes",
+    "cuisineTitle": "Food type",
+    "tagsTitle": "Mood and features",
+    "needsTitle": "Needs",
+    "showPlaces_one": "Show {{count}} place",
+    "showPlaces_other": "Show {{count}} places"
   },
   "cuisine": {
     "korean": "Korean",

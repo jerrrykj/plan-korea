@@ -185,7 +185,23 @@
       "tags": "태그 정보 없음"
     },
     "noResults": "조건에 맞는 장소가 없어요.",
-    "clearFilters": "필터 초기화"
+    "clearFilters": "필터 초기화",
+    "filtersCount": "필터 · {{count}}",
+    "queryPlaceholder": "예: 조용한 카페 4명 21시 1만5천원 이하",
+    "queryLabel": "찾는 조건을 입력하세요",
+    "queryApply": "적용",
+    "queryApplied": "입력한 내용으로 필터를 설정했어요. 필터를 눌러 확인하거나 바꿀 수 있어요.",
+    "queryUnknown": "이해하지 못했어요. 음식 종류, 시간(21시), 가격(15000원), 도보 시간(10분)을 넣어 보세요.",
+    "whenOpen": "영업 시간",
+    "priceAndDistance": "가격과 거리",
+    "maxPriceTyped": "1인 최대 가격(원)",
+    "maxWalk": "최대 도보 시간(분)",
+    "maxWalkTyped": "최대 도보 분",
+    "cuisineTitle": "음식 종류",
+    "tagsTitle": "분위기와 특징",
+    "needsTitle": "필요한 것",
+    "showPlaces_one": "{{count}}곳 보기",
+    "showPlaces_other": "{{count}}곳 보기"
   },
   "cuisine": {
     "korean": "한식",

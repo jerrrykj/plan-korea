@@ -11,7 +11,8 @@ import { activeFilterCount, DEFAULT_FILTERS, findPlaces, type FinderFilters } fr
 import { destinationOf, useDestinationPlaces, usePlacesStore } from '../../store/placesStore'
 import { DestinationSelect } from './DestinationSelect'
 import { AddToPlanButton } from './AddToPlanButton'
-import { FilterChips } from './FilterChips'
+import { FilterPanel } from './FilterPanel'
+import { FinderQueryBox } from './FinderQueryBox'
 import { FinderBar } from './FinderBar'
 import { PlaceDetail } from './PlaceDetail'
 import { PlaceList } from './PlaceList'
@@ -41,6 +42,7 @@ export default function ExplorePage() {
   const openedId = (useLocation().state as { placeId?: string } | null)?.placeId ?? null
   const [selectedId, setSelectedId] = useState<string | null>(openedId)
   const [expanded, setExpanded] = useState(openedId !== null)
+  const [panelOpen, setPanelOpen] = useState(false)
 
   useEffect(() => {
     void load()
@@ -123,7 +125,7 @@ export default function ExplorePage() {
           onPartySize={(partySize) => update({ partySize })}
           onMaxPrice={(maxPricePerPerson) => update({ maxPricePerPerson })}
         />
-        <FilterChips filters={filters} onChange={update} nowMinutes={clock.minutes} />
+        <FinderQueryBox activeCount={activeFilterCount(filters)} onApply={update} onOpenFilters={() => setPanelOpen(true)} />
       </div>
 
       <div className="relative min-h-0 flex-1 overflow-hidden lg:mt-4 lg:rounded-[1.75rem]">
@@ -190,6 +192,16 @@ export default function ExplorePage() {
           )}
         </BottomSheet>
       </div>
+      {panelOpen && (
+        <FilterPanel
+          filters={filters}
+          onChange={update}
+          onClear={() => setFilters({ ...DEFAULT_FILTERS, partySize: filters.partySize, sortBy: filters.sortBy })}
+          onClose={() => setPanelOpen(false)}
+          nowMinutes={clock.minutes}
+          shown={result.items.length}
+        />
+      )}
     </div>
   )
 }
