@@ -1247,5 +1247,51 @@
       "papago": "Use the camera mode for menus and signs.",
       "visitKorea": "For live help, call 1330 (Travel Helpline)."
     }
+  },
+  "tips": {
+    "title": "Tips",
+    "add": "Add my tip",
+    "you": "My tip",
+    "yourTip": "Your tip",
+    "placeholder": "What should friends know? Best time, what to order, where to queue…",
+    "stars": "Stars",
+    "starN_one": "{{count}} star",
+    "starN_other": "{{count}} stars",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "from": "From {{name}}",
+    "shareMine": "Share my tips",
+    "problem": {
+      "empty": "Write a few words first.",
+      "tooLong": "Keep it under 300 characters."
+    },
+    "shareTitle": "Share my tips",
+    "shareSubtitle": "Send your place tips to friends by link or QR code",
+    "mineTitle_one": "My tips ({{count}} place)",
+    "mineTitle_other": "My tips ({{count}} places)",
+    "noneYet": "No tips yet. Open a place in Explore and tap \"Add my tip\".",
+    "yourName": "Your name (friends see it)",
+    "namePlaceholder": "e.g. Dung",
+    "needName": "Type your name to make the link.",
+    "qrAlt": "QR code with my place tips",
+    "scanHelp": "Friends scan this code or open the link to add your tips to their app.",
+    "tooLong": "Too many tips for a QR code: copy or send the link instead.",
+    "friendsTitle": "Tips from friends",
+    "friendCount_one": "{{name}}: {{count}} tip",
+    "friendCount_other": "{{name}}: {{count}} tips",
+    "removeFriend": "Remove",
+    "privacy": "Tips stay on this phone. Only the tips and name in the link you send are shared; there is no server.",
+    "receiveTitle": "Tips from a friend",
+    "receiveFrom_one": "{{name}} shared {{count}} tip",
+    "receiveFrom_other": "{{name}} shared {{count}} tips",
+    "addThese": "Add these tips",
+    "added": "Added {{added}}, updated {{updated}}. You will see them on each place in Explore.",
+    "openExplore": "Open Explore",
+    "errors": {
+      "corrupt": "This link is broken or cut off.",
+      "newerVersion": "This link comes from a newer version of Plan Korea.",
+      "invalidData": "This link does not contain valid tips."
+    }
   }
 }

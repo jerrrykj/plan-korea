@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it } from 'vitest'
 import places from '../../public/data/places.seoul.json'
 import { PlaceSchema } from '../../src/data/placeSchema'
@@ -13,7 +14,7 @@ describe('PlaceDetail', () => {
   })
 
   it('shows both names, price, hours and Naver buttons', () => {
-    render(<PlaceDetail place={kyoja} distanceM={1200} onBack={() => {}} />)
+    render(<MemoryRouter><PlaceDetail place={kyoja} distanceM={1200} onBack={() => {}} /></MemoryRouter>)
     expect(screen.getByRole('heading', { name: 'Myeongdong Kyoja Main Store' })).toBeInTheDocument()
     expect(screen.getByText('명동교자 본점')).toBeInTheDocument()
     expect(screen.getByText('₩11,000–13,000 per person')).toBeInTheDocument()
@@ -28,7 +29,7 @@ describe('PlaceDetail', () => {
 
   it('puts the Korean name first in Korean', async () => {
     await i18n.changeLanguage('ko')
-    render(<PlaceDetail place={kyoja} distanceM={1200} onBack={() => {}} />)
+    render(<MemoryRouter><PlaceDetail place={kyoja} distanceM={1200} onBack={() => {}} /></MemoryRouter>)
     expect(screen.getByRole('heading', { name: '명동교자 본점' })).toBeInTheDocument()
     expect(screen.getByText('네이버 지도에서 열기')).toBeInTheDocument()
   })

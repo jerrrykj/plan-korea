@@ -1229,5 +1229,51 @@
       "papago": "메뉴판·표지판은 카메라 모드로 번역하세요.",
       "visitKorea": "실시간 도움은 1330(관광통역안내)으로 전화하세요."
     }
+  },
+  "tips": {
+    "title": "팁",
+    "add": "내 팁 남기기",
+    "you": "내 팁",
+    "yourTip": "내 팁",
+    "placeholder": "친구가 알면 좋은 것: 좋은 시간대, 주문할 메뉴, 줄 서는 곳…",
+    "stars": "별점",
+    "starN_one": "별 {{count}}개",
+    "starN_other": "별 {{count}}개",
+    "save": "저장",
+    "cancel": "취소",
+    "delete": "삭제",
+    "from": "{{name}}님의 팁",
+    "shareMine": "내 팁 공유",
+    "problem": {
+      "empty": "먼저 몇 마디 적어 주세요.",
+      "tooLong": "300자 이내로 적어 주세요."
+    },
+    "shareTitle": "내 팁 공유",
+    "shareSubtitle": "장소 팁을 링크나 QR 코드로 친구에게 보내기",
+    "mineTitle_one": "내 팁 ({{count}}곳)",
+    "mineTitle_other": "내 팁 ({{count}}곳)",
+    "noneYet": "아직 팁이 없어요. 탐색에서 장소를 열고 \"내 팁 남기기\"를 누르세요.",
+    "yourName": "내 이름 (친구에게 보여요)",
+    "namePlaceholder": "예: 둥",
+    "needName": "이름을 입력하면 링크가 만들어져요.",
+    "qrAlt": "내 장소 팁 QR 코드",
+    "scanHelp": "친구가 이 코드를 스캔하거나 링크를 열면 내 팁이 친구 앱에 추가돼요.",
+    "tooLong": "팁이 많아 QR 코드에 담을 수 없어요. 링크를 복사하거나 보내세요.",
+    "friendsTitle": "친구들의 팁",
+    "friendCount_one": "{{name}}: 팁 {{count}}개",
+    "friendCount_other": "{{name}}: 팁 {{count}}개",
+    "removeFriend": "삭제",
+    "privacy": "팁은 이 휴대폰에만 저장돼요. 내가 보낸 링크 속 팁과 이름만 공유되며 서버는 없어요.",
+    "receiveTitle": "친구의 팁",
+    "receiveFrom_one": "{{name}}님이 팁 {{count}}개를 공유했어요",
+    "receiveFrom_other": "{{name}}님이 팁 {{count}}개를 공유했어요",
+    "addThese": "이 팁 추가하기",
+    "added": "{{added}}개 추가, {{updated}}개 업데이트. 탐색의 각 장소에서 볼 수 있어요.",
+    "openExplore": "탐색 열기",
+    "errors": {
+      "corrupt": "링크가 깨졌거나 잘렸어요.",
+      "newerVersion": "더 새로운 버전의 Plan Korea에서 만든 링크예요.",
+      "invalidData": "올바른 팁이 들어 있지 않은 링크예요."
+    }
   }
 }

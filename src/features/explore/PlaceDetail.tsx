@@ -1,5 +1,6 @@
 // Place detail (F2.5, F2.6, F2.9): names, category, price, hours, busy hours, tags, note, Naver buttons.
 import type { ReactNode } from 'react'
+import { PlaceTips } from '../tips/PlaceTips'
 import { PlacePhotoBanner } from '../../components/PlacePhotoBanner'
 import { useTranslation } from 'react-i18next'
 import { CategoryDot } from '../../components/CategoryDot'
@@ -82,6 +83,8 @@ export function PlaceDetail({ place, distanceM, onBack, actions }: PlaceDetailPr
       {ticket && <TicketSection ticket={ticket} />}
 
       {actions}
+
+      <PlaceTips placeId={place.id} />
 
       {note && (
         <Section title={t('place.note')}>

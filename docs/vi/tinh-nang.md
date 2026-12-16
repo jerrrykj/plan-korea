@@ -63,3 +63,5 @@ Thứ tự đề xuất: **A (vé) → C (địa chỉ khách sạn + chỉ đư
 - Ảnh địa điểm mờ dần vào thẻ; thẻ "Day 3 of 4" có ảnh thành phố phía sau.
 - Thời tiết ở từng điểm dừng (giờ mình đến nơi) + cảnh báo khi dự báo có mưa (Open-Meteo, miễn phí, chỉ có dự báo trong 16 ngày tới).
 - Trang "Apps to have" (thẻ trên Home): Naver Map, KakaoMap, Kakao T (taxi), Seoul Metro (bản đồ tàu điện), Korail, T-money, CatchTable, Naver Booking, Papago, VisitKorea. Chỉ là link tới trang chính thức.
+- Apps to have có logo từng app và một dòng lưu ý (💡) cho mỗi app.
+- Mẹo của tôi: mỗi địa điểm (Explore → mở địa điểm → mục Tips) có nút "Add my tip": chấm sao + ghi mẹo. "Share my tips" tạo link/QR; bạn bè mở link → "Add these tips" → thấy "From <tên>" ở từng địa điểm. Không cần máy chủ.

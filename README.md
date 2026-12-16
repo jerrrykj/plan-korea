@@ -59,7 +59,8 @@ The build uses relative paths (`base: './'`) and HashRouter, so it works under a
 | M6 Group Wallet | MUST | Done | Equal or custom split, balances, Settle up with the fewest transfers, budget warnings at 80 % / 100 %, home-currency amounts. Expense sharing between phones without a server: Join trip code, "I am …", Send my expenses code, merge on the treasurer's phone without duplicates |
 | M7 Prep and Arrival Guide | SHOULD | Done | Checklist in both modes with your own items, a trip calendar (first/last day, stops per day) and an .ics file for phone calendars; Arrival Guide (Visitor): 16 steps by stage with official source links and check dates (K-ETA, e-Arrival card, customs, Q-Code, plugs, Climate Card, 1330, medical), each step can be added to the checklist |
 | M8 Communication Kit | SHOULD | Done | English ↔ Korean translator (on-device browser Translator API when available, else Papago / Google Translate links), 92 phrases in 7 topics, Korean audio (Web Speech API), "Show to staff", taxi card, emergency and help numbers read on official pages (112, 119, 1330, 1339, 1345, 120) with sources and an embassy link |
-| Extra: Apps to have | — | Done | `#/apps` (Home card): links to the official sites of Naver Map, KakaoMap, Kakao T, Seoul Metro map, Korail, T-money, CatchTable, Naver Booking, Papago, VisitKorea for what the app does not do itself (links only) |
+| Extra: Apps to have | — | Done | `#/apps` (Home card): each app's site icon, what it is for and a short tip, linking to the official sites of Naver Map, KakaoMap, Kakao T, Seoul Metro map, Korail, T-money, CatchTable, Naver Booking, Papago, VisitKorea (links only) |
+| Extra: Place tips | — | Done | On every place: my stars + a short tip; `#/explore/tips` shares all my tips as a link or QR code (`src/data/tipShare.ts`, lz-string + zod, no server); a friend opens `#/tips?d=…` and adds them, then sees "From <name>" on each place (`src/core/tips.ts`, `src/store/tipsStore.ts`) |
 | M9 Insights Dashboard | MUST | Done | Insight sentences and Recharts charts: spending by day / category / person, travel time per day, Plan B use, a map of the places you checked in at (F9.4), memories in numbers: photos per day and per place, shot-list % (F9.6) |
 | M10 Data Management + Visited | MUST | Done | Sample trip, JSON backup export/import (validated), reset; visited list; share a trip by QR code or link |
 | M11 Internationalization | MUST | Done | Every visible string in `en.json` and `ko.json`; Visitor / Local mode switch in Settings |
@@ -111,7 +112,7 @@ A new rating changes the taste profile, which changes the next Plan B ranking, s
 
 ## Testing and measured indicators
 
-- **Tests:** 89 test files / 580 tests, all passing (`npm test`).
+- **Tests:** 90 test files / 586 tests, all passing (`npm test`).
 - **Coverage of `src/core`:** 98 % statements, 93 % branches, 99 % lines (`npm run coverage`).
 - **Measured on 2026-12-16** with `npm run metrics` (proposal section 9; first measured on 2026-12-03):
 
