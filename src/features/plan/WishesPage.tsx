@@ -78,7 +78,8 @@ export default function WishesPage() {
   const suggest = () => {
     if (!hotel) return
     const exclude = new Set((trip.stops ?? []).filter((s) => keep || s.day < fromDay || s.status !== 'PLANNED' || s.locked).map((s) => s.placeId))
-    setPicks(pickForWishes(places, { interests, pace, distance }, { hotel, days, famous, inSeason, exclude }))
+    const alreadyPlanned = keep ? (trip.stops ?? []).filter((s) => s.day >= fromDay && s.status === 'PLANNED' && !s.isMeal).length : 0
+    setPicks(pickForWishes(places, { interests, pace, distance }, { hotel, days, famous, inSeason, exclude, alreadyPlanned }))
     setUnticked(new Set())
   }
 
@@ -86,7 +87,7 @@ export default function WishesPage() {
     if (!hotel || !picks) return
     const ids = picks.filter((p) => !unticked.has(p.place.id)).map((p) => p.place.id)
     const stops = stopsFromWishes(trip.stops ?? [], ids, fromDay, totalDays, keep, newId)
-    const result = autoPlan({ stops, places, hotel, startDate: trip.startDate, totalDays, fromDay, taste, budgetPerPerson: null, newId })
+    const result = autoPlan({ stops, places, hotel, startDate: trip.startDate, totalDays, fromDay, taste, budgetPerPerson: null, newId, maxPerDay: PACES[pace] })
     setStops(trip.id, result.stops)
     navigate('/plan')
   }

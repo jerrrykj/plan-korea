@@ -38,6 +38,8 @@ export interface WishContext {
   inSeason: ReadonlySet<string>
   /** Already planned, never picked twice. */
   exclude: ReadonlySet<string>
+  /** Planned stops that stay on the remaining days; they count towards the pace. */
+  alreadyPlanned?: number
 }
 
 export interface WishPick<P> {
@@ -112,7 +114,7 @@ function tooClose(a: WishPlace, b: WishPlace): boolean {
  * the same name (the same sight listed twice, or a shop at its gate).
  */
 export function pickForWishes<P extends WishPlace>(places: readonly P[], wishes: Wishes, ctx: WishContext): WishPick<P>[] {
-  const target = Math.max(0, ctx.days) * PACES[wishes.pace]
+  const target = Math.max(0, Math.max(0, ctx.days) * PACES[wishes.pace] - (ctx.alreadyPlanned ?? 0))
   if (target === 0 || wishes.interests.length === 0) return []
   const scored = places.flatMap((p) => scorePlace(p, wishes, ctx) ?? [])
   const queues = wishes.interests.map((i) => scored.filter((s) => s.matched.includes(i)).sort((a, b) => b.score - a.score))

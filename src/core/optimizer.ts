@@ -26,6 +26,8 @@ export interface AutoPlanInput {
   taste: TasteWeights
   budgetPerPerson: number | null
   newId: () => string
+  /** Most stops (without meals) on one day, e.g. the pace chosen in "Plan from my wishes". */
+  maxPerDay?: number
 }
 
 export interface DayPlanInfo {
@@ -91,7 +93,7 @@ export function autoPlan(input: AutoPlanInput): AutoPlanResult {
 
   // Locked stops stay on their day; the rest are clustered.
   const free = movable.filter((s) => !s.locked)
-  const labels = kMeans(free.map((s) => byId.get(s.placeId)!), days.length, DEFAULT_MAX_PER_DAY)
+  const labels = kMeans(free.map((s) => byId.get(s.placeId)!), days.length, input.maxPerDay ?? DEFAULT_MAX_PER_DAY)
   const clusters: Place[][] = days.map((_, c) => free.filter((_, i) => labels[i] === c).map((s) => byId.get(s.placeId)!))
   const stopOf = new Map(free.map((s) => [s.placeId, s]))
   const byCluster = assignClustersToDays(clusters, days, startDate).map((group) => group.map((p) => stopOf.get(p.id)!))

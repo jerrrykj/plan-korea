@@ -80,3 +80,18 @@ describe('pickForWishes', () => {
     expect(pickForWishes([place('Palace', 'sight', 0)], wishes(), ctx({ days: 0 }))).toEqual([])
   })
 })
+
+describe('pace counts the stops already planned', () => {
+  it('picks fewer places when some stops stay', async () => {
+    const { pickForWishes } = await import('../../src/core/wishes')
+    const places = Array.from({ length: 20 }, (_, i) => ({
+      id: `p${i}`, nameEn: `Palace ${i}`, nameKo: `궁 ${i}`, category: 'sight', source: 'curated', tags: ['history'],
+      lat: 37.55 + i * 0.01, lng: 126.95 + i * 0.01,
+    }))
+    const ctx = { hotel: { lat: 37.55, lng: 126.95 }, days: 2, famous: new Set<string>(), inSeason: new Set<string>(), exclude: new Set<string>() }
+    const wishes = { interests: ['history'] as const, pace: 'normal' as const, distance: 'far' as const }
+    expect(pickForWishes(places, wishes, ctx)).toHaveLength(8)
+    expect(pickForWishes(places, wishes, { ...ctx, alreadyPlanned: 3 })).toHaveLength(5)
+    expect(pickForWishes(places, wishes, { ...ctx, alreadyPlanned: 9 })).toHaveLength(0)
+  })
+})
