@@ -1360,5 +1360,31 @@
       "jeju": "제주",
       "jeonju": "전주"
     }
+  },
+  "visitGuide": {
+    "title": "Visit guide",
+    "open": "Guide",
+    "suggested": "Suggested",
+    "edited": "Edited by you",
+    "empty": "No guide yet. Add what to do, a photo idea and what to wear.",
+    "field": {
+      "todo": "What to do",
+      "photo": "Photo idea",
+      "wear": "What to wear",
+      "eat": "What to eat here"
+    },
+    "placeholder": {
+      "todo": "e.g. Rent a hanbok first",
+      "photo": "e.g. Slow walk under the blossoms",
+      "wear": "e.g. Sneakers, thin jacket",
+      "eat": "e.g. Mung bean pancake"
+    },
+    "eatNearby": "Eat nearby",
+    "tiktok": "See posts on TikTok",
+    "edit": "Edit guide",
+    "add": "+ Add a guide",
+    "save": "Save",
+    "reset": "Back to suggestion",
+    "cancel": "Cancel"
   }
 }

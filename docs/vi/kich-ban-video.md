@@ -1,4 +1,4 @@
-# Kịch bản video demo Plan Korea (5 phút)
+# Kịch bản video demo Plan Korea (khoảng 5 phút 20: 1 phút giới thiệu + 4 phút 20 chi tiết)
 
 ## Ý chính của cả video
 
@@ -47,182 +47,240 @@ Lời đọc trong video: **tiếng Anh** (môn học dùng tiếng Anh). Mỗi 
 
 ---
 
-## Cảnh 1 — Mở đầu: vấn đề (0:00–0:25)
+## Khung thời gian (khoảng 5 phút 20)
 
-**Người xem cần hiểu:** đi Hàn hay bị hỏng kế hoạch, app này sinh ra để sửa chuyện đó.
+| Phần | Thời gian | Nội dung |
+|---|---|---|
+| **A. Giới thiệu chung** | 0:00–1:00 | Vấn đề → Plan Korea là gì → sơ đồ 4 chức năng chính + phần phụ |
+| **B. Chi tiết từng chức năng** | 1:00–5:07 | Theo thứ tự sơ đồ: Home → Plan (lập lịch, Plan B + chấm sao, trang phụ) → Explore → Wallet → Memories → công cụ cho khách + dùng chung |
+| **C. Kết** | 5:07–5:20 | Dữ liệu trên máy, có kiểm thử, cảm ơn |
 
-**Thao tác**
-- Màn hình đầu tiên đang chạy: để 2 ảnh đổi (tên thành phố chữ Hàn to, chấm vàng chạy trên bản đồ nhỏ).
-- Không bấm gì trong 10 giây đầu.
-
-**Ý (tiếng Việt):** Đi Hàn Quốc, kế hoạch rất dễ hỏng: quán hết chỗ, đóng cửa, xếp hàng dài, trời mưa. Plan Korea giúp chuyến đi tiếp tục khi chuyện đó xảy ra. App chạy hoàn toàn trên trình duyệt, không có server, không cần tài khoản.
-
-**Câu đọc:**
-> "Travelling in Korea, plans break all the time: a restaurant is full, a café is closed, the queue is two hours long. Plan Korea keeps your trip going when that happens. It runs fully in the browser, with no server and no account."
-
-**Câu nối:** "Let me show you with a real trip."
+Lời đọc viết theo giọng quảng cáo: câu ngắn, nói thẳng với người xem ("you"), không dùng từ chuyên môn khi nói. Tên thuật toán (k-means, cosine, EXIF) chỉ hiện bằng **chữ trên màn hình**, để giáo sư vẫn thấy phần AI. Phần B nhắc **tất cả** chức năng trên sơ đồ, khoảng 530 từ, đọc 2 từ mỗi giây là khoảng 4 phút 20. Chỗ **[X]** ở Cảnh 3 là số phút app báo lúc quay. Lời đọc đầy đủ có dấu ngắt nghỉ ở `loi-long-tieng.md`.
 
 ---
 
-## Cảnh 2 — Chọn chế độ, nạp chuyến đi mẫu (0:25–0:45)
+# A. GIỚI THIỆU CHUNG (0:00–1:00)
 
-**Người xem cần hiểu:** có 2 chế độ (khách du lịch / người ở Hàn); mình đang ở giữa một chuyến đi.
+## Cảnh 1 — Vấn đề → Plan Korea → sơ đồ chức năng (0:00–1:00)
 
-**Thao tác**
-1. Bấm **Visitor · English**.
-2. Bấm **Load Sample Data** (hoặc bánh răng ⚙ → nạp chuyến đi mẫu).
-3. Dừng ở Home: thẻ **"Day 2 of 4"**, vuốt nhẹ sang Day 3 rồi quay lại Day 2 (ảnh đổi theo ngày).
-4. Chỉ chuột vào **Next stop: Gyeongbokgung Palace**.
+**Người xem cần hiểu:** đi Hàn phải dùng quá nhiều app, kế hoạch lại dễ vỡ. Plan Korea gom hết vào một chỗ, và app có 4 phần chính + phần phụ.
 
-**Ý (tiếng Việt):** Có hai chế độ: Visitor (tiếng Anh, có thêm công cụ cho khách nước ngoài) và Local (tiếng Hàn). Đây là chuyến đi mẫu: 4 người, 4 ngày ở Seoul, hôm nay là ngày 2. Home cho biết hôm nay đi đâu và điểm tiếp theo là gì.
+**Hình ảnh**
+- 0:00–0:12: motion mở đầu (icon các app rời rạc bay vòng quanh rồi hút vào giữa, tia sét tím, logo Plan Korea).
+- 0:12–0:20: màn hình đầu tiên của app (ảnh địa danh đổi tự động, chấm vàng chạy trên bản đồ nhỏ).
+- 0:20–0:55: **sơ đồ chức năng** (`docs/vi/so-do-chuc-nang.png`). Đọc tới phần nào thì phóng to đúng nhánh đó: Plan → Explore → Wallet → Memories → hàng dưới (công cụ cho khách, dùng chung).
+- 0:55–1:00: thu nhỏ lại toàn sơ đồ, chuyển sang quay màn hình app.
 
-**Câu đọc:**
-> "There are two modes: Visitor in English, and Local in Korean. I load a sample trip: four friends, four days in Seoul, and today is day two. Home shows each day of the trip and the next stop: Gyeongbokgung Palace."
+**Ý (tiếng Việt):**
+Lên kế hoạch đi Hàn Quốc thường có nghĩa là nhảy qua lại giữa rất nhiều ứng dụng, chỉ để nhớ mình đi đâu, ăn gì, cần chuẩn bị gì, đã tiêu bao nhiêu và ảnh nằm ở đâu. Chỉ cần một quán đóng cửa là cả kế hoạch có thể đổ vỡ.
+Vì vậy mình làm ra Plan Korea: mọi thứ nằm gọn trong một ứng dụng, chạy ngay trên trình duyệt, không cần tài khoản. App có 4 phần chính:
+- **Plan (lịch trình):** tự xếp lộ trình từ khách sạn, đổi sang Plan B khi có sự cố, có thời tiết, ghi chú và hướng dẫn cho từng điểm.
+- **Explore (khám phá):** bản đồ 10 thành phố, tìm quán chỉ bằng một câu gõ, gợi ý đi đâu theo mùa và quán MICHELIN.
+- **Wallet (ví nhóm):** ghi chi tiêu chung, theo dõi ngân sách, tính ai trả ai với ít lần chuyển khoản nhất.
+- **Memories (kỷ niệm):** ảnh tự vào đúng địa điểm, bảng trend để chụp theo, và video kỷ niệm.
 
-**Câu nối:** "But how was this plan made?"
+Ngoài ra, khách nước ngoài có thẻ taxi, câu tiếng Hàn kèm ô dịch, số khẩn cấp, đổi tiền và hướng dẫn khi mới tới. Người Hàn thì dùng cả app bằng tiếng Hàn.
 
----
+**Câu đọc (khoảng 95 từ, giọng quảng cáo):**
+> "Planning a trip to Korea? You'll juggle one app for the route, one for food, one for the bill, and one for photos."
+>
+> "Then one restaurant is full… and the whole plan falls apart."
+>
+> "Meet **Plan Korea**. One app, right in your browser. No sign-up."
+>
+> "**Plan** builds your days for you, and fixes them when things go wrong."
+>
+> "**Explore** finds places to go and eat, in 10 cities."
+>
+> "**Wallet** splits the bill, fairly, in seconds."
+>
+> "**Memories** puts every photo in the right place, all by itself."
+>
+> "Plus handy tools for visitors: a taxi card, phrases, emergency numbers and more."
 
-## Cảnh 3 — Lịch trình được lập thế nào (0:45–1:35) [AI]
-
-**Người xem cần hiểu:** app tự chọn nơi theo sở thích, tự chia ngày, tự sắp thứ tự đi ngắn nhất từ khách sạn.
-
-**Thao tác**
-1. Bấm tab **Plan** → nút **Plan from my wishes**.
-2. Ở "What do you like?" chọn 2–3 sở thích (ví dụ: History, Food, Nightlife); nhịp đi chọn **Normal**.
-3. Cuộn qua danh sách gợi ý, chỉ chuột vào **dòng lý do** dưới một nơi (vì sao app chọn nơi đó).
-4. **Không lưu.** Bấm quay lại tab Plan.
-5. Mở **Day 2**: chỉ vào bản đồ lộ trình (đường đi từ khách sạn), giờ đến từng điểm, ô **thời tiết** ở từng điểm.
-6. Mở **Day 3**, bấm **Auto-plan**, dừng 2 giây ở dòng **"Saved … min of travel vs. your order"** (số phút đi lại tiết kiệm được).
-
-**Ý (tiếng Việt):** Mình nói sở thích, app chấm điểm các nơi gần khách sạn (hợp sở thích, nổi tiếng, hợp mùa, khoảng cách) và giải thích vì sao chọn. Sau đó app chia các nơi ra từng ngày theo khu vực (thuật toán k-means), rồi sắp thứ tự đi ngắn nhất từ khách sạn. App tự chèn bữa trưa, bữa tối, giữ mỗi ngày kết thúc trước 9 giờ tối, và báo trước nếu trời mưa.
-
-**Câu đọc:**
-> "First, I tell the app what we like. It scores places near the hotel by interest, fame, season and distance, and says why it picked each one. Then it splits the places into days by area with k-means, and orders each day from the hotel with an exact search. It adds lunch and dinner, ends each day by nine p.m., and shows the weather at every stop. On day three, Auto-plan saves this much travel time."
-
-**Câu nối:** "So today we follow the plan. Until something goes wrong."
-
----
-
-## Cảnh 4 — Kế hoạch hỏng → Plan B (1:35–2:20) [AI] ★ cảnh quan trọng nhất
-
-**Người xem cần hiểu:** đây là chức năng chính. Quán kín chỗ → bấm 1 nút → có 3 nơi thay thế gần đó, mỗi nơi có lý do → chọn → lịch tự sửa.
-
-**Vì sao quay ở Day 4, không phải Day 2:** Day 2 là "hôm nay", nên Plan B dùng **giờ thật** lúc bạn quay. Quay sáng sớm hay đêm khuya thì ít quán mở, gợi ý sẽ toàn quán "hours unknown". Day 4 là ngày sau, nên Plan B dùng **giờ trong lịch (11:00)**: quay lúc nào cũng ra cùng một kết quả đẹp. Mình đã thử: ở Thanks Nature Cafe, app gợi ý 3 quán cà phê ở Hongdae, đều có giờ mở cửa rõ ràng.
-
-**Thao tác**
-1. Bấm **Day 4**, điểm **Thanks Nature Cafe** (quán cà phê có cừu ở Hongdae) → bấm **Plan B**.
-2. Chọn lý do **Full** (kín chỗ).
-3. Hiện 3 thẻ gợi ý (Analog Garden, Cafe Gong Myoung, Buttermilk). **Dừng 3 giây**, chỉ chuột vào **dòng giải thích** của thẻ đầu (độ giống nhau %, số phút đi bộ, mở cửa tới mấy giờ).
-4. Bấm **Go here** ở thẻ đầu.
-5. Cho thấy lịch Day 4: nơi mới đã thay vào, Thanks Nature Cafe vẫn còn ở cuối danh sách, mục **Skipped or replaced**, nhãn **Replaced**.
-
-**Ý (tiếng Việt):** Ngày cuối, cả nhóm tới quán cà phê cừu Thanks Nature Cafe thì quán kín chỗ. Bấm Plan B, chọn lý do. App lấy lý do, giờ và vị trí, rồi tìm nơi giống nhất (độ tương đồng cosine), gần nhất, vừa túi tiền, hợp khẩu vị cả nhóm, và chỉ lấy nơi **đang mở cửa**. Mỗi gợi ý có một câu giải thích, nên người dùng tin được. Chọn xong, lịch tự sửa, nơi cũ vẫn được ghi lại.
-
-**Câu đọc:**
-> "On the last day, we reach Thanks Nature Cafe, the sheep café in Hongdae, and it is full. I tap Plan B and choose 'Full'. The app takes the reason, the time and our location, and finds three places that are open then. It ranks them by cosine similarity, distance, budget and the group's taste, and explains each one in one line. I tap 'Go here', the plan updates itself, and the original stop is kept in the history."
-
-**Câu nối:** "We liked the new café, so we rate it. And that rating matters."
+**Câu nối:** "Let me show you."
 
 ---
 
-## Cảnh 5 — Chấm sao → app học khẩu vị (2:20–2:45) [AI]
+# B. CHI TIẾT TỪNG CHỨC NĂNG: CÁCH DÙNG + KẾT QUẢ (1:00–5:07)
 
-**Người xem cần hiểu:** chấm sao không chỉ để ghi nhớ; nó làm cho Plan B lần sau gợi ý tốt hơn. Đây là **vòng khép kín**.
+Phần này đi **theo đúng thứ tự sơ đồ**: Home → ① Plan → ② Explore → ③ Wallet → ④ Memories → Công cụ cho khách + Dùng chung.
+Mỗi cảnh có:
+- **Giới thiệu:** những chức năng nào được nhắc tới (khớp với các dòng trên sơ đồ).
+- **Thao tác:** bấm gì, theo thứ tự.
+- **Kết quả cần cho thấy:** dừng 2–3 giây ở đó.
+- **Câu đọc:** nói trong video.
 
-**Thao tác**
-1. Ở quán vừa thay vào (Day 4), bấm **Check in** → hiện "How was it?" → chọn **4 sao**.
-2. Cuộn xuống thẻ **Your taste** (khẩu vị của bạn) ngay bên dưới: các chữ ở "You like" thay đổi, và dòng dưới đổi từ "Learned from 3 ratings" thành "Learned from 4 ratings". Chỉ chuột vào đúng hai chỗ này.
-   - Mẹo: trước khi bấm Check in, cuộn xuống cho người xem thấy thẻ Your taste lúc đầu (3 ratings), rồi mới chấm sao.
-
-**Ý (tiếng Việt):** Chấm 4 sao. App cập nhật khẩu vị của nhóm theo loại nơi và các thẻ. Lần sau bấm Plan B hoặc tìm quán, các nơi giống vậy sẽ được xếp cao hơn. Dữ liệu đi một vòng: nhập vào, xử lý, lưu lại, rồi dùng lại.
-
-**Câu đọc:**
-> "I give it four stars. The rating updates the group's taste profile, so the next Plan B and the next search rank places like this one higher. The loop closes: input, processing, storage, and back to the next decision."
-
-**Câu nối:** "Now, what if we want a quiet café at night?"
+Mẹo nhịp: thao tác nhanh, **chỉ dừng ở kết quả**. Khi dựng có thể tua nhanh x2 đoạn bấm, giữ tốc độ thường ở chỗ có kết quả.
 
 ---
 
-## Cảnh 6 — Tìm quán bằng câu gõ (2:45–3:15) [AI]
+## Cảnh 2 — Home: hôm nay đi đâu (1:00–1:20)
 
-**Người xem cần hiểu:** gõ như nói chuyện là app hiểu; app không đoán bừa khi thiếu dữ liệu; có dữ liệu cả nước.
+**Giới thiệu:** 2 chế độ · nạp chuyến mẫu · thẻ ngày · Next stop · đi gì mùa này · nút nhanh · Deals · Apps to have.
 
 **Thao tác**
-1. Tab **Explore**. Bản đồ Seoul, phóng to một chút cho các chấm hiện ra.
-2. Gõ: **quiet cafe for 4 at 9pm** → các ô lọc tự bật (cafe, 4 người, mở lúc 21:00).
-3. Chỉ vào dòng **"… places hidden: …"** (số nơi bị ẩn vì thiếu dữ liệu).
-4. (Nếu còn thời gian) Bấm nút chọn thành phố, cho thấy danh sách 10 thành phố.
+1. Màn hình chọn chế độ: bấm **Visitor · English** → **Load Sample Data**.
+2. Vuốt thẻ ngày từ **Day 2 of 4** sang Day 3 rồi quay lại (ảnh đổi theo ngày).
+3. Chỉ chuột lần lượt: **Next stop** (Gyeongbokgung, có ảnh) → thẻ mùa → hàng **Quick actions**.
+4. Cuộn xuống: thẻ **Deals** → **Apps to have** (17 app).
 
-**Ý (tiếng Việt):** Gõ một câu bình thường, app tự biến thành bộ lọc. Nơi nào không có giờ mở cửa thì app không đoán mà ẩn đi và nói rõ đã ẩn bao nhiêu nơi. Ngoài 100 nơi ở Seoul nhập tay, app có 48.759 địa điểm công khai của Tổng cục Du lịch Hàn Quốc ở 10 thành phố.
+**Kết quả cần cho thấy:** "Day 2 of 4", ảnh đổi khi vuốt, Next stop có giờ.
 
-**Câu đọc:**
-> "I just type: 'quiet cafe for four at 9 p.m.'. The app turns the sentence into filters. It never guesses: places with missing opening hours are hidden, and it tells me how many. Besides a hundred hand-entered Seoul places, Explore covers 48,759 public places from the Korea Tourism Organization, in ten cities."
-
-**Câu nối:** "Four friends, one dinner bill. Who pays whom?"
+**Câu đọc (khoảng 41 từ, giọng quảng cáo):**
+> "Let's start in Visitor mode with our trip: 4 friends, 4 days in Seoul. Home shows today at a glance: the next stop, what's in season, and every tool one tap away. Plus deals for visitors, and 17 apps worth installing."
 
 ---
 
-## Cảnh 7 — Chia tiền nhóm (3:15–3:50) [AI]
+## Cảnh 3 — Plan ①: tạo chuyến đi và tự lập lịch (1:20–2:09) [AI]
 
-**Người xem cần hiểu:** ghi chi tiêu nhanh, app tính ai nợ ai với ít lần chuyển khoản nhất, có biểu đồ.
+**Giới thiệu:** tạo chuyến đi · Plan from my wishes · Auto-plan (chia ngày theo khu vực, đường ngắn nhất, tự thêm bữa ăn) · bản đồ lộ trình · thời tiết + cảnh báo mưa · chỉ đường Kakao / Google Maps · Guide.
 
 **Thao tác**
-1. Tab **Wallet** → **Add expense**: 60.000 won, loại Food, Minh trả, chia đều 4 người, gắn với nơi vừa ăn.
-2. Chỉ vào thanh **ngân sách hôm nay** (tiến độ, cảnh báo nếu gần hết).
-3. Mở **Settle up**: chỉ vào danh sách chuyển khoản (chỉ vài dòng).
-4. Cuộn xuống biểu đồ **Insights** (theo loại, theo ngày, theo người).
+1. Tab **Plan** → **Edit trip**: lướt qua người đi cùng, khách sạn (gõ địa chỉ → **Find on the map** → ghim đúng chỗ), ngân sách mỗi ngày. Bấm **Cancel**.
+   - Bấm nút chọn chuyến đi (Trip) cho thấy có nhiều chuyến.
+2. **Plan from my wishes** → chọn **History**, **Food**, nhịp **Normal** → chỉ vào **dòng lý do** dưới một nơi. Quay lại (không lưu).
+3. Bấm **Day 3** → **Auto-plan** → dừng ở **"Saved … min of travel vs. your order"**.
+4. **Day 2**: chỉ vào bản đồ lộ trình, giờ đến từng điểm, chip **thời tiết**, nút **Kakao Map / Google Maps**.
+5. Bấm **Guide** ở Gyeongbokgung: làm gì, ý tưởng chụp, mặc gì, **Eat nearby**.
 
-**Ý (tiếng Việt):** Minh trả bữa tối. Ghi vào ví nhóm, chia đều cho 4 người. App so với ngân sách, rồi tính ai nợ ai với số lần chuyển khoản ít nhất. Biểu đồ đọc cùng dữ liệu đã lưu. Mỗi người còn có thể gửi chi tiêu của mình từ điện thoại riêng bằng link hoặc QR.
+**Kết quả cần cho thấy:** số phút tiết kiệm; bản đồ có đường đi; Guide mở ra.
 
-**Câu đọc:**
-> "Minh pays for dinner. I add it to the group wallet and split it four ways. The app checks it against today's budget, then 'Settle up' works out who owes whom with the fewest transfers. The charts read the same stored data. Each friend can also send their expenses from their own phone with a link or a QR code."
+**Câu đọc (khoảng 97 từ, giọng quảng cáo):**
+> "Making a trip takes a minute: dates, friends, hotel address and a daily budget. Got more than one trip? Switch anytime."
+>
+> "Tell it what you love. It picks places near your hotel, and tells you why. Tap Auto-plan. It groups stops by area, finds the shortest route, and adds lunch and dinner. That's [X] minutes of travel, saved."
+>
+> "Every stop shows the weather when you arrive, and warns you before rain. One tap opens the route in Kakao or Google Maps. And each stop has a guide: what to do, what to wear, where to eat nearby."
 
-**Câu nối:** "And of course, we took a lot of photos."
+**Chữ trên màn hình:** k-means clustering · shortest route from your hotel · weather by Open-Meteo
 
 ---
 
-## Cảnh 8 — Ảnh kỷ niệm tự vào đúng chỗ (3:50–4:30) [AI]
+## Cảnh 4 — Plan ①: Plan B và chấm sao (2:09–2:48) [AI] ★ quan trọng nhất
 
-**Người xem cần hiểu:** ảnh tự gắn vào đúng địa điểm nhờ GPS và giờ chụp; ảnh không rời máy; làm được video kỷ niệm.
+**Giới thiệu:** khoá ngày, giờ cố định, ghi chú · Plan B (5 lý do, 3 nơi thay thế đang mở) · chấm sao → học khẩu vị.
+
+**Vì sao quay ở Day 4:** Day 2 là "hôm nay", Plan B dùng giờ thật lúc quay. Day 4 dùng giờ trong lịch (11:00), quay lúc nào cũng ra cùng kết quả.
 
 **Thao tác**
-1. Tab **Memories** → chọn **Gyeongbokgung** → **Trend board** → dán link TikTok đã copy, chọn kiểu (ví dụ Pose).
-2. Bấm **Add photos** → chọn 4–5 ảnh đã chuẩn bị.
-3. Cho thấy ảnh có GPS tự vào **Gyeongbokgung** / **Myeongdong**, ảnh không có GPS nằm trong khay **Unassigned**.
-4. Bấm **Play memories video**, cho chạy 3–4 giây (nút **Save as video** để lưu file).
+1. Ở một điểm của Day 4: chỉ nhanh vào hàng nút **Lock day**, **Set time**, **+ Notes**, mũi tên lên/xuống.
+   - Bấm mũi tên **↑ ↓** đổi thứ tự một điểm, chỉ vào nút **Skip**.
+2. **Thanks Nature Cafe** → **Plan B** → chỉ qua 5 lý do → chọn **Full**.
+3. 3 thẻ gợi ý hiện ra. **Dừng 3 giây** ở **dòng giải thích** thẻ đầu (% giống, phút đi bộ, mở tới mấy giờ) → **Go here**.
+4. Lịch tự sửa; Thanks Nature Cafe nằm ở **Skipped or replaced**.
+5. Quán mới: **Check in** → **4 sao** → thẻ **Your taste**: từ "Learned from 3 ratings" thành "Learned from 4 ratings".
 
-**Ý (tiếng Việt):** Trước khi đi, lưu link trend để biết chụp kiểu gì ở mỗi nơi (chỉ lưu link, không tải video của người khác). Sau khi chụp, nhập ảnh: app đọc vị trí GPS và giờ chụp trong ảnh để tự gắn vào đúng nơi trong lịch. Ảnh không có GPS thì để mình tự chọn. Tất cả xử lý trên máy, ảnh không gửi đi đâu. Cuối cùng app làm video trình chiếu, lưu được thành file MP4.
+**Kết quả cần cho thấy:** 3 gợi ý có lý do; lịch đã thay; số rating tăng.
 
-**Câu đọc:**
-> "Before going, I save a trend link for Gyeongbokgung, so I know which shot to take. Only the link is saved, never the video. Now I import my photos. The app reads each photo's GPS and time, and matches it to the right stop in our plan. The one without GPS waits here for me. Everything stays on the device. Finally, it turns the trip into a slideshow video."
+**Câu đọc (khoảng 76 từ, giọng quảng cáo):**
+> "Want to change things? Reorder stops, skip one, lock it to a day, set a time, or add a note. Now the real test. The sheep café is full. Tap Plan B. Pick "Full". In a second, you get 3 places nearby, open when you get there, and just like the one you wanted. Each one tells you why. Tap "Go here". Done. Rate it 4 stars, and the next picks get even better."
 
-**Câu nối:** "Two more things before I finish."
+**Chữ trên màn hình:** Plan B = cosine similarity + distance + budget + your taste
 
 ---
 
-## Cảnh 9 — Công cụ cho khách, chế độ tiếng Hàn, giao diện tối (4:30–4:50)
+## Cảnh 5 — Plan ①: các trang phụ (2:48–3:00)
 
-**Người xem cần hiểu:** khách nước ngoài có thêm công cụ; người Hàn dùng toàn bộ bằng tiếng Hàn.
+**Giới thiệu:** Checklist + lịch tháng + lưu vào lịch điện thoại · Places & visits · Share trip bằng QR · Insights.
 
 **Thao tác**
-1. Home → **Taxi card** (thẻ chữ Hàn to đưa tài xế) → quay lại → **Phrases**, bấm nghe 1 câu (có tiếng đọc tiếng Hàn).
-2. Bánh răng ⚙ → **Local · Korean** → cả app đổi sang tiếng Hàn.
-3. Appearance → **Dark** (giao diện tối, trời sao, hình vẽ địa danh phía sau).
+1. **Checklist**: tick 1 mục → cuộn tới lịch tháng → chỉ nút **Add to my phone calendar (.ics)**.
+2. **Share trip**: cho thấy mã QR.
+3. Cuộn xuống **Trip insights**: biểu đồ **Best order / Your order**.
 
-**Câu đọc:**
-> "Visitors also get a taxi card in Korean, phrases with audio, an arrival guide and emergency numbers. Switch to Local mode, and the whole app is in Korean. And it has light and dark themes."
+**Câu đọc (khoảng 23 từ, giọng quảng cáo):**
+> "Plus a packing checklist that goes straight into your calendar, a QR code to share the trip, and charts of your travel time."
 
 ---
 
-## Cảnh 10 — Kết (4:50–5:00)
+## Cảnh 6 — Explore ②: tìm nơi để đi, để ăn (3:00–3:37) [AI]
 
-**Thao tác:** Settings → **Export JSON** (lưu file sao lưu). Hoặc để màn hình Home tối một lúc.
+**Giới thiệu:** bản đồ 10 thành phố · tìm quán bằng câu gõ · bộ lọc + sắp xếp · không đoán khi thiếu dữ liệu · trang địa điểm (giờ, giá, vé, Naver) · đi gì mùa này · Famous & MICHELIN · tự thêm địa điểm.
 
-**Ý (tiếng Việt):** Dữ liệu lưu trên máy và sao lưu ra file được. Thuật toán nằm riêng, có 606 bài kiểm tra.
+**Thao tác**
+1. Tab **Explore** → bấm nút chọn thành phố (thấy 10 thành phố) → giữ **Seoul**.
+2. Gõ **quiet cafe for 4 at 9pm** → **Apply** → bộ lọc tự bật. Mở **Filters** lướt qua (chay, halal, menu tiếng Anh). Bấm nút **Sort by** một lần.
+3. Chỉ vào dòng **"… places hidden"**.
+4. Mở **Gyeongbokgung**: giờ mở cửa, phần **Ticket** (giá, đóng thứ Ba, mặc hanbok miễn phí), nút **Naver Map**.
+5. Lướt nhanh: **What to do this season** → tab **Spring** (hoa anh đào) → **Famous & MICHELIN** → **+ Add a place**.
 
-**Câu đọc:**
-> "All data stays on the device and can be backed up to a file. Every algorithm is tested, with 606 tests. This was Plan Korea. Thank you."
+6. **+ Add a place** → cuộn xuống phần gói địa điểm (xuất / nhập file) → mở **Share my tips** cho thấy mã QR.
+
+**Kết quả cần cho thấy:** bộ lọc tự bật từ câu gõ; dòng "places hidden"; phần Ticket.
+
+**Câu đọc (khoảng 72 từ, giọng quảng cáo):**
+> "Explore covers 10 cities and nearly 49,000 places. Just type what you want, "quiet cafe for 4 at 9pm", and it sets the filters for you. Missing opening hours? It won't guess. It tells you. Open a place for hours, prices and ticket tips. Browse cherry blossom season and MICHELIN picks. Found a hidden gem? Add it, save your spots as a place pack, and share your tips by QR code."
+
+**Chữ trên màn hình:** 48,759 public places · Korea Tourism Organization · 10 cities
+
+---
+
+## Cảnh 7 — Wallet ③: tiền của cả nhóm (3:37–4:05) [AI]
+
+**Giới thiệu:** thêm chi tiêu (ai trả, chia đều / không đều) · ngân sách + cảnh báo · Settle up · biểu đồ · gộp chi tiêu giữa các điện thoại.
+
+**Thao tác**
+1. Tab **Wallet** → **Add expense**: 60000, **Food**, **Paid by** Minh, **Shared by** cả 4, **Equally** → lưu.
+2. Chỉ vào thanh ngân sách **Today / Whole trip**. Nếu thanh đã vàng/đỏ thì dừng ở đó (cảnh báo 80% / 100%).
+3. Mở **Settle up**: "**… transfers settle everything**".
+4. Cuộn xuống biểu đồ: **By category / By day / By person**.
+5. Chỉ nút gửi chi tiêu bằng QR (Join trip).
+
+**Kết quả cần cho thấy:** dòng "… transfers settle everything".
+
+**Câu đọc (khoảng 56 từ, giọng quảng cáo):**
+> "Dinner's on Minh. Add it, and split it 4 ways, or by what each person had. Wallet warns you at 80 percent of your budget, and again at 100. Tap "Settle up": who pays whom, in the fewest transfers. Charts show where the money went, and friends can send their costs from their own phones."
+
+**Chữ trên màn hình:** Fewest transfers · no server · share by QR
+
+---
+
+## Cảnh 8 — Memories ④: ảnh và kỷ niệm (4:05–4:39) [AI]
+
+**Giới thiệu:** trend board · ảnh tự vào đúng nơi (GPS + giờ chụp) · xem theo địa điểm / album ngày · số liệu kỷ niệm · Memories video + lưu thành file.
+
+**Thao tác**
+1. Tab **Memories** → **Gyeongbokgung** → **Save a trend**: dán link TikTok, chọn **Pose** → **Save trend**.
+   - Ở trend vừa lưu, bấm **Mark shot**.
+2. **Import photos** → chọn 4–5 ảnh. Ảnh có GPS tự vào **Gyeongbokgung** / **Myeongdong**; ảnh không có GPS nằm ở **Unassigned**.
+3. Bấm tab **Album** (ảnh theo ngày) → chỉ vào số liệu (**… of … trends shot**).
+4. **Play memories video** → **Play** 3 giây → chỉ nút **Save as video**.
+
+**Kết quả cần cho thấy:** ảnh tự vào đúng nơi; video chạy.
+
+**Câu đọc (khoảng 66 từ, giọng quảng cáo):**
+> "Saw a trend you want to copy? Save the link to the place, and tick it off once it's shot. After the day, import your photos. Plan Korea reads where and when each one was taken, and puts it on the right stop. Browse by place or by day, see your trip in numbers, then turn it all into a video. And nothing leaves your phone."
+
+**Chữ trên màn hình:** Photo GPS + time (EXIF) → matched to your plan · made on this device
+
+---
+
+## Cảnh 9 — Công cụ cho khách + dùng chung (4:39–5:07)
+
+**Giới thiệu:** Taxi card · Phrases (nghe + dịch) · Emergency · Money exchange · Arrival guide · chế độ Local tiếng Hàn · giao diện sáng / tối.
+
+**Thao tác (mỗi màn 1 giây, tua nhanh)**
+1. Home → **Taxi card** → **Phrases** (bấm **Listen** 1 câu) → **Emergency** → **Money exchange** → **Arrival Guide** (chỉ nút **+ Add to checklist**).
+2. ⚙ → **Local · Korean** (cả app đổi sang tiếng Hàn) → **Appearance → Dark**.
+
+3. Kéo cửa sổ rộng ra (hoặc mở trên máy tính) cho thấy bố cục 2 cột → ⚙ → **Export JSON** (sao lưu) → nhắc nút **Add to Home Screen**.
+
+**Câu đọc (khoảng 57 từ, giọng quảng cáo):**
+> "Visitors get a taxi card, phrases with audio and a translator, emergency numbers, money exchange and an arrival guide. Switch to Local mode, and the tourist-only features are hidden: a clean interface, completely in Korean. Light or dark, phone or laptop. Add it to your home screen like an app, and back up everything to one file."
+
+---
+
+# C. KẾT (5:07–5:20)
+
+## Cảnh 10 — Kết
+
+**Thao tác:** Settings → **Export JSON** (lưu file sao lưu), hoặc để màn hình Home một lúc.
+
+**Câu đọc (khoảng 24 từ, giọng quảng cáo):**
+> "Your plans will break. Your trip doesn't have to. Plan Korea. Free, in your browser, today. Every feature is tested: 622 tests. Thank you!"
+
+**Chữ trên màn hình:** jerrrykj.github.io/plan-korea
 
 ---
 
@@ -254,7 +312,7 @@ Vòng dữ liệu mà giáo sư hỏi (input → processing → storage → visu
 - **Dừng 2–3 giây ở chỗ có con số hoặc lời giải thích**: "time saved", dòng giải thích Plan B, dòng "places hidden", danh sách Settle up. Khi dựng có thể phóng to (zoom) vào đó.
 - Di chuột chậm, chỉ vào đúng chỗ đang nói. Khi đang nói thì để chuột đứng yên.
 - Cắt hết đoạn chờ tải bản đồ hay ảnh.
-- Nếu bị quá 5 phút: bỏ bước 4 của Cảnh 6 (chọn thành phố) và bước 1 của Cảnh 8 (trend link) trước.
+- Nếu bị dài quá 5 phút: bỏ bước 1 của Cảnh 3 (Edit trip) và bước 5 của Cảnh 6 (lướt mùa / MICHELIN) trước. Đề ghi video "khoảng 5 phút", nên 4–4,5 phút là ổn; đừng dưới 3,5 phút.
 - Plan B ở **Day 2 (hôm nay)** dùng giờ thật lúc quay; ở **Day 3, Day 4** dùng giờ trong lịch. Vì vậy kịch bản quay Plan B ở Day 4 để kết quả luôn giống nhau. Nếu muốn quay ở Day 2 thì quay vào ban ngày (khoảng 11:00–20:00 giờ Hàn).
 - Muốn quay lại từ đầu: mở một cửa sổ ẩn danh mới.
 

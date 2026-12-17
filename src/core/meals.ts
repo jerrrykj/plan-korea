@@ -1,7 +1,7 @@
 // Meal insertion (proposal F4.5). Pure, no React.
 // If a day has no meal stop in the lunch (11:30–13:30) or dinner (18:00–20:00) window, pick the best
 // open restaurant near the point of the route where the window falls, using the M3 weights.
-// Restaurants with unknown hours are a fallback; a food market in the window already is a meal.
+// Restaurants with unknown hours are a fallback; a food market or a 3-hour visit in the window already is a meal.
 import type { Place } from '../data/placeSchema'
 import { haversineMeters, type LatLng } from './geo'
 import { isOpenAt, minutesUntilClose } from './hours'
@@ -19,6 +19,12 @@ export const UNKNOWN_HOURS_PENALTY = 100
 
 const FOOD_MARKET = /market|food street|시장|먹자골목|먹거리/i
 const NOT_FOOD = /mall|department|outlet|electronic|fashion|clothing|book|몰|백화점|아울렛|전자|의류|서점/i
+
+/**
+ * A visit this long (a theme park, a full palace tour) that overlaps a meal window includes the meal:
+ * people eat inside, so no restaurant is added that would end up hours after the window.
+ */
+export const LONG_VISIT_MINUTES = 180
 
 /** A traditional or food market: eating there counts as the meal (Gwangjang, Tongin, Noryangjin). */
 export function isFoodMarket(place: Pick<Place, 'nameEn' | 'nameKo' | 'category'>): boolean {
@@ -81,7 +87,10 @@ export function insertMeals<T extends PlanItem>(items: readonly T[], ctx: MealCo
     const day = scheduleDay(result, ctx.hotel, ctx.weekday, ctx.startMinutes)
     // A food market visited during the window is the meal; so is a meal stop (F4.5).
     const hasMeal = day.visits.some(
-      (v) => (v.item.isMeal || isFoodMarket(v.item.place)) && v.start <= window.end && v.leave >= window.start,
+      (v) =>
+        (v.item.isMeal || isFoodMarket(v.item.place) || v.leave - v.start >= LONG_VISIT_MINUTES) &&
+        v.start <= window.end &&
+        v.leave >= window.start,
     )
     const lastLeave = day.visits[day.visits.length - 1]!.leave
     if (hasMeal || (window === DINNER_WINDOW && lastLeave < window.start - 60)) continue

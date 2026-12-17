@@ -25,7 +25,7 @@ describe('insertMeals (F4.5)', () => {
   it('adds dinner only when the day still runs in the evening', () => {
     const short = insertMeals([sight('A', 200)], ctx([restaurant('L', 100), restaurant('D', 300)]), make)
     expect(ids(short)).toEqual(['A', 'L'])
-    const long = [sight('A', 200, 120), sight('B', 400, 180), sight('C', 600, 180)]
+    const long = [sight('A', 200, 120), sight('B', 400, 170), sight('C', 600, 170)]
     expect(insertMeals(long, ctx([restaurant('L', 100), restaurant('D', 300)]), make).filter((i) => i.isMeal)).toHaveLength(2)
   })
 
@@ -58,6 +58,16 @@ describe('insertMeals (F4.5)', () => {
     expect(ids(insertMeals(day, ctx([unknown, checked]), make))).toContain('checked')
     const fallback = insertMeals(day, ctx([unknown]), make)
     expect(ids(fallback)).toContain('unknown')
+  })
+
+  it('counts a visit of 3 hours or more in the window as the meal (theme park)', () => {
+    const park = sight('park', 300, 240)
+    const day = [sight('A', 200, 60), park, sight('B', 400, 60)]
+    const s = scheduleDay(day, HOTEL, 1)
+    expect(s.visits[1]!.start).toBeLessThanOrEqual(13 * 60 + 30)
+    const result = insertMeals(day, ctx([restaurant('R', 350)]), make)
+    expect(result.filter((i) => i.isMeal && i.place.id === 'R').length).toBeLessThanOrEqual(1)
+    expect(ids(result).slice(0, 3)).toEqual(['A', 'park', 'B'])
   })
 
   it('counts a food market in the meal window as the meal', () => {

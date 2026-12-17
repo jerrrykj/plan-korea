@@ -6,7 +6,7 @@ import { AttributionControl, CircleMarker, MapContainer, Polyline, TileLayer, us
 import { latLngBounds } from 'leaflet'
 import { CATEGORY_COLORS } from '../config/categories'
 import { THEME } from '../config/theme'
-import { DETAIL_ZOOM, MAX_PUBLIC_MARKERS, PUBLIC_MIN_ZOOM, TILE_ATTRIBUTION, TILE_URL } from '../config/map'
+import { DEFAULT_ORIGIN, DETAIL_ZOOM, MAX_PUBLIC_MARKERS, PUBLIC_MIN_ZOOM, TILE_ATTRIBUTION, TILE_URL } from '../config/map'
 import { pickInBox, type Box, type LatLng } from '../core/geo'
 import type { Place } from '../data/placeSchema'
 
@@ -110,12 +110,15 @@ export function MapView({
 }: MapViewProps) {
   const fitPoints: LatLng[] = [...(allPlaces ?? places), ...(hotel ? [hotel] : [])]
   const bounds = latLngBounds(fitPoints.map((p) => [p.lat, p.lng]))
+  // Fitting one point (a new trip with only its hotel) or none gives no zoom and breaks Leaflet: center instead.
+  const onePoint = fitPoints.length <= 1 ? { center: fitPoints[0] ?? DEFAULT_ORIGIN, zoom: fitPoints.length ? DETAIL_ZOOM : 12 } : undefined
+  const view = startView ?? onePoint
   const selected = places.find((p) => p.id === selectedId)
   return (
     <div role="region" aria-label={label} className="h-full w-full">
       <MapContainer
-        {...(startView
-          ? { center: [startView.center.lat, startView.center.lng] as [number, number], zoom: startView.zoom }
+        {...(view
+          ? { center: [view.center.lat, view.center.lng] as [number, number], zoom: view.zoom }
           : { bounds, boundsOptions: { paddingTopLeft: [24, 24] as [number, number], paddingBottomRight: [24, bottomInsetPx + 24] as [number, number] } })}
         attributionControl={false}
         // Canvas draws thousands of circle markers (public data) much faster than SVG.

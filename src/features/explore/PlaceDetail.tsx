@@ -16,6 +16,7 @@ import { useTickets } from './useTickets'
 import { placeNames, priceText } from './placeText'
 import { useCopyText } from '../../hooks/useCopyText'
 import { usePlacesStore } from '../../store/placesStore'
+import { VisitGuide } from '../visitGuide/VisitGuide'
 
 interface PlaceDetailProps {
   place: Place
@@ -42,6 +43,7 @@ export function PlaceDetail({ place, distanceM, onBack, actions }: PlaceDetailPr
   const names = placeNames(place, i18n.language)
   const { state: copyState, copy } = useCopyText()
   const snapshot = usePlacesStore((s) => s.publicSnapshot)
+  const loadedPlaces = usePlacesStore((s) => s.places)
   const ticket = useTickets().get(place.id)
   const highlight = useHighlights().get(place.id)
   const note = i18n.language === 'ko' ? (place.noteKo ?? place.noteEn) : (place.noteEn ?? place.noteKo)
@@ -81,6 +83,8 @@ export function PlaceDetail({ place, distanceM, onBack, actions }: PlaceDetailPr
       <HighlightSection category={place.category} highlight={highlight} hasBusyHours={(place.busyHours?.length ?? 0) > 0} />
 
       {ticket && <TicketSection ticket={ticket} />}
+
+      <VisitGuide place={place} places={loadedPlaces} />
 
       {actions}
 

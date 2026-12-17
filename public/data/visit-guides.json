@@ -1,0 +1,131 @@
+[
+  {
+    "id": "hongdae-walking-street",
+    "placeIds": ["HD-012"],
+    "todo": { "en": "Walk the street and its side alleys for clothes, stickers and photo booths. Busking starts in the afternoon.", "ko": "거리와 골목을 걸으며 옷가게, 스티커 숍, 포토부스를 둘러보세요. 오후부터 버스킹이 시작돼요." },
+    "photo": { "en": "Four-cut photo booth strip with the whole group, matching poses.", "ko": "친구들과 같은 포즈로 인생네컷 찍기." },
+    "wear": { "en": "Comfortable sneakers and a small cross-body bag; it gets crowded.", "ko": "편한 운동화와 작은 크로스백. 사람이 많아요." }
+  },
+  {
+    "id": "thanks-nature-cafe",
+    "placeIds": ["HD-001"],
+    "todo": { "en": "Order a drink and say hello to the sheep that live at the café.", "ko": "음료를 주문하고 카페에 사는 양을 만나 보세요." },
+    "photo": { "en": "Short video of the sheep next to your drink.", "ko": "음료 옆에 있는 양을 짧은 영상으로." },
+    "wear": { "en": "Casual clothes you do not mind near animals.", "ko": "동물 곁이라 편한 옷." }
+  },
+  {
+    "id": "kim-chun-bae",
+    "placeIds": ["HD-006"],
+    "todo": { "en": "Korean BBQ: the staff grill the meat at your table. Order per person, then add rice or noodles at the end.", "ko": "직원이 테이블에서 고기를 구워 줘요. 인원수대로 주문하고 마지막에 밥이나 면을 추가하세요." },
+    "photo": { "en": "Close-up of the meat on the grill, with the sound on.", "ko": "불판 위 고기 클로즈업, 소리와 함께." },
+    "wear": { "en": "Clothes you can wash: BBQ smoke sticks to them.", "ko": "고기 냄새가 배니 세탁하기 쉬운 옷." }
+  },
+  {
+    "id": "yeouido-park",
+    "placeIds": ["KT-264340", "KT-1064767"],
+    "todo": { "en": "Walk under the cherry trees, then rent a bike or sit by the Han River.", "ko": "벚꽃길을 걷고, 자전거를 빌리거나 한강 앞에 앉아 쉬어요." },
+    "photo": { "en": "Slow-motion walk under the blossoms, petals falling.", "ko": "꽃잎이 떨어지는 벚꽃길 슬로모션 워킹." },
+    "wear": { "en": "Light pastel layers and a thin jacket: April evenings are cool.", "ko": "밝은 파스텔 톤 옷과 얇은 겉옷. 4월 저녁은 쌀쌀해요." }
+  },
+  {
+    "id": "kakao-friends-hongdae",
+    "placeIds": ["KT-2579751"],
+    "todo": { "en": "Shop for Ryan and friends goods; the big character figures are free to see.", "ko": "라이언과 친구들 굿즈 쇼핑. 큰 캐릭터 조형물은 그냥 구경해도 돼요." },
+    "photo": { "en": "Pose next to the giant character figure.", "ko": "대형 캐릭터 옆에서 인증샷." },
+    "wear": { "en": "Anything; bring a tote bag for what you buy.", "ko": "자유롭게. 쇼핑백 대신 에코백을 챙기세요." }
+  },
+  {
+    "id": "ak-plaza-hongdae",
+    "placeIds": ["KT-4188561"],
+    "todo": { "en": "Indoor shopping above Hongik Univ. Station: good when it rains or gets cold.", "ko": "홍대입구역 위 실내 쇼핑. 비 오거나 추울 때 좋아요." },
+    "photo": { "en": "Outfit try-on video, before and after.", "ko": "옷 입어 보기 전후 영상." },
+    "wear": { "en": "Easy-to-change clothes for fitting rooms.", "ko": "탈의실에서 갈아입기 쉬운 옷." }
+  },
+  {
+    "id": "gyeongui-line-forest-park",
+    "placeIds": ["YN-016"],
+    "todo": { "en": "Walk along the old railway park and stop at the cafés of Yeonnam-dong.", "ko": "옛 철길 공원을 걷다가 연남동 카페에 들러요." },
+    "photo": { "en": "Picnic mat on the grass with drinks from a nearby café.", "ko": "근처 카페 음료와 잔디 위 피크닉." },
+    "wear": { "en": "Sneakers; a light mat or scarf to sit on.", "ko": "운동화, 앉을 돗자리나 스카프." }
+  },
+  {
+    "id": "gyeongbokgung",
+    "placeIds": ["GB-001", "KT-264337"],
+    "todo": { "en": "Rent a hanbok nearby first: entry is free in hanbok. See the main hall and the pond pavilion.", "ko": "근처에서 한복을 먼저 대여하세요. 한복을 입으면 입장이 무료예요. 근정전과 경회루를 둘러보세요." },
+    "photo": { "en": "Hanbok walk through the palace gates, filmed from behind.", "ko": "한복 입고 궁궐 문을 지나가는 뒷모습 영상." },
+    "wear": { "en": "Hanbok (rental shops are by the station) and flat shoes: the courtyards are gravel.", "ko": "한복(역 근처 대여점)과 낮은 신발. 마당이 자갈길이에요." }
+  },
+  {
+    "id": "national-palace-museum",
+    "placeIds": ["GB-002"],
+    "todo": { "en": "Royal objects of the Joseon kings, right next to the palace. Good indoor break.", "ko": "경복궁 바로 옆, 조선 왕실 유물. 실내에서 쉬어 가기 좋아요." },
+    "photo": { "en": "Calm shots of the royal seals and the king's throne screen.", "ko": "어보와 일월오봉도 같은 왕실 유물 사진." },
+    "wear": { "en": "Same as the palace; there is a locker for bags.", "ko": "궁궐과 같은 차림. 짐 보관함이 있어요." }
+  },
+  {
+    "id": "bukchon-hanok-village",
+    "placeIds": ["KT-561382"],
+    "todo": { "en": "Walk the hanok alleys. People live here: keep your voice down and do not enter houses.", "ko": "한옥 골목을 걸어요. 주민이 사는 곳이니 조용히, 집 안에는 들어가지 마세요." },
+    "photo": { "en": "Rooftop view down the sloping alley with the city behind.", "ko": "도시가 내려다보이는 언덕 골목의 기와지붕 뷰." },
+    "wear": { "en": "Hanbok if you rented one; good shoes for the hills.", "ko": "대여한 한복 그대로, 언덕길이라 편한 신발." }
+  },
+  {
+    "id": "ikseon-dong",
+    "placeIds": ["KT-2943972"],
+    "todo": { "en": "Small hanok alleys full of cafés and dessert shops. Take a coffee break here.", "ko": "카페와 디저트 가게가 모인 한옥 골목. 여기서 커피 한잔 쉬어 가세요." },
+    "photo": { "en": "Dessert on a tray in a hanok courtyard café.", "ko": "한옥 마당 카페의 디저트 플레이팅." },
+    "wear": { "en": "Smart casual; the alleys are narrow, keep bags small.", "ko": "깔끔한 캐주얼. 골목이 좁아 가방은 작게." }
+  },
+  {
+    "id": "gwangjang-market",
+    "placeIds": ["KT-273761"],
+    "todo": { "en": "Eat at the food stalls in the middle of the market and share several dishes.", "ko": "시장 한가운데 먹거리 노점에서 여러 음식을 나눠 먹어요." },
+    "photo": { "en": "Pancake frying on the hot plate, then the first bite.", "ko": "철판에서 부쳐지는 빈대떡, 그리고 첫 입." },
+    "wear": { "en": "Casual; bring cash in small notes.", "ko": "편한 차림, 소액 현금을 챙기세요." },
+    "eat": { "en": "Bindaetteok (mung bean pancake), mayak gimbap, yukhoe.", "ko": "빈대떡, 마약김밥, 육회." }
+  },
+  {
+    "id": "gamcheon-culture-village",
+    "placeIds": ["KT-1998211"],
+    "todo": { "en": "Walk the colourful hillside lanes, art pieces and lookouts over the port.", "ko": "알록달록한 언덕 골목과 작품, 항구가 보이는 전망대를 걸어요." },
+    "photo": { "en": "Sitting next to the Little Prince statue, looking over the village.", "ko": "어린왕자 조형물 옆에 앉아 마을 바라보기." },
+    "wear": { "en": "Sneakers: many stairs and steep lanes.", "ko": "계단과 비탈이 많아 운동화 필수." }
+  },
+  {
+    "id": "jagalchi-market",
+    "placeIds": ["KT-2382544"],
+    "todo": { "en": "See the fish market, then have a seafood lunch at one of the restaurants inside.", "ko": "수산시장을 구경하고 안쪽 식당에서 해산물 점심을 먹어요." },
+    "photo": { "en": "Rows of fresh seafood, then the full table.", "ko": "싱싱한 해산물 진열, 그리고 한 상 차림." },
+    "wear": { "en": "Shoes that can get wet; the floor is often damp.", "ko": "바닥이 젖어 있어 젖어도 되는 신발." },
+    "eat": { "en": "Grilled fish or raw fish (hoe) with the group.", "ko": "생선구이나 모둠회." }
+  },
+  {
+    "id": "busan-x-the-sky",
+    "placeIds": ["KT-2815428"],
+    "todo": { "en": "Go up the observatory for the view over Haeundae Beach. Go near sunset if you can.", "ko": "전망대에 올라 해운대 해변을 내려다봐요. 가능하면 해 질 녘에." },
+    "photo": { "en": "Silhouette against the window with the beach below.", "ko": "해변을 배경으로 창가 실루엣." },
+    "wear": { "en": "Anything; bring a jacket for the beach walk after.", "ko": "자유롭게. 내려와서 해변 산책할 겉옷." }
+  },
+  {
+    "id": "dongmun-market",
+    "placeIds": ["KT-4189343"],
+    "todo": { "en": "Try Jeju snacks and buy tangerines or chocolates as gifts.", "ko": "제주 간식을 맛보고 귤이나 초콜릿 기념품을 사요." },
+    "photo": { "en": "Opening a box of Jeju tangerines.", "ko": "제주 귤 박스 언박싱." },
+    "wear": { "en": "Casual; bring a bag for gifts.", "ko": "편한 차림, 기념품 담을 가방." },
+    "eat": { "en": "Tangerine juice and street snacks.", "ko": "귤 주스와 길거리 간식." }
+  },
+  {
+    "id": "hamdeok-beach",
+    "placeIds": ["KT-1052165"],
+    "todo": { "en": "Walk on the beach and up the small Seoubong hill next to it.", "ko": "해변을 걷고 바로 옆 서우봉에 올라 보세요." },
+    "photo": { "en": "Clear turquoise water from the hill above the beach.", "ko": "언덕 위에서 내려다본 에메랄드빛 바다." },
+    "wear": { "en": "Windbreaker: Jeju is windy in April. Sunglasses.", "ko": "4월 제주는 바람이 세요. 바람막이와 선글라스." }
+  },
+  {
+    "id": "seongsan-ilchulbong",
+    "placeIds": ["KT-264207"],
+    "todo": { "en": "Climb the crater stairs for the view from the top.", "ko": "계단을 올라 분화구 정상의 풍경을 봐요." },
+    "photo": { "en": "Wide shot of the crater rim at the top.", "ko": "정상에서 분화구 테두리 와이드 샷." },
+    "wear": { "en": "Sneakers and a windbreaker; bring water.", "ko": "운동화와 바람막이, 물을 챙기세요." }
+  }
+]

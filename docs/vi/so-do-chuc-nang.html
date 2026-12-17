@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 2000px; padding: 48px 56px 40px; font-family: -apple-system, "Apple SD Gothic Neo", "Helvetica Neue", sans-serif; color: #1f2430;
+    background: radial-gradient(900px 600px at 15% 10%, #dfe7ff 0, transparent 70%), radial-gradient(800px 600px at 90% 20%, #ffe3e9 0, transparent 70%),
+                radial-gradient(900px 700px at 80% 95%, #d6f3ec 0, transparent 70%), radial-gradient(800px 600px at 10% 95%, #fff1c9 0, transparent 70%), #f7f8fb; }
+  h1 { font-size: 40px; font-weight: 800; text-align: center; }
+  .sub { text-align: center; color: #5b6272; font-size: 20px; margin-top: 6px; }
+  .legend { display: flex; gap: 22px; justify-content: center; margin-top: 14px; font-size: 17px; color: #444; }
+  .legend span b { display: inline-block; padding: 1px 8px; border-radius: 99px; margin-right: 6px; }
+  .grid { position: relative; display: grid; grid-template-columns: 1fr 400px 1fr; gap: 34px; margin-top: 30px; align-items: start; }
+  .col { display: flex; flex-direction: column; gap: 28px; z-index: 1; }
+  .center-col { display: flex; flex-direction: column; gap: 28px; align-items: center; z-index: 1; }
+  .hub { width: 360px; height: 360px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: linear-gradient(140deg, #6d3cf0, #2d5be3); color: #fff; box-shadow: 0 24px 60px rgba(45,91,227,.35); margin-top: 290px; text-align: center; }
+  .hub .bolt { font-size: 64px; line-height: 1; }
+  .hub .name { font-size: 46px; font-weight: 800; margin-top: 8px; }
+  .hub .tag { font-size: 18px; opacity: .9; margin-top: 8px; padding: 0 30px; }
+  .card { background: rgba(255,255,255,.96); border-radius: 26px; padding: 22px 26px; border: 3px solid var(--c); box-shadow: 0 10px 30px rgba(30,40,70,.08); width: 100%; }
+  .card h2 { display: flex; align-items: center; gap: 12px; font-size: 27px; font-weight: 800; color: var(--c); }
+  .card h2 small { font-size: 16px; font-weight: 700; color: #fff; background: var(--c); border-radius: 99px; padding: 3px 12px; }
+  .card h2 .ko { font-size: 20px; color: #8a90a0; font-weight: 600; }
+  .card .what { color: #5b6272; font-size: 17px; margin: 4px 0 10px; }
+  .card ul { padding-left: 0; list-style: none; display: grid; gap: 7px; }
+  .card li { font-size: 18.5px; line-height: 1.35; padding-left: 20px; position: relative; }
+  .card li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+  .card li b { font-weight: 700; }
+  .ai { font-size: 13px; font-weight: 800; color: #fff; background: #6d3cf0; border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+  .v { font-size: 13px; font-weight: 800; color: #7a4a00; background: #ffc53d; border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+  .main { --w: 1; }
+  .minor { opacity: .97; border-style: dashed; }
+  .bottom { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 34px; margin: 30px 120px 0; z-index: 1; }
+  svg#lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; overflow: visible; }
+  .foot { margin-top: 28px; text-align: center; color: #5b6272; font-size: 17px; }
+</style></head>
+<body>
+  <h1>Plan Korea — sơ đồ chức năng</h1>
+  <p class="sub">4 chức năng chính (viền liền) · chức năng phụ (viền đứt) · chạy hoàn toàn trên trình duyệt, không cần tài khoản</p>
+  <div class="legend"><span><b style="background:#6d3cf0;color:#fff">AI</b>thuật toán thông minh</span><span><b style="background:#ffc53d;color:#7a4a00">V</b>chỉ ở chế độ khách nước ngoài (Visitor)</span></div>
+
+  <div class="grid" id="grid">
+    <svg id="lines"></svg>
+    <div class="col">
+      <div class="card main" style="--c:#2d5be3" data-link>
+        <h2>① Plan <span class="ko">일정 · lịch trình</span><small>CHÍNH</small></h2>
+        <p class="what">Lên lịch và giữ chuyến đi chạy tiếp khi có sự cố</p>
+        <ul>
+          <li><b>Tạo chuyến đi:</b> ngày đi, nhóm bạn, khách sạn, ngân sách, nhiều chuyến</li>
+          <li><b>Auto-plan</b><span class="ai">AI</span> chia ngày theo khu vực, đường đi ngắn nhất từ khách sạn, tự thêm bữa trưa/tối</li>
+          <li><b>Plan from my wishes</b><span class="ai">AI</span> chọn sở thích → app tự chọn nơi và lập lịch</li>
+          <li><b>Plan B</b><span class="ai">AI</span> đóng cửa, hết chỗ, xếp hàng, đắt, không hợp → 3 nơi thay thế gần đó</li>
+          <li><b>Chấm sao → học khẩu vị</b><span class="ai">AI</span></li>
+          <li><b>Guide</b> mỗi điểm: làm gì, ý tưởng chụp, mặc gì, ăn gì gần đó, link TikTok</li>
+          <li><b>Thời tiết</b> theo giờ đến + cảnh báo mưa; chỉ đường Kakao / Google Maps</li>
+          <li>Khoá ngày, giờ cố định, ghi chú, kéo đổi thứ tự, bỏ qua</li>
+          <li><b>Checklist</b> + lịch tháng + lưu vào lịch điện thoại (.ics)</li>
+          <li><b>Share trip</b> bằng QR / link · <b>Insights</b> biểu đồ di chuyển</li>
+        </ul>
+      </div>
+      <div class="card minor" style="--c:#e0365a" data-link>
+        <h2>Home <span class="ko">오늘 · hôm nay</span><small>PHỤ</small></h2>
+        <ul>
+          <li><b>Thẻ ngày</b> vuốt Day 1…N, đếm ngược</li>
+          <li><b>Next stop</b> điểm tiếp theo + ảnh thật</li>
+          <li><b>Đi gì mùa này</b></li>
+          <li>Nút nhanh tới công cụ, <b>Deals</b><span class="v">V</span></li>
+          <li><b>Apps to have</b>: 17 app nên cài</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="center-col">
+      <div class="hub" id="hub"><div class="bolt">⚡</div><div class="name">Plan Korea</div><div class="tag">Giữ chuyến đi Hàn Quốc đúng kế hoạch, kể cả khi kế hoạch hỏng</div></div>
+    </div>
+
+    <div class="col">
+      <div class="card main" style="--c:#087a67" data-link>
+        <h2>② Explore <span class="ko">탐방 · khám phá</span><small>CHÍNH</small></h2>
+        <p class="what">Tìm nơi để đi, để ăn</p>
+        <ul>
+          <li><b>Bản đồ 10 thành phố</b>: Seoul, Busan, Jeju, Gyeongju…</li>
+          <li><b>Tìm quán bằng câu gõ</b><span class="ai">AI</span> "quiet cafe for 4 at 9pm"</li>
+          <li><b>Bộ lọc</b>: đang mở, giá, số người, chay, halal, menu tiếng Anh · <b>sắp xếp</b></li>
+          <li><b>Trang địa điểm</b>: giờ mở, giá, vé, Naver Map</li>
+          <li><b>Đi gì mùa này</b>: hoa anh đào, biển, lá đỏ, tuyết</li>
+          <li><b>Famous &amp; MICHELIN</b> + mẹo khi quán đông</li>
+          <li>Tự thêm địa điểm, gói địa điểm, mẹo chia sẻ bằng QR</li>
+        </ul>
+      </div>
+      <div class="card main" style="--c:#c98a00" data-link>
+        <h2>③ Wallet <span class="ko">지갑 · ví nhóm</span><small>CHÍNH</small></h2>
+        <p class="what">Tiền của cả nhóm</p>
+        <ul>
+          <li><b>Thêm chi tiêu</b>: ai trả, chia cho ai (đều / không đều)</li>
+          <li><b>Ngân sách</b> + cảnh báo 80% / 100%</li>
+          <li><b>Settle up</b><span class="ai">AI</span> ai trả ai, ít lần chuyển nhất</li>
+          <li><b>Biểu đồ</b> theo loại, ngày, người</li>
+          <li>Gộp chi tiêu giữa các điện thoại bằng QR</li>
+        </ul>
+      </div>
+      <div class="card main" style="--c:#6d3cf0" data-link>
+        <h2>④ Memories <span class="ko">추억 · kỷ niệm</span><small>CHÍNH</small></h2>
+        <p class="what">Ảnh và kỷ niệm theo từng nơi</p>
+        <ul>
+          <li><b>Ảnh tự vào đúng nơi</b><span class="ai">AI</span> theo GPS + giờ chụp</li>
+          <li>Xem theo địa điểm hoặc album từng ngày</li>
+          <li><b>Trend board</b>: lưu link trend, đánh dấu đã chụp</li>
+          <li><b>Memories video</b>: trình chiếu + xuất MP4</li>
+          <li>Số liệu kỷ niệm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <div class="card minor" style="--c:#c98a00" data-link>
+        <h2>Công cụ cho khách <span class="ko">Visitor</span><small>PHỤ</small></h2>
+        <ul>
+          <li><b>Taxi card</b> chữ to tiếng Hàn đưa tài xế<span class="v">V</span></li>
+          <li><b>Phrases</b> nghe giọng đọc + <b>dịch Anh ↔ Hàn</b><span class="v">V</span></li>
+          <li><b>Emergency</b> 112, 119, 1330… bấm là gọi<span class="v">V</span></li>
+          <li><b>Money exchange</b> đổi tiền, quy đổi<span class="v">V</span></li>
+          <li><b>Arrival guide</b> 16 bước khi mới tới<span class="v">V</span></li>
+        </ul>
+      </div>
+      <div class="card minor" style="--c:#5b6272" data-link>
+        <h2>Dùng chung <small>PHỤ</small></h2>
+        <ul>
+          <li>2 chế độ: <b>Visitor</b> (tiếng Anh) / <b>Local</b> (tiếng Hàn)</li>
+          <li>Sáng / tối, cài như app, sao lưu dữ liệu</li>
+          <li>Điện thoại + máy tính</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Không cần server · không cần tài khoản · dữ liệu lưu trên máy · song ngữ Anh / Hàn</p>
+
+<script>
+  const grid = document.getElementById('grid'), svg = document.getElementById('lines'), hub = document.getElementById('hub')
+  const g = grid.getBoundingClientRect(), h = hub.getBoundingClientRect()
+  const hx = h.left + h.width / 2 - g.left, hy = h.top + h.height / 2 - g.top
+  for (const card of document.querySelectorAll('[data-link]')) {
+    const r = card.getBoundingClientRect(), c = getComputedStyle(card).getPropertyValue('--c')
+    let x, y
+    if (r.right < h.left) { x = r.right - g.left; y = r.top + Math.min(70, r.height / 2) - g.top }
+    else if (r.left > h.right) { x = r.left - g.left; y = r.top + Math.min(70, r.height / 2) - g.top }
+    else { x = (r.left - g.left > hx ? r.left + 90 : r.right - 90) - g.left; y = r.top - g.top }
+    const mx = (hx + x) / 2
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+    p.setAttribute('d', `M${hx},${hy} C${mx},${hy} ${mx},${y} ${x},${y}`)
+    p.setAttribute('stroke', c); p.setAttribute('stroke-width', card.classList.contains('main') ? 6 : 3.5)
+    p.setAttribute('fill', 'none'); p.setAttribute('stroke-linecap', 'round')
+    if (card.classList.contains('minor')) p.setAttribute('stroke-dasharray', '10 10')
+    svg.appendChild(p)
+  }
+</script>
+</body></html>

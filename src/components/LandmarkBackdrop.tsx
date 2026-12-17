@@ -75,8 +75,8 @@ export function LandmarkBackdrop() {
           fill="none"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className={`absolute bottom-0 left-1/2 h-full w-[155vw] -translate-x-1/2 transition-opacity duration-[1200ms] ease-in-out lg:left-auto lg:right-0 lg:w-[62%] lg:translate-x-0 ${
-            id === active ? 'opacity-[0.62] dark:opacity-[0.6]' : 'opacity-0'
+          className={`absolute bottom-0 left-1/2 h-full w-[155vw] -translate-x-1/2 blur-[1.5px] transition-opacity duration-[1200ms] ease-in-out lg:left-auto lg:right-0 lg:w-[62%] lg:translate-x-0 ${
+            id === active ? 'opacity-[0.34] dark:opacity-[0.38]' : 'opacity-0'
           }`}
         >
           <SceneArt scene={SCENES[id]} />

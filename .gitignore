@@ -26,3 +26,7 @@ data/places-template.backup.csv
 
 # Files prepared for upload to Cyber Campus (copies of docs/final-report.* and the final zip)
 submission/
+
+# Promo video tools, renders and raw voice (large, kept on this computer only)
+video/
+voice/

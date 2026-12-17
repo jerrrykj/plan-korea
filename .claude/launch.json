@@ -42,6 +42,18 @@
         "data:verify"
       ],
       "port": 5180
+    },
+    {
+      "name": "promo-studio",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "video/render.mjs",
+        "video/plan-korea-promo",
+        "--serve",
+        "--port",
+        "4322"
+      ],
+      "port": 4322
     }
   ]
 }

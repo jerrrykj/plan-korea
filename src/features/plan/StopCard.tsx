@@ -22,6 +22,7 @@ import { formatKrw } from '../../core/money'
 import type { StopNotes } from '../../data/tripSchema'
 import { RatingPrompt } from './RatingPrompt'
 import { RouteLinks } from './RouteLinks'
+import { VisitGuide } from '../visitGuide/VisitGuide'
 import type { StopItem } from './useDayPlan'
 import { ArrowDownIcon, ArrowUpIcon, ClockIcon } from '../../components/icons'
 import { PILL, PILL_TONES } from '../../components/formStyles'
@@ -70,6 +71,7 @@ export function StopCard(props: StopCardProps) {
   const [ratingSkipped, setRatingSkipped] = useState(false)
   const [editTime, setEditTime] = useState(false)
   const [editNotes, setEditNotes] = useState(false)
+  const [showGuide, setShowGuide] = useState(false)
   const notes = stop.notes
   const locale = i18n.language === 'ko' ? 'ko-KR' : 'en-US'
 
@@ -161,6 +163,9 @@ export function StopCard(props: StopCardProps) {
               <ClockIcon className="h-4 w-4" />
               {stop.fixedTime ?? t('itinerary.fixedTime')}
             </button>
+            <button type="button" className={`${PILL} ${PILL_TONES.blue}`} aria-expanded={showGuide} onClick={() => setShowGuide(!showGuide)}>
+              {t('visitGuide.open')}
+            </button>
             <button type="button" className={`${PILL} ${PILL_TONES.sun}`} aria-expanded={editNotes} onClick={() => setEditNotes(!editNotes)}>
               {notes ? t('stopNotes.edit') : t('stopNotes.add')}
             </button>
@@ -181,6 +186,12 @@ export function StopCard(props: StopCardProps) {
 
         {!visited && editTime && (
           <FixedTimeEditor value={stop.fixedTime} suggested={visit ? minutesToTime(visit.start) : '12:00'} onSave={onFixTime} onClose={() => setEditTime(false)} />
+        )}
+
+        {!visited && showGuide && (
+          <div className="mt-3">
+            <VisitGuide place={place} places={places} />
+          </div>
         )}
 
         {editNotes && <StopNotesEditor value={notes} onSave={onNotes} onClose={() => setEditNotes(false)} />}

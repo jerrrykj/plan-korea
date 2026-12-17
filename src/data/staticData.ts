@@ -2,7 +2,7 @@
 // Web build: fetched on demand. Portable build (`npm run build:portable`, one index.html that works when
 // opened from a .zip by double-click): browsers block fetch() from file://, so the files are bundled in.
 
-export const DATA_FILES = ['places.seoul.json', 'sample-trip.json', 'phrases.json', 'guide.json', 'tickets.json', 'highlights.json', 'deals.json'] as const
+export const DATA_FILES = ['places.seoul.json', 'sample-trip.json', 'phrases.json', 'guide.json', 'tickets.json', 'highlights.json', 'deals.json', 'visit-guides.json'] as const
 export type DataFile = (typeof DATA_FILES)[number]
 
 export const dataUrl = (file: DataFile): string => `${import.meta.env.BASE_URL}data/${file}`
@@ -18,6 +18,7 @@ export async function loadDataFile(file: DataFile, fetchFn: typeof fetch = fetch
       'tickets.json': () => import('../../public/data/tickets.json'),
       'highlights.json': () => import('../../public/data/highlights.json'),
       'deals.json': () => import('../../public/data/deals.json'),
+      'visit-guides.json': () => import('../../public/data/visit-guides.json'),
     } satisfies Record<DataFile, () => Promise<{ default: unknown }>>
     return (await bundled[file]()).default
   }

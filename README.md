@@ -11,6 +11,7 @@ Everything runs in the browser. There is no backend, no paid API key and no mode
 - **Live demo:** https://jerrrykj.github.io/plan-korea/ (on a phone: Share → **Add to Home Screen** in Safari, or ⋮ → **Install app** in Chrome; it then opens full screen with the Plan Korea icon)
 - **Specification:** [`docs/proposal.txt`](docs/proposal.txt)
 - **Demo video script:** [`docs/demo-script.md`](docs/demo-script.md)
+- **Promo video (3:45, 16:9):** made from real screenshots of the app with `video/` tools (not in the zip); the link is in the final report, Appendix C
 - **Final report:** [`docs/final-report.md`](docs/final-report.md) (also `final-report.docx` and `final-report.pdf`); screenshots in [`docs/screenshots/`](docs/screenshots/)
 
 ## Run it with zero setup
@@ -71,6 +72,7 @@ The build uses relative paths (`base: './'`) and HashRouter, so it works under a
 | Extra: Plan from my wishes | — | Done | `#/plan/wishes` (button on Plan): choose interests (10: history, museums, nature, views, shopping, food markets, cafés, nightlife, kids, experiences), pace (3/4/6 places a day) and distance from the hotel. `src/core/wishes.ts` scores every place near the hotel (interest match, famous = has ticket info, best in the trip's season, curated, distance; branch shops lower), takes turns between interests and skips duplicates; each pick shows why. Ticked places are added (`src/core/wishPlan.ts`) and Auto-plan splits them into days with meals. The pace is a limit per day that counts the places already in the plan |
 | Extra: Famous & MICHELIN | — | Done | `#/explore/famous` (link in Explore): MICHELIN Guide Seoul 2026 restaurants found in the app's data (7 starred, 21 Bib Gourmand, copied from the official lists on guide.michelin.com, never guessed), plus famous and unusual places in Seoul and Busan (author's picks, `public/data/highlights.json`). Badges on place cards and details, and an "If it is crowded" box (book ahead, remote queue with Tabling/CatchTable, off-peak times, takeout, Plan B) from `src/core/highlights.ts`. Wishes planner counts these as famous |
 | Extra: Memories video (scope change) | — | Done | `#/memories/slideshow` (button in Memories): one photo or clip per visited place in itinerary order (favourite first), place name in the middle, slow zoom, for one day or the whole trip (`src/core/slideshow.ts`). "Save as video" records the canvas with MediaRecorder into an MP4 (or WebM) file on the device, 720×1280, nothing uploaded. Memories now also imports short videos (≤ 60 MB; day from the file date, place chosen in the Unassigned tray). **The proposal listed video export as out of scope; it was added at the end on request** |
+| Extra: Visit guide per place | — | Done | "Guide" button on each stop and on place detail: what to see, what to eat nearby, tips and a TikTok search link (link only, nothing embedded). Tips for 18 demo places in `public/data/visit-guides.json` (`src/data/visitGuideSchema.ts`, `src/core/visitGuide.ts`) are written for the app and **not checked on site**; the user can edit them (kept on the device, `src/store/visitGuidesStore.ts`). Auto-plan also treats a visit of 3 hours or more that covers a meal time as including the meal (`src/core/meals.ts`) |
 | Extra: Redesign and light/dark theme | — | Done | "Obangsaek glass" design (frosted glass over the five Korean colours, coloured buttons, short page and list motion, phone first with a left rail on desktop). Settings → Appearance: Automatic by the clock (light 6:00–18:00, dark with a starry sky after), Light or Dark. A hand-drawn outline of a famous Korean place behind each tab (Gwanghwamun, N Seoul Tower, Bulguksa, Cheomseongdae, Dol hareubang), with soft colour glows. See `DESIGN.md` |
 | M13 Deals for Visitors | COULD | Done (Visitor only) | `#/deals` and a Home card: discounts and passes from `public/data/deals.json` (Climate Card short-term pass, Korea Grand Sale, Visit Busan Pass), each read on its official page (date shown). Expired deals are hidden, deals ending within 7 days and upcoming ones are labeled (`src/core/deals.ts`). Only 3 deals: KORAIL Pass, Discover Seoul Pass and tax refund pages could not be read, so they are left out (F13.3) |
 
@@ -112,7 +114,7 @@ A new rating changes the taste profile, which changes the next Plan B ranking, s
 
 ## Testing and measured indicators
 
-- **Tests:** 91 test files / 589 tests, all passing (`npm test`).
+- **Tests:** 94 test files / 622 tests, all passing (`npm test`).
 - **Coverage of `src/core`:** 98 % statements, 93 % branches, 99 % lines (`npm run coverage`).
 - **Measured on 2026-12-16** with `npm run metrics` (proposal section 9; first measured on 2026-12-03):
 

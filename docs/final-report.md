@@ -45,7 +45,7 @@ The proposal (submitted 2026-11-26) listed 13 modules with MUST / SHOULD / COULD
 **Changes from the proposal**
 
 - **Scope change: video export.** The proposal listed video export as out of scope. On 2026-12-15 I asked for it back: Memories now has a slideshow (one photo or clip per visited place, in itinerary order) that can be saved as an MP4/WebM file. It is recorded on the device with the browser's MediaRecorder; nothing is uploaded.
-- **Extras beyond the proposal:** tickets and season guide for 28 popular places, hotel address search and Kakao / Google route links per stop, money exchange calculator, "Plan from my wishes" (choose interests, the app picks places), Famous & MICHELIN list with crowd tips, weather per stop, Wikipedia place photos, "Apps to have" page, place tips shared by link or QR code, swipeable day cards on Home, a full-screen slideshow of eight places on the first screen with a small map of Korea whose route travels to each place in turn, an app logo, "Add to Home Screen", and a full redesign ("Obangsaek glass", light and dark theme).
+- **Extras beyond the proposal:** tickets and season guide for 28 popular places, hotel address search and Kakao / Google route links per stop, money exchange calculator, "Plan from my wishes" (choose interests, the app picks places), a visit guide per place (what to see and eat nearby; tips written for the app, not checked on site), Famous & MICHELIN list with crowd tips, weather per stop, Wikipedia place photos, "Apps to have" page, place tips shared by link or QR code, swipeable day cards on Home, a full-screen slideshow of eight places on the first screen with a small map of Korea whose route travels to each place in turn, an app logo, "Add to Home Screen", and a full redesign ("Obangsaek glass", light and dark theme).
 - **Public data reach.** The proposal planned Seoul first. The final app covers 10 destinations (Seoul, Busan, Jeju, Incheon, Gyeongju, Gangneung, Sokcho, Daegu, Jeonju, Yeosu) with 48,759 public places.
 
 ## 3. Data
@@ -115,7 +115,7 @@ Locked stops and fixed start times are respected; the rest is ordered around the
 - No hard-coded UI strings: everything goes through `en.json` and `ko.json`.
 - `npm test`, lint and build pass before every commit.
 
-**Size:** 270 source files, about 17,200 lines of TypeScript, 75 commits from 2026-12-03 to 2026-12-17.
+**Size:** 286 source files, about 18,500 lines of TypeScript, 82 commits from 2026-12-03 to 2026-12-17.
 
 **Design.** The "Obangsaek glass" design uses frosted glass over the five traditional Korean colours, coloured buttons, short page and list motion that respects "reduce motion", and a hand-drawn outline of a famous Korean place behind each tab (Gwanghwamun, N Seoul Tower, Bulguksa, Cheomseongdae and a Jeju Dol hareubang) with soft colour glows. Settings → Appearance switches light/dark automatically by the clock (dark after 18:00 with a starry sky). The design system is written down in `DESIGN.md`. The app is phone-first. On desktop the tabs become a left rail and the main tabs use two columns (for example the day's stops on the left and a map that stays in view on the right), built from one `TwoColumn` component so the phone order never changes.
 
@@ -123,7 +123,7 @@ Locked stops and fixed start times are respected; the rest is ordered around the
 
 ## 7. Testing and evaluation
 
-- **Tests:** 91 test files, 589 tests, all passing (`npm test`).
+- **Tests:** 94 test files, 622 tests, all passing (`npm test`).
 - **Coverage of `src/core`:** 98.2 % statements, 92.7 % branches, 99.4 % lines (`npm run coverage`).
 - **Success indicators** from proposal §9, measured on 2026-12-16 with `npm run metrics`:
 
@@ -170,4 +170,6 @@ All in `docs/screenshots/` (phone size 390 × 844): Home with day cards (01), Pl
 
 ## Appendix C. Demo video
 
-Script: `docs/demo-script.md`. Link: *(added when the video is uploaded)*.
+A 3:45 promo video (1920 × 1080, English voice and captions) walks through one demo trip: four friends, four days in Seoul, Busan and Jeju in April 2027. Every screen in it is a screenshot of the real app, taken automatically with the demo trip loaded. Two notes: the trip is months ahead, so the weather scene uses a sample forecast to show the rain warning; and the background music was made in code (no licensed track).
+
+Script of the live demo: `docs/demo-script.md`. Video link: *(added when the video is uploaded)*.
