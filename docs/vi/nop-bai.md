@@ -17,7 +17,7 @@ Nếu Cyber Campus báo file zip quá lớn: tải zip lên Google Drive → chi
 
 Video đã dựng xong: `video/plan-korea-promo.mp4` (3 phút 45, 1920×1080, giọng ElevenLabs + phụ đề tiếng Anh, nhạc nền tự tạo bằng code).
 - Muốn sửa chữ, màu, âm lượng: bấm đúp `video/Studio plan-korea-promo.command`; xuất lại: `video/Xuat video plan-korea-promo.command`.
-- Tải video lên YouTube (chế độ **Unlisted**) hoặc Google Drive (chia sẻ "Anyone with the link"), rồi gửi link cho mình để ghi vào báo cáo (Appendix C) và tạo lại PDF.
+- Video đã tải lên Google Drive; link đã ghi trong báo cáo (Appendix C). Kiểm tra link mở được ở cửa sổ ẩn danh (chia sẻ "Anyone with the link").
 - Giáo sư yêu cầu video 5 phút; video này 3:45. Nếu cần đủ 5 phút, có thể quay thêm phần chạy app thật theo `docs/demo-script.md`.
 
 ## 3. Kiểm tra lần cuối trước khi nộp

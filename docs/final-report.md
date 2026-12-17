@@ -172,4 +172,4 @@ All in `docs/screenshots/` (phone size 390 × 844): Home with day cards (01), Pl
 
 A 3:45 promo video (1920 × 1080, English voice and captions) walks through one demo trip: four friends, four days in Seoul, Busan and Jeju in April 2027. Every screen in it is a screenshot of the real app, taken automatically with the demo trip loaded. Two notes: the trip is months ahead, so the weather scene uses a sample forecast to show the rain warning; and the background music was made in code (no licensed track).
 
-Script of the live demo: `docs/demo-script.md`. Video link: *(added when the video is uploaded)*.
+Script of the live demo: `docs/demo-script.md`. Video link: https://drive.google.com/file/d/1BPgOtyOHw3kTjPbhsk8oHnCn1tecccE7/view?usp=sharing
